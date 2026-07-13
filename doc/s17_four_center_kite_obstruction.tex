@@ -111,6 +111,13 @@ The same wall cap reduces order \(3+5+9\) unconditionally to a unicyclic
 outer shell, and a second exact owner audit removes its smooth branch.  An
 unconditional prefix of that replay isolates the entire remaining
 nonsmooth obstruction in three wall-labelled (AB) cusp/fan orbits.
+On a singly overbraced nonsmooth component, applying Clarke KKT in every
+aligned owner chart and intersecting the resulting moment intervals by
+Hoffman's circulation criterion recovers torque balance at actual common
+contact points.  A one-angle second-order lift then forces each positive
+vertex either to own a positive contact direction or to carry a positive
+wall cusp; in particular, a loaded type-A leaf is axial and transmits only
+its unshared coordinate reaction.
 Independently, a global multiplier-work budget caps total positive contact
 mass by \(18/5\); charging endpoint-fan cancellation to unavoidable extension
 edges forces every wall-free geodesic four-core carrying at least \(1/2\) unit
@@ -5679,8 +5686,10 @@ fixed-frame stress \(\lambda\), normalized by
 \]
 and every pair row with positive multiplier is a physical contact.
 Suppose moreover that, with all other components frozen, the packing is a
-local minimum of \(L\) in the full packing space.  Write \(Q_i\) for its
-closed squares.  Then every positive pair row \(ij\) admits a common
+local minimum of \(L\) in the full packing space, and that these
+\(2n+1\) rows are the only nonconstant active constraints in that reduced
+problem.  Write \(Q_i\) for its closed squares.  Then every positive pair
+row \(ij\) admits a common
 application point
 \[
  P_{ij}\in Q_i\cap Q_j,
@@ -5836,6 +5845,134 @@ intervals \(K_e\), and a physical-interval circulation exists.  Divide by
 \(\lambda_e\) and take the corresponding point of each overlap segment.
 The resulting forces retain center equilibrium, while the circulation
 equations are exactly torque balance.
+\end{proof}
+
+\begin{lemma}[A nonsmooth positive vertex owns or lies on a wall cusp]
+\label{lem:kite-nonsmooth-owner-or-wall-cusp}
+Under the hypotheses of
+Proposition~\ref{prop:kite-nonsmooth-physical-torque}, let \(i\in C\) be
+incident with a row of positive multiplier.  Then either \(i\) owns the
+selected direction of a positive contact, where co-ownership at an aligned
+contact counts, or a positive wall row at \(i\) is nonsmooth in
+\(\theta_i\).
+\end{lemma}
+
+\begin{proof}
+Suppose neither alternative holds.  Put \(y=(z_C,L)\) and
+\(B=(A_z,A_L)\), which is nonsingular by the proof of
+Proposition~\ref{prop:kite-nonsmooth-physical-torque}.  Fix every angle
+except \(\theta_i\), and write \(t=\theta_i-\theta_i^0\).  On each of the
+half-neighbourhoods \(t>0\) and \(t<0\), choose the maximizing vertex
+branch of every square support occurring in an active row.  After
+shrinking the neighbourhood, these give \(C^2\) row vectors
+\(g^+(y,t)\) and \(g^-(y,t)\) which agree with the actual selected-axis
+rows on their respective punctured half-neighbourhoods and satisfy
+\[
+ D_yg^\pm(y^0,0)=B.
+\]
+The implicit-function theorem gives \(C^2\) one-sided curves \(y^\pm(t)\),
+with \(y^\pm(0)=y^0\), on which every active row is an equality.  All
+other nonconstant constraints remain strict, so these curves are
+packing-feasible.  Their \(L\)-coordinates \(\ell^\pm(t)\) therefore
+satisfy \(\ell^\pm(t)\geq L_*\).
+
+Let \(d^\pm=\partial_tg^\pm(y^0,0)\).  Every positive row has the same
+derivative on the two sides.  This is clear away from \(i\) and for the
+assumed-smooth positive wall rows.  If a positive contact incident with
+\(i\) is owned by \(j\), its dependence on \(\theta_i\) is
+\(h_{K_i(\theta_i)}(q)\) for a fixed selected normal \(q\).  A cusp means
+that \(q\) is normal to a face of \(i\), in which case \(i\) is a
+co-owner of that selected direction, contrary to hypothesis.  Hence
+\[
+ \lambda^Td^+=\lambda^Td^-=:a.
+\]
+Differentiate \(g^\pm(y^\pm(t),t)=0\) and multiply by \(\lambda^T\).
+Since
+\[
+ \lambda^TB=(0,\ldots,0,-1),
+\]
+the two one-sided derivatives satisfy
+\[
+ (\ell^+)'(0)=(\ell^-)'(0)=a.
+\]
+Minimality gives \(a\geq0\) from the right and \(a\leq0\) from the left,
+so \(a=0\).
+
+Differentiate once more.  Rows not incident with \(i\) are affine along
+this variation and contribute zero after multiplication by \(\lambda\).
+For a positive contact owned at the other endpoint, the owner angle is
+fixed and the smooth support radius \(k_e\) satisfies \(k_e''=-k_e\), so
+its contribution is \(-\lambda_ek_e\).  A positive smooth wall row
+contributes \(-\mu_Wr_{iW}\).  The center--angle cross term is absent
+because every positive incident contact is owned at its other endpoint.
+Thus on either side
+\[
+ (\ell^\pm)''(0)
+ =-\sum_{e:j\to i}\lambda_ek_e
+  -\sum_{W\ni i}\mu_Wr_{iW}<0.
+\]
+The inequality is strict because \(i\) is incident with a positive row.
+It contradicts one-sided minimality together with
+\((\ell^\pm)'(0)=0\).
+\end{proof}
+
+\begin{corollary}[A loaded type-\(A\) corner leaf is axial]
+\label{cor:kite-type-a-positive-load-is-wall-cusp}
+Under the hypotheses of
+Proposition~\ref{prop:kite-nonsmooth-physical-torque}, let \(c\) be a
+graph leaf on adjacent walls \(W_1,W_2\), and suppose its sole contact
+neighbour \(x\) also touches \(W_2\).  If the \(W_1\) row at \(c\) has
+positive multiplier, then \(c\) is axis-parallel; equivalently, that
+positive \(W_1\) row is a wall-support cusp.  Moreover the \(W_2\)
+multiplier is zero, so the contact force is parallel to the \(W_1\)
+normal.
+\end{corollary}
+
+\begin{proof}
+Assume that the \(W_1\) support is smooth.  For a square, a cusp at either
+of two perpendicular wall directions occurs exactly when its frame is
+parallel to both walls, so every wall row at \(c\) is then smooth.  Center
+equilibrium makes the sole contact multiplier positive, and
+Lemma~\ref{lem:kite-nonsmooth-owner-or-wall-cusp} makes \(c\) an owner of
+its direction.
+
+If the \(W_2\) multiplier is zero, the contact force is parallel to the
+\(W_1\) normal.  Since \(c\) owns that direction, one of its frame axes is
+wall-parallel, contrary to smoothness.  If the \(W_2\) multiplier is
+positive, Proposition~\ref{prop:kite-nonsmooth-physical-torque} supplies
+actual common application points giving force and torque balance at \(c\).
+The geometric part of
+Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer} now applies
+verbatim: for a nonaxial corner square owning its contact under two
+positive adjacent wall reactions, the balanced contact point lies
+strictly deeper from either wall than any point of the corresponding
+support face of a square touching that wall.  Hence \(x\) can touch
+neither \(W_1\) nor \(W_2\), contrary to its contact with \(W_2\).
+
+It remains to prove the final assertion.  By a container symmetry, use
+inward coordinates at the top-left corner, take \(W_1\) to be the left
+wall and \(W_2\) the top wall, and write the now axial square as
+\(c=[0,1]^2\).  Suppose both wall multipliers were positive.  Center
+equilibrium makes the outward contact normal
+\[
+ n=(\alpha,\beta),\qquad \alpha,\beta>0,\qquad
+ \alpha^2+\beta^2=1.
+\]
+The physical torque proposition supplies an actual common contact point.
+The \(n\)-support of \(c\) is the unique vertex \(P=(1,1)\).  Since \(n\)
+is not an axis of \(c\), the parent \(x\) owns this direction.  Put
+\(t=(-\beta,\alpha)\).  For some \(|\xi|\leq1/2\), its center must be
+\[
+ z_x=P+\frac12n-\xi t.
+\]
+Because \(x\) touches the top wall and has frame axes \(n,t\), its center
+has inward \(y\)-coordinate \((\alpha+\beta)/2\).  The displayed formula
+instead gives \(1+\beta/2-\xi\alpha\).  Equality would force
+\[
+ \xi=\frac1\alpha-\frac12>\frac12,
+\]
+a contradiction.  Thus the \(W_2\) multiplier is zero, and center
+equilibrium makes the sole contact force parallel to the \(W_1\) normal.
 \end{proof}
 
 \begin{corollary}[Single-wall leaves carry no smooth thirty-five-row stress]
