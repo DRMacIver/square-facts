@@ -124,7 +124,15 @@ type-A arm by \(1+5\sqrt{15}/9\).  The triangle circulation either
 collapses its three squares to a common point or lies in an exact
 reaction-sized rectangle.  At the opposite corner, the type-B arm cannot
 remain a two-force oblique transmitter: one of its single-wall siblings
-must be loaded, axial, and supply a coordinate force.
+must be loaded, axial, and supply a coordinate force.  Recording the
+signed transverse coordinate of both physical bridge application points
+inside the common hub supplies the missing coupling.  An exact Bernstein
+certificate bounds the type-B drift by \(1/7\), while the type-A point has
+a fixed transverse bias; the resulting diagonal--transverse circle and a
+finite support-face ledger close all three cusp/fan orbits, including the
+coordinate-vertical fan.  Consequently every low-wall
+minimum-side vertex has a genuine six-square physical contact path,
+without a smoothness assumption.
 Independently, a global multiplier-work budget caps total positive contact
 mass by \(18/5\); charging endpoint-fan cancellation to unavoidable extension
 edges forces every wall-free geodesic four-core carrying at least \(1/2\) unit
@@ -10086,6 +10094,174 @@ two, proves \eqref{eq:kite-type-a-arm-point-reach}.  Face degeneracies
 follow by continuity.
 \end{proof}
 
+\begin{lemma}[The loaded type-\(A\) bridge point has a transverse bias]
+\label{lem:kite-type-a-bridge-transverse-bias}
+In the coordinates and under the hypotheses of
+Lemma~\ref{lem:kite-type-a-arm-diagonal-reach}, let \(Y_A\) be the
+physical application point of the force on \(PH\).  In inward coordinates
+at the top-left corner put
+\[
+ d_+=(1,1),\qquad d_-=(1,-1),
+\]
+and define
+\[
+ P_A=d_+\mathbin\cdot(Y_A-z_C),\qquad
+ t_A=d_-\mathbin\cdot(Y_A-z_C).
+\]
+Then, with
+\[
+ B_*=\frac{5\sqrt{15}}9,\qquad
+ \rho=\frac1{3\sqrt3},
+\]
+one always has
+\begin{equation}
+ P_A\leq B_*,
+ \qquad
+ t_A\geq1-\rho.
+ \label{eq:kite-type-a-bridge-diagonal-transverse}
+\end{equation}
+If the parent is nonaxial and its owned bridge axis is \((c,s)\), where
+\(c,s>0\), then more precisely
+\begin{equation}
+ Y_A=(1+c+s^3,\ s+c^3),
+ \qquad
+ P_A=c+s+c^3+s^3,
+ \qquad
+ t_A=1-cs(c-s),
+ \label{eq:kite-type-a-bridge-point-explicit}
+\end{equation}
+and hence \(\lvert t_A-1\rvert\leq\rho\).
+If the parent is axial, an oblique bridge has \(t_A=1\), whereas a
+horizontal bridge has \(1\leq t_A\leq2\).
+\end{lemma}
+
+\begin{proof}
+In the nonaxial case, the notation of
+Lemma~\ref{lem:kite-type-a-arm-diagonal-reach} gives
+\[
+ z_P=(1+r,r),\qquad
+ Y_A=z_P+\frac12(c,s)+\frac{c^2-s^2}{2}(-s,c).
+\]
+Using \(c^2+s^2=1\), the coordinates of \(Y_A\) simplify to
+\[
+ 1+c+s^3,\qquad s+c^3.
+\]
+This proves \eqref{eq:kite-type-a-bridge-point-explicit}.  If
+\(u=c+s\), then
+\[
+ P_A=\frac{u(5-u^2)}2\leq\frac{5\sqrt{15}}9=B_*.
+\]
+Also
+\[
+ cs(c-s)=\frac{x(1-x^2)}2,
+ \qquad x=c-s\in[-1,1].
+\]
+The absolute value of the last cubic is at most
+\(1/(3\sqrt3)\), which proves the asserted transverse bounds.
+
+If \(P\) is axial, the positive horizontal row \(CP\) and the common
+top wall put \(P=[1,2]\times[0,1]\).  An oblique bridge force is applied
+at \((2,1)\), giving \((P_A,t_A)=(2,1)\).  A horizontal bridge force is
+applied at \((2,y)\), \(0\leq y\leq1\), giving
+\[
+ P_A=1+y\leq2<B_*,
+ \qquad
+ t_A=2-y\in[1,2].
+\]
+\end{proof}
+
+\begin{lemma}[The opposite arms share one diagonal--transverse budget]
+\label{lem:kite-opposite-arm-hub-chord-budget}
+Use global coordinates with \(x\) increasing rightwards and \(y\)
+increasing upwards, and put
+\[
+ d=(1,-1),\qquad g=(1,1).
+\]
+Let \(z_A,z_B\) be the centers of the top-left and bottom-right corner
+squares, let \(u_B\in[1,\sqrt2]\) be the coordinate projection width of
+the latter, and let \(Y_A,Y_B\in Q_h\) be the two bridge application
+points in the common hub.  Define
+\[
+\begin{aligned}
+ P_A&=d\mathbin\cdot(Y_A-z_A),&
+ t_A&=g\mathbin\cdot(Y_A-z_A),\\
+ P_B&=d\mathbin\cdot(z_B-Y_B),&
+ t_B&=g\mathbin\cdot(z_B-Y_B),\\
+ F_B&=P_B+u_B.
+\end{aligned}
+\]
+Then, writing
+\[
+ S=d\mathbin\cdot(Y_B-Y_A),\qquad
+ T=g\mathbin\cdot(Y_B-Y_A),
+\]
+one has the exact telescoping identities
+\begin{equation}
+ 2L-1=P_A+F_B+S,
+ \qquad
+ T=-(t_A+t_B),
+ \label{eq:kite-opposite-arm-telescope}
+\end{equation}
+and the hub-chord inequality
+\begin{equation}
+ S^2+(t_A+t_B)^2\leq4.
+ \label{eq:kite-hub-diagonal-transverse-circle}
+\end{equation}
+For an arbitrary physical point of contact between the bottom-right
+corner square and its parent,
+\begin{equation}
+ F_B\leq2+\sqrt5.
+ \label{eq:kite-type-b-universal-application-reach}
+\end{equation}
+If the corner square is nonaxial and its positive contact row is loaded,
+then
+\begin{equation}
+ F_B\leq B_*+2.
+ \label{eq:kite-type-b-loaded-application-reach}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The corner centers have
+\[
+ d\mathbin\cdot(z_B-z_A)=2L-1-u_B,
+ \qquad
+ g\mathbin\cdot(z_B-z_A)=0.
+\]
+Inserting \(Y_A,Y_B\) proves
+\eqref{eq:kite-opposite-arm-telescope}.  Every chord \(w\) of a unit
+square has \(\lvert w\rvert\leq\sqrt2\), while
+\[
+ (d\mathbin\cdot w)^2+(g\mathbin\cdot w)^2
+ =2\lvert w\rvert^2.
+\]
+Apply this to \(w=Y_B-Y_A\) to obtain
+\eqref{eq:kite-hub-diagonal-transverse-circle}.
+
+Use inward coordinates at the bottom-right corner.  If \(P\) is a
+physical \(c_Bq\) contact point, the inward-diagonal advance from the
+center of \(c_B\) to \(P\), plus the corner width \(u_B\), is at most
+\(\sqrt5\): in a reduced frame \(c\geq s\), it is at most
+\[
+ c+(c+s)=2c+s\leq\sqrt5.
+\]
+The two points \(P,Y_B\) lie in \(q\), whose full inward-diagonal width
+is at most two.  This proves
+\eqref{eq:kite-type-b-universal-application-reach}.
+
+If the nonaxial corner row is positive, both corner-wall reactions are
+positive and the corner owns its contact axis.  With \(u=c+s\), the
+torque calculation used in
+Lemma~\ref{lem:kite-type-a-arm-diagonal-reach} gives corner
+center-to-application advance
+\[
+ \frac{u(3-u^2)}2.
+\]
+After adding the corner width, its contribution is
+\(u(5-u^2)/2\leq B_*\).  The chord through \(q\) contributes at most
+two, proving \eqref{eq:kite-type-b-loaded-application-reach}.
+\end{proof}
+
 \begin{corollary}[Every residual shell has the same loaded type-\(A\) arm]
 \label{cor:kite-nine-square-type-a-arm-reach}
 In each of the three residual representatives, the top-only sibling at the
@@ -10253,6 +10429,474 @@ conclusions are
 Corollary~\ref{cor:kite-nonsmooth-single-wall-leaf-coordinate}.
 \end{proof}
 
+\begin{lemma}[The type-\(B\) splitter has bounded transverse drift]
+\label{lem:kite-type-b-transverse-drift}
+Retain a residual representative and the notation \(F_B,t_B\) of
+Lemma~\ref{lem:kite-opposite-arm-hub-chord-budget}.  Put
+\[
+ \rho=\frac1{3\sqrt3},\qquad B_*=\frac{5\sqrt{15}}9.
+\]
+Every loaded type-\(B\) mechanism whose bridge direction is not vertical
+satisfies
+\begin{equation}
+ F_B\leq B_*+2,
+ \qquad
+ t_B\geq-\rho.
+ \label{eq:kite-type-b-uniform-transverse-drift}
+\end{equation}
+More precisely:
+\begin{enumerate}
+\item if \(c_Bq\) is positive and \(c_B\) is nonaxial, then the
+ \((2,2)\)-\(B\) branch has
+ \[
+  0\leq t_B<\frac17,
+ \]
+ its \((2,2)\)-\(R\) reflection has
+ \[
+  -\frac17<t_B\leq0,
+ \]
+ and the two nonaxial \((1,3)\) branches have
+ \(\lvert t_B\rvert<1/7\);
+\item if \(c_Bq\) is positive, \(c_B\) is axial, and the transmitted
+ direction \(qh\) has finite nonzero slope, then \(q\) is axial and
+ \[
+  F_B=4,\qquad t_B=0;
+ \]
+\item if \(c_Bq\) has zero multiplier and both coordinate siblings at
+ the \((1,3)\) parent are positive, then either \(q\) is axial, with
+ \(F_B=4,t_B=0\), or
+ \[
+  F_B=2+\frac{u(5-u^2)}2\leq B_*+2,\qquad
+  t_B=-ab(a-b),\qquad a^2+b^2=1,\quad u=a+b.
+ \]
+ Hence \(\lvert t_B\rvert\leq\rho\).
+\end{enumerate}
+Every remaining vertical bridge has an application point
+\((x_0,2)\) in bottom-right inward coordinates and obeys the exact
+tradeoff
+\begin{equation}
+ F_B=4+t_B.
+ \label{eq:kite-type-b-vertical-fan-tradeoff}
+\end{equation}
+The horizontal reflected tradeoff is \(F_B=4-t_B\), but a horizontal
+type-\(B\) bridge would give zero vertical wall load and is impossible by
+Proposition~\ref{prop:kite-nine-square-residue-vertical-load}.
+\end{lemma}
+
+\begin{proof}
+We use inward coordinates \((X,Y)\) at the bottom-right corner.  First
+suppose \(c_Bq\) is positive and \(c_B\) is nonaxial.  Both corner
+reactions are positive, and \(c_B\) owns the contact direction.  Write
+that inward axis as \((a,v)\), where \(a,v>0\) and \(a^2+v^2=1\).
+Its torque-balanced application point is
+\begin{equation}
+ P_c=(a+v^3,\ v+a^3).
+ \label{eq:kite-type-b-corner-application-point}
+\end{equation}
+
+Consider first the bottom-sibling \((2,2)\) branch, and put
+\[
+ A=a^3+v-1,\qquad C=\sqrt{1-A^2}.
+\]
+The loaded bottom sibling gives \(A\geq0\).  If \(A>0\), the parent
+\(q\) cannot own the \(c_Bq\) direction: its bottom support would lie
+strictly on the wrong side of \(P_c\) for a bottom-wall square disjoint
+from \(c_B\).  Nor can an axial \(q\) own only the coordinate contact:
+three-force concurrency puts the sibling application at the same strict
+support corner and creates a forbidden \(c_B\)--sibling contact.  Thus
+\(q\) owns \(qh\).  If
+\[
+ Y_B=z_q+\frac12(A,C)+\zeta(-C,A),
+\]
+three-force torque gives
+\[
+ \zeta=\frac{A^2-C^2}{2}+\frac va AC.
+\]
+Direct substitution in the definition of \(t_B\) gives
+\begin{equation}
+ t_B=P-RC,
+ \quad
+ P=-av(a-v)+A\left(2-\frac va\right)
+      +A^3\left(\frac va-1\right),
+ \quad
+ R=\frac{a+v}{a}A^2.
+ \label{eq:kite-type-b-transverse-certificate-formula}
+\end{equation}
+
+The sign and the sharp rational cap in this formula are certified exactly
+by
+\[
+ \texttt{python3 scripts/s17\_type\_b\_transverse\_certificate.py}.
+\]
+For transparency, put \(x=a/(1+v)\), so
+\[
+ a=\frac{2x}{1+x^2},\qquad
+ v=\frac{1-x^2}{1+x^2}.
+\]
+The condition \(A\geq0\) is
+\[
+ x^3+x^2+3x-1\geq0;
+\]
+its positive root is greater than \(2/7\).  After clearing positive
+powers of \(1+x^2\), the checker converts the exact numerator
+polynomials for
+\[
+ P,\qquad \frac17-P,\qquad P^2-R^2(1-A^2)
+\]
+to the Bernstein basis on \([2/7,1]\).  Their coefficient lists have,
+respectively,
+\[
+ 1\text{ zero}+19\text{ positive},\qquad
+ 20\text{ positive},\qquad
+ 2\text{ zero}+33\text{ positive}
+\]
+entries.  Since \(P,R,C\geq0\), these identities prove
+\(0\leq t_B<1/7\).
+
+The endpoint \(A=0\) is not a positive equilibrium.  Indeed it would
+make \(q\) axial, with \(P_c\) its lower-left corner, and it forces
+\(a<v\).  Take \(P_c\) as origin.  If the \(c_Bq\) multiplier is \(k>0\)
+and the bottom-sibling force is \((0,b)\), \(b>0\), applied at
+\((\xi,0)\), \(0\leq\xi\leq1\), force balance makes the force from \(h\)
+equal to \(-(ka,kv+b)\), applied at \((1,1)\).  The total moment about
+\(P_c\) is
+\[
+ b\xi+\det\bigl((1,1),-(ka,kv+b)\bigr)
+ =k(a-v)-b(1-\xi)<0.
+\]
+Thus every feasible bottom-sibling branch has \(A>0\).  Reflection in
+the container anti-diagonal negates \(t_B\) and proves the
+\((2,2)\)-\(R\) assertion.
+
+In the nonaxial \((1,3)\) branch, the two coordinate supports make the
+force polygon discrete.  Put \(a=a_0\), where
+\[
+ a_0^4-2a_0+1=0,\qquad
+ \frac{543}{1000}<a_0<\frac{11}{20},
+\]
+and put
+\[
+ v=1-a_0^3,\qquad
+ \delta=a_0+v^3-1=a_0v(v-a_0).
+\]
+Then
+\[
+ 0<\delta<
+ \frac{11}{20}\frac{21}{25}\frac3{10}<\frac17.
+\]
+In the unreflected branch put
+\[
+ C=\sqrt{1-\delta^2},\qquad
+ e=(C,\delta),\qquad f=(\delta,-C).
+\]
+If \(P_R\) is the application point of the loaded horizontal sibling,
+then \(P_c=P_R+f\).  The parent owns \(qh\); write its application
+point as
+\[
+ Y_B=P_R+e+\lambda f.
+\]
+Force balance against the \(c_Bq\) direction \((a,v)\) and the
+horizontal sibling makes the \(qh\) magnitude proportional to
+\(v/\delta\), and torque about \(P_R\) gives
+\[
+ \lambda=\delta\left(\delta+\frac{aC}{v}\right)>0.
+\]
+Consequently
+\[
+ t_B=-\delta+\lambda(C+\delta)>-\delta.
+\]
+Moreover \(\lambda(C+\delta)<\delta\) is equivalent to
+\[
+ (a+v)\delta<(v-a)C.
+\]
+Using \(\delta=av(v-a)\), this reduces to \(av(a+v)<C\);
+after squaring it is exactly \(2a^2v^2<1\).  Thus
+\(-\delta<t_B<0\).  Reflection gives \(0<t_B<\delta\), and the
+loaded-corner reach bound gives \(F_B\leq B_*+2\).
+
+Now suppose \(c_B\) is axial and \(c_Bq\) is positive.  A genuinely
+oblique \(c_Bq\) contact occurs at the unique inward corner of \(c_B\).
+If \(q\) were nonaxial, a loaded bottom or right sibling would make this
+same point the corresponding unique support vertex of \(q\), forcing a
+forbidden physical contact between \(c_B\) and that sibling.  Thus \(q\)
+is axial.  If \(c_Bq\) is coordinate and a perpendicular coordinate
+sibling is loaded, the two tight support coordinates give the same
+conclusion.  In inward coordinates \(q=[1,2]^2\), and its oblique
+\(qh\) application is \((2,2)\).  Hence \(F_B=4,t_B=0\).  The only
+escape is when \(c_Bq\) and the loaded sibling are parallel; they then
+transmit the vertical coordinate direction.
+
+Finally suppose \(c_Bq=0\).  This is impossible in the
+\((2,2)\)-\(R\) representative because \(c_B\) is the sole bottom
+carrier.  With only the bottom sibling loaded, \(q\) is an axial
+two-force vertical transmitter.  With both \((1,3)\) siblings loaded,
+their tight supports give
+\[
+ z_q=(1+r,1+r),\qquad r=\frac{a+b}{2}.
+\]
+If \(q\) is nonaxial it owns the inward \(qh\) axis \((a,b)\).
+Concurrency of the two coordinate forces puts the application point at
+\[
+ Y_B=z_q+\frac12(a,b)+\frac{a^2-b^2}{2}(-b,a).
+\]
+Taking its diagonal and transverse coordinates gives the formula in the
+statement.  The cubic bound used in
+Lemma~\ref{lem:kite-type-a-bridge-transverse-bias} gives
+\(\lvert t_B\rvert\leq\rho\).  The axial case is immediate.
+
+In every remaining vertical fan, write the \(qh\) application point as
+\((x_0,2)\).  Since the corner center has equal inward coordinates,
+\[
+ P_B+u_B=x_0+2,\qquad t_B=x_0-2,
+\]
+which is exactly \eqref{eq:kite-type-b-vertical-fan-tradeoff}.
+\end{proof}
+
+\begin{proposition}[Every finite hub support-face case closes]
+\label{prop:kite-nine-square-finite-hub-cases}
+No residual representative with a finite nonzero type-\(B\) bridge
+slope can occur for
+\[
+ L_0=\frac{40\sqrt2+19}{17}\leq L\leq\frac{23}{5}.
+\]
+This conclusion is valid in both alternatives of
+Corollary~\ref{cor:kite-nine-square-triangle-flow-box}, including when
+\(h,a,b\) have a common point.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ A=(H,-T),\qquad B=(R,-V),\qquad
+ \alpha=\frac TH,\qquad \beta=\frac VR.
+\]
+The two bridge forces at \(h\) have the displayed southeast directions.
+Since \(R\leq H\) and \(T\leq V\), one has
+\(\alpha\leq\beta\).  Choose the southeast frame axes of \(h\) as
+\[
+ e=(c,-s),\qquad f=(s,c),\qquad
+ \tau=\frac sc.
+\]
+Put \(\rho=1/(3\sqrt3)\) and \(B_*=5\sqrt{15}/9\).  By
+Lemmas~\ref{lem:kite-type-a-bridge-transverse-bias}
+and~\ref{lem:kite-type-b-transverse-drift}, every finite oblique branch
+satisfies
+\begin{equation}
+ P_A\leq B_*,\qquad F_B\leq B_*+2,\qquad
+ t_A+t_B\geq1-2\rho>0.
+ \label{eq:kite-finite-hub-uniform-data}
+\end{equation}
+
+All numerical comparisons used below are strict exact comparisons.  For
+example, direct squaring gives
+\[
+ \frac{140}{99}<\sqrt2<\frac{99}{70},\qquad
+ \sqrt5<\frac{161}{72},\qquad
+ \sqrt{15}<\frac{31}{8},\qquad
+ \rho<\frac{97}{504}.
+\]
+Consequently
+\begin{equation}
+ L_0>\frac{7481}{1683}>\frac{31}{7}
+ >2+\sqrt5+\rho
+ \label{eq:kite-finite-hub-first-exact-comparison}
+\end{equation}
+and
+\begin{equation}
+ 2L_0-1>\frac{13279}{1683}>
+ \frac{2458}{315}>B_*+\sqrt2+2+\sqrt5.
+ \label{eq:kite-finite-hub-middle-exact-comparison}
+\end{equation}
+Also \(B_*<\sqrt5\).
+
+Suppose first that \(h\) owns neither bridge direction.  If
+\(\tau<\alpha\), the two bridge points are the opposite vertices on the
+\(e-f\) diagonal.  When the type-\(A\) parent is nonaxial, write its
+owned axis as \((a,-v)\).  Its exact application point is
+\[
+ Y_A=(1+a+v^3,\ L-v-a^3).
+\]
+Since \(Y_A-z_h=(-e+f)/2\), the sum of the right and top depths of
+\(z_h\) is
+\[
+ L-1-a-v^3+v+a^3+s.
+\]
+The hub meets the top-right corner square \(b\), so
+Lemma~\ref{lem:kite-contacted-corner-depth} makes this at most
+\(1+\sqrt5\).  Therefore
+\begin{equation}
+ L\leq2+\sqrt5+av(v-a)-s
+ \leq2+\sqrt5+\rho<L_0.
+ \label{eq:kite-low-outside-hub-depth}
+\end{equation}
+For an axial type-\(A\) parent the same calculation gives the stronger
+\(L\leq2+\sqrt5-s\).
+
+If \(\alpha<\tau<\beta\), the hub chord is exactly the unit edge \(e\),
+so its \(d\)-projection is at most \(\sqrt2\).  The universal type-\(B\)
+bound \eqref{eq:kite-type-b-universal-application-reach} and
+Lemma~\ref{lem:kite-opposite-arm-hub-chord-budget} give
+\begin{equation}
+ 2L-1\leq B_*+\sqrt2+2+\sqrt5<2L_0-1.
+ \label{eq:kite-middle-hub-edge-contradiction}
+\end{equation}
+If the loaded corner formula is available, the still smaller right side
+\(2B_*+2+\sqrt2\) results.  Finally, if
+\(\beta<\tau\), the hub chord is \(e+f\).  Its transverse projection is
+\(2c>0\), so the exact telescope says
+\[
+ t_A+t_B=-2c<0,
+\]
+contrary to \eqref{eq:kite-finite-hub-uniform-data}.
+
+It remains to treat aligned faces.  If \(h\) owns \(A\) but not \(B\),
+then \(\tau=\alpha<\beta\).  Parametrize the physical point on its
+negative \(e\)-face by
+\[
+ z_h=Y_A+\frac{e+f}{2}-\lambda f,\qquad0\leq\lambda\leq1.
+\]
+Transverse telescoping, together with the explicit type-\(A\) point,
+simplifies the sum \(D_R+D_T\) of the right and top center depths to
+\begin{equation}
+ D_R(h)+D_T(h)=L-s+t_B.
+ \label{eq:kite-A-owned-hub-depth-identity}
+\end{equation}
+The same identity follows directly for an axial parent.  Contact with
+\(b\) gives
+\[
+ L\leq1+\sqrt5+s-t_B
+ \leq2+\sqrt5+\rho<L_0.
+\]
+
+If \(h\) owns \(B\) but not \(A\), then
+\(\alpha<\beta=\tau\) and
+\[
+ Y_A-z_h=-\frac{e+f}{2},\qquad
+ D_R(h)+D_T(h)=L-t_A-c.
+\]
+Write \(Y_B-Y_A=e+\kappa f\), \(0\leq\kappa\leq1\).
+Transverse telescoping gives
+\[
+ s-c\geq t_A+t_B,\qquad
+ c+t_A\leq s-t_B\leq1+\rho.
+\]
+The contacted-corner depth bound again gives
+\begin{equation}
+ L\leq1+\sqrt5+c+t_A
+ \leq2+\sqrt5+\rho<L_0.
+ \label{eq:kite-B-owned-hub-depth-identity}
+\end{equation}
+
+Suppose, finally, that \(h\) owns both bridge directions.  Then
+\(\alpha=\beta\).  The identity \(TR=HV\), together with
+\(R\leq H\) and \(T\leq V\), forces
+\[
+ R=H,\qquad T=V.
+\]
+All three triangle wall reactions vanish.  In the non-common-point
+alternative, the flow box forces \(Z=0\).  In the common-point
+alternative, \(Z\neq0\) is also impossible: at the two-force triangle
+vertex \(a\), the \(ha\) and \(ab\) separators have the same directed
+normal.  Their common point with \(b,h\) would have to lie on two
+opposite exposed faces of \(a\).  Thus \(Z=0\) in either case.  The hub
+is two-force, and physical torque makes \(Y_B-Y_A\) exactly its unit
+owner axis.  Its diagonal projection is at most \(\sqrt2\), so
+\eqref{eq:kite-middle-hub-edge-contradiction} applies once more.
+
+The strict slope equalities have all been assigned to the corresponding
+owned-face cases.  Vertex and face degeneracies follow by continuity, so
+the list is exhaustive.
+\end{proof}
+
+\begin{proposition}[The coordinate-vertical fan also closes]
+\label{prop:kite-nine-square-vertical-fan-closes}
+The coordinate-vertical alternative
+\eqref{eq:kite-type-b-vertical-fan-tradeoff} cannot occur for
+\(L_0\leq L\leq23/5\).
+\end{proposition}
+
+\begin{proof}
+Let \(B\) be vertical.  First suppose \(h\) owns neither bridge.  The
+low-slope case is already \eqref{eq:kite-low-outside-hub-depth}.  In the
+middle case the hub chord is \(e\).  Put
+\(x=t_A+t_B=s-c\).  Its diagonal projection is
+\[
+ c+s=\sqrt{2-x^2}.
+\]
+Using \(F_B=4+t_B\) and
+\(x+\sqrt{2-x^2}\leq2\), the diagonal telescope gives
+\[
+ 2L-1
+ \leq P_A+4-t_A+x+\sqrt{2-x^2}
+ \leq B_*+6-t_A
+ \leq B_*+5+\rho<2L_0-1.
+\]
+The last comparison follows from
+\eqref{eq:kite-finite-hub-first-exact-comparison},
+\(B_*<\sqrt5\), and \(L_0>4\).
+
+Suppose \(h\) owns \(A\) but not the vertical \(B\).  An axial
+type-\(A\) parent would put the two bridge points at vertical distance
+at least \(L-3\), hence \(L\leq3+\sqrt2<L_0\).  Thus use its nonaxial
+axis \(e=(c,-s)\).  If \(\lambda\in[0,1]\) is the face parameter, the
+vertical bridge point has global height two and exact concurrency gives
+\begin{equation}
+ L=2+2s+c^3+\lambda c.
+ \label{eq:kite-vertical-fan-height-identity}
+\end{equation}
+The hub's top-plus-right depth is
+\begin{equation}
+ D=L-1-s+(c-s)(cs-1)+\lambda(c+s).
+ \label{eq:kite-vertical-fan-depth-identity}
+\end{equation}
+Since \(L\geq L_0>22/5\), eliminating \(\lambda\) from the two
+identities gives
+\[
+ D>
+ \frac{29}{5}-2(c+s)+\frac sc\left(\frac{12}{5}-2s\right)
+ \geq\frac{19}{5}>1+\sqrt5.
+\]
+For completeness, after subtracting \(19/5\), the middle inequality is
+equivalent to
+\[
+ c+\frac{s}{1+c}\leq\frac65.
+\]
+Put \(x=s/(1+c)\in[0,1]\), so
+\(c=(1-x^2)/(1+x^2)\).  Then
+\[
+ \frac65-\left(c+\frac{s}{1+c}\right)
+ =\frac{1-5x+11x^2-5x^3}{5(1+x^2)}.
+\]
+For \(0\leq x\leq2/3\), the numerator is
+\[
+ (1-3x)^2+x(1+2x-5x^2)\geq0;
+\]
+for \(2/3\leq x\leq1\), it is at least
+\[
+ 1-5x+6x^2=(3x-1)(2x-1)\geq0.
+\]
+This contradicts Lemma~\ref{lem:kite-contacted-corner-depth}.
+
+If \(h\) owns the vertical \(B\) but not \(A\), put \(c=0,s=1\) in
+the depth identity preceding
+\eqref{eq:kite-B-owned-hub-depth-identity}.  It gives
+\[
+ L\leq1+\sqrt5+t_A.
+\]
+An axial-horizontal type-\(A\) bridge would make the axial hub own both
+coordinate bridge directions, so it does not occur in the present
+one-owned case.  Lemma~\ref{lem:kite-type-a-bridge-transverse-bias}
+therefore gives \(t_A\leq1+\rho\), and hence
+\[
+ L\leq2+\sqrt5+\rho<L_0.
+\]
+If \(h\) owns both coordinate bridge directions, it is axial.  The
+vertical fan puts every point of \(h\) at bottom height at most three,
+whereas its contact with the top-touching type-\(A\) parent has height at
+least \(L-\sqrt2>3\), since \(L_0>3+\sqrt2\).  This final contradiction
+exhausts the coordinate cases.
+\end{proof}
+
 \begin{remark}[The nine-square residue is a cusp--fan problem]
 \label{rem:kite-nine-square-nonsmooth-residue}
 Every one of the 256 endpoint survivors has two double-corner graph leaves.
@@ -10289,11 +10933,16 @@ single-wall children is loaded, axial, and supplies a coordinate force.
 Meanwhile the triangle circulation either collapses its three squares to
 one common point, with that point localized to the unit-depth corner
 strip, or lies in the exact rectangle
-\eqref{eq:kite-nine-square-triangle-flow-box}.  Thus the surviving
-mechanisms are genuine coordinate splitters at the wall-free type-\(B\)
-parent, coupled to this sharply bounded triangle fan.  These are tightly
-constrained nonsmooth stress mechanisms, not certified global
-realizations.
+\eqref{eq:kite-nine-square-triangle-flow-box}.  Comparing the two actual
+bridge application points inside the same hub adds the missing
+orientation-sensitive constraint: their diagonal and transverse
+projections lie on the circle
+\eqref{eq:kite-hub-diagonal-transverse-circle}.  The type-\(A\) arm has
+a fixed transverse bias, while the exact Bernstein certificate in
+Lemma~\ref{lem:kite-type-b-transverse-drift} bounds the opposing drift.
+The finite support-face ledger and its coordinate-vertical endpoint then
+close all three cusp/fan orbits.  Thus the nonsmooth residue is empty,
+not merely absent from the smooth replay.
 \end{remark}
 
 \begin{corollary}[The smooth order \(3,5,9\) is impossible]
@@ -10365,6 +11014,30 @@ sibling is itself a double-corner leaf.  Distinct double-corner types
 contain an opposite-wall pair, while duplicate corner carriers are
 impossible; yet siblings have graph distance two.  This final contradiction
 is exactly the zero-owner-escape assertion in the replay.
+\end{proof}
+
+\begin{corollary}[The order \(3,5,9\) is impossible]
+\label{cor:kite-no-order-three-five-nine}
+At a global minimum-side physical-contact vertex in the \(P_6\)-free,
+at-most-fifteen-wall branch, the inner-to-outer order \(3,5,9\) does not
+occur.  No smoothness assumption is made.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:kite-no-smooth-order-three-five-nine} excludes every
+smooth selected chart.  In a nonsmooth chart,
+Corollary~\ref{cor:kite-order-three-five-nine-rank-one} and
+Proposition~\ref{prop:kite-nine-square-unconditional-prefix} reduce the
+outer shell to the three residual \(AB\) representatives.
+Propositions~\ref{prop:kite-nine-square-residue-horizontal-load}
+and~\ref{prop:kite-nine-square-residue-vertical-load} give \(H,V>0\),
+while
+Proposition~\ref{prop:kite-type-b-parent-has-loaded-coordinate-sibling}
+supplies a coordinate splitter.  Lemma~\ref{lem:kite-type-b-transverse-drift}
+classifies its application point.  The finite oblique cases are excluded
+by Proposition~\ref{prop:kite-nine-square-finite-hub-cases}, and the
+coordinate-vertical cases by
+Proposition~\ref{prop:kite-nine-square-vertical-fan-closes}.
 \end{proof}
 
 \begin{lemma}[The exact eleven-square outer shell pays a deficiency]
@@ -10809,11 +11482,10 @@ supply that rank without a wall row.  The six leaves therefore contradict
 Lemma~\ref{lem:kite-six-wall-neighbours}.
 \end{proof}
 
-\begin{corollary}[A smooth low-wall minimum contains a six-path]
+\begin{corollary}[A low-wall minimum contains a six-path]
 \label{cor:kite-smooth-low-wall-minimum-has-P6}
 At a global minimum-side physical-contact vertex with at most fifteen wall
-rows, every \(C^2\) selected active chart has a physical contact path on six
-distinct squares.
+rows, the physical contact graph has a path on six distinct squares.
 \end{corollary}
 
 \begin{proof}
@@ -10822,9 +11494,9 @@ orders in its table.  Order \(4,13\) is excluded by
 Corollary~\ref{cor:kite-no-minimum-P6-row-4-13}.  The four orders with outer
 size ten or eleven are excluded by
 Corollary~\ref{cor:kite-no-four-rank-two-orders}.  The remaining orders
-\(5,12\) and \(3,5,9\) are excluded on a smooth chart by
+\(5,12\) and \(3,5,9\) are excluded by
 Corollaries~\ref{cor:kite-no-order-five-twelve}
-and~\ref{cor:kite-no-smooth-order-three-five-nine}, respectively.
+and~\ref{cor:kite-no-order-three-five-nine}, respectively.
 \end{proof}
 
 This conclusion is still only a bridge.  The physical six-path is
