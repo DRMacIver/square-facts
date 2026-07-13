@@ -6333,6 +6333,115 @@ at least nine unit-square interiors, whereas the proposition has integral
 capacity eight at distance three.  This contradiction proves \(w_9\geq8\).
 \end{proof}
 
+\begin{lemma}[A corner leaf overdraws the bridge diagonal]
+\label{lem:kite-ten-square-diagonal-wall-charge}
+In each of the surviving inner-to-outer orders
+\[
+ 7,10,
+ \qquad
+ 2,5,10,
+\]
+the outer component has
+\[
+ w_{10}\geq9.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose instead that \(w_{10}\leq8\).  The universal edge cap and
+component rank force
+\[
+ (e_{10},w_{10})=(12,8).
+\]
+The equality refinement in the proof of
+Proposition~\ref{prop:kite-global-P6-component-ledger} determines the
+graph.  Three triangles share a hub \(h\), a bridge joins \(h\) to a
+vertex \(x\), and two pendant leaves attach to \(x\).  Call the six
+noncentral triangle vertices the \emph{pages}.  The only
+graph-distance-three pairs are leaf--page pairs, while \(h\) and \(x\)
+both have eccentricity two.
+
+In either order the inner components contribute at least five wall rows.
+All of them lie on the left and bottom walls, so the outer component has
+at most three rows on those two walls.  Its other five rows force it to
+meet both the right and top walls, by the four-per-side wall cap.  It also
+meets the left and bottom walls, as every component does.  Thus all four
+walls occur.
+
+Put \(L=23/5\) and \(\rho=1/\sqrt2\).  Centers on opposite walls have
+normal gap at least
+\[
+ L-2\rho=\frac{23}{5}-\sqrt2>2\sqrt2,
+\]
+so opposite-wall vertices have graph distance at least three.  It follows
+that \(h,x\) are wall-free, every wall is pure leaf or page, opposite walls
+have opposite types, and the two walls of each type are adjacent.
+
+Each leaf has a wall row: its single incident contact row cannot span its
+two center columns.  At most one leaf can carry both labels at the leaf
+corner, so the two leaves contribute either two or three rows.  Every page
+meets \(h\), and at most three such neighbours can meet one wall, by exact
+same-wall separation.  Hence the remaining page rows split \(3+3\) if
+there are six and \(2+3\) if there are five.
+
+The ledger distance is \(d_{10}=3\) in both orders.  Therefore the left
+and bottom walls have opposite types: any two leaves, or any two pages,
+are at graph distance at most two.  The leaf corner is consequently
+top-left or bottom-right.  If the leaves contributed only two rows, the
+left and bottom total would be \(1+3=4\), impossible.  Thus the leaves
+contribute three rows, split \(1+2\), and the pages contribute five,
+split \(2+3\).  The left--bottom capacity forces the one-row leaf side
+and the two-row page side to be the left and bottom sides.  In particular
+one leaf carries both labels at its type corner.
+
+After a half-turn if necessary, that corner is top-left.  Let \(C\) be
+the double-labelled leaf.  For some \(r\in[1/2,\rho]\), its center is
+\[
+ z_C=(r,L-r).
+\]
+With \(d=(1,-1)\), the contact \(Cx\) gives
+\begin{equation}
+ z_x\mathbin{\boldsymbol\cdot}d
+ \leq z_C\mathbin{\boldsymbol\cdot}d+\sqrt2\,|d|
+ \leq 2\rho-L+2
+ =\sqrt2-\frac{13}{5}.
+ \label{eq:kite-ten-square-leaf-diagonal}
+\end{equation}
+
+The complementary page walls are right and bottom.  The three right-wall
+pages have extreme vertical center gap at least two.  One is therefore
+vertically at least one from \(h\); since it contacts \(h\), their
+horizontal gap is at most one.  Its right-wall normal support radius is at
+most \(\rho\), and hence
+\[
+ h_x\geq L-\rho-1.
+\]
+The two bottom-wall pages have horizontal center gap at least one.  One is
+horizontally at least \(1/2\) from \(h\), so its vertical gap from \(h\)
+is at most \(\sqrt{2-1/4}=\sqrt7/2\).  Consequently
+\[
+ h_y\leq\rho+\frac{\sqrt7}{2}.
+\]
+Combining these bounds with
+\eqref{eq:kite-ten-square-leaf-diagonal} yields
+\[
+ (z_h-z_x)\mathbin{\boldsymbol\cdot}d
+ \geq\frac{31}{5}-2\sqrt2-\frac{\sqrt7}{2}>2.
+\]
+For the strict inequality, the rational estimates
+\(\sqrt2<99/70\) and \(\sqrt7<8/3\) give
+\[
+ 2\sqrt2+\frac{\sqrt7}{2}<\frac{437}{105}
+ <\frac{21}{5}.
+\]
+But the bridge contact \(hx\) requires
+\[
+ |(z_h-z_x)\mathbin{\boldsymbol\cdot}d|
+ \leq |z_h-z_x|\,|d|\leq2,
+\]
+the desired contradiction.  Therefore \(w_{10}\geq9\).
+\end{proof}
+
 \begin{corollary}[The saturated inner corner elbow]
 \label{cor:kite-no-P6-row-9-8}
 The row \(9+8\) in
@@ -6505,7 +6614,7 @@ Corollaries~\ref{cor:kite-no-P6-row-9-4-4}
 and~\ref{cor:kite-no-P6-row-8-5-4}, together with
 Corollaries~\ref{cor:kite-no-P6-row-9-8}
 and~\ref{cor:kite-no-P6-row-7-5-5}, only seven component partitions
-remain in the at-most-fifteen-wall, \(P_6\)-free branch.  With the two
+remain in the at-most-fifteen-wall, \(P_6\)-free branch.  With the
 preceding wall charges, their strengthened minimum data are
 \[
 \begin{array}{c|c|c|c}
@@ -6514,9 +6623,9 @@ preceding wall charges, their strengthened minimum data are
 13+4&4,13&2,12&0,2\\
 12+5&5,12&2,10&0,3\\
 11+6&6,11&4,9&0,3\\
-10+7&7,10&5,8&0,3\\
+10+7&7,10&5,9&0,3\\
 11+5+1&1,5,11&2,2,9&0,2,3\\
-10+5+2&2,5,10&3,2,8&0,2,3\\
+10+5+2&2,5,10&3,2,9&0,2,3\\
 9+5+3&3,5,9&3,2,8&0,2,3
 \end{array}
 \]

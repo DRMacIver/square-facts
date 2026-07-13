@@ -17,6 +17,8 @@ the 27 rows certified by s17_p6_component_ledger.py and applies only:
 * the six-wall-neighbour obstruction in the exact 3-14 row;
 * the equality wall-colouring charge in the forced order 4-13;
 * the extremal-wall crosscut charge in the forced order 3-5-9;
+* the corner-to-opposite-walls diagonal charge in the forced outer
+  order-ten equality cases;
 * the exact inner-corner elbow in the forced order 8-9;
 * the four-wall-vertex path obstruction in the forced order 5-5-7.
 """
@@ -311,7 +313,7 @@ def extremal_outer_wall_charges(
     wall_demands: tuple[int, ...],
     distances: tuple[int, ...],
 ) -> tuple[int, ...]:
-    """Apply the two orientation-sensitive charges on surviving outer shells.
+    """Apply the orientation-sensitive charges on surviving outer shells.
 
     In order 4-13, equality in the order-thirteen edge cap gives the
     friendship graph with five leaves.  Opposite-wall type colouring,
@@ -326,7 +328,15 @@ def extremal_outer_wall_charges(
     four-chord polygonal-shell capacity, so the outer demand is at least
     eight.
 
-    Both charges concern the outermost component, so they cannot feed back
+    In orders 7-10 and 2-5-10, equality at eight outer wall rows gives
+    three triangle pages at a hub, a bridge, and two leaves at its other
+    endpoint.  The distance-three wall colouring forces a double-labelled
+    leaf at the top-left or bottom-right corner and a three-page wall at
+    the opposite end.  Projecting the bridge onto the corresponding
+    diagonal makes its center displacement exceed the contact bound, so
+    the outer demand is at least nine.
+
+    All charges concern the outermost component, so they cannot feed back
     into a later shell distance.
     """
 
@@ -339,6 +349,14 @@ def extremal_outer_wall_charges(
         assert wall_demands == (3, 2, 7)
         assert distances == (0, 2, 3)
         charged[-1] = 8
+    if order == (7, 10):
+        assert wall_demands == (5, 8)
+        assert distances == (0, 3)
+        charged[-1] = 9
+    if order == (2, 5, 10):
+        assert wall_demands == (3, 2, 8)
+        assert distances == (0, 2, 3)
+        charged[-1] = 9
     return tuple(charged)
 
 
@@ -476,9 +494,9 @@ EXPECTED_SURVIVORS = {
     (13, 4): (((4, 13), (2, 12), (0, 2)),),
     (12, 5): (((5, 12), (2, 10), (0, 3)),),
     (11, 6): (((6, 11), (4, 9), (0, 3)),),
-    (10, 7): (((7, 10), (5, 8), (0, 3)),),
+    (10, 7): (((7, 10), (5, 9), (0, 3)),),
     (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
-    (10, 5, 2): (((2, 5, 10), (3, 2, 8), (0, 2, 3)),),
+    (10, 5, 2): (((2, 5, 10), (3, 2, 9), (0, 2, 3)),),
     (9, 5, 3): (((3, 5, 9), (3, 2, 8), (0, 2, 3)),),
 }
 
