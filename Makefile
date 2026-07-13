@@ -108,7 +108,7 @@ verify-s17-diagonal-cap:
 verify-s17-axis-boundary:
 	$(CARGO) run --release --package square-packing-tools --bin certify-unavoidable -- \
 		s_witnesses/unavoidable_inputs/s17-axis-boundary-four-point.json \
-		--coverage-half-width 0.49999 \
+		--coverage-half-width 0.49 \
 		--max-nodes 10000000 \
 		--max-depth 100
 

@@ -1,12 +1,14 @@
 {
   "a": 4.6,
   "b": 4.6,
-  "source": "conditional four-point transversal outside the exact axis-parallel twelve-square boundary ring",
+  "source": "robust conditional four-point transversal outside a perturbed twelve-square boundary ring",
+  "obstacle_center_linf_radius": 0.00001,
+  "obstacle_angle_radius": 0.00001,
   "points": [
-    { "x": 1.94646, "y": 1.94646 },
-    { "x": 1.94646, "y": 2.65354 },
-    { "x": 2.65354, "y": 1.94646 },
-    { "x": 2.65354, "y": 2.65354 }
+    { "x": 1.954, "y": 1.954 },
+    { "x": 1.954, "y": 2.646 },
+    { "x": 2.646, "y": 1.954 },
+    { "x": 2.646, "y": 2.646 }
   ],
   "axis_aligned_unit_square_obstacles": [
     { "x": 0.5, "y": 0.5 },

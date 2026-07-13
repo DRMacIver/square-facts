@@ -1,6 +1,6 @@
 {
   "certificate_kind": "conditional_unavoidable_set_v1",
-  "method": "interval_axis_obstacle_unavoidable_inari",
+  "method": "interval_perturbed_obstacle_unavoidable_inari",
   "valid": true,
   "input": "s_witnesses/unavoidable_inputs/s17-axis-boundary-four-point.json",
   "scale": 100,
@@ -11,10 +11,12 @@
   "upper_bound": 4,
   "point_count": 4,
   "obstacle_count": 12,
-  "source": "conditional four-point transversal outside the exact axis-parallel twelve-square boundary ring",
-  "nodes": 27199,
-  "covered_boxes": 11133,
-  "infeasible_boxes": 2467,
-  "max_depth_seen": 50,
-  "coverage_half_width": "0.49999"
+  "obstacle_center_linf_radius": "0.00001",
+  "obstacle_angle_radius": "0.00001",
+  "source": "robust conditional four-point transversal outside a perturbed twelve-square boundary ring",
+  "nodes": 25519,
+  "covered_boxes": 5785,
+  "infeasible_boxes": 6975,
+  "max_depth_seen": 53,
+  "coverage_half_width": "0.49"
 }

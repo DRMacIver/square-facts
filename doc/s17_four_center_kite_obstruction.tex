@@ -3753,40 +3753,45 @@ touch a wall; its three wall rows therefore have distribution $2+1$.
 It similarly forces every degree-one pendant vertex to touch a wall.
 \end{proof}
 
-\begin{proposition}[Exact axis-boundary ring]
+\begin{proposition}[Robust axis-boundary ring]
 \label{prop:kite-exact-axis-boundary-ring}
-Let a packing in the square of side $23/5$ contain the twelve axis-parallel
-unit squares whose centers are
+Index twelve unit squares by the nominal centers
 \[
  \{1/2,41/10\}\times\{1/2,17/10,29/10,41/10\}
  \;\cup\;
  \{17/10,29/10\}\times\{1/2,41/10\}.
 \]
-Then the whole packing contains at most sixteen squares.
+Suppose that each indexed square has both center coordinates within
+$10^{-5}$ of its nominal center and has reduced frame angle within
+$10^{-5}$ radians of the axis-parallel frame.  If these twelve squares
+belong to a packing in the square of side $23/5$, then the whole packing
+contains at most sixteen squares.
 \end{proposition}
 
 \begin{proof}
 Put
 \[
- u=\frac{97323}{50000}=1.94646,
- \qquad v=\frac{132677}{50000}=2.65354,
+ u=\frac{977}{500}=1.954,
+ \qquad v=\frac{1323}{500}=2.646,
  \qquad P=\{u,v\}^2.
 \]
 An outward-rounded interval enumeration of center $x$, center $y$, and
 reduced frame angle proves the following conditional transversal statement:
-every contained unit square either overlaps the interior of one of the twelve
-displayed obstacle squares or contains some point of $P$ with both
-square-frame coordinates of that point at most $49999/100000$ in absolute
-value.  Thus every square interior-disjoint from the boundary ring contains
-one of the four points strictly in its interior.  Distinct packed squares
-require distinct points, so at most four further squares can occur.
+every contained unit square either contains some point of $P$ with both
+square-frame coordinates of that point at most $49/100$ in absolute value,
+or there is an indexed nominal obstacle which it overlaps in its interior
+for \emph{every} choice of that obstacle's center and frame in the displayed
+uncertainty intervals.  Thus every square interior-disjoint from any allowed
+realization of the boundary ring contains one of the four points strictly in
+its interior.  Distinct packed squares require distinct points, so at most
+four further squares can occur.
 
 The committed input file is
 \path{s17-axis-boundary-four-point.json} under
 \path{s_witnesses/unavoidable_inputs/}; the certificate with the same stem
 and suffix \path{.cert.json} is under \path{s_witnesses/unavoidable/}.  It
 has the non-atlas kind \texttt{conditional\_unavoidable\_set\_v1}.  It uses
-$27199$ interval boxes and is replayed by
+$25519$ interval boxes and is replayed by
 \texttt{make verify-s17-axis-boundary}.
 \end{proof}
 

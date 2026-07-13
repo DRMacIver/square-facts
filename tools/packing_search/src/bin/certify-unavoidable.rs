@@ -75,6 +75,8 @@ struct Input {
     source: String,
     points: Vec<PointText>,
     obstacles: Vec<ObstacleText>,
+    obstacle_center_linf_radius: NumberText,
+    obstacle_angle_radius: NumberText,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -110,6 +112,10 @@ struct Certificate {
     point_count: usize,
     #[serde(skip_serializing_if = "is_zero")]
     obstacle_count: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    obstacle_center_linf_radius: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    obstacle_angle_radius: Option<String>,
     source: String,
     nodes: usize,
     covered_boxes: usize,
@@ -150,6 +156,10 @@ struct FailureArtifact {
     b: String,
     point_count: usize,
     obstacle_count: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    obstacle_center_linf_radius: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    obstacle_angle_radius: Option<String>,
     source: String,
     nodes: usize,
     covered_boxes: usize,
@@ -164,6 +174,14 @@ struct FailureArtifact {
 
 fn is_zero(value: &usize) -> bool {
     *value == 0
+}
+
+fn positive_text(value: &NumberText) -> Result<Option<String>> {
+    if value.as_f64()? > 0.0 {
+        Ok(Some(value.0.clone()))
+    } else {
+        Ok(None)
+    }
 }
 
 fn interval_from_decimal(text: &str) -> Result<Interval> {
@@ -187,6 +205,14 @@ fn number_text(value: &Value, path: &str) -> Result<NumberText> {
         Value::String(text) => Ok(NumberText(text.clone())),
         _ => bail!("{path} must be a JSON number or decimal string"),
     }
+}
+
+fn optional_number_text(value: &Value, key: &str, path: &str) -> Result<NumberText> {
+    value
+        .get(key)
+        .map(|raw| number_text(raw, &format!("{path}.{key}")))
+        .transpose()
+        .map(|value| value.unwrap_or_else(|| NumberText("0".to_string())))
 }
 
 fn required<'a>(value: &'a Value, key: &str, path: &str) -> Result<&'a Value> {
@@ -248,6 +274,12 @@ fn read_input(path: &Path) -> Result<Input> {
         source,
         points,
         obstacles,
+        obstacle_center_linf_radius: optional_number_text(
+            &value,
+            "obstacle_center_linf_radius",
+            "$",
+        )?,
+        obstacle_angle_radius: optional_number_text(&value, "obstacle_angle_radius", "$")?,
     })
 }
 
@@ -292,6 +324,8 @@ fn friedman_corner_certificate(args: &Args, input: &Input) -> Result<Option<Cert
         upper_bound: 1,
         point_count: 1,
         obstacle_count: 0,
+        obstacle_center_linf_radius: None,
+        obstacle_angle_radius: None,
         source: input.source.clone(),
         nodes: 0,
         covered_boxes: 0,
@@ -388,6 +422,8 @@ fn obstacle_overlaps_every_square_in_box(
     obstacle: &ObstacleText,
     a: Interval,
     b: Interval,
+    center_linf_radius: Interval,
+    angle_radius: Interval,
 ) -> Result<bool> {
     let (raw_x, raw_y, theta) = square_box_intervals(search_box)?;
     let half = interval_from_decimal("0.5")?;
@@ -398,13 +434,17 @@ fn obstacle_overlaps_every_square_in_box(
         return Ok(false);
     }
 
-    let delta = (x - obstacle.x.interval()?, y - obstacle.y.interval()?);
-    let threshold = half + radius;
-    if delta.0.abs().sup() >= threshold.inf() || delta.1.abs().sup() >= threshold.inf() {
-        return Ok(false);
-    }
+    let center_error = interval_from_f64(-center_linf_radius.sup(), center_linf_radius.sup())?;
+    let delta = (
+        x - (obstacle.x.interval()? + center_error),
+        y - (obstacle.y.interval()? + center_error),
+    );
+    let obstacle_theta = interval_from_f64(-angle_radius.sup(), angle_radius.sup())?;
+    let relative_theta = theta - obstacle_theta;
+    let threshold = half
+        * (interval_from_decimal("1")? + relative_theta.cos().abs() + relative_theta.sin().abs());
 
-    for axis in axes(theta) {
+    for axis in axes(theta).into_iter().chain(axes(obstacle_theta)) {
         if dot(delta, axis).abs().sup() >= threshold.inf() {
             return Ok(false);
         }
@@ -490,6 +530,8 @@ fn write_failure_artifact(
         b: input.b.0.clone(),
         point_count: input.points.len(),
         obstacle_count: input.obstacles.len(),
+        obstacle_center_linf_radius: positive_text(&input.obstacle_center_linf_radius)?,
+        obstacle_angle_radius: positive_text(&input.obstacle_angle_radius)?,
         source: input.source.clone(),
         nodes,
         covered_boxes,
@@ -522,6 +564,8 @@ fn classify(
     b: Interval,
     points: &[PointText],
     obstacles: &[ObstacleText],
+    obstacle_center_linf_radius: Interval,
+    obstacle_angle_radius: Interval,
     y_minus_x_min: Option<Interval>,
     coverage_half_width: Interval,
 ) -> Result<BoxStatus> {
@@ -534,7 +578,14 @@ fn classify(
         }
     }
     for obstacle in obstacles {
-        if obstacle_overlaps_every_square_in_box(search_box, obstacle, a, b)? {
+        if obstacle_overlaps_every_square_in_box(
+            search_box,
+            obstacle,
+            a,
+            b,
+            obstacle_center_linf_radius,
+            obstacle_angle_radius,
+        )? {
             return Ok(BoxStatus::Infeasible);
         }
     }
@@ -605,6 +656,8 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         .transpose()?;
     let coverage_half_width_interval = interval_from_decimal(&args.coverage_half_width)
         .context("invalid --coverage-half-width")?;
+    let obstacle_center_linf_radius_interval = input.obstacle_center_linf_radius.interval()?;
+    let obstacle_angle_radius_interval = input.obstacle_angle_radius.interval()?;
     if coverage_half_width_interval.inf() <= 0.0 || coverage_half_width_interval.sup() > 0.5 {
         bail!("--coverage-half-width must lie in (0, 0.5]");
     }
@@ -612,6 +665,12 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     let b = input.b.as_f64()?;
     if a <= 0.0 || b <= 0.0 {
         bail!("rectangle sides must be positive");
+    }
+    if obstacle_center_linf_radius_interval.inf() < 0.0 {
+        bail!("$.obstacle_center_linf_radius must be nonnegative");
+    }
+    if obstacle_angle_radius_interval.inf() < 0.0 {
+        bail!("$.obstacle_angle_radius must be nonnegative");
     }
 
     let mut stack = vec![SearchBox {
@@ -653,6 +712,8 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
             b_interval,
             &input.points,
             &input.obstacles,
+            obstacle_center_linf_radius_interval,
+            obstacle_angle_radius_interval,
             y_minus_x_min_interval,
             coverage_half_width_interval,
         )? {
@@ -687,7 +748,12 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         } else {
             "unavoidable_set_v1".to_string()
         },
-        method: if !input.obstacles.is_empty() {
+        method: if !input.obstacles.is_empty()
+            && (obstacle_center_linf_radius_interval.sup() > 0.0
+                || obstacle_angle_radius_interval.sup() > 0.0)
+        {
+            "interval_perturbed_obstacle_unavoidable_inari".to_string()
+        } else if !input.obstacles.is_empty() {
             "interval_axis_obstacle_unavoidable_inari".to_string()
         } else if args.y_minus_x_min.is_some() {
             "interval_halfplane_unavoidable_inari".to_string()
@@ -704,6 +770,8 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         upper_bound: input.points.len(),
         point_count: input.points.len(),
         obstacle_count: input.obstacles.len(),
+        obstacle_center_linf_radius: positive_text(&input.obstacle_center_linf_radius)?,
+        obstacle_angle_radius: positive_text(&input.obstacle_angle_radius)?,
         source: input.source.clone(),
         nodes,
         covered_boxes,
@@ -779,11 +847,14 @@ mod tests {
     #[test]
     fn obstacle_prunes_uniform_interior_overlap() {
         let side = interval_from_decimal("4.6").unwrap();
+        let zero = interval_from_decimal("0").unwrap();
         assert!(obstacle_overlaps_every_square_in_box(
             singleton_box(0.5, 0.5, 0.0),
             &obstacle("0.5", "0.5"),
             side,
             side,
+            zero,
+            zero,
         )
         .unwrap());
     }
@@ -791,11 +862,39 @@ mod tests {
     #[test]
     fn obstacle_keeps_boundary_touch() {
         let side = interval_from_decimal("4.6").unwrap();
+        let zero = interval_from_decimal("0").unwrap();
         assert!(!obstacle_overlaps_every_square_in_box(
             singleton_box(1.5, 0.5, 0.0),
             &obstacle("0.5", "0.5"),
             side,
             side,
+            zero,
+            zero,
+        )
+        .unwrap());
+    }
+
+    #[test]
+    fn perturbed_obstacle_prunes_only_uniform_overlap() {
+        let side = interval_from_decimal("4.6").unwrap();
+        let center_radius = interval_from_decimal("0.01").unwrap();
+        let angle_radius = interval_from_decimal("0.01").unwrap();
+        assert!(obstacle_overlaps_every_square_in_box(
+            singleton_box(0.5, 0.5, 0.0),
+            &obstacle("0.5", "0.5"),
+            side,
+            side,
+            center_radius,
+            angle_radius,
+        )
+        .unwrap());
+        assert!(!obstacle_overlaps_every_square_in_box(
+            singleton_box(1.49, 0.5, 0.0),
+            &obstacle("0.5", "0.5"),
+            side,
+            side,
+            center_radius,
+            angle_radius,
         )
         .unwrap());
     }

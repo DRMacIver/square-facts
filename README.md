@@ -248,11 +248,15 @@ make verify-s17-diagonal-cap
 ```
 
 An input may also list `axis_aligned_unit_square_obstacles`.  The checker then
-certifies that every contained unit square either overlaps one of those fixed
-obstacles in its interior or contains a listed point.  These artifacts have
-the dedicated `conditional_unavoidable_set_v1` kind and are deliberately not
-atlas sources.  The four-point conditional certificate outside the exact
-twelve-square axis-parallel boundary ring is replayed by:
+certifies that every contained unit square either overlaps one of those
+obstacles in its interior or contains a listed point.  Optional global fields
+`obstacle_center_linf_radius` and `obstacle_angle_radius` let each obstacle
+vary independently in an axis-parallel center box and an angular interval
+in radians about its nominal axis-parallel frame.  These artifacts have the
+dedicated `conditional_unavoidable_set_v1` kind and are deliberately not atlas
+sources.
+The strict four-point conditional certificate outside a small neighborhood of
+the twelve-square axis-parallel boundary ring is replayed by:
 
 ```bash
 make verify-s17-axis-boundary
