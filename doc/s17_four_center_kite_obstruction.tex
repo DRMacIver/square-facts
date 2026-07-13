@@ -76,7 +76,10 @@ collision removes the two four-component $R=15$ rows when exactly fifteen
 walls are active.  A wall-corner distance argument removes all six
 $R=15$ rows: after one edge deficiency every non-corner component has
 contact diameter at most three, too short to join the forced opposite
-corners.  For the exact axis-parallel boundary ring, a new four-point
+corners.  The same anchored-diameter ledger, together with the classical
+rigidity of the eight-neighbour square kissing arrangement, removes the last
+five rows.  Thus the physical-contact vertex always contains a genuine
+five-square contact path.  For the exact axis-parallel boundary ring, a new four-point
 conditional transversal
 then caps the whole packing at sixteen; a sharp protruding square explains why
 this step cannot be replaced by an orientation-free inner-container bound.
@@ -4019,6 +4022,148 @@ The last comparison is \(23/5>3+\sqrt2\), which follows from
 \(H\), and eliminates all six rows.
 \end{proof}
 
+\begin{proposition}[The remaining five rows force a five-path]
+\label{prop:kite-remaining-P5-rows}
+At the physical-contact vertex of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, a \(P_5\)-free
+contact graph cannot have any of the five remaining component rows
+\[
+ 8+4+4+1,\qquad 7+4+4+2,\qquad 6+4+4+3,\qquad
+ 9+4+4,\qquad 5+4+4+4.
+\]
+Consequently the physical contact graph always contains a path on five
+distinct squares.
+\end{proposition}
+
+\begin{proof}
+Retain the wall count \(W\) and total deficiency \(D\) from
+Proposition~\ref{prop:kite-all-R15-P5}.  We use three preliminary
+observations.
+
+First, a contact component of graph diameter at most two cannot touch the
+right or top wall.  It already touches the left and bottom walls, while a
+left--right or bottom--top pair of wall contacts has center-coordinate gap
+at least
+\[
+ \frac{23}{5}-\sqrt2>2\sqrt2.
+\]
+
+Second, if there are four components, none of their size-four components can
+be \(K_4\).  Indeed there are then exactly four contacts on each of the left
+and bottom walls, and their extreme contacts give a bottom-left corner
+square \(C\).  A physical \(K_4\) is an exact common-frame two-by-two block
+by Corollary~\ref{cor:kite-active-K4-branch}; write \(B\) for its side-two
+union.  If \(C\) lies outside \(B\), its radius-\(1/2\) incircle overlaps
+the radius-one incircle of \(B\), exactly as in
+Proposition~\ref{prop:kite-saturated-extremal-P5}.  Hence \(C\) must be a
+constituent of \(B\).  A tilted block has distinct leftmost and bottommost
+vertices at distance two, so no one unit constituent can contain both;
+thus the block is axis-parallel.  It then contributes two contacts to each
+of the left and bottom walls.  The other three components contribute at
+least one more apiece, giving at least five contacts on each wall.  This is
+also impossible.
+
+More generally, there is at most one exact \(K_4\) component.  An anchored
+side-two block of reduced angle \(\alpha\) has center
+\[
+ (p,p),\qquad p=\cos\alpha+\sin\alpha\in[1,\sqrt2],
+\]
+and contains an open radius-one disk.  The centers of two such blocks would
+be at distance at most
+\[
+ \sqrt2(\sqrt2-1)=2-\sqrt2<2,
+\]
+so their open incircles, and hence the interiors of two constituents, would
+overlap.
+
+Consider first the two \(R=14\) rows
+\[
+ 8+4+4+1,\qquad 7+4+4+2.
+\]
+They have four components, so both size-four components are noncomplete and
+contribute at least one deficiency.  Since \(D\leq16-14=2\), equality holds:
+both are \(K_4-e\), every other component is extremal, and \(W=16\).
+Every component graph has diameter at most two, contradicting the compulsory
+right and top wall contacts.
+
+For the four-component \(R=13\) row \(6+4+4+3\), the same argument gives
+\(2\leq D\leq3\).  If \(D=2\), every component has graph diameter at most
+two, whereas \(W\geq15\), again impossible.  If \(D=3\), then \(W=16\).
+Beyond the two missing \(K_4\) edges there is only one further deficiency.
+A size-four component with deficiency two is a connected four-vertex
+four-edge graph and has diameter at most two; a deficient size-three
+component is \(P_3\); and a deficient size-six component is a \(P_5\)-free
+tree and has diameter at most three.  Thus at most one component has graph
+diameter three.  Every other component misses the top and right walls, so
+the top-left and bottom-right corner squares from the sixteen-wall signature
+would both lie in that one component.  Their center distance is greater than
+\(3\sqrt2\), by the final comparison in
+Proposition~\ref{prop:kite-all-R15-P5}, a contradiction.
+
+Now take the \(R=11\) row \(5+4+4+4\).  All three size-four components are
+noncomplete, so \(3\leq D\leq5\).  If \(D=3\), every component has graph
+diameter at most two, whereas \(W\geq14\), impossible.  If \(D=4\), at most
+one component has diameter three: the extra deficiency either turns the
+size-five component into a tree, or turns one \(K_4-e\) into a connected
+four-edge graph of diameter two.  Since \(W\geq15\) and the left and bottom
+walls already have four contacts each, the top and right walls have at
+least seven rows between them.  At most one square can touch both of those
+walls, so their union contains at least six distinct squares.  All would
+have to lie in the unique diameter-three component, which has at most five
+vertices.
+
+Finally let \(D=5\), so \(W=16\).  There are only two deficiencies beyond
+the three already belonging to the noncomplete size-four components.  A
+connected size-five component has deficiency at most one.  A size-four
+component of deficiency one or two has diameter at most two, and reaching a
+three-edge \(P_4\) costs deficiency three.  Hence again at most one component
+has diameter three.  It would have to contain the diagonally opposite
+top-left and bottom-right corner squares, the same contradiction as above.
+
+It remains to treat \(9+4+4\), whose baseline is \(R=13\).  We use the
+equality case in the classical square-kissing argument of Klamkin, Lewis,
+and Liu~\cite{KlamkinLewisLiu1995}.  In their doubled-square boundary
+accounting, each unit-square neighbour of a central unit square occupies a
+closed boundary arc of length at least one on the concentric side-two
+square, and the interiors of these arcs are disjoint.  With eight
+neighbours equality holds around the perimeter of length eight.  The eight
+arcs therefore occur cyclically with consecutive endpoints shared, so
+consecutive neighbouring squares physically touch.  The neighbour contact
+graph consequently contains an eight-cycle, and in particular a
+five-vertex path.  The extremal \(P_5\)-free graph on
+nine vertices would have one degree-eight vertex, its two triangle
+neighbours, and six pendant neighbours.  The kissing theorem excludes it,
+so the nine-vertex component has deficiency at least one.  Connectivity
+also gives at most one, because it has at least eight edges.
+
+At most one size-four component is complete, so \(2\leq D\leq3\).  If
+\(D=3\), then \(W=16\).  The nine-vertex component is a tree of diameter at
+most three.  The two size-four components have total deficiency two and
+both have diameter at most two, whether their deficiencies are \(1+1\) or
+\(0+2\).  Thus the tree would contain the top-left and bottom-right corner
+squares, which are more than \(3\sqrt2\) apart.
+
+Suppose \(D=2\).  If \(W=16\), the same diagonal-corner contradiction
+applies.  Hence \(W=15\), one size-four component is an exact \(K_4\) with
+two wall rows, the other is \(K_4-e\) with three, and the nine-vertex
+component is a \(P_5\)-free tree with ten wall rows.  The exact block cannot
+be axis-parallel, since then it would have four wall rows.  As in the
+second preliminary observation, a tilted two-wall block is incompatible
+with a bottom-left corner square.  Therefore the deficient side among the
+wall counts \(4,4,4,3\) is either the left or the bottom side.
+
+If the left side is deficient, the full bottom, right, and top sides force
+the bottom-right and top-right corner squares.  Both lie in the nine-vertex
+tree, because the other two components have graph diameter at most two.
+Choose a left-wall square in that tree.  Its graph distance to each of the
+two corner squares is exactly three.  In a tree of diameter at most three,
+two vertices at distance three from the same vertex have mutual distance at
+most two.  But the two right-corner centers are separated by at least
+\(23/5-\sqrt2>2\sqrt2\).  If the bottom side is deficient, use instead the
+top-left and top-right corners and a bottom-wall square.  The same
+contradiction finishes the last row.
+\end{proof}
+
 \begin{proposition}[Robust axis-boundary ring]
 \label{prop:kite-exact-axis-boundary-ring}
 Index twelve unit squares by the nominal centers
@@ -5504,6 +5649,11 @@ edges.  Theorem~\ref{thm:shared-base-kite} retains exactly that missing
 information.
 
 \begin{thebibliography}{9}
+
+\bibitem{KlamkinLewisLiu1995}
+M.~S. Klamkin, T.~Lewis, and A.~Liu,
+\emph{The kissing number of the square},
+Mathematics Magazine \textbf{68} (1995), no.~2, 128--133.
 
 \bibitem{Oler1961}
 N.~Oler,
