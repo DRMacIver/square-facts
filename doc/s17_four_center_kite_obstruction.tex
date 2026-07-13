@@ -102,9 +102,10 @@ that component contains a directed cycle of separator owners.  Moreover,
 single-wall leaves carry no such stress.  Force and torque balance at a
 positive corner leaf then locate its owned contact point strictly beyond the
 shared-wall reach of any second wall square.  This new corner-dimer
-obstruction eliminates every smooth singly overbraced bow-tie shell; in the
-\(P_6\)-free ledger it makes all exact rank-two order-ten and order-eleven
-branches nonsmooth.  An exact unicyclic wall audit then removes the sole
+obstruction eliminates every smooth singly overbraced bow-tie shell.  An
+unconditional bow-tie wall cap then eliminates all exact rank-two
+order-ten and order-eleven branches, as well as every rank-two
+\(5+12\) row.  An exact unicyclic wall audit removes the remaining smooth
 rank-one escape, so the entire smooth order \(5+12\) branch is impossible.
 Thus the first rank-deficient rigid-body stratum
 already has orientation-labelled structure rather than an arbitrary
@@ -5390,12 +5391,11 @@ assertion of Corollary~\ref{cor:kite-thirty-five-single-wall-leaf} now gives
 the aligned-frame support cusp.  Both alternatives contradict smoothness.
 \end{proof}
 
-\begin{lemma}[The smooth bow-tie wall cap]
-\label{lem:kite-smooth-bow-tie-wall-cap}
+\begin{lemma}[The bow-tie wall cap]
+\label{lem:kite-bow-tie-wall-cap}
 Let a physical contact component of order \(n\) meet all four walls and
 have a bow-tie core, with all attachments forming a rooted tree of height at
-most two at the common hub.  On a \(C^2\) selected-axis chart it has at most
-\(n-1\) active wall rows.
+most two at the common hub.  It has at most \(n-1\) active wall rows.
 \end{lemma}
 
 \begin{proof}
@@ -5412,9 +5412,12 @@ are pairwise at graph distance at most two.  Their wall labels therefore
 use at most two mutually compatible, hence adjacent, walls.  On either one
 of those walls at most two of these vertices can occur.  Otherwise three
 wall squares all meeting the hub would invoke
-Lemma~\ref{lem:kite-wall-sandwich-closes}, whose rigid equality case is
-axis-parallel and hence lies on a wall-support cusp.  The pages and parents
-consequently contribute at most four wall rows in total.
+Lemma~\ref{lem:kite-wall-sandwich-closes}.  Its rigid equality case makes the
+three wall squares consecutive axis-parallel squares, so the middle one
+meets both extremes.  But among the neighbours of the bow-tie hub the only
+physical edges are the two disjoint page-mate edges; the arm parents are
+isolated.  No such middle vertex exists.  The pages and parents consequently
+contribute at most four wall rows in total.
 
 Every depth-two leaf has at least one wall row, since its incident contact
 row alone cannot span its two center columns.  Within one arm at most one
@@ -7668,27 +7671,40 @@ Corollary~\ref{cor:kite-thirty-five-single-wall-leaf}.  Hence the diamond
 is impossible, leaving only the bow tie.
 \end{proof}
 
-\begin{corollary}[The four exact rank-two orders are nonsmooth]
-\label{cor:kite-four-rank-two-orders-nonsmooth}
+\begin{corollary}[The four exact rank-two orders are impossible]
+\label{cor:kite-no-four-rank-two-orders}
 At a global minimum-side physical-contact vertex, none of the four
 \(P_6\)-free orders
 \[
  6,11,\qquad 1,5,11,\qquad 7,10,\qquad 2,5,10
 \]
-from Corollary~\ref{cor:kite-four-orders-exact-thirty-five} has a \(C^2\)
-selected active chart.
+from Corollary~\ref{cor:kite-four-orders-exact-thirty-five} occurs.
 \end{corollary}
 
 \begin{proof}
-Their outer components are singly overbraced.  Under the contrary
-smoothness hypothesis,
-Corollary~\ref{cor:kite-smooth-outer-core-bow-tie} makes the outer graph a
-bow tie with precisely the height-two hub attachments classified in the
-rank-two core audit.  This contradicts
-Corollary~\ref{cor:kite-no-smooth-singly-overbraced-bow-tie}.  Equivalently,
-the independent count in Lemma~\ref{lem:kite-smooth-bow-tie-wall-cap}
-would give \(w_{10}\leq9\) or \(w_{11}\leq10\), one below the exact wall
-counts in Corollary~\ref{cor:kite-four-orders-exact-thirty-five}.
+The outer graph has cycle rank two.  The rank-two core audit leaves the
+diamond and the bow tie: a house cannot take an attachment, and \(K_{2,3}\)
+is not a physical contact core.
+
+Suppose first that the core is a diamond.  As in the proof of
+Corollary~\ref{cor:kite-smooth-outer-core-bow-tie}, order at least ten forces
+every attachment to be a pendant leaf at one of the two degree-three hubs.
+Every core vertex has eccentricity at most two.  The exact wall counts force
+all four walls to occur, so the opposite-wall distance bound makes the whole
+core wall-free.  There are \(n-4\) leaves.  Each needs a wall row, and within
+the leaf set of either hub at most one square can carry two wall rows: two
+different corner types contain an opposite-wall pair, while duplicate
+carriers at one corner are impossible.  Thus the leaves carry at most
+\[
+ (n-4)+2=n-2
+\]
+wall rows, below the required \(w_n=n\).
+
+The bow-tie core has exactly the height-two hub attachments classified in
+Lemma~\ref{lem:kite-thirteen-rank-two-terminal}.  All four walls again occur,
+so Lemma~\ref{lem:kite-bow-tie-wall-cap} gives \(w_n\leq n-1\), the same
+contradiction.  Both core types fail without any angular smoothness
+hypothesis.
 \end{proof}
 
 \begin{lemma}[The rank-two thirteen-square terminal]
@@ -8649,11 +8665,11 @@ twenty-five rows in every case; the inner component has ten rows except in
 the third pattern, where it has eleven.
 \end{proof}
 
-\begin{corollary}[A smooth order (5,12) has a rank-one outer shell]
-\label{cor:kite-smooth-order-five-twelve-rank-one}
+\begin{corollary}[The order (5,12) has a rank-one outer shell]
+\label{cor:kite-order-five-twelve-rank-one}
 Under the hypotheses of
-Corollary~\ref{cor:kite-order-five-twelve-row-patterns}, a \(C^2\) selected
-active chart can have only
+Corollary~\ref{cor:kite-order-five-twelve-row-patterns}, the component rows
+necessarily are
 \[
  (e_5,w_5)\mid(e_{12},w_{12})=(8,2)\mid(12,13).
 \]
@@ -8665,9 +8681,10 @@ The first three row patterns have a singly overbraced outer component with
 \((e_{12},w_{12})=(13,12)\), hence cycle rank two.  The rank-two core audit
 in Lemma~\ref{lem:kite-twelve-square-second-deficiency} leaves the diamond
 and the bow tie.  The diamond carries at most ten wall rows, as shown there;
-the bow tie is forbidden by
-Corollary~\ref{cor:kite-no-smooth-singly-overbraced-bow-tie}.  Thus all three
-rank-two patterns fail, leaving only the displayed rank-one pattern.
+the bow tie carries at most eleven by
+Lemma~\ref{lem:kite-bow-tie-wall-cap}.  Thus all three rank-two patterns fail
+without any angular smoothness hypothesis, leaving only the displayed
+rank-one pattern.
 \end{proof}
 
 \begin{corollary}[The smooth order (5,12) is impossible]
@@ -8683,7 +8700,7 @@ The exact graph and wall-colouring replay is
 \end{corollary}
 
 \begin{proof}
-By Corollary~\ref{cor:kite-smooth-order-five-twelve-rank-one}, a contrary
+By Corollary~\ref{cor:kite-order-five-twelve-rank-one}, a contrary
 smooth chart has
 \[
  (e_5,w_5)\mid(e_{12},w_{12})=(8,2)\mid(12,13).
