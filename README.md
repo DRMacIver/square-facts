@@ -247,6 +247,17 @@ beside a translated five-square diagonal barrier are replayed by:
 make verify-s17-diagonal-cap
 ```
 
+An input may also list `axis_aligned_unit_square_obstacles`.  The checker then
+certifies that every contained unit square either overlaps one of those fixed
+obstacles in its interior or contains a listed point.  These artifacts have
+the dedicated `conditional_unavoidable_set_v1` kind and are deliberately not
+atlas sources.  The four-point conditional certificate outside the exact
+twelve-square axis-parallel boundary ring is replayed by:
+
+```bash
+make verify-s17-axis-boundary
+```
+
 The `greedy-unavoidable` target runs a randomized workbench for finding
 candidate unavoidable point sets.  Its outputs go under
 `build/greedy_unavoidable/`; treat them as proof-mining candidates until they

@@ -62,12 +62,19 @@ struct PointText {
     y: NumberText,
 }
 
+#[derive(Clone, Debug)]
+struct ObstacleText {
+    x: NumberText,
+    y: NumberText,
+}
+
 #[derive(Debug)]
 struct Input {
     a: NumberText,
     b: NumberText,
     source: String,
     points: Vec<PointText>,
+    obstacles: Vec<ObstacleText>,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -101,6 +108,8 @@ struct Certificate {
     strict_below_b_index: i64,
     upper_bound: usize,
     point_count: usize,
+    #[serde(skip_serializing_if = "is_zero")]
+    obstacle_count: usize,
     source: String,
     nodes: usize,
     covered_boxes: usize,
@@ -140,6 +149,7 @@ struct FailureArtifact {
     a: String,
     b: String,
     point_count: usize,
+    obstacle_count: usize,
     source: String,
     nodes: usize,
     covered_boxes: usize,
@@ -150,6 +160,10 @@ struct FailureArtifact {
     coverage_half_width: String,
     search_box: FailureBox,
     midpoint_square: MidpointSquare,
+}
+
+fn is_zero(value: &usize) -> bool {
+    *value == 0
 }
 
 fn interval_from_decimal(text: &str) -> Result<Interval> {
@@ -210,11 +224,30 @@ fn read_input(path: &Path) -> Result<Input> {
         });
     }
 
+    let obstacle_values = value
+        .get("axis_aligned_unit_square_obstacles")
+        .map(|raw| {
+            raw.as_array()
+                .ok_or_else(|| anyhow!("$.axis_aligned_unit_square_obstacles must be an array"))
+        })
+        .transpose()?
+        .cloned()
+        .unwrap_or_default();
+    let mut obstacles = Vec::with_capacity(obstacle_values.len());
+    for (index, obstacle) in obstacle_values.iter().enumerate() {
+        let path = format!("$.axis_aligned_unit_square_obstacles[{index}]");
+        obstacles.push(ObstacleText {
+            x: number_text(required(obstacle, "x", &path)?, &format!("{path}.x"))?,
+            y: number_text(required(obstacle, "y", &path)?, &format!("{path}.y"))?,
+        });
+    }
+
     Ok(Input {
         a,
         b,
         source,
         points,
+        obstacles,
     })
 }
 
@@ -232,7 +265,10 @@ fn close(left: f64, right: f64) -> bool {
 }
 
 fn friedman_corner_certificate(args: &Args, input: &Input) -> Result<Option<Certificate>> {
-    if input.points.len() != 1 || args.y_minus_x_min.is_some() || args.coverage_half_width != "0.5"
+    if input.points.len() != 1
+        || !input.obstacles.is_empty()
+        || args.y_minus_x_min.is_some()
+        || args.coverage_half_width != "0.5"
     {
         return Ok(None);
     }
@@ -255,6 +291,7 @@ fn friedman_corner_certificate(args: &Args, input: &Input) -> Result<Option<Cert
         strict_below_b_index: strict_below_index(b, args.scale),
         upper_bound: 1,
         point_count: 1,
+        obstacle_count: 0,
         source: input.source.clone(),
         nodes: 0,
         covered_boxes: 0,
@@ -346,6 +383,35 @@ fn point_covers_box(
         && across.sup() <= width)
 }
 
+fn obstacle_overlaps_every_square_in_box(
+    search_box: SearchBox,
+    obstacle: &ObstacleText,
+    a: Interval,
+    b: Interval,
+) -> Result<bool> {
+    let (raw_x, raw_y, theta) = square_box_intervals(search_box)?;
+    let half = interval_from_decimal("0.5")?;
+    let radius = half * (theta.sin() + theta.cos());
+    let x = raw_x.intersection(interval_from_f64(radius.inf(), (a - radius).sup())?);
+    let y = raw_y.intersection(interval_from_f64(radius.inf(), (b - radius).sup())?);
+    if x.is_empty() || y.is_empty() {
+        return Ok(false);
+    }
+
+    let delta = (x - obstacle.x.interval()?, y - obstacle.y.interval()?);
+    let threshold = half + radius;
+    if delta.0.abs().sup() >= threshold.inf() || delta.1.abs().sup() >= threshold.inf() {
+        return Ok(false);
+    }
+
+    for axis in axes(theta) {
+        if dot(delta, axis).abs().sup() >= threshold.inf() {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
 fn point_in_square_f64(
     point: &PointText,
     x: f64,
@@ -423,6 +489,7 @@ fn write_failure_artifact(
         a: input.a.0.clone(),
         b: input.b.0.clone(),
         point_count: input.points.len(),
+        obstacle_count: input.obstacles.len(),
         source: input.source.clone(),
         nodes,
         covered_boxes,
@@ -454,6 +521,7 @@ fn classify(
     a: Interval,
     b: Interval,
     points: &[PointText],
+    obstacles: &[ObstacleText],
     y_minus_x_min: Option<Interval>,
     coverage_half_width: Interval,
 ) -> Result<BoxStatus> {
@@ -463,6 +531,11 @@ fn classify(
     for point in points {
         if point_covers_box(search_box, point, a, b, coverage_half_width)? {
             return Ok(BoxStatus::Covered);
+        }
+    }
+    for obstacle in obstacles {
+        if obstacle_overlaps_every_square_in_box(search_box, obstacle, a, b)? {
+            return Ok(BoxStatus::Infeasible);
         }
     }
     Ok(BoxStatus::Unknown)
@@ -579,6 +652,7 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
             a_interval,
             b_interval,
             &input.points,
+            &input.obstacles,
             y_minus_x_min_interval,
             coverage_half_width_interval,
         )? {
@@ -606,12 +680,16 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     }
 
     Ok(Certificate {
-        certificate_kind: if args.y_minus_x_min.is_some() {
+        certificate_kind: if !input.obstacles.is_empty() {
+            "conditional_unavoidable_set_v1".to_string()
+        } else if args.y_minus_x_min.is_some() {
             "halfplane_unavoidable_set_v1".to_string()
         } else {
             "unavoidable_set_v1".to_string()
         },
-        method: if args.y_minus_x_min.is_some() {
+        method: if !input.obstacles.is_empty() {
+            "interval_axis_obstacle_unavoidable_inari".to_string()
+        } else if args.y_minus_x_min.is_some() {
             "interval_halfplane_unavoidable_inari".to_string()
         } else {
             "interval_unavoidable_inari".to_string()
@@ -625,6 +703,7 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         strict_below_b_index: strict_below_index(b, args.scale),
         upper_bound: input.points.len(),
         point_count: input.points.len(),
+        obstacle_count: input.obstacles.len(),
         source: input.source.clone(),
         nodes,
         covered_boxes,
@@ -688,5 +767,36 @@ mod tests {
         assert!(
             !no_contained_square_possible(singleton_box(0.5, 2.3, 0.0), a, a, Some(d)).unwrap()
         );
+    }
+
+    fn obstacle(x: &str, y: &str) -> ObstacleText {
+        ObstacleText {
+            x: NumberText(x.to_string()),
+            y: NumberText(y.to_string()),
+        }
+    }
+
+    #[test]
+    fn obstacle_prunes_uniform_interior_overlap() {
+        let side = interval_from_decimal("4.6").unwrap();
+        assert!(obstacle_overlaps_every_square_in_box(
+            singleton_box(0.5, 0.5, 0.0),
+            &obstacle("0.5", "0.5"),
+            side,
+            side,
+        )
+        .unwrap());
+    }
+
+    #[test]
+    fn obstacle_keeps_boundary_touch() {
+        let side = interval_from_decimal("4.6").unwrap();
+        assert!(!obstacle_overlaps_every_square_in_box(
+            singleton_box(1.5, 0.5, 0.0),
+            &obstacle("0.5", "0.5"),
+            side,
+            side,
+        )
+        .unwrap());
     }
 }
