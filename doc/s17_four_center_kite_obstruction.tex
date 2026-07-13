@@ -5668,6 +5668,176 @@ an ownerless positive vertex is strictly negative.  This gives the stated
 owner-cycle conclusion entirely within \(C\).
 \end{proof}
 
+\begin{proposition}[Physical torque from a nonsmooth singly overbraced component]
+\label{prop:kite-nonsmooth-physical-torque}
+Let \(C\) contain \(n\) squares and exactly \(2n+1\) active rows in a
+selected-axis chart.  Suppose its active center matrix \(A_z\) has rank
+\(2n\), its one-dimensional left kernel contains the nonnegative
+fixed-frame stress \(\lambda\), normalized by
+\[
+ \lambda^TA_L=-1,
+\]
+and every pair row with positive multiplier is a physical contact.
+Suppose moreover that, with all other components frozen, the packing is a
+local minimum of \(L\) in the full packing space.  Write \(Q_i\) for its
+closed squares.  Then every positive pair row \(ij\) admits a common
+application point
+\[
+ P_{ij}\in Q_i\cap Q_j,
+\]
+and every positive wall row admits an application point on the actual
+square--wall contact face, such that the forces prescribed by \(\lambda\)
+balance both force and torque on every square.  No smoothness of the active
+support functions is assumed.
+\end{proposition}
+
+\begin{proof}
+Put \(y=(z_C,L)\in\mathbb R^{2n+1}\) and \(B=(A_z,A_L)\).  The square
+matrix \(B\) is nonsingular.  Indeed, if \(c^TB=0\), then
+\(c^TA_z=0\), so \(c=s\lambda\); but then
+\[
+ 0=c^TA_L=s\lambda^TA_L=-s.
+\]
+
+First choose an owner for every selected pair axis.  At an aligned
+face--face contact, where the same signed axis is a frame axis of both
+squares, make this choice arbitrarily and independently.  A row owned by
+\(i\) has the form
+\begin{equation}
+ g_{ij}=\frac12+h_{K_j(\theta_j)}(-n_i(\theta_i))
+       +n_i(\theta_i)\mathbin{\cdot}(z_i-z_j)\leq0,
+ \label{eq:kite-nonsmooth-owner-row}
+\end{equation}
+where \(K_j(\theta_j)=Q_j-z_j\).  A wall row is a square support function
+plus an affine function of \((z_i,L)\).  A square support function is the
+maximum of its four smooth vertex functions.  Hence every selected row is
+locally Lipschitz and Clarke regular, and its Clarke subdifferential has
+the fixed \(y\)-component given by the corresponding row of \(B\).
+
+For this owner chart take \(\dot\theta=0\) and
+\[
+ \dot y=-B^{-1}{\bf1}.
+\]
+Every active Clarke directional derivative is then \(-1\), so Clarke
+MFCQ holds.  The chart-feasible set is a subset of the packing-feasible
+set; the given packing is therefore still a local minimum on this chart.
+The nonsmooth KKT condition supplies \(\mu_a\geq0\) with
+\[
+ 0\in e_L+\sum_a\mu_a\partial^C g_a.
+\]
+Taking \(y\)-components gives
+\[
+ B^T\mu=-e_L.
+\]
+The fixed-frame normalization says that \(\lambda\) solves the same
+system, so nonsingularity gives \(\mu=\lambda\).  Consequently one can
+select one angular subgradient from every active row so that their
+\(\lambda\)-weighted sum vanishes at every square.
+
+We translate this angular stationarity into moments.  For planar vectors
+put \(p\times q=p_xq_y-p_yq_x\), and let
+\[
+ F_K(q)=\{p\in K:q\mathbin{\cdot}p=h_K(q)\}.
+\]
+For fixed \(q\),
+\begin{equation}
+ \partial^C_\theta h_{K(\theta)}(q)
+ =\{p\times q:p\in F_{K(\theta)}(q)\}.
+ \label{eq:kite-support-angular-subgradient}
+\end{equation}
+Indeed, differentiating a maximizing rotated vertex gives
+\(q\cdot Jp=p\times q\), and convex combinations of maximizing vertices
+fill the exposed face.
+
+For the pair row \eqref{eq:kite-nonsmooth-owner-row}, its joint angular
+subgradient is represented by one
+\(p_j\in F_{K_j}(-n)\).  Put \(P=z_j+p_j\).  Tightness gives
+\(n\cdot(P-z_i)=1/2\), and direct differentiation gives the two angular
+components
+\begin{equation}
+ (P-z_i)\times n,
+ \qquad
+ (P-z_j)\times(-n).
+ \label{eq:kite-common-point-moments}
+\end{equation}
+Thus they are the moments of the opposite center forces at the same
+absolute point \(P\).  If \(F_{K_j}(-n)\) is a vertex, physical contact
+forces this point to belong to \(z_i+F_{K_i}(n)\) as well, so \(P\) is the
+actual contact point.  The only possible defect is an aligned face--face
+contact: the chart owned by \(i\) permits \(P\) anywhere on the face of
+\(j\), including the part outside the overlap.
+
+It remains to repair all such rows simultaneously.  Discard zero
+multipliers.  Orient every positive contact row so that its center forces
+are \(+\lambda_en_e\) at its tail and \(-\lambda_en_e\) at its head, put
+\(t_e=Jn_e\), and for an absolute application point define
+\[
+ x_e=\lambda_eP_e\mathbin{\cdot}t_e.
+\]
+Its moments about the origin are \(-x_e\) at the tail and \(+x_e\) at
+the head.  Center-force balance makes origin torque equivalent to torque
+about each square center.  Add one ground vertex and represent each
+positive wall row by an arc between its square and the ground, oriented
+with the same sign convention.  Equations
+\eqref{eq:kite-support-angular-subgradient}--%
+\eqref{eq:kite-common-point-moments} say exactly that the angular KKT
+equations for a fixed owner chart are a feasible circulation with interval
+bounds on the \(x_e\).  Balance at the ground follows on summing the
+square torque equations.
+
+At an aligned face--face contact \(e\), let
+\[
+\begin{split}
+ I_e&=\lambda_e\{P\cdot t_e:
+          P\in z_i+F_{K_i}(n_e)\},\\
+ J_e&=\lambda_e\{P\cdot t_e:
+          P\in z_j+F_{K_j}(-n_e)\}.
+\end{split}
+\]
+The chart owned by \(i\) allows \(J_e\), and the chart owned by \(j\)
+allows \(I_e\).  The desired physical interval is
+\[
+ K_e=I_e\cap J_e,
+\]
+which is nonempty because the two faces meet physically.  The two aligned
+faces lie on one support line, and \(t_e\) parametrizes that line
+injectively, so \(K_e/\lambda_e\) is exactly the tangential interval of
+their actual overlap.  Vertex contacts give singleton physical intervals,
+and wall rows already give their actual face intervals.
+
+The local-minimum and MFCQ argument applies to every independent choice of
+owner at the aligned contacts.  The matrix \(B\), and hence \(\lambda\),
+is unchanged by these switches.  Therefore the interval circulation is
+feasible for every independent choice of \(I_e\) or \(J_e\).
+
+Use the directed convention in which circulation means inflow equals
+outflow.  Hoffman's criterion for bounds
+\(\ell_e\leq x_e\leq u_e\) is
+\begin{equation}
+ \sum_{e\in\delta^+(S)}\ell_e
+ \leq
+ \sum_{e\in\delta^-(S)}u_e
+ \qquad(S\subseteq V),
+ \label{eq:kite-hoffman-circulation-cut}
+\end{equation}
+where \(\delta^+(S)\) leaves \(S\) and \(\delta^-(S)\) enters it.
+Fix a cut \(S\).  On each aligned arc leaving \(S\), choose the owner
+chart whose permitted interval has the larger lower endpoint; on each
+aligned arc entering \(S\), choose the chart whose interval has the
+smaller upper endpoint.  These choices are independent.  Feasibility of
+that chart gives \eqref{eq:kite-hoffman-circulation-cut} with
+\[
+ \ell_e=\max\{\ell(I_e),\ell(J_e)\}=\ell(K_e),
+ \qquad
+ u_e=\min\{u(I_e),u(J_e)\}=u(K_e).
+\]
+Thus every Hoffman cut inequality holds for the physical intersection
+intervals \(K_e\), and a physical-interval circulation exists.  Divide by
+\(\lambda_e\) and take the corresponding point of each overlap segment.
+The resulting forces retain center equilibrium, while the circulation
+equations are exactly torque balance.
+\end{proof}
+
 \begin{corollary}[Single-wall leaves carry no smooth thirty-five-row stress]
 \label{cor:kite-thirty-five-single-wall-leaf}
 In the \(C^2\) setting of
