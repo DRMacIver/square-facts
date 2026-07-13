@@ -9035,7 +9035,13 @@ The exact wall-endpoint rank obstruction removes every \((1,1,1)\) orbit
 and two of the seven \((2,2)\) orbits; it removes no \((1,3)\) orbit.
 Thus the exact nonsmooth residue consists of nine orbits and 256
 labellings: five \((2,2)\) orbits with 160 labellings and four \((1,3)\)
-orbits with 96 labellings.
+orbits with 96 labellings.  The corner-triple obstruction then leaves
+exactly three orbits and 88 labellings: two \((2,2)\) orbits of
+multiplicity 32 and one \((1,3)\) orbit of multiplicity 24.  Every one of
+these 88 labellings has one type-A double-corner leaf, whose parent touches
+an incident wall, and one type-B double-corner leaf, whose parent is
+wall-free.  In particular, no \(AA\) labelling survives this unconditional
+cut.
 \end{proposition}
 
 \begin{proof}
@@ -9063,36 +9069,73 @@ corner carriers and known same-wall contacts.  At each adjacent wall pair
 it then applies Lemma~\ref{lem:kite-wall-endpoint-rank-obstruction},
 including the forced contacts in the rank-\((2,2)\) equality case and the
 forbidden rank pair \(\{1,3\}\).  The surviving orbit and labelling counts
-are exactly those displayed in the proposition.
+are nine and 256.
+
+It remains to apply Corollary~\ref{cor:kite-corner-triple-obstruction}.
+Let \(c\) be a double-corner graph leaf with parent \(x\).  Suppose that
+\(x\) touches one incident wall of \(c\), and that another graph neighbour
+\(s\) of \(x\) touches the other incident wall.  The graph edge \(xs\) is
+a physical meeting.  With \(c,x,s\) in the roles of the corner square and
+the two one-wall squares, the corner-triple obstruction forces the missing
+physical contact \(cs\), contrary to \(c\) being a graph leaf.  The replay
+applies precisely this test to every double-corner leaf.  It removes all
+112 \(AA\) labellings and 56 of the 144 \(AB\) labellings.
+
+For completeness, the three residual representatives can be read without
+the bit encoding used by the replay.  Write \(h,a,b\) for the triangle,
+where \(h\) is the arm hub.  In both \((2,2)\) representatives, the two
+arm parents are \(x,y\), with leaves \(u,c_B\) at \(x\) and \(v,c_A\) at
+\(y\).  Up to graph automorphism and diagonal reflection, their common
+wall labels are
+\[
+ a:R,\quad b:RT,\quad c_B:BR,\quad
+ y:T,\quad v:T,\quad c_A:LT,
+ \qquad h,x:\varnothing,
+\]
+and the remaining leaf is respectively \(u:B\) or \(u:R\).  These are
+the two multiplicity-32 orbits.  In the \((1,3)\) representative, \(x\)
+is the short-arm parent and \(y\) the long-arm parent.  Its labels are
+\[
+ a:R,\quad b:RT,\quad x:T,\quad c_A:LT,
+ \quad u:B,\quad v:R,\quad c_B:BR,
+ \qquad h,y:\varnothing,
+\]
+where \(c_A\) is the leaf at \(x\) and \(u,v,c_B\) are the three leaves
+at \(y\).  This is the multiplicity-24 orbit.  Thus the asserted final
+count is \(32+32+24=88\), and all three representatives are of type
+\(AB\).
 \end{proof}
 
 \begin{remark}[The nine-square residue is genuinely nonsmooth]
 \label{rem:kite-nine-square-nonsmooth-residue}
 Every one of the 256 endpoint survivors has two double-corner graph leaves.
-In 112 labellings, forming four orbits, both are of type A: the parent
-touches an incident wall.  The strengthened proof of
-Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer} shows that an
-aligned contact face is not an escape there; only an axis-parallel
-wall-support cusp of the corner leaf remains.  But the two corner leaves
-and their arm parents form the four-edge opposite-corner path in
-Lemma~\ref{lem:kite-one-axial-corner-four-edge-path}, so that axial escape
-is itself geometrically impossible.  In
-the other 144 labellings, forming five orbits, one leaf is type A and the
-other has a wall-free parent, type B.  Among the type-B cases, 24 have a
-degree-two parent and retain the aligned-transmission cusp; the remaining
-120 have an additional pendant branch and retain the local branch-fan
-escape.  The replay asserts the coarser exact split
+Before the corner-triple cut, the replay gives the exact split
 \[
  112\text{ of type }AA,\qquad 144\text{ of type }AB.
 \]
-Thus a nonsmooth stress cannot put its positive double-corner carrier on a
-type-A leaf.  This does not yet delete the \(AA\) wall labellings: unlike the
-smooth owner-cycle argument, a cusp stress may try to reroute its opposite
-wall loads through axis-parallel single-wall leaves, never selecting either
-double-corner leaf.  In the \(AB\) orbits it may instead select the type-B
-aligned-transmission or branch-fan mechanism.  These two explicit stress
-routings, rather than the wall labelling itself, are the remaining
-nonsmooth obstruction.
+The unconditional corner-triple obstruction removes all four \(AA\)
+orbits and two of the five \(AB\) orbits, leaving the three \(AB\) orbits
+and 88 labellings in
+Proposition~\ref{prop:kite-nine-square-unconditional-prefix}.
+
+The axial-path argument is a further geometric cut, but not yet a general
+stress-selection theorem.  In every residual representative the two corner
+leaves and their arm parents form the four-edge path in
+Lemma~\ref{lem:kite-one-axial-corner-four-edge-path}; consequently neither
+corner leaf can be axis-parallel.  On a smooth selected chart, the owner and
+torque conclusions in
+Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer} convert a positive
+type-A carrier into exactly that forbidden axial cusp.  A merely fixed-frame
+nonsmooth stress has no such owner conclusion: it may load the type-A leaf,
+the type-B leaf, a single-wall leaf, or the nonleaf \(RT\) corner page.
+
+Thus the exact unconditional conclusion is the three-orbit wall-labelling
+reduction, not a three-case stress classification.  If a later nonsmooth
+KKT argument recovers angular force--torque balance, the displayed
+representatives identify the local mechanisms it must examine: coordinate
+transmission at the wall-free type-B parent and, in the \((1,3)\) orbit, a
+three-force bottom--right branch fan.  These are candidate residual
+mechanisms rather than certified global realizations.
 \end{remark}
 
 \begin{corollary}[The smooth order \(3,5,9\) is impossible]

@@ -456,6 +456,33 @@ def corner_leaf_cusp_types(adjacency, sides):
     return tuple(sorted(answer))
 
 
+def has_forbidden_corner_triple(adjacency, sides):
+    """Whether the exact corner-triple lemma forces a missing leaf edge.
+
+    Let ``corner`` be a double-corner graph leaf and ``parent`` its sole
+    neighbour.  If the parent touches one incident wall and another neighbour
+    of the parent touches the other, those two neighbours meet physically.
+    The corner-triple obstruction forces that second neighbour to meet the
+    corner leaf as well, contradicting its graph degree one.
+    """
+    labels = wall_label_tuple(sides)
+    for corner, corner_bits in enumerate(labels):
+        if corner_bits.bit_count() != 2 or len(adjacency[corner]) != 1:
+            continue
+        parent = next(iter(adjacency[corner]))
+        shared_wall = corner_bits & labels[parent]
+        if shared_wall.bit_count() != 1:
+            continue
+        other_wall = corner_bits ^ shared_wall
+        if any(
+            labels[neighbour] & other_wall
+            for neighbour in adjacency[parent]
+            if neighbour != corner
+        ):
+            return True
+    return False
+
+
 def owner_escape(adjacency, sides):
     labels = [
         frozenset(side for side, vertices in enumerate(sides) if v in vertices)
@@ -532,6 +559,17 @@ EXPECTED_ENDPOINT_ORBITS = {
     ROW_ONE_ONE_ONE: Counter(),
 }
 
+EXPECTED_CORNER_TRIPLE_ORBITS = {
+    ROW_TWO_TWO: Counter({
+        (0, 4, 12, 0, 2, 6, 8, 8, 9): 32,
+        (0, 4, 12, 0, 4, 6, 8, 8, 9): 32,
+    }),
+    ROW_ONE_THREE: Counter({
+        (0, 4, 12, 8, 9, 0, 2, 4, 6): 24,
+    }),
+    ROW_ONE_ONE_ONE: Counter(),
+}
+
 
 def main():
     raw_graphs = []
@@ -590,7 +628,10 @@ def main():
     total_orbits = 0
     endpoint_orbits = 0
     endpoint_survivors = 0
+    corner_triple_orbits = 0
+    corner_triple_survivors = 0
     cusp_types = Counter()
+    corner_triple_cusp_types = Counter()
     for row, adjacency, _, labellings in survivors:
         automorphisms = graph_automorphisms(adjacency)
         orbit_counts = Counter(
@@ -616,11 +657,31 @@ def main():
             for sides in endpoint_labels
         )
 
+        corner_triple_labels = [
+            sides
+            for sides in endpoint_labels
+            if not has_forbidden_corner_triple(adjacency, sides)
+        ]
+        corner_triple_counts = Counter(
+            canonical_wall_labels(sides, automorphisms)
+            for sides in corner_triple_labels
+        )
+        assert corner_triple_counts == EXPECTED_CORNER_TRIPLE_ORBITS[row]
+        corner_triple_orbits += len(corner_triple_counts)
+        corner_triple_survivors += len(corner_triple_labels)
+        corner_triple_cusp_types.update(
+            corner_leaf_cusp_types(adjacency, sides)
+            for sides in corner_triple_labels
+        )
+
     assert sum(len(labellings) for _, _, _, labellings in survivors) == 360
     assert total_orbits == 15
     assert endpoint_orbits == 9
     assert endpoint_survivors == 256
     assert cusp_types == Counter({("A", "B"): 144, ("A", "A"): 112})
+    assert corner_triple_orbits == 3
+    assert corner_triple_survivors == 88
+    assert corner_triple_cusp_types == Counter({("A", "B"): 88})
 
     # The old smooth conclusion is retained as a separate final branch.  It
     # excludes both A and B precisely by forbidding their support cusps.
@@ -634,7 +695,9 @@ def main():
         "graphs=19 raw-graphs=5 raw-labellings=1636 "
         "after-sandwich-graphs=3 after-sandwich=360 orbits=15 "
         "endpoint-orbits=9 endpoint-survivors=256 "
-        "cusp-AA=112 cusp-AB=144 smooth-owner-escapes=0"
+        "cusp-AA=112 cusp-AB=144 "
+        "after-corner-triple-orbits=3 after-corner-triple=88 "
+        "smooth-owner-escapes=0"
     )
 
 
