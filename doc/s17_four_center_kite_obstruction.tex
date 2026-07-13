@@ -4123,16 +4123,21 @@ top-left and bottom-right corner squares, the same contradiction as above.
 It remains to treat \(9+4+4\), whose baseline is \(R=13\).  We use the
 equality case in the classical square-kissing argument of Klamkin, Lewis,
 and Liu~\cite{KlamkinLewisLiu1995}.  In their doubled-square boundary
-accounting, each unit-square neighbour of a central unit square occupies a
-closed boundary arc of length at least one on the concentric side-two
-square, and the interiors of these arcs are disjoint.  With eight
-neighbours equality holds around the perimeter of length eight.  The eight
-arcs therefore occur cyclically with consecutive endpoints shared, so
-consecutive neighbouring squares physically touch.  The neighbour contact
-graph consequently contains an eight-cycle, and in particular a
-five-vertex path.  The extremal \(P_5\)-free graph on
+accounting, let \(P_i\) be the part of the concentric side-two square's
+boundary lying in the interior of neighbour \(i\).  Each \(P_i\) is a
+relatively open finite union of intervals of total length at least one, and
+the \(P_i\) are pairwise disjoint.  With eight neighbours equality holds
+around the perimeter of length eight.  Hence the closures \(\overline P_i\)
+cover that connected boundary circle.  Their intersection graph is
+connected: otherwise the unions of the closures over two graph components
+would be disjoint nonempty closed sets covering a connected circle.  If
+\(\overline P_i\) and \(\overline P_j\) meet, the two closed neighbouring
+squares meet physically.  Thus the physical contact graph induced by the
+eight neighbours is connected and has at least seven edges.  The extremal
+\(P_5\)-free graph on
 nine vertices would have one degree-eight vertex, its two triangle
-neighbours, and six pendant neighbours.  The kissing theorem excludes it,
+neighbours, and six pendant neighbours, so its neighbour-induced graph has
+only one edge.  The kissing equality case excludes it,
 so the nine-vertex component has deficiency at least one.  Connectivity
 also gives at most one, because it has at least eight edges.
 
