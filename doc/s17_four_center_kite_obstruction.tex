@@ -6333,6 +6333,180 @@ at least nine unit-square interiors, whereas the proposition has integral
 capacity eight at distance three.  This contradiction proves \(w_9\geq8\).
 \end{proof}
 
+\begin{lemma}[An adjacent-wall fan bounds its parent]
+\label{lem:kite-adjacent-wall-fan}
+Let a packed unit square with center \(Z\) touch two distinct packed
+unit squares on one container wall and three distinct packed unit squares
+on an adjacent wall.  If \(A,B\) are the perpendicular distances from
+\(Z\) to those two walls, then
+\begin{equation}
+ A+B\leq\frac{5\sqrt2}{2}.
+ \label{eq:kite-adjacent-wall-fan-parent}
+\end{equation}
+The same conclusion holds if one neighbour carries both wall labels at
+their common corner.
+\end{lemma}
+
+\begin{proof}
+Put \(\rho=1/\sqrt2\).  Suppose first that one neighbour touches both
+walls.  Relative to their corner its center is \((r,r)\) for some
+\(r\leq\rho\).  Contact with \(Z\) gives
+\[
+ (A-r)^2+(B-r)^2\leq2,
+\]
+and therefore
+\(A+B\leq2r+2\leq\sqrt2+2<5\sqrt2/2\).
+
+We may now suppose that the five wall rows belong to five distinct
+neighbours.  Two neighbours on one wall have tangential
+center gap at least one, so one is tangentially at least \(1/2\) from
+\(Z\).  Their contact with \(Z\) consequently puts its normal wall
+distance at most
+\(\rho+\sqrt7/2\).  Thus, if either \(A\) or \(B\) is at most \(\rho\),
+then
+\[
+ A+B\leq2\rho+\frac{\sqrt7}{2}
+ <\frac{5\sqrt2}{2}.
+\]
+We may therefore suppose that
+\[
+ a=A-\rho>0,
+ \qquad b=B-\rho>0.
+\]
+
+Take the two outward wall normals to have arguments \(0\) and
+\(\pi/2\).  A neighbour center on the first wall has displacement from
+\(Z\) of length at most \(\sqrt2\) and outward-normal projection at least
+\(a\).  Its ray from \(Z\) therefore lies in the angular cap
+\[
+ [-\phi,\phi],
+ \qquad
+ \phi=\arccos\left(\frac{a}{\sqrt2}\right).
+\]
+The three rays belonging to the other wall similarly lie in
+\[
+ [\pi/2-\psi,\pi/2+\psi],
+ \qquad
+ \psi=\arccos\left(\frac{b}{\sqrt2}\right).
+\]
+
+Any two neighbour rays have angular separation at least
+\[
+ \alpha=\arccos\frac34.
+\]
+Indeed their radial lengths \(r,s\) lie in \([1,\sqrt2]\), their mutual
+center distance is at least one, and
+\[
+ r^2+s^2-1\leq\frac32rs.
+\]
+The last inequality is separately convex in \(r,s\), so it is enough to
+check the four corners of the displayed square.  The two extreme rays of
+the three-neighbour family have the stronger separation \(\pi/2\): their
+same-wall centers are at distance at least two, while both radial lengths
+are at most \(\sqrt2\).
+
+If the two angular caps overlap, then
+\(\phi+\psi\geq\pi/2>2\alpha\).  If they are disjoint, list the pair rays
+as \(p_1<p_2\) and the extreme triple rays as \(q_1<q_3\).  Their angular
+order gives
+\[
+ q_3-p_1
+ \geq(p_2-p_1)+(q_1-p_2)+(q_3-q_1)
+ \geq2\alpha+\frac\pi2.
+\]
+On the other hand \(q_3-p_1\leq\phi+\pi/2+\psi\).  Hence again
+\(\phi+\psi\geq2\alpha\).  The cosine addition identity gives
+\[
+ a+b
+ =\sqrt2(\cos\phi+\cos\psi)
+ =2\sqrt2\cos\frac{\phi+\psi}{2}
+                 \cos\frac{\phi-\psi}{2}
+ \leq2\sqrt2\cos\alpha
+ =\frac{3\sqrt2}{2}.
+\]
+Adding \(2\rho=\sqrt2\) proves
+\eqref{eq:kite-adjacent-wall-fan-parent}.
+\end{proof}
+
+\begin{lemma}[The exact twelve-square outer shell pays a deficiency]
+\label{lem:kite-twelve-square-adjacent-fan-charge}
+In the surviving inner-to-outer order \(5,12\), the outer component has
+\[
+ w_{12}\geq11.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose instead that \(w_{12}\leq10\).  The universal edge cap and
+component rank force
+\[
+ (e_{12},w_{12})=(14,10).
+\]
+The equality refinement in the proof of
+Proposition~\ref{prop:kite-global-P6-component-ledger} determines the
+graph.  Three triangles share a hub \(h\), one bridge joins \(h\) to a
+vertex \(x\), and four pendant leaves attach to \(x\).  Call the six
+noncentral triangle vertices the \emph{pages}.
+
+The outer component meets the left and bottom walls.  It meets the other
+two walls as well.  Indeed the inner component consumes a row on each of
+the first two walls, so an omitted right or top wall would force four of
+the ten outer rows onto the opposite wall.  That four-row wall is opposite
+a nonempty wall.  Every one of its vertices must therefore have graph
+distance at least three from a fixed vertex of the opposite wall, so all
+four are leaves or all four are pages.  The former are four neighbours of
+\(x\), and the latter are four neighbours of \(h\); either is impossible
+because their extreme same-wall center gap is at least three, while
+routing through the common parent gives at most \(2\sqrt2\).
+
+Opposite-wall centers have normal gap at least
+\(23/5-\sqrt2>2\sqrt2\), so their graph distance is at least three.
+The vertices \(h,x\) have eccentricity two and are therefore wall-free.
+The only graph-distance-three pairs are a leaf and a page.  Consequently
+every wall is pure of one type, opposite walls have opposite types, and
+the two walls occupied by each type are adjacent.
+
+Every leaf has a wall row, since its one contact row cannot span its two
+center columns.  At most one leaf can carry both labels at the leaf
+corner: two such squares would have both center-coordinate differences at
+most \((\sqrt2-1)/2\), making their center distance less than one.  The
+ten rows therefore split between pages and leaves as \(6+4\) or \(5+5\).
+The first split is impossible by exact row independence.  The seven
+vertices consisting of \(h\) and its pages carry the nine
+triangle-contact rows and all six page wall rows.  Those fifteen active
+rows are supported on only fourteen center columns.  But the outer
+component has exactly \(e_{12}+w_{12}=24\) active rows spanning its
+twenty-four center columns, so all of them must be independent.
+
+It remains that pages and leaves contribute five wall rows each.  At most
+three neighbours of one parent can meet one wall, by the same-wall
+argument above, so each type splits \(2+3\) over its two adjacent walls.
+Lemma~\ref{lem:kite-adjacent-wall-fan} applies at both ends of the bridge;
+its corner-labelled alternative covers the necessarily double-labelled
+leaf and any double-labelled page.
+
+After a symmetry, put the page walls at the left and top and the leaf
+walls at the bottom and right.  Write \(z_h=(h_1,h_2)\),
+\(z_x=(x_1,x_2)\), and \(L=23/5\).  The fan lemma gives
+\[
+ h_1+(L-h_2)\leq\frac{5\sqrt2}{2},
+ \qquad
+ (L-x_1)+x_2\leq\frac{5\sqrt2}{2}.
+\]
+Thus
+\[
+ (x_1-h_1)+(h_2-x_2)
+ \geq2L-5\sqrt2>2.
+\]
+The last comparison is equivalent to \(36>25\sqrt2\), whose square is
+\(1296>1250\).  On the other hand the bridge contact requires
+\[
+ (x_1-h_1)+(h_2-x_2)
+ \leq\sqrt2\,|z_x-z_h|\leq2,
+\]
+the contradiction.  Therefore \(w_{12}\geq11\).
+\end{proof}
+
 \begin{lemma}[A corner leaf overdraws the bridge diagonal]
 \label{lem:kite-ten-square-diagonal-wall-charge}
 In each of the surviving inner-to-outer orders
@@ -6621,7 +6795,7 @@ preceding wall charges, their strengthened minimum data are
 \lambda&\text{order}&(w_i)&(d_i)\\
 \hline
 13+4&4,13&2,12&0,2\\
-12+5&5,12&2,10&0,3\\
+12+5&5,12&2,11&0,3\\
 11+6&6,11&4,9&0,3\\
 10+7&7,10&5,9&0,3\\
 11+5+1&1,5,11&2,2,9&0,2,3\\

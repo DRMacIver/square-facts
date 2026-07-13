@@ -336,6 +336,13 @@ def extremal_outer_wall_charges(
     diagonal makes its center displacement exceed the contact bound, so
     the outer demand is at least nine.
 
+    In order 5-12, equality at ten outer wall rows gives three triangle
+    pages at a hub, one bridge, and four leaves.  Exact row independence
+    removes the 6+4 page--leaf wall split.  In the remaining 5+5 split,
+    the two adjacent-wall neighbour fans at the ends of the bridge force
+    its diagonal projection beyond the physical-contact bound.  Thus the
+    outer demand is at least eleven.
+
     All charges concern the outermost component, so they cannot feed back
     into a later shell distance.
     """
@@ -357,6 +364,10 @@ def extremal_outer_wall_charges(
         assert wall_demands == (3, 2, 8)
         assert distances == (0, 2, 3)
         charged[-1] = 9
+    if order == (5, 12):
+        assert wall_demands == (2, 10)
+        assert distances == (0, 3)
+        charged[-1] = 11
     return tuple(charged)
 
 
@@ -492,7 +503,7 @@ SHELL_ELIMINATED = {
 
 EXPECTED_SURVIVORS = {
     (13, 4): (((4, 13), (2, 12), (0, 2)),),
-    (12, 5): (((5, 12), (2, 10), (0, 3)),),
+    (12, 5): (((5, 12), (2, 11), (0, 3)),),
     (11, 6): (((6, 11), (4, 9), (0, 3)),),
     (10, 7): (((7, 10), (5, 9), (0, 3)),),
     (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
