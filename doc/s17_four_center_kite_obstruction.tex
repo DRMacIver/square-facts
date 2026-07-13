@@ -4523,6 +4523,167 @@ page--page edge.  Thus there are at most three pages and at most five
 vertices, contrary to the hypothesis.
 \end{proof}
 
+\begin{proposition}[The \(P_6\)-free block and brace ledger]
+\label{prop:kite-P6-block-brace-ledger}
+Let \(C\) be a connected component of the physical contact graph at the
+physical-contact vertex, and suppose that \(C\) has no path on six distinct
+vertices.  Write \(n,e,w\) for its numbers of vertices, contact edges, and
+tight wall rows.
+
+\begin{enumerate}
+\item Every vertex of \(C\) has degree at most seven.
+\item If \(n\geq6\), then
+\begin{equation}
+ e\leq2n-4,\qquad w\geq4.
+ \label{eq:kite-P6-component-edge-wall}
+\end{equation}
+Equality in either inequality forces \(n=6\), and the component graph is
+one of exactly two forms:
+\begin{enumerate}
+\item a \(K_4\) with two independent pendant leaves attached to the same
+clique vertex;
+\item the three-page book \(K_{2,3}\) with its spine edge, together with
+one pendant leaf attached to a spine vertex.
+\end{enumerate}
+In particular, if \(n\geq7\), then \(e\leq2n-5\) and \(w\geq5\).
+\item If \(v_0v_1v_2v_3v_4\) is an induced path in \(C\), and \(t_i\) is
+the number of wall rows at \(v_i\), then
+\begin{equation}
+ \sum_{i=0}^4t_i+
+ e\bigl(\{v_0,\ldots,v_4\},C\setminus\{v_0,\ldots,v_4\}\bigr)\geq6.
+ \label{eq:kite-P6-induced-P5-braces}
+\end{equation}
+The endpoints have no external contact and each has a wall row.  No
+external square contacts two consecutive internal vertices of the path.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first record the block deficit.  By
+Corollary~\ref{cor:kite-large-two-connected-P6}, every two-connected block
+has at most five vertices.  A physical five-clique and a physical
+\(K_5-e\) are both impossible.  Indeed, every four-clique is an exact
+common-frame \(2\)-by-\(2\) block by
+Lemma~\ref{lem:kite-four-square-rigidity}.  In \(K_5-e\), the two
+four-cliques share three squares; in \(K_5\), choose any two four-cliques
+sharing three.  Three vertices of an exact unit center square determine its
+fourth vertex uniquely, so the two remaining square centers would coincide.
+Consequently a five-vertex block has at most eight edges.
+
+For a block \(B\), put
+\[
+ \mu(B)=2(|B|-1)-e(B).
+\]
+The possibilities in orders two through five give
+\[
+\begin{array}{c|cccc}
+ |B|&2&3&4&5\\
+\hline
+ \mu(B)&1&1&\geq0&\geq0.
+\end{array}
+\]
+The zero cases are precisely a \(K_4\), or a five-vertex block with eight
+edges.  Since block edges partition the edges of \(C\), while
+\[
+ n-1=\sum_B(|B|-1),
+\]
+we have
+\begin{equation}
+ 2n-2-e=\sum_B\mu(B).
+ \label{eq:kite-P6-block-deficit}
+\end{equation}
+
+Two elementary trace facts handle the zero and equality cases.  A
+five-vertex eight-edge graph has a Hamilton path ending at any prescribed
+vertex: its complement consists of two adjacent or two disjoint edges, and
+the claim is immediate in either case.  A two-connected five-vertex
+seven-edge graph has the same rooted trace property, with one exception:
+it may be the spined three-page book, with the prescribed endpoint one of
+the two spine vertices.  For completeness, its complement has three edges
+and maximum degree at most two.  The three possibilities are a triangle,
+a four-vertex path, or a three-vertex path disjoint from an edge.  The last
+two complements give a Hamilton path to every root by direct inspection:
+labelling the complementary path edges \(01,12,23\) and its isolated
+vertex \(4\), representative paths ending in an endpoint, an internal
+vertex, and the isolate are
+\[
+ 1,3,4,2,0;\qquad 0,2,4,3,1;\qquad 1,3,0,2,4.
+\]
+For complementary edges \(01,12,34\), the corresponding representatives
+are
+\[
+ 1,3,2,4,0;\qquad 0,3,2,4,1;\qquad 0,2,4,1,3.
+\]
+Symmetry covers the remaining roots.  The triangle complement gives the
+stated book, and only its two spine vertices fail as endpoints; even at a
+spine root it has a four-vertex path ending there.  Similarly, \(K_4-e\)
+has a Hamilton path ending at every prescribed vertex.
+
+Suppose \(n\geq6\).  If the right side of
+\eqref{eq:kite-P6-block-deficit} were at most one, some zero-deficit block
+would be present.  A five-vertex zero-deficit block cannot have any
+attachment: prepend an outside neighbour at the cut vertex to its rooted
+Hamilton path to obtain a \(P_6\).  A zero-deficit \(K_4\) can have, within
+this deficit budget, at most one further nonzero block.  A bridge leaves
+only five vertices in the component, while any nonbridge supplies a
+two-edge path from the cut vertex; appending a Hamilton path through the
+\(K_4\) again gives a \(P_6\).  A second zero-deficit block gives the same
+contradiction.  Thus the deficit sum is at least two, proving the edge
+bound in \eqref{eq:kite-P6-component-edge-wall}.
+
+If the deficit sum equals two, the same concatenation gives a short exact
+list.  A zero-deficit five-vertex block is still isolated.  A zero-deficit
+\(K_4\) can only have two bridge blocks.  To avoid a \(P_6\), they must be
+pendant at the same clique vertex: a two-edge bridge chain concatenates
+with the four clique vertices, while leaves at different clique vertices
+can be put at the ends of a Hamilton path through the clique.  This is the
+first displayed graph.
+
+If there is no zero-deficit block, either one block has deficit two, in
+which case \(n\leq5\), or there are exactly two deficit-one blocks.  The
+rooted trace facts show that their end paths concatenate to a \(P_6\)
+unless one block is a bridge and the other is the spined three-page book
+rooted at a spine vertex.  Indeed, if the other block has at least three
+vertices, its rooted path and the book's four-vertex rooted path already
+concatenate to at least six vertices.  This is the second displayed graph.
+Both exceptions have six vertices.  Hence \(n\geq7\) makes the deficit at
+least three.
+
+The component rank inequality
+\eqref{eq:kite-component-rank} gives \(w\geq2n-e\).  It now gives all wall
+claims and shows that equality \(w=4\) forces equality in the edge bound.
+
+The classical square-kissing bound first gives degree at most eight
+\cite{KlamkinLewisLiu1995}.  We exclude equality.  In the equality case of
+its doubled-square boundary argument, the eight neighbours of a square
+occupy disjoint relatively open pieces, each of length at least one, on the
+perimeter-eight doubled square.
+Their closures cover that boundary circle, so their closure-intersection
+graph is connected; an intersection is a physical contact.  The center
+square together with its eight neighbours is therefore two-connected:
+deleting the center leaves the connected neighbour graph, while deleting a
+neighbour leaves the center adjacent to all the others.  It lies in a block
+of at least nine vertices, contrary to
+Corollary~\ref{cor:kite-large-two-connected-P6}.  Thus the maximum degree is
+seven.
+
+Finally restrict the full-rank active normal matrix to the ten center
+columns belonging to an induced \(P_5\).  Those columns still have rank
+ten.  Exactly four nonzero rows come from contacts internal to the induced
+path, so at least six further nonzero rows are wall rows or external
+contacts.  This proves
+\eqref{eq:kite-P6-induced-P5-braces}.  An external neighbour at either
+endpoint would extend the path to six vertices.  Moreover, without a wall
+row at an endpoint, its two center columns would be supported on the single
+incident path row and would have rank at most one.  Thus each endpoint has
+a wall row.  If an external vertex met \(v_1,v_2\), then
+\[
+ v_0v_1xv_2v_3v_4
+\]
+would be a \(P_6\); the \(v_2,v_3\) case is its reflection.  This proves the
+last assertion.
+\end{proof}
+
 These statements are still only a bridge.  A transverse endpoint row need
 not point into either outward companion wedge of the transmitted-path
 stress.  Components with cut vertices are not covered by the book
