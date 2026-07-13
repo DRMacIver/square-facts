@@ -20,10 +20,10 @@ def partitions(total: int, largest: int | None = None):
 
 
 def edge_cap(n: int) -> int:
-    small = {1: 0, 2: 1, 3: 3, 4: 6, 5: 8, 6: 8}
+    small = {1: 0, 2: 1, 3: 3, 4: 6, 5: 8}
     if n in small:
         return small[n]
-    return max(n + 2, 3 * (n - 1) // 2)
+    return n + 2
 
 
 def wall_baseline(n: int) -> int:
@@ -80,11 +80,10 @@ def minimum_extra_deficiency(parts: tuple[int, ...]) -> int | None:
                 deficiency += cost
                 continue
 
-            # Equality in the large-component cap has a degree-(n-1) hub,
-            # so the physical degree-seven bound costs an edge for n >= 9.
-            short_cost = int(n >= 9)
-            deficiency += short_cost
-            short_excess += wall_baseline(n) + short_cost - 2
+            # The cycle-rank argument already incorporates the physical
+            # degree-seven bound in ``edge_cap``.  A short component has no
+            # further generic edge charge here.
+            short_excess += wall_baseline(n) - 2
             short_order_fours += int(n == 4)
 
         if not valid or short_excess > left_bottom_excess_capacity:
@@ -120,23 +119,23 @@ def candidate_rows():
 
 
 EXPECTED = [
-    ((14, 3), 12, 3),
-    ((13, 4), 10, 3),
-    ((12, 5), 10, 2),
-    ((11, 6), 11, 2),
-    ((10, 7), 12, 1),
-    ((9, 8), 12, 1),
-    ((12, 4, 1), 12, 3),
-    ((11, 5, 1), 11, 2),
-    ((11, 4, 2), 12, 2),
-    ((11, 3, 3), 13, 2),
-    ((10, 6, 1), 13, 1),
-    ((10, 5, 2), 12, 1),
-    ((10, 4, 3), 12, 1),
-    ((9, 7, 1), 13, 1),
-    ((9, 6, 2), 13, 2),
-    ((9, 5, 3), 11, 1),
-    ((9, 4, 4), 10, 2),
+    ((14, 3), 15, 0),
+    ((13, 4), 13, 0),
+    ((12, 5), 12, 0),
+    ((11, 6), 13, 0),
+    ((10, 7), 13, 0),
+    ((9, 8), 13, 0),
+    ((12, 4, 1), 14, 1),
+    ((11, 5, 1), 13, 0),
+    ((11, 4, 2), 14, 0),
+    ((11, 3, 3), 15, 0),
+    ((10, 6, 1), 14, 0),
+    ((10, 5, 2), 13, 0),
+    ((10, 4, 3), 13, 0),
+    ((9, 7, 1), 14, 0),
+    ((9, 6, 2), 14, 1),
+    ((9, 5, 3), 12, 0),
+    ((9, 4, 4), 11, 1),
     ((8, 8, 1), 14, 0),
     ((8, 7, 2), 14, 0),
     ((8, 6, 3), 13, 1),

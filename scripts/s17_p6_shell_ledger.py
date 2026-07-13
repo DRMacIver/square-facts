@@ -11,7 +11,8 @@ the 27 rows certified by s17_p6_component_ledger.py and applies only:
 * the fact that every nonouter shell can use only the six left/bottom wall
   rows left after the outer component's compulsory two rows;
 * the corner-triple obstruction in the forced order 1-4-12;
-* the anchored-block wall-follower obstruction in the forced order 4-4-9.
+* the anchored-block wall-follower obstruction in the forced order 4-4-9;
+* the six-wall-neighbour obstruction in the exact 3-14 row.
 """
 
 from itertools import permutations
@@ -206,8 +207,30 @@ def anchored_block_obstruction(
     return True
 
 
+def independent_wall_neighbour_obstruction(
+    order: tuple[int, ...],
+    wall_demands: tuple[int, ...],
+    distances: tuple[int, ...],
+) -> bool:
+    """Recognize the exact 3-14 independent-neighbour contradiction.
+
+    Equality makes the large graph three triangles at a hub, one bridge,
+    and six pendant leaves at its far endpoint.  The leaves are pairwise
+    physically nonmeeting, all contact the same square, and all need wall
+    rows.  The six-wall-neighbour lemma forbids this in side 23/5.
+    """
+
+    if order != (3, 14):
+        return False
+    assert wall_demands == (3, 12)
+    assert distances == (0, 2)
+    assert sum(wall_demands) == 15
+    return True
+
+
 def viable_orders(
-    parts: tuple[int, ...], *, apply_anchored_block: bool = True
+    parts: tuple[int, ...], *, apply_anchored_block: bool = True,
+    apply_independent_neighbours: bool = True
 ):
     # The preceding four-component argument first eliminates 7+5+4+1 by
     # its exact anchored K4 and then eliminates 6+5+5+1 isoperimetrically.
@@ -227,6 +250,13 @@ def viable_orders(
             continue
         if apply_anchored_block and anchored_block_obstruction(
             order, wall_demands, distances
+        ):
+            continue
+        if (
+            apply_independent_neighbours
+            and independent_wall_neighbour_obstruction(
+                order, wall_demands, distances
+            )
         ):
             continue
         viable.append((order, tuple(wall_demands), tuple(distances)))
@@ -260,6 +290,7 @@ def coarse_viable_orders(parts: tuple[int, ...]):
 
 
 ELIMINATED = {
+    (14, 3),
     (12, 4, 1),
     (11, 4, 2),
     (11, 3, 3),
@@ -278,7 +309,9 @@ ELIMINATED = {
     (6, 5, 5, 1),
 }
 
-WALL_DISTANCE_ELIMINATED = ELIMINATED - {(9, 4, 4)}
+ANCHORED_ELIMINATED = ELIMINATED - {(14, 3)}
+
+WALL_DISTANCE_ELIMINATED = ANCHORED_ELIMINATED - {(9, 4, 4)}
 
 SHELL_ELIMINATED = {
     (9, 7, 1),
@@ -289,6 +322,20 @@ SHELL_ELIMINATED = {
     (7, 7, 3),
     (7, 5, 4, 1),
     (6, 5, 5, 1),
+}
+
+
+EXPECTED_SURVIVORS = {
+    (13, 4): (((4, 13), (2, 11), (0, 2)),),
+    (12, 5): (((5, 12), (2, 10), (0, 3)),),
+    (11, 6): (((6, 11), (4, 9), (0, 3)),),
+    (10, 7): (((7, 10), (5, 8), (0, 3)),),
+    (9, 8): (((8, 9), (6, 7), (0, 4)),),
+    (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
+    (10, 5, 2): (((2, 5, 10), (3, 2, 8), (0, 2, 3)),),
+    (9, 5, 3): (((3, 5, 9), (3, 2, 7), (0, 2, 3)),),
+    (8, 5, 4): (((4, 5, 8), (2, 2, 6), (0, 2, 4)),),
+    (7, 5, 5): (((5, 5, 7), (2, 4, 6), (0, 3, 4)),),
 }
 
 
@@ -303,14 +350,33 @@ if __name__ == "__main__":
     wall_distance_eliminated = {
         parts
         for parts in rows
-        if not viable_orders(parts, apply_anchored_block=False)
+        if not viable_orders(
+            parts,
+            apply_anchored_block=False,
+            apply_independent_neighbours=False,
+        )
     }
     assert wall_distance_eliminated == WALL_DISTANCE_ELIMINATED
     assert len(rows) - len(wall_distance_eliminated) == 12
 
+    anchored_eliminated = {
+        parts
+        for parts in rows
+        if not viable_orders(parts, apply_independent_neighbours=False)
+    }
+    assert anchored_eliminated == ANCHORED_ELIMINATED
+    assert len(rows) - len(anchored_eliminated) == 11
+
     eliminated = {parts for parts in rows if not viable_orders(parts)}
     assert eliminated == ELIMINATED
-    assert len(rows) - len(eliminated) == 11
+    assert len(rows) - len(eliminated) == 10
+
+    survivors = {
+        parts: tuple(viable_orders(parts))
+        for parts in rows
+        if viable_orders(parts)
+    }
+    assert survivors == EXPECTED_SURVIVORS
 
     for parts in rows:
         orders = viable_orders(parts)

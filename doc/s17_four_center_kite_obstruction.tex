@@ -4691,8 +4691,8 @@ For a connected physical contact component on \(n\) vertices with no
 \begin{equation}
  F(n)=
  \begin{cases}
- 0,1,3,6,8,8,&n=1,2,3,4,5,6,\\
- \max\{n+2,\lfloor3(n-1)/2\rfloor\},&n\geq7.
+ 0,1,3,6,8,&n=1,2,3,4,5,\\
+ n+2,&n\geq6.
  \end{cases}
  \label{eq:kite-P6-connected-edge-cap}
 \end{equation}
@@ -4723,15 +4723,15 @@ conditions used in the proof.
 \begin{array}{c|c|c@{\qquad}c|c|c}
 \lambda&R&M&\lambda&R&M\\
 \hline
-14+3&12&3&13+4&10&3\\
-12+5&10&2&11+6&11&2\\
-10+7&12&1&9+8&12&1\\[2pt]
-12+4+1&12&3&11+5+1&11&2\\
-11+4+2&12&2&11+3+3&13&2\\
-10+6+1&13&1&10+5+2&12&1\\
-10+4+3&12&1&9+7+1&13&1\\
-9+6+2&13&2&9+5+3&11&1\\
-9+4+4&10&2&8+8+1&14&0\\
+14+3&15&0&13+4&13&0\\
+12+5&12&0&11+6&13&0\\
+10+7&13&0&9+8&13&0\\[2pt]
+12+4+1&14&1&11+5+1&13&0\\
+11+4+2&14&0&11+3+3&15&0\\
+10+6+1&14&0&10+5+2&13&0\\
+10+4+3&13&0&9+7+1&14&0\\
+9+6+2&14&1&9+5+3&12&0\\
+9+4+4&11&1&8+8+1&14&0\\
 8+7+2&14&0&8+6+3&13&1\\
 8+5+4&10&0&7+7+3&13&0\\
 7+6+4&11&0&7+5+5&9&0\\
@@ -4748,61 +4748,39 @@ The enumeration is replayed by
 \end{proposition}
 
 \begin{proof}
-We first sharpen the block count.  Retain the block deficit
-\(\mu(B)=2(|B|-1)-e(B)\) from
-\eqref{eq:kite-P6-block-deficit}.  A bridge and a triangle have respective
-pairs
-\[
- (|B|-1,\mu(B))=(1,1),(2,1).
-\]
-Apart from a \(K_4\), a \(K_4-e\), and a five-vertex block with seven or
-eight edges, every block satisfies
-\begin{equation}
- \mu(B)\geq\frac{|B|-1}{2}.
- \label{eq:kite-P6-ordinary-block-ratio}
-\end{equation}
-
-The rooted trace facts in the preceding proof dispose of the exceptions.
-A five-vertex eight-edge block admits no attachment.  A \(K_4\) with any
-attachment other than pendant bridges produces a \(P_6\); its pendant
-bridges must all end at the same clique vertex.  It consequently has
-\(e=n+2\).  A \(K_4-e\) admits only pendant attachments and gives at most
-\(n+1\) edges.  A five-vertex seven-edge block with an attachment must be
-the spined three-page book, rooted at a spine vertex, and again only
-pendant bridges may follow; it gives \(e=n+2\).  In every remaining case,
-summing \eqref{eq:kite-P6-ordinary-block-ratio} and using
-\(\sum_B(|B|-1)=n-1\) gives
-\[
- e=2n-2-\sum_B\mu(B)
- \leq\left\lfloor\frac{3(n-1)}2\right\rfloor.
-\]
-Together with the already proved caps through order six, this proves
-\eqref{eq:kite-P6-connected-edge-cap}.  For \(n\geq9\), equality in its
-second term is a bouquet of triangles at one cut vertex, with one additional
-pendant bridge at that vertex when \(n\) is even.  Its hub has degree
-\(n-1\), so the
-physical degree-seven conclusion of
-Proposition~\ref{prop:kite-P6-block-brace-ledger} makes every component of
-order at least nine miss this cap by at least one edge.
-
-For the spanning cap, write
+Write
 \[
  \gamma=e-n+1
    =\sum_B\{e(B)-|B|+1\}
 \]
-for the cycle rank.  We claim that a diameter-at-least-three component has
-\(\gamma\leq3\).  A five-vertex eight-edge block has cycle rank four but,
-as above, cannot have an attachment and has diameter at most two.  A block
-of cycle rank at least two contains, from every prescribed cut vertex, a
-path on at least four vertices.  It therefore cannot coexist with another
-cyclic block, whose rooted path has at least three vertices, without making
-a \(P_6\).  If all cyclic blocks have rank one, they are cycles.  A cycle of
-length four or five gives the same contradiction with any second cyclic
-block.  Thus four independent cycles would have to be four triangle blocks
-sharing one common cut vertex; any other block-tree arrangement again
-concatenates rooted triangle paths to a \(P_6\).  The common vertex would
-have degree at least eight, which is impossible.  This proves the claim and
-hence \(e\leq n+2\).
+for the cycle rank of a component of order \(n\geq6\).  We claim
+\(\gamma\leq3\), without a diameter hypothesis.  A five-vertex
+eight-edge block has cycle rank four, but the rooted Hamilton trace from
+the preceding proof shows that it admits no attachment; it cannot be a
+component of order at least six.  A block of cycle rank at least two
+contains, from every prescribed cut vertex, a path on at least four
+vertices.  Indeed, a longest path from that vertex has at least three
+vertices.  If it had exactly three, the endpoint's two neighbours would
+close them to a triangle.  Two-connectivity gives every remaining
+component two attachments to that triangle, extending the rooted path; if
+none remains, the block is that rank-one triangle.  The block therefore
+cannot coexist with another cyclic block, whose rooted path has at least
+three vertices, without making a \(P_6\).
+
+It remains to consider components all of whose cyclic blocks have rank
+one.  Such blocks are cycles.  A cycle of length four or five again cannot
+coexist with another cyclic block.  Four independent cycles would
+therefore have to be four triangle blocks.  Any block-tree arrangement
+other than a common cut vertex joins two rooted triangle traces by a
+nontrivial path and gives a \(P_6\).  At a common cut vertex, however, the
+four triangles give physical degree at least eight, contrary to
+Proposition~\ref{prop:kite-P6-block-brace-ledger}.  Thus
+\(\gamma\leq3\), and
+\[
+ e=n-1+\gamma\leq n+2.
+\]
+Together with the sharp small-order caps already proved, this establishes
+\eqref{eq:kite-P6-connected-edge-cap}.
 
 There is one useful equality refinement.  If \(\gamma=3\), either the
 cyclic core is a \(K_4\), a five-vertex seven-edge block, or three triangles
@@ -4814,12 +4792,15 @@ three triangles use six edges at the common cut vertex.  All remaining
 blocks are bridges.  None can leave a noncentral triangle vertex, since a
 leaf there concatenates with a rooted path through a second triangle to
 give a \(P_6\).  The rooted tree at the common vertex has height at most
-two, and only one bridge may leave that vertex.  Its other endpoint has at
-most six leaves, giving at most
+two, and the degree-seven bound permits only one bridge to leave that
+vertex.  Its other endpoint has at most six leaves, giving at most
 \[
  1+6+1+6=14
 \]
-vertices.  Therefore order at least fifteen forces \(\gamma\leq2\), or
+vertices.  Equality at order fourteen forces equality throughout this last
+case: three triangles share the common vertex, its unique outgoing bridge
+ends at a vertex carrying exactly six pendant leaves.  Therefore order at
+least fifteen forces \(\gamma\leq2\), or
 \(e\leq n+1\).  For \(n=4\), diameter three forces a \(P_4\), with three
 edges.  A breadth-first layering between vertices at distance three shows
 that a five-vertex graph of diameter at least three has at most six edges.
@@ -4866,10 +4847,6 @@ capacity at most
  8-2c.
  \label{eq:kite-P6-short-left-bottom-capacity}
 \end{equation}
-As observed above, a short component of order at least nine already pays
-one edge of deficiency because the nominal equality graph has degree
-\(n-1\).
-
 Finally a zero-deficiency short order-four component is an exact physical
 \(K_4\), hence a common-frame side-two block anchored on the left and bottom
 walls.  Two such blocks collide by their open radius-one incircles, so at
@@ -5706,12 +5683,12 @@ minimum wall demand, and forced wall-to-wall distance, are
 \begin{array}{c|c|c|c}
 \lambda&\text{order}&(w_i)&(d_i)\\
 \hline
-14+3&3,14&3,9&0,2\\
-13+4&4,13&2,8&0,2\\
+14+3&3,14&3,12&0,2\\
+13+4&4,13&2,11&0,2\\
 12+5&5,12&2,10&0,3\\
 11+6&6,11&4,9&0,3\\
 10+7&7,10&5,8&0,3\\
-9+8&8,9\ \text{or}\ 9,8&6,7\ \text{or}\ 6,6&0,4\\[1mm]
+9+8&8,9&6,7&0,4\\[1mm]
 11+5+1&1,5,11&2,2,9&0,2,3\\
 10+5+2&2,5,10&3,2,8&0,2,3\\
 9+5+3&3,5,9&3,2,7&0,2,3\\
@@ -5840,6 +5817,101 @@ one of its bottom-wall squares.  Its three wall rows consequently lie on
 three distinct squares in a \(2+1\) split, producing at least two missing
 edges.  It has at most four contact edges.  Component rank, however,
 requires at least \(8-3=5\).  This contradiction eliminates the row.
+\end{proof}
+
+\begin{lemma}[Six wall neighbours cannot share a square]
+\label{lem:kite-six-wall-neighbours}
+Inside the side-\(23/5\) container, no unit square has six distinct
+physical-contact neighbours which each touch at least one container wall.
+\end{lemma}
+
+\begin{proof}
+Let \(Z\) be the center of the common square.  Every neighbour center lies
+within \(\sqrt2\) of \(Z\).  A left-wall and a right-wall neighbour would
+have horizontal center gap at least
+\[
+ \frac{23}{5}-\sqrt2>2\sqrt2,
+\]
+which is impossible because both are within \(\sqrt2\) of \(Z\).  The same
+holds for the bottom and top walls.  Thus all wall labels used by the six
+neighbours lie on at most two adjacent sides.
+
+At most three of the neighbours can touch one wall.  Indeed, four of them
+in tangential order have, by
+Lemma~\ref{lem:kite-exact-same-wall-separation}, first-to-last tangential
+center gap at least three.  Routing through \(Z\), however, bounds their
+mutual center distance by \(2\sqrt2<3\).  Consequently the six neighbours
+split into two disjoint triples on two adjacent walls; no neighbour can
+carry both wall labels.
+
+Reflect the picture so these walls are the left and bottom sides.  Write
+the left-wall centers, from bottom to top, as
+\[
+ A_i=(r_i,y_i),\qquad i=1,2,3,
+\]
+and the bottom-wall centers, from left to right, as
+\[
+ B_i=(x_i,s_i),\qquad i=1,2,3.
+\]
+All \(r_i,s_i\) lie in \([1/2,1/\sqrt2]\), while same-wall
+separation gives
+\[
+ y_3-y_1\geq2,\qquad x_3-x_1\geq2.
+\]
+Write \(Z=(X,Y)\).  One of \(|Y-y_1|,|Y-y_3|\) is at least one.
+Since the corresponding center is within \(\sqrt2\) of \(Z\), its
+horizontal gap from \(Z\) is at most one.  Therefore
+\[
+ X\leq1+\frac1{\sqrt2}.
+\]
+The bottom-wall triple similarly gives
+\(Y\leq1+1/\sqrt2\).  Using the far member of each triple now yields
+\[
+ y_1\leq\frac1{\sqrt2}+\sqrt2-1,
+ \qquad
+ x_1\leq\frac1{\sqrt2}+\sqrt2-1.
+\]
+Container containment also gives \(x_1,y_1\geq1/2\).  Consequently both
+absolute coordinate differences between \(A_1\) and \(B_1\) are at most
+\[
+ \frac1{\sqrt2}+\sqrt2-\frac32.
+\]
+Their center distance is at most
+\[
+ \sqrt2\left(\frac1{\sqrt2}+\sqrt2-\frac32\right)
+ =3-\frac{3\sqrt2}{2}<1.
+\]
+This contradicts the disjoint open radius-one-half incircles of two packed
+squares.
+\end{proof}
+
+\begin{corollary}[The \(14+3\) row is impossible]
+\label{cor:kite-no-P6-row-14-3}
+The row \(14+3\) in
+Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.  After
+Corollary~\ref{cor:kite-no-P6-row-9-4-4}, only ten component partitions
+remain in the at-most-fifteen-wall, \(P_6\)-free branch.
+\end{corollary}
+
+\begin{proof}
+The three-vertex component cannot have graph diameter three.  Hence the
+fourteen-vertex component is the compulsory long component.  The universal
+edge cap \eqref{eq:kite-P6-connected-edge-cap} and component rank give
+\[
+ (e_3,w_3)=(3,3),\qquad (e_{14},w_{14})=(16,12),
+\]
+because the two lower wall demands already total fifteen.
+
+The equality refinement in the proof of
+Proposition~\ref{prop:kite-global-P6-component-ledger} uniquely determines
+the large graph.  Three triangle blocks share a hub \(h\); one bridge joins
+\(h\) to a vertex \(x\); and six pendant leaves attach to \(x\).  In
+particular the six leaves are pairwise physically nonmeeting and all meet
+the square \(x\).  Each leaf has graph degree one.  The active normals on
+its two center columns must have rank two.  Only its incident contact and
+wall rows are nonzero on those columns, so its single contact row cannot
+supply that rank without a wall row.  The six leaves therefore contradict
+Lemma~\ref{lem:kite-six-wall-neighbours}.
 \end{proof}
 
 These statements are still only a bridge.  A transverse endpoint row need
