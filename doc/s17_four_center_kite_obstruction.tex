@@ -104,8 +104,9 @@ positive corner leaf then locate its owned contact point strictly beyond the
 shared-wall reach of any second wall square.  This new corner-dimer
 obstruction eliminates every smooth singly overbraced bow-tie shell; in the
 \(P_6\)-free ledger it makes all exact rank-two order-ten and order-eleven
-branches nonsmooth and reduces the smooth order \(5+12\) branch to a
-rank-one outer shell.  Thus the first rank-deficient rigid-body stratum
+branches nonsmooth.  An exact unicyclic wall audit then removes the sole
+rank-one escape, so the entire smooth order \(5+12\) branch is impossible.
+Thus the first rank-deficient rigid-body stratum
 already has orientation-labelled structure rather than an arbitrary
 infinitesimal flex.  A cyclic turning budget forces that owner
 cycle either to switch its signed frame-axis branch or to contain a contact
@@ -8667,6 +8668,71 @@ and the bow tie.  The diamond carries at most ten wall rows, as shown there;
 the bow tie is forbidden by
 Corollary~\ref{cor:kite-no-smooth-singly-overbraced-bow-tie}.  Thus all three
 rank-two patterns fail, leaving only the displayed rank-one pattern.
+\end{proof}
+
+\begin{corollary}[The smooth order (5,12) is impossible]
+\label{cor:kite-no-smooth-order-five-twelve}
+At a global minimum-side physical-contact vertex in the \(P_6\)-free,
+at-most-fifteen-wall branch, the order \(5,12\) has no \(C^2\) selected
+active chart.
+
+The exact graph and wall-colouring replay is
+\[
+ \texttt{python3 scripts/s17\_n12\_w13\_unicyclic\_ledger.py}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:kite-smooth-order-five-twelve-rank-one}, a contrary
+smooth chart has
+\[
+ (e_5,w_5)\mid(e_{12},w_{12})=(8,2)\mid(12,13).
+\]
+The outer graph is therefore a connected unicyclic graph on twelve vertices.
+It is \(P_6\)-free and has maximum degree at most seven.
+
+We summarize the finite exact reduction.  Every connected unicyclic graph is
+a cycle with one rooted tree attached at each cycle vertex.  A \(P_6\)-free
+cycle has length at most five.  Canonical rooted-tree generation, followed
+by the \(P_6\) and degree tests, leaves twenty-nine graph types.  The thirteen
+outer wall rows have one of the four side patterns
+\[
+ (2,3,4,4),\quad(3,2,4,4),\quad
+ (3,3,3,4),\quad(3,3,4,3).
+\]
+The replay then imposes only the following necessary conditions already
+proved above: outer left--bottom and opposite-wall graph distances are at
+least three; an eccentricity-two vertex is wall-free because all four walls
+occur; every graph leaf has a wall row; corner carriers are unique and there
+is no outer bottom-left corner; the bottom-right and top-left carriers have
+distance at least four; a smooth wall cannot contain three neighbours of one
+parent; and adjacent parents of triples on opposite walls violate the
+triple-depth bound.
+
+Exactly one graph type survives these tests, with seventy-two wall
+labellings.  It is a triangle at a hub \(h\), together with three height-two
+arms whose parents have respectively one, two, and three pendant leaves.
+Its six nonleaves are pairwise at graph distance at most two.
+
+The outer component is singly overbraced, so its unique normalized stress
+has positive reactions on opposite walls and satisfies the owner conclusion
+of Corollary~\ref{cor:kite-singly-overbraced-outer-owner-cycle}.  Since the
+six nonleaves are mutually within distance two, some positive wall carrier
+is a pendant leaf \(c\).  Center balance and
+Corollary~\ref{cor:kite-thirty-five-single-wall-leaf} make \(c\) a positive
+double-corner leaf owning \(c\mathbin\to x\), where \(x\) is its arm parent.
+
+If \(x\) touches a wall, contact distance excludes the walls opposite those
+of \(c\), while
+Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer} excludes the two
+incident walls.  Hence \(x\) is wall-free.  If \(c\) is its only positive
+pendant child, the positive rows \(cx,xh\) make \(x\) the forbidden
+wall-free degree-two transmitter of
+Corollary~\ref{cor:kite-thirty-five-single-wall-leaf}.  Otherwise a positive
+sibling is itself a double-corner leaf.  Two such siblings have graph
+distance two, whereas distinct corner types contain an opposite-wall pair
+and duplicate carriers at one corner are impossible.  This last
+contradiction kills the sole residual topology and completes the proof.
 \end{proof}
 
 \begin{lemma}[The exact eleven-square outer shell pays a deficiency]
