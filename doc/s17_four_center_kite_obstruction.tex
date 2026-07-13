@@ -5571,6 +5571,229 @@ Thus \(r=1/2\) and \(p=1\), which is exactly the stated axis-parallel
 row.
 \end{proof}
 
+\begin{lemma}[The wall sandwich closes]
+\label{lem:kite-wall-sandwich-closes}
+Let \(A,E,C\) be three distinct packed squares touching one wall, in that
+tangential order.  If a fourth packed square \(H\) meets both extremes
+\(A,C\), then it also meets \(E\).  In fact the configuration is rigid:
+after a wall-preserving isometry and a tangential translation, the centers
+are
+\[
+ A=(1/2,-1),\qquad E=(1/2,0),\qquad
+ C=(1/2,1),\qquad H=(3/2,0),
+\]
+and all four squares are axis-parallel.
+\end{lemma}
+
+\begin{proof}
+Use inward-normal and tangential coordinates, with tangential origin at
+\(E\), and write
+\[
+ E=(e,0),\qquad C=(e+\delta,u),\qquad
+ A=(e+\epsilon,-v),\qquad H-E=(X,Y).
+\]
+Exact same-wall separation gives
+\[
+ u\geq1+|\delta|,\qquad v\geq1+|\epsilon|.
+\]
+Put \(R^2=X^2+Y^2\).  The disjoint incircles of \(H,E\) give \(R\geq1\),
+while the two physical meetings give
+\[
+ |(X,Y)-(\delta,u)|^2\leq2,\qquad
+ |(X,Y)-(\epsilon,-v)|^2\leq2.
+\]
+Multiply the first inequality by \(v\), the second by \(u\), add, and
+divide by \(u+v\).  The terms in \(Y\) cancel, leaving
+\begin{equation}
+ R^2-2mX+uv+k\leq2,
+ \label{eq:kite-wall-sandwich-average}
+\end{equation}
+where
+\[
+ m=\frac{v\delta+u\epsilon}{u+v},
+ \qquad
+ k=\frac{v\delta^2+u\epsilon^2}{u+v}\geq0.
+\]
+
+Put \(a=|\delta|\), \(b=|\epsilon|\).  Then
+\[
+ |m|\leq\frac{va+ub}{u+v}.
+\]
+We claim
+\begin{equation}
+ uv-1\geq2|m|.
+ \label{eq:kite-wall-sandwich-m}
+\end{equation}
+Indeed, set
+\[
+ F=(uv-1)(u+v)-2(va+ub).
+\]
+On \(u\geq1+a,\ v\geq1+b\), both partial derivatives are positive; for
+example
+\[
+ F_u=2uv+v^2-1-2b\geq2+2b+b^2>0.
+\]
+Thus \(F\) is minimized at \(u=1+a,\ v=1+b\), where
+\[
+ F=a^2+b^2+ab(a+b)\geq0.
+\]
+This proves \eqref{eq:kite-wall-sandwich-m}.
+
+Moreover
+\[
+ |m|\leq\max\{a,b\}\leq\frac{\sqrt2-1}{2}<1.
+\]
+Since \(|X|\leq R\) and \(R\geq1\),
+\[
+ R^2-2mX\geq R^2-2|m|R\geq1-2|m|.
+\]
+Together with \eqref{eq:kite-wall-sandwich-m} and \(k\geq0\), the
+left side of \eqref{eq:kite-wall-sandwich-average} is at least \(2\).
+Equality is therefore mandatory throughout.  In particular \(k=0\), so
+\(\delta=\epsilon=0\); then \(m=0\), \(uv=1\), and
+\(u,v\geq1\) force
+\[
+ u=v=R=1.
+\]
+The two original meeting inequalities now read
+\[
+ X^2+(Y-1)^2\leq2,\qquad X^2+(Y+1)^2\leq2,
+\]
+while \(X^2+Y^2=1\).  Hence \(Y=0\) and \(X=\pm1\).  Container
+containment excludes the outward choice \(X=-1\), so \(X=1\).
+
+Both extreme contact distances are \(\sqrt2\).  Equality in the
+circumradius triangle bound makes the directions \((-1,\pm1)\) diagonals
+of \(H,A,C\); all three squares are therefore axis-parallel.  Their wall
+support radii are \(1/2\).  Since \(\delta=\epsilon=0\), the same is true
+of \(E\), so \(e=1/2\).  The displayed configuration follows, and in it
+\(H\) meets \(E\).
+\end{proof}
+
+\begin{lemma}[The wall-endpoint rank obstruction]
+\label{lem:kite-wall-endpoint-rank-obstruction}
+Work at the top-right corner of a square container of side \(L\).  Let
+\(A\) touch the top wall and let \(B\) touch the right wall.  Let \(p\)
+be the number of same-wall gaps after \(A\), towards the right end of the
+top wall, and let \(q\) be the number after \(B\), towards the top end of
+the right wall.  If \(A\) and \(B\) both meet a square \(H\), and if
+\(a,b\) are their wall support radii and \(d=b-a\), then
+\begin{equation}
+ |A-B|^2\geq(p-d)^2+(q+d)^2\leq8.
+ \label{eq:kite-wall-endpoint-rank}
+\end{equation}
+In particular, \(p,q\geq2\) forces \(p=q=2\) and the unique
+axis-parallel elbow
+\[
+ \begin{gathered}
+ A=(L-5/2,L-1/2),\qquad
+ B=(L-1/2,L-5/2),\\
+ H=(L-3/2,L-3/2).
+ \end{gathered}
+\]
+Every square in the two terminal rank-two wall chains is axis-parallel.
+Their nominally separate endpoint squares coincide at
+\((L-1/2,L-1/2)\).  The square \(H\) meets the rank-one square on each
+chain and this common corner square; moreover, the common corner square
+meets both rank-one squares.
+Ranks \(\{p,q\}=\{1,3\}\) are impossible.
+\end{lemma}
+
+\begin{proof}
+Let \(C_T\) be the final top-wall square and write its support radius as
+\(c\).  Exact same-wall separation, telescoped along the top chain, and
+then containment give
+\[
+ L-A_x\geq c+p+|c-a|\geq p+a.
+\]
+Since \(B_x=L-b\),
+\[
+ B_x-A_x\geq p+a-b=p-d.
+\]
+The right-wall chain, ending at a possibly different square \(C_R\),
+similarly gives
+\[
+ A_y-B_y\geq q+b-a=q+d.
+\]
+Both quantities are positive.  This proves the first
+inequality in \eqref{eq:kite-wall-endpoint-rank}.  The two contacts through
+\(H\) give
+\[
+ |A-B|\leq|A-H|+|H-B|\leq2\sqrt2,
+\]
+which proves the second.
+
+If \(p,q\geq2\), the lower bound is at least \(8+2d^2\).  Thus
+\(p=q=2\), equality holds throughout, \(d=0\), the two contact edges have
+length \(\sqrt2\), and \(H\) is the midpoint of \(A,B\).  A meeting pair at the maximal possible
+center distance \(\sqrt2\) meets at aligned circumcircle points, so its
+center line is a diagonal of both squares.  Here those lines have slope
+\(-1\); hence \(A,H,B\) are axis-parallel and \(a=b=1/2\).  Equality in
+the two telescopes now forces both terminal support radii and every
+intermediate wall support radius to be \(1/2\), and every wall gap to be
+one.  In particular \(C_T,C_R\) have the same center
+\((L-1/2,L-1/2)\), so packing forces them to be the same square.  The
+displayed coordinates and all five asserted additional contacts follow
+from the resulting axis-parallel unit slots.
+
+Finally put
+\[
+ \eta=\frac{\sqrt2-1}{2}.
+\]
+Every wall support radius lies in \([1/2,1/\sqrt2]\), so \(|d|\leq\eta\).
+For \((p,q)=(1,3)\), the lower bound in
+\eqref{eq:kite-wall-endpoint-rank} is
+\[
+ (1-d)^2+(3+d)^2
+ \geq10-4\eta+2\eta^2
+ =\frac{27-6\sqrt2}{2}>8.
+\]
+The reflected rank pair is identical.
+\end{proof}
+
+\begin{lemma}[The mixed-corner fan closes up]
+\label{lem:kite-mixed-corner-fan-closes}
+At one container corner, use inward coordinates \(x,y\geq0\).  Let
+\[
+ B=(b,Y),\qquad U=(u,Z),\qquad Z<Y,
+\]
+be two squares touching the wall \(x=0\).  Let
+\[
+ W=(X_0,w),\qquad V=(X,v),\qquad X_0<X,
+\]
+be two squares touching the wall \(y=0\), with \(W\) nearer the corner.
+If \(B\) meets both \(W\) and \(V\), then \(U=W\), and the forced local
+configuration is axis-parallel.  In particular, the configuration is
+impossible when \(U\) and \(W\) are distinct squares.
+\end{lemma}
+
+\begin{proof}
+Containment and exact same-wall separation give
+\[
+ Y\geq Z+1+|b-u|\geq1+b
+\]
+and
+\[
+ X\geq X_0+1+|v-w|\geq w+1+|v-w|.
+\]
+Consequently, on putting \(\delta=v-b\),
+\[
+ X-b\geq1+\delta,\qquad Y-v\geq1-\delta.
+\]
+Both right sides are positive, and hence
+\[
+ |B-V|^2\geq(1+\delta)^2+(1-\delta)^2
+ =2+2\delta^2.
+\]
+Physical meeting gives the reverse bound \(|B-V|^2\leq2\).  Thus every
+inequality is equality, \(\delta=0\), and \(|B-V|=\sqrt2\).  Equality at
+the circumradius bound forces \(B,V\) to be axis-parallel, so
+\(b=v=1/2\).  Equality in the two wall telescopes then gives
+\[
+ u=w=\frac12,\qquad U=W=(1/2,1/2).
+\]
+\end{proof}
+
 \begin{corollary}[The corner-triple obstruction]
 \label{cor:kite-corner-triple-obstruction}
 Let \(T\) be a unit square touching the left and bottom walls.  Let \(W\)
@@ -6597,42 +6820,24 @@ so the pages also contribute at most six rows.  Thus \(w_{13}=13\) is
 impossible.  If \(w_{13}=12\), the two types contribute \(6+6\) rows; if
 \(w_{13}=11\), they contribute \(6+5\).
 
-Put \(\rho=1/\sqrt2\).  We use two elementary consequences of exact
-same-wall separation.  If three wall neighbours of one square meet the
-same wall, the extreme tangential center coordinates differ by at least
-two.  One is tangentially at least one from the common neighbour, so that
-neighbour's normal distance from the wall is at most \(\rho+1\).  For two
-wall neighbours, the corresponding bound is
-\(\rho+\sqrt7/2\).  Also at most three neighbours of one square can meet
-one wall: four would have extreme tangential gap at least three, but their
-centers are at distance at most \(2\sqrt2<3\) through the common
+At most three neighbours of one square can meet one wall: four would have
+extreme tangential gap at least three by exact same-wall separation, but
+their centers are at distance at most \(2\sqrt2<3\) through the common
 neighbour.
 
-A six-row type must therefore split \(3+3\) across its two walls, placing
-its common parent within \(\rho+1\) of both walls at that corner.  A
-five-row type splits \(3+2\), placing its parent within \(\rho+1\) of one
-wall and within \(\rho+\sqrt7/2\) of the other.  The parents \(h,x\) lie
-at opposite corners but meet physically.  In the \(6+6\) case their two
-coordinate gaps are at least
+A six-row type must therefore split \(3+3\) across its two walls, while a
+five-row type splits \(3+2\).  The parents \(h,x\) lie at opposite type
+corners but meet physically.  In either the \(6+6\) or \(6+5\) case,
+choose the three-row wall of the five-row type, if necessary.  The
+opposite wall at the other type corner also has three rows.  By
+Lemma~\ref{lem:kite-three-wall-rows-parent-depth}, the corresponding
+perpendicular distances of both parents are at most \(3/2\).  Their center
+coordinate gap is consequently at least
 \[
- \frac{23}{5}-2(\rho+1)=\frac{13}{5}-\sqrt2>1,
+ \frac{23}{5}-3=\frac85>\sqrt2,
 \]
-contrary to center distance at most \(\sqrt2\).  In the \(6+5\) case the
-two gaps are at least
-\[
- a=\frac{13}{5}-\sqrt2,
- \qquad
- b=\frac{18}{5}-\sqrt2-\frac{\sqrt7}{2}.
-\]
-The rational estimates \(\sqrt2<99/70\) and \(\sqrt7<8/3\) give
-\[
- a^2+b^2>
- \left(\frac{83}{70}\right)^2+
- \left(\frac{179}{210}\right)^2
- =\frac{94042}{44100}>2,
-\]
-the same contradiction.  Thus \(e_{13}\leq14\), and component rank gives
-\(w_{13}\geq26-14=12\).
+contrary to physical meeting.  Thus \(e_{13}\leq14\), and component rank
+gives \(w_{13}\geq26-14=12\).
 \end{proof}
 
 \begin{lemma}[The rank-two thirteen-square terminal]
@@ -6855,6 +7060,99 @@ row.  A direct partition check also shows that each augmented graph has
 the two edge-disjoint spanning trees required by
 Corollary~\ref{cor:kite-two-rooted-contact-trees}.  It is only a terminal
 combinatorial labelling, not a geometric realization.
+\end{proof}
+
+\begin{corollary}[Two thin-arm thirteen-shell terminals fail]
+\label{cor:kite-thirteen-thin-arm-terminals}
+Under the hypotheses and notation of
+Lemma~\ref{lem:kite-thirteen-rank-two-terminal}, the two survivor
+partitions
+\[
+ (1,1,3),\qquad(1,2,2)
+\]
+are impossible.  Thus only
+\[
+ (2,4),\qquad(3,3),\qquad(0,2,3)
+\]
+remain in that exact rank-two terminal.
+\end{corollary}
+
+\begin{proof}
+For \((1,1,3)\), use the representative labelling in the table of
+Lemma~\ref{lem:kite-thirteen-rank-two-terminal}.  Let \(x_0\) be the
+top-wall arm parent whose sole leaf \(L\) touches the left wall, and let
+\(x_1\) be the top-wall arm parent whose sole leaf is the \(LT\)-corner
+square.  The four top-wall rows are, from left to right,
+\[
+ LT,\quad x_1,\quad x_0,\quad RT.
+\]
+Indeed \(LT\) and \(x_1\) meet and touch the same wall, so no wall row can
+intervene: two exact same-wall gaps would already give tangential center
+distance at least \(2>\sqrt2\).
+
+Write \(r_Q\) for the wall support radius of a wall square \(Q\).
+Telescoping the two top-wall gaps from \(LT\) to \(x_0\) gives
+\[
+ (x_0)_x\geq r_{LT}+2+|r_{x_0}-r_{LT}|.
+\]
+The center of the left-wall leaf \(L\) has first coordinate \(r_L\).
+Hence the required parent--leaf contact has horizontal center gap at least
+\[
+ 2+r_{LT}-r_L
+ \geq2+\frac12-\frac1{\sqrt2}
+ =\frac{5-\sqrt2}{2}>\sqrt2,
+\]
+a contradiction.
+
+For \((1,2,2)\), call \(x_0\) the top-wall arm parent with sole leaf
+\(L\), and call \(x_2\) the wall-free arm parent whose two leaves are
+\(T,LT\).  The hub \(h\) has three right-wall page neighbours: the
+\(RT\)-corner page and pages of ranks one and two below it.  On the top
+wall, the two rows strictly between \(LT\) and \(RT\) are \(x_0\) and the
+top-wall leaf of \(x_2\).
+
+If \(x_0\) had top rank two from \(RT\), pair it with the rank-two
+right-wall page.  Both meet \(h\), so
+Lemma~\ref{lem:kite-wall-endpoint-rank-obstruction} forces the rigid
+axis-parallel elbow.  In that elbow \(h\) also meets the rank-one top-wall
+square.  Here that square is the pendant leaf of \(x_2\), whereas its only
+graph neighbour is \(x_2\).  This forbidden extra physical contact rules
+out top rank two for \(x_0\).
+
+Thus the top-wall order is
+\[
+ LT,\quad T,\quad x_0,\quad RT.
+\]
+The same two-gap telescope from \(LT\) to \(x_0\), followed by the
+required contact from \(x_0\) to its left-wall leaf \(L\), gives the
+identical lower bound \((5-\sqrt2)/2>\sqrt2\).  This final contradiction
+proves both exclusions.
+\end{proof}
+
+\begin{corollary}[The triple-page thirteen-shell terminals fail]
+\label{cor:kite-thirteen-triple-page-terminals}
+Under the hypotheses and notation of
+Lemma~\ref{lem:kite-thirteen-rank-two-terminal}, the survivor partitions
+\[
+ (2,4),\qquad(0,2,3)
+\]
+are impossible.  Thus only \((3,3)\) remains in that exact rank-two
+terminal.
+\end{corollary}
+
+\begin{proof}
+In both displayed partitions, the representative wall labelling in
+Lemma~\ref{lem:kite-thirteen-rank-two-terminal} has four top rows
+\[
+ LT,\qquad p_1,\qquad p_2,\qquad p_3=RT,
+\]
+where \(p_1,p_2,p_3\) are pages and all meet the hub \(h\).  Apply
+Lemma~\ref{lem:kite-wall-sandwich-closes} to the three ordered wall
+squares \(p_1,p_2,p_3\), using \(H=h\).  The rigid conclusion makes
+\(p_1\) and \(p_2\) meet physically.  But \(p_1,p_2\) belong to the two
+different triangles of the bow-tie core, so they are nonadjacent in the
+physical contact graph.  This forbidden extra contact eliminates both
+partitions.
 \end{proof}
 
 \begin{lemma}[An extremal outer wall trace costs one square]
@@ -7094,40 +7392,35 @@ the side-\(23/5\) container.
 
 \begin{proof}
 Lemma~\ref{lem:kite-contacted-corner-depth} bounds the first corner depth
-of \(X\) by \(1+\sqrt5\).  Put \(\rho=1/\sqrt2\).  On the three-neighbour
-wall, exact same-wall separation puts the two extreme tangential center
-coordinates at least two apart.  One is therefore tangentially at least
-one from the center of \(Y\); physical contact puts their normal center
-gap at most one.  The corresponding perpendicular wall distance of \(Y\)
-is at most \(\rho+1\).  Its single neighbour on the adjacent wall gives
-the other distance at most \(\rho+\sqrt2\).  Thus the opposite corner
-depth of \(Y\) is at most
+of \(X\) by \(1+\sqrt5\).  On the three-neighbour wall,
+Lemma~\ref{lem:kite-three-wall-rows-parent-depth} bounds the perpendicular
+distance of \(Y\) by \(3/2\).  A single neighbour on the adjacent wall
+puts the other distance at most \(1/\sqrt2+\sqrt2=3\sqrt2/2\).  Thus the
+opposite corner depth of \(Y\) is at most
 \[
- 1+2\sqrt2.
+ \frac32+\frac{3\sqrt2}{2}.
 \]
 
 Project the displacement from \(X\) to \(Y\) on the unnormalised diagonal
 joining the two corners.  Its projection is at least
 \[
- 2\cdot\frac{23}{5}-(1+\sqrt5)-(1+2\sqrt2)>2.
+ 2\cdot\frac{23}{5}-(1+\sqrt5)
+ -\left(\frac32+\frac{3\sqrt2}{2}\right)>2.
 \]
-For an exact check, the desired comparison is
-\(\sqrt5+2\sqrt2<26/5\).  After one square it becomes
-\(4\sqrt{10}<351/25\), and after multiplication by \(25\) and another
-square it is the integer inequality \(100000<123201\).  On the other hand
-physical meeting gives
+Indeed
+\(\sqrt5+3\sqrt2/2<9/4+9/4<47/10\).  On the other hand physical meeting gives
 diagonal projection at most
 \(\sqrt2\,|z_X-z_Y|\leq2\), a contradiction.
 \end{proof}
 
-\begin{lemma}[An adjacent-wall fan bounds its parent]
+\begin{lemma}[An adjacent \(2+3\) wall fan bounds its parent]
 \label{lem:kite-adjacent-wall-fan}
 Let a packed unit square with center \(Z\) touch two distinct packed
 unit squares on one container wall and three distinct packed unit squares
 on an adjacent wall.  If \(A,B\) are the perpendicular distances from
 \(Z\) to those two walls, then
 \begin{equation}
- A+B\leq\frac{5\sqrt2}{2}.
+ A+B<\frac{139}{40}.
  \label{eq:kite-adjacent-wall-fan-parent}
 \end{equation}
 The same conclusion holds if one neighbour carries both wall labels at
@@ -7135,84 +7428,15 @@ their common corner.
 \end{lemma}
 
 \begin{proof}
-Put \(\rho=1/\sqrt2\).  Suppose first that one neighbour touches both
-walls.  Relative to their corner its center is \((r,r)\) for some
-\(r\leq\rho\).  Contact with \(Z\) gives
+Lemma~\ref{lem:kite-two-wall-rows-parent-depth} gives one perpendicular
+distance strictly below \(79/40\), while
+Lemma~\ref{lem:kite-three-wall-rows-parent-depth} puts the other at most
+\(3/2\).  Their sum is strictly below
 \[
- (A-r)^2+(B-r)^2\leq2,
+ \frac{79}{40}+\frac32=\frac{139}{40}.
 \]
-and therefore
-\(A+B\leq2r+2\leq\sqrt2+2<5\sqrt2/2\).
-
-We may now suppose that the five wall rows belong to five distinct
-neighbours.  Two neighbours on one wall have tangential
-center gap at least one, so one is tangentially at least \(1/2\) from
-\(Z\).  Their contact with \(Z\) consequently puts its normal wall
-distance at most
-\(\rho+\sqrt7/2\).  Thus, if either \(A\) or \(B\) is at most \(\rho\),
-then
-\[
- A+B\leq2\rho+\frac{\sqrt7}{2}
- <\frac{5\sqrt2}{2}.
-\]
-We may therefore suppose that
-\[
- a=A-\rho>0,
- \qquad b=B-\rho>0.
-\]
-
-Take the two outward wall normals to have arguments \(0\) and
-\(\pi/2\).  A neighbour center on the first wall has displacement from
-\(Z\) of length at most \(\sqrt2\) and outward-normal projection at least
-\(a\).  Its ray from \(Z\) therefore lies in the angular cap
-\[
- [-\phi,\phi],
- \qquad
- \phi=\arccos\left(\frac{a}{\sqrt2}\right).
-\]
-The three rays belonging to the other wall similarly lie in
-\[
- [\pi/2-\psi,\pi/2+\psi],
- \qquad
- \psi=\arccos\left(\frac{b}{\sqrt2}\right).
-\]
-
-Any two neighbour rays have angular separation at least
-\[
- \alpha=\arccos\frac34.
-\]
-Indeed their radial lengths \(r,s\) lie in \([1,\sqrt2]\), their mutual
-center distance is at least one, and
-\[
- r^2+s^2-1\leq\frac32rs.
-\]
-The last inequality is separately convex in \(r,s\), so it is enough to
-check the four corners of the displayed square.  The two extreme rays of
-the three-neighbour family have the stronger separation \(\pi/2\): their
-same-wall centers are at distance at least two, while both radial lengths
-are at most \(\sqrt2\).
-
-If the two angular caps overlap, then
-\(\phi+\psi\geq\pi/2>2\alpha\).  If they are disjoint, list the pair rays
-as \(p_1<p_2\) and the extreme triple rays as \(q_1<q_3\).  Their angular
-order gives
-\[
- q_3-p_1
- \geq(p_2-p_1)+(q_1-p_2)+(q_3-q_1)
- \geq2\alpha+\frac\pi2.
-\]
-On the other hand \(q_3-p_1\leq\phi+\pi/2+\psi\).  Hence again
-\(\phi+\psi\geq2\alpha\).  The cosine addition identity gives
-\[
- a+b
- =\sqrt2(\cos\phi+\cos\psi)
- =2\sqrt2\cos\frac{\phi+\psi}{2}
-                 \cos\frac{\phi-\psi}{2}
- \leq2\sqrt2\cos\alpha
- =\frac{3\sqrt2}{2}.
-\]
-Adding \(2\rho=\sqrt2\) proves
-\eqref{eq:kite-adjacent-wall-fan-parent}.
+Neither lemma requires the two wall families to be disjoint, so a
+double-labelled corner neighbour causes no change.
 \end{proof}
 
 \begin{lemma}[The exact twelve-square outer shell pays a deficiency]
@@ -7276,22 +7500,193 @@ After a symmetry, put the page walls at the left and top and the leaf
 walls at the bottom and right.  Write \(z_h=(h_1,h_2)\),
 \(z_x=(x_1,x_2)\), and \(L=23/5\).  The fan lemma gives
 \[
- h_1+(L-h_2)\leq\frac{5\sqrt2}{2},
+ h_1+(L-h_2)<\frac{139}{40},
  \qquad
- (L-x_1)+x_2\leq\frac{5\sqrt2}{2}.
+ (L-x_1)+x_2<\frac{139}{40}.
 \]
 Thus
 \[
  (x_1-h_1)+(h_2-x_2)
- \geq2L-5\sqrt2>2.
+ >2L-\frac{139}{20}=\frac94>2.
 \]
-The last comparison is equivalent to \(36>25\sqrt2\), whose square is
-\(1296>1250\).  On the other hand the bridge contact requires
+On the other hand the bridge contact requires
 \[
  (x_1-h_1)+(h_2-x_2)
  \leq\sqrt2\,|z_x-z_h|\leq2,
 \]
 the contradiction.  Therefore \(w_{12}\geq11\).
+\end{proof}
+
+\begin{lemma}[Rank-three and six rank-two twelve-shell terminals fail]
+\label{lem:kite-twelve-square-second-deficiency}
+In the surviving inner-to-outer order \(5,12\), the outer component cannot
+have \((e_{12},w_{12})=(14,11)\).  If
+\((e_{12},w_{12})=(13,11)\), its rank-two core is not a diamond.
+Moreover, the six explicit bow-tie wall charts displayed below are
+impossible.
+
+These statements do not assert that the six displayed charts exhaust all
+rank-two wall colourings.
+\end{lemma}
+
+\begin{proof}
+Suppose first that \(e_{12}=14\).  Equality in the connected edge cap
+gives three triangles sharing a hub \(h\), a bridge \(hx\), and four
+pendant leaves at \(x\); call the six noncentral triangle vertices the
+pages.  The outer component meets all four walls.  Indeed the inner
+component uses a row on both the left and bottom walls, so the outer
+component has at most six rows there; omitting the top or right wall would
+cap its total at ten.
+
+The vertices \(h,x\) have eccentricity two and are wall-free, while only
+page--leaf pairs can occupy opposite walls.  The pages therefore occupy
+two adjacent walls and the leaves the complementary adjacent pair.  The
+six-wall-neighbour obstruction and corner uniqueness give at most six
+page rows; four leaves give at most five leaf rows.  Their total eleven
+forces the splits
+\[
+ 6=3+3,\qquad5=3+2.
+\]
+The sharp triple-depth lemma puts both page-corner distances of \(h\) at
+most \(3/2\).  At the opposite leaf corner it puts one distance of \(x\)
+at most \(3/2\), while the two-row lemma puts the other strictly below
+\(79/40\).  The two bridge-coordinate gaps are consequently at least
+\(8/5\) and strictly greater than \(9/8\).  Hence
+\[
+ |h-x|^2>
+ \left(\frac85\right)^2+\left(\frac98\right)^2>2,
+\]
+contrary to the bridge contact.
+
+Now let \(e_{12}=13\), so the graph has cycle rank two.  The rank-two core
+audit from Lemma~\ref{lem:kite-thirteen-rank-two-terminal} leaves the
+diamond and the bow tie: a house cannot take attachments, and
+\(K_{2,3}\) is not physical.  Order twelve forces a diamond to have four
+leaves at each of its two hubs.  Every core vertex then has eccentricity
+two and is wall-free.  The four leaves of either hub occupy two adjacent
+walls and carry at most five rows, so a diamond carries at most ten wall
+rows, not eleven.
+
+We record six further bow-tie eliminations.  Name its pages
+\(p_0,\ldots,p_3\), with edge set
+\[
+ \{hp_i:0\leq i\leq3\}\cup\{p_0p_1,p_2p_3\}.
+\]
+Name the arm parents \(x_i\) and their
+pendant leaves \(y_{ij}\).  The attached tree has height at most two.
+The finite wall-colouring audit produced the following charts:
+\[
+\begin{array}{c|c|l|c}
+(\ell_i)&\text{four pages}&
+ \text{arms: parent followed by leaves}&(w_L,w_B,w_R,w_T)\\
+\hline
+(1,4)&(R,T,-,T)&T:LT\ ;\ R:R,B,R,B&(1,2,4,4)\\
+(1,4)'&(-,T,R,T)&T:LT\ ;\ -:R,B,BR,R&(1,2,4,4)\\
+(2,3)&(T,T,R,R)&-:LT,T\ ;\ R:B,R,B&(1,2,4,4)\\
+(0,1,3)&(-,T,-,R)&RT\ ;\ R:BR\ ;\ T:T,L,L&(2,1,4,4)\\
+(0,2,2)&(-,T,RT,-)&-\ ;\ R:BR,R\ ;\ T:L,LT&(2,1,4,4)\\
+(1,1,2)&(R,-,T,-)&RT:T\ ;\ T:L\ ;\ R:BR,B&(1,2,4,4).
+\end{array}
+\]
+Here a dash is wall-free and, as before, \(\sigma:\tau_1,\ldots,\tau_j\)
+lists an arm parent followed by its leaves.  The discarded numerical
+partitions \((0,5)\) and \((0,0,4)\) cannot put the required far-corner
+carriers in distinct depth-two arms.  The table is a list of charts to be
+excluded, not an exhaustive list of rank-two wall colourings.
+
+Four rows of the table fall to
+Lemma~\ref{lem:kite-wall-endpoint-rank-obstruction}.  We give the wall
+orders explicitly so that the equality cases are checked rather than
+discarded.
+
+For \((1,4)\), call the top arm parent \(x_0\), its \(LT\)-leaf
+\(y_{00}\), and the right arm parent \(x_1\).  The top order is
+\[
+ y_{00},x_0,p_3,p_1.
+\]
+The two right-wall leaves of \(x_1\) must lie on opposite sides of
+\(x_1\): if both lay on one side, the farther one would have tangential
+center gap at least two from its parent.  The remaining right-wall page
+\(p_0\) is the upper endpoint.  Otherwise it would have
+\[
+ (p_0)_y\leq L-3-r_{p_0}\leq\frac{11}{10},
+\]
+whereas its top-wall triangle mate \(p_1\) has height at least
+\(L-1/\sqrt2\), contradicting their contact.  Thus \(x_0,x_1\) both
+have endpoint rank two and meet \(h\).  The rigid equality elbow would
+identify the distinct top and right endpoint pages \(p_1,p_0\), a
+contradiction.
+
+For the second \((1,4)'\) chart, the \(LT\)-leaf is necessarily the
+leftmost top row.  Its top-labelled parent \(x_0\) meets it, so no wall row
+can intervene; the remaining two top rows are the two top-labelled pages.
+The hub \(h\) meets \(x_0\) and both pages.  Applying
+Lemma~\ref{lem:kite-wall-sandwich-closes} to these three consecutive rows
+forces \(x_0\) to meet the intervening page.  But \(x_0\) has only the
+graph neighbours \(h\) and its \(LT\)-leaf.  This extra physical contact
+is impossible.
+
+For \((0,1,3)\), the right order is
+\[
+ y_{10}(=BR),x_1,p_3,x_0(=RT).
+\]
+Thus \(x_1\) has rank two.  Before \(x_0\) on the top wall are
+\(p_1,x_2,y_{20}\), and only the last of these is not adjacent to \(h\).
+One of the first two positions is therefore an \(h\)-neighbour of top
+rank at least two.  The endpoint-rank lemma forces equality and rank
+exactly two.  Its top endpoint is the corner square \(x_0\), which in the
+rigid elbow meets the rank-one top square.  But the leafless vertex
+\(x_0\) has no graph neighbour other than \(h\), so that wall contact is
+forbidden.
+
+For \((0,2,2)\), the orders are
+\[
+ y_{11}(=LT),x_1,p_1,p_2(=RT),
+ \qquad
+ y_{00}(=BR),x_0,y_{01},p_2.
+\]
+The two arm parents \(x_1,x_0\) meet \(h\) and both have rank two.
+Equality forces the forbidden extra contact \(hy_{01}\).
+
+For \((1,1,2)\), the right order is
+\[
+ y_{20}(=BR),x_2,p_0,x_0(=RT),
+\]
+so \(x_2\) has rank two.  On top, the pendant leaf \(y_{00}\) immediately
+precedes its parent \(x_0\), while \(p_2,x_1\), both neighbours of \(h\),
+fill the first two positions.  One has rank at least two.  Equality makes
+\(y_{00}\) the rank-one square and forces the forbidden contact
+\(hy_{00}\).
+
+Finally consider \((2,3)\).  Let \(x_0\) have leaves
+\(y_{00}=LT,y_{01}=T\), and let the right-wall parent \(x_1\) have the
+right-wall leaf \(y_{11}\) and bottom-wall leaves \(y_{10},y_{12}\).
+The two bottom children and their contact with \(x_1\) give
+\[
+ (x_1)_y\leq1+r_{x_1}\leq1+\frac1{\sqrt2}.
+\]
+Indeed, the farther bottom child has horizontal center gap at least
+\(1+v-r_{x_1}\); the contact-circle inequality then bounds its vertical
+gap by \(1+r_{x_1}-v\).  Consequently the consecutive
+\(x_1,y_{11}\) block lies below the consecutive right-page block
+\(p_2,p_3\).
+
+If the right order is \(x_1,y_{11},p_2,p_3\), then \(x_1\) has rank three.
+The left member of the two top pages has rank at least one, and both it
+and \(x_1\) meet \(h\).  The rank pair \(\{1,3\}\) is impossible by
+Lemma~\ref{lem:kite-wall-endpoint-rank-obstruction}.  The only other order
+is
+\[
+ y_{11},x_1,p_2,p_3.
+\]
+Apply Lemma~\ref{lem:kite-mixed-corner-fan-closes} with
+\[
+ B=x_1,\qquad U=y_{11},\qquad
+ \{V,W\}=\{y_{10},y_{12}\}.
+\]
+It forces the distinct right and bottom leaves \(U,W\) to be the same
+axis-parallel corner square.  This last contradiction eliminates every
+rank-two chart in the displayed table.
 \end{proof}
 
 \begin{lemma}[The exact eleven-square outer shell pays a deficiency]
@@ -7347,18 +7742,19 @@ The nine outer rows consequently split as
 Suppose first that the split is \(5+4\).  At most three neighbours of
 \(h\) can meet one wall, so the page rows split \(2+3\).
 Lemma~\ref{lem:kite-adjacent-wall-fan} puts the sum of the two
-perpendicular distances from \(h\) to the page walls at most
-\(5\sqrt2/2\).  The four leaf rows on three leaves force one leaf to carry
+perpendicular distances from \(h\) to the page walls strictly below
+\(139/40\).  The four leaf rows on three leaves force one leaf to carry
 both labels at the leaf corner.  Since that leaf contacts \(x\), the
 corresponding corner depth of \(x\) is at most
 \[
- 2+\sqrt2<\frac{5\sqrt2}{2}.
+ 2+\sqrt2.
 \]
 The two type corners are opposite, so projecting the bridge from one
 corner to the other gives
 \[
  \sqrt2\,|z_h-z_x|
- >2L-5\sqrt2>2,
+ >2L-\frac{139}{40}-(2+\sqrt2)
+ =\frac{149}{40}-\sqrt2>2,
  \qquad L=\frac{23}{5}.
 \]
 This contradicts the contact bound \(|z_h-z_x|\leq\sqrt2\).
