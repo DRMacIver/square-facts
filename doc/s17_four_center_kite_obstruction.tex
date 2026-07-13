@@ -5378,6 +5378,157 @@ its interior lies in one complementary gap, so its closure lies in the
 closure of that gap.  This proves the slot assertion.
 \end{proof}
 
+\begin{corollary}[The rational portal crosscut]
+\label{cor:kite-rational-portal-crosscut}
+Under the hypotheses of
+Proposition~\ref{prop:kite-axis-ring-chord-budget}, put
+\[
+ t=\frac{19}{20},\qquad
+ \mu=2\sqrt2-\frac{19}{10},\qquad
+ \sigma=\frac{61}{5}-8\sqrt2.
+\]
+On each of the four lines
+\[
+ x=t,\qquad x=\frac{23}{5}-t,
+ \qquad y=t,\qquad y=\frac{23}{5}-t,
+\]
+the outsider chords have total length at most \(\sigma\).  Every positive
+outsider chord has its closure in one of the five universal portal slots
+\begin{equation}
+ J_k^\star=[k\mu,k\mu+\sigma],
+ \qquad 0\leq k\leq4.
+ \label{eq:kite-rational-portal-slots}
+\end{equation}
+Moreover,
+\[
+ 0<\sigma<\mu,
+ \qquad
+ \mu-\sigma=10\sqrt2-\frac{141}{10}>0,
+\]
+so the five slots on any one crosscut line are pairwise disjoint.
+
+Let
+\[
+ C=\left[\frac{19}{20},\frac{73}{20}\right]^2
+\]
+be the central core.  Every outsider not contained in \(C\) has a positive
+chord in at least one portal slot.  It can cross at most two of the four
+crosscut lines, and if it crosses two then they are adjacent.
+\end{corollary}
+
+\begin{proof}
+Use the notation \(c=\cos\alpha\), \(s=\sin\alpha\) from
+\eqref{eq:kite-wall-square-cross-section}.  Since
+\(s\leq1/\sqrt2<t\), only the middle and right-tail cases occur at depth
+\(t\).  The middle case has length \(1/c\geq1>\mu\).  In the right-tail
+case write
+\[
+ f(\alpha)=\frac{c+s-t}{sc}.
+\]
+On the interval where this case occurs,
+\[
+ f'(\alpha)
+ =\frac{(c-s)\bigl(t(c+s)-1-sc\bigr)}{s^2c^2}\leq0,
+\]
+because \(t<1\) and
+\(c+s\leq1+sc\).  Hence the minimum is attained at
+\(\alpha=\pi/4\), where \(f(\alpha)=2(\sqrt2-t)=\mu\).
+
+Thus the four wall-square intervals on any crosscut line have lengths
+\(\mu+u_i\), \(u_i\geq0\).  If \(g_0,\ldots,g_4\) are the five
+complementary gap lengths, then
+\[
+ \sum_{i=1}^4u_i+\sum_{k=0}^4g_k
+ =\frac{23}{5}-4\mu=\sigma.
+\]
+The same gap-ledger proof as in
+Proposition~\ref{prop:kite-axis-ring-chord-budget} places the gap following
+\(k\) wall intervals in \([k\mu,k\mu+\sigma]\), proving both the charge
+and slot claims.  The displayed strict inequality follows, for example,
+from \((100\sqrt2)^2=20000>19881=141^2\); positivity of \(\sigma\)
+follows from \((61/5)^2=3721/25>128=(8\sqrt2)^2\).
+
+Finally, a square which is not contained in \(C\) crosses one of its four
+supporting lines with positive length.  The distance between opposite
+supporting lines is \(27/10>\sqrt2\), while every coordinate projection of
+a unit square has length at most \(\sqrt2\).  It therefore cannot cross two
+opposite lines, proving the final assertion.
+\end{proof}
+
+\begin{lemma}[Generic Friedman phase in the portal core]
+\label{lem:kite-generic-friedman-portal-phase}
+Put \(\rho=1/\sqrt2\), \(D=2+\rho\), and
+\[
+ I=\left[\frac{33}{20}-\rho,\frac{19}{20}\right].
+\]
+For \((u,v)\in I^2\), let
+\[
+ \mathcal P(u,v)
+ =\{(u+1+i\rho,v+1+j\rho):i,j\in\{0,1\}\}.
+\]
+Every unit square contained in the core \(C\) contains a point of
+\(\mathcal P(u,v)\), for every \((u,v)\in I^2\).
+
+For any finite packing, the phase \((u,v)\) may be chosen so that no point
+of \(\mathcal P(u,v)\) lies on the boundary of any packed square.  With
+such a phase, every packed square contained in \(C\) contains one of the
+four points in its interior.  Consequently a packing has at most four
+squares contained in \(C\).
+\end{lemma}
+
+\begin{proof}
+The interval \(I\) has positive length
+\(\rho-7/10\).  For every \(u\in I\),
+\[
+ u\leq\frac{19}{20},
+ \qquad
+ u+D\geq
+ \left(\frac{33}{20}-\rho\right)+(2+\rho)
+ =\frac{73}{20}.
+\]
+Thus the side-\(D\) square
+\([u,u+D]\times[v,v+D]\) contains \(C\).  Friedman's four-point
+certificate in that square is exactly \(\mathcal P(u,v)\), proving the
+first claim.
+
+For a fixed packed square and one of the four indexed points, the phases
+for which that point lies on the square boundary form a finite union of
+line segments in the phase plane.  A finite union of such sets cannot
+cover the nonempty rectangle \(I^2\).  Choose a phase outside their union.
+The point supplied by Friedman's certificate then lies in the square
+interior.  Two interior-disjoint squares cannot contain the same point in
+their interiors, so the four points injectively own all core-contained
+squares.
+\end{proof}
+
+\begin{remark}[The residual portal compatibility problem]
+\label{rem:kite-residual-portal-compatibility}
+Corollary~\ref{cor:kite-rational-portal-crosscut} and
+Lemma~\ref{lem:kite-generic-friedman-portal-phase} are exact and
+orientation-sensitive.  They reduce the arbitrary sixteen-wall terminal
+to a finite-looking residual problem: combine the five disjoint portal
+slots and their four \(\sigma\)-budgets with point ownership in a generic
+Friedman phase.  Large random charts show four dominant side portals and
+four dominant corner portals, arranged cyclically, together with thin
+transition charts.  Aggregate chord budgets and pairwise portal--owner
+incompatibilities are both too weak; a replayable interval compatibility
+certificate for five simultaneous outsiders is still required.
+
+The numerically hardest equality chart has a useful exact terminal.  The
+two off-diagonal Friedman points have diagonal coordinates
+\[
+ (U,V)=\left(\frac{23}{5\sqrt2},-\frac12\right),
+ \qquad
+ (U,V)=\left(\frac{23}{5\sqrt2},\frac12\right).
+\]
+Hence a diagonal square with center \((h,h)\) and
+\(|2h-23/5|<1/\sqrt2\) has these points in the relative interiors of two
+opposite edges.  No square interior-disjoint from it can contain either
+point strictly.  Computation indicates that the limiting four-owner chart
+forces precisely this configuration; forcing that diagonal equality is
+the remaining symbolic step in that chart.
+\end{remark}
+
 \begin{remark}[The sharper axis specialization]
 \label{rem:kite-axis-ring-specialization}
 Suppose, in addition, that the sixteen wall contacts arise from the
