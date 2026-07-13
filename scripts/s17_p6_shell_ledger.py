@@ -13,6 +13,7 @@ the 27 rows certified by s17_p6_component_ledger.py and applies only:
   rows left after the outer component's compulsory two rows;
 * the corner-triple obstruction in the forced order 1-4-12;
 * the anchored-block wall-follower obstruction in the forced order 4-4-9;
+* the two-crosscut page charge in the forced order 4-5-8;
 * the six-wall-neighbour obstruction in the exact 3-14 row.
 """
 
@@ -213,6 +214,30 @@ def anchored_block_obstruction(
     return True
 
 
+def two_crosscut_page_obstruction(
+    order: tuple[int, ...],
+    wall_demands: tuple[int, ...],
+    distances: tuple[int, ...],
+) -> bool:
+    """Recognize the exact 4-5-8 two-crosscut contradiction.
+
+    The displayed demands are only the least fixed point.  The geometric
+    proof separately audits every possible extra inner wall row.  An exact
+    anchored inner K4 is excluded by the common-neighbour strengthening of
+    the wall-follower lemma.  Otherwise rank and the six-row inner capacity
+    force actual inner demands 3,2.  The middle graph is K5 minus two edges,
+    and its two common-neighbour wall routes enclose one another's page in
+    addition to the four-square inner shell.  The three-chord shell capacity
+    is less than five.
+    """
+
+    if order != (4, 5, 8):
+        return False
+    assert wall_demands == (2, 2, 8)
+    assert distances == (0, 2, 4)
+    return True
+
+
 def independent_wall_neighbour_obstruction(
     order: tuple[int, ...],
     wall_demands: tuple[int, ...],
@@ -236,6 +261,7 @@ def independent_wall_neighbour_obstruction(
 
 def viable_orders(
     parts: tuple[int, ...], *, apply_anchored_block: bool = True,
+    apply_two_crosscut_page: bool = True,
     apply_independent_neighbours: bool = True
 ):
     # The preceding four-component argument first eliminates 7+5+4+1 by
@@ -255,6 +281,10 @@ def viable_orders(
         if corner_triple_obstruction(order, wall_demands, distances):
             continue
         if apply_anchored_block and anchored_block_obstruction(
+            order, wall_demands, distances
+        ):
+            continue
+        if apply_two_crosscut_page and two_crosscut_page_obstruction(
             order, wall_demands, distances
         ):
             continue
@@ -305,6 +335,7 @@ ELIMINATED = {
     (9, 7, 1),
     (9, 6, 2),
     (9, 4, 4),
+    (8, 5, 4),
     (8, 8, 1),
     (8, 7, 2),
     (8, 6, 3),
@@ -315,7 +346,9 @@ ELIMINATED = {
     (6, 5, 5, 1),
 }
 
-ANCHORED_ELIMINATED = ELIMINATED - {(14, 3)}
+PAGE_ELIMINATED = ELIMINATED - {(14, 3)}
+
+ANCHORED_ELIMINATED = PAGE_ELIMINATED - {(8, 5, 4)}
 
 WALL_DISTANCE_ELIMINATED = ANCHORED_ELIMINATED - {(9, 4, 4)}
 
@@ -340,7 +373,6 @@ EXPECTED_SURVIVORS = {
     (11, 5, 1): (((1, 5, 11), (2, 2, 9), (0, 2, 3)),),
     (10, 5, 2): (((2, 5, 10), (3, 2, 8), (0, 2, 3)),),
     (9, 5, 3): (((3, 5, 9), (3, 2, 7), (0, 2, 3)),),
-    (8, 5, 4): (((4, 5, 8), (2, 2, 8), (0, 2, 4)),),
     (7, 5, 5): (((5, 5, 7), (2, 4, 7), (0, 3, 4)),),
 }
 
@@ -362,6 +394,7 @@ if __name__ == "__main__":
         if not viable_orders(
             parts,
             apply_anchored_block=False,
+            apply_two_crosscut_page=False,
             apply_independent_neighbours=False,
         )
     }
@@ -371,14 +404,26 @@ if __name__ == "__main__":
     anchored_eliminated = {
         parts
         for parts in rows
-        if not viable_orders(parts, apply_independent_neighbours=False)
+        if not viable_orders(
+            parts,
+            apply_two_crosscut_page=False,
+            apply_independent_neighbours=False,
+        )
     }
     assert anchored_eliminated == ANCHORED_ELIMINATED
     assert len(rows) - len(anchored_eliminated) == 11
 
+    page_eliminated = {
+        parts
+        for parts in rows
+        if not viable_orders(parts, apply_independent_neighbours=False)
+    }
+    assert page_eliminated == PAGE_ELIMINATED
+    assert len(rows) - len(page_eliminated) == 10
+
     eliminated = {parts for parts in rows if not viable_orders(parts)}
     assert eliminated == ELIMINATED
-    assert len(rows) - len(eliminated) == 10
+    assert len(rows) - len(eliminated) == 9
 
     survivors = {
         parts: tuple(viable_orders(parts))

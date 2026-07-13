@@ -5826,8 +5826,9 @@ Let four packed unit squares tile an exact common-frame side-two square
 \(B\) which touches the left and bottom walls.  Let \(W\) be a further
 left-wall square whose wall trace follows that of \(B\), and let \(S\) be
 a further bottom-wall square whose trace follows that of \(B\).  Then
-\(W\) and \(S\) cannot meet physically.  No further packed unit square can
-touch both the left and bottom walls.
+\(W\) and \(S\) cannot meet physically, and no packed unit square outside
+\(B\) can be a physical-contact neighbour of both.  No further packed unit
+square can touch both the left and bottom walls.
 \end{lemma}
 
 \begin{proof}
@@ -5862,12 +5863,155 @@ The reflected calculation gives \(X-r>1\).  Thus
 \(|z_W-z_S|>\sqrt2\), whereas physically meeting unit squares have center
 distance at most \(\sqrt2\).
 
+We next exclude a common neighbour.  Translate the block center to the
+origin and write
+\[
+ z_W-O=(-\xi,a),\qquad z_S-O=(b,-\eta).
+\]
+The preceding strict inequalities give \(a,b>0\), while
+\begin{equation}
+ \xi,\eta\in[\xi_0,\xi_1],\qquad
+ \xi_0=1-\frac1{\sqrt2},\qquad
+ \xi_1=\sqrt2-\frac12<\frac{3}{2\sqrt2}.
+ \label{eq:kite-anchored-follower-offsets}
+\end{equation}
+Disjointness from the open unit disk in \(B\) gives
+\begin{equation}
+ \xi^2+a^2\geq\frac94,\qquad
+ \eta^2+b^2\geq\frac94.
+ \label{eq:kite-anchored-follower-radii}
+\end{equation}
+Put
+\[
+ R=\frac32,\qquad
+ a_0=\sqrt{R^2-\xi_0^2}=\sqrt{\frac34+\sqrt2},
+\]
+and
+\begin{equation}
+ p_0=\frac{a_0-\xi_0}{\sqrt2},\qquad
+ q_0=\frac{a_0+\xi_0}{\sqrt2}.
+ \label{eq:kite-anchored-follower-pq0}
+\end{equation}
+For a prospective common-neighbour center \(z=(x,y)\), use the rotated
+coordinates
+\[
+ P=\frac{x+y}{\sqrt2},\qquad Q=\frac{x-y}{\sqrt2}.
+\]
+In these coordinates the two follower centers are
+\[
+ (p_W,-q_W)=
+ \left(\frac{a-\xi}{\sqrt2},-\frac{a+\xi}{\sqrt2}\right),
+ \qquad
+ (p_S,q_S)=
+ \left(\frac{b-\eta}{\sqrt2},\frac{b+\eta}{\sqrt2}\right).
+\]
+Since \(\xi_1<R/\sqrt2\), the function
+\(\sqrt{R^2-t^2}+t\) is increasing on
+\([\xi_0,\xi_1]\).  Equations
+\eqref{eq:kite-anchored-follower-offsets}--
+\eqref{eq:kite-anchored-follower-radii} consequently give
+\begin{equation}
+ q_W,q_S\geq q_0,
+ \qquad
+ p_W\leq q_W-(\sqrt2-1),
+ \qquad
+ p_S\leq q_S-(\sqrt2-1).
+ \label{eq:kite-anchored-follower-rotated-bounds}
+\end{equation}
+
+If the new square touched both followers, each follower center would be
+within \(\sqrt2\) of \(z\).  The two disk inequalities first give
+\begin{equation}
+ |Q|\leq\sqrt2-q_0.
+ \label{eq:kite-anchored-follower-Q-bound}
+\end{equation}
+Suppose \(P>0\), and put \(v=|Q|\).  If \(Q\geq0\), use the disk about
+\((p_W,-q_W)\); if \(Q\leq0\), use the disk about \((p_S,q_S)\).  In
+either case, the function
+\[
+ q\longmapsto q-(\sqrt2-1)
+       +\sqrt{2-(q+v)^2}
+\]
+is decreasing for \(q\geq q_0>1\).  Thus
+\begin{equation}
+ P\leq p_0+\sqrt{2-(q_0+v)^2}.
+ \label{eq:kite-anchored-follower-P-bound}
+\end{equation}
+If \(F(v)=p_0+\sqrt{2-(q_0+v)^2}\), then
+\[
+ \frac12\frac{d}{dv}\{F(v)^2+v^2\}
+ =-q_0-\frac{p_0(q_0+v)}
+               {\sqrt{2-(q_0+v)^2}}<0.
+\]
+Thus \(F(v)^2+v^2\) is strictly decreasing.  At \(v=0\), the
+radius-\(R\) point is already outside the relevant disk, because
+\[
+ (R-p_0)^2+q_0^2=\frac92-3p_0>2.
+\]
+For the strict inequality it is enough to note \(p_0<5/6\).  Indeed this
+is equivalent, after one squaring, to \(17>12\sqrt2\), whose square is
+\(289>288\).  Hence \eqref{eq:kite-anchored-follower-P-bound} implies
+\(P^2+Q^2<R^2\).
+
+If \(P\leq0\), then \(p_W,p_S>0\) by
+\eqref{eq:kite-anchored-follower-radii} and
+\(\xi,\eta<R/\sqrt2\).  Either contact disk gives \(|P|<\sqrt2\).
+Also \(a_0>\sqrt2\), so \(q_0>1\), and
+\eqref{eq:kite-anchored-follower-Q-bound} gives
+\(|Q|<\sqrt2-1<1/2\).  Again \(P^2+Q^2<R^2\).  Thus every possible
+common-neighbour center lies strictly inside the block's radius-\(3/2\)
+forbidden disk, a contradiction.
+
 Finally, a square touching both walls would have center \((r,r)\), and
 \[
  |(r,r)-O|\leq\sqrt2(\sqrt2-1/2)
  =2-\frac1{\sqrt2}<\frac32.
 \]
-Its incircle would overlap the block incircle.  This proves both claims.
+Its incircle would overlap the block incircle.  This proves all three
+claims.
+\end{proof}
+
+\begin{lemma}[A parallel two-edge crosscut costs one page]
+\label{lem:kite-two-crosscut-page-charge}
+Let \(C_j\) be a nonouter component in the laminar order, and suppose it
+has exactly one left-wall square \(A\) and exactly one bottom-wall square
+\(B\).  If \(A\) and \(B\) are nonadjacent and have two distinct common
+physical-contact neighbours \(X,Y\), then at most three packed squares
+belong to the earlier components \(C_1,\ldots,C_{j-1}\).
+\end{lemma}
+
+\begin{proof}
+Both \(A\,X\,B\) and \(A\,Y\,B\) are shortest paths between the two wall
+traces.  We first record the small topological point which lets us choose
+the useful one.  Route an arc from the left-wall trace through the
+interiors of \(A,X,B\) to the bottom-wall trace, and route a second arc
+through \(A,Y,B\).  Inside the topological disks \(A\) and \(B\), uncross
+the two branches.  Their portions in the disjoint open squares \(X^\circ\)
+and \(Y^\circ\) are already disjoint.  Thus, after an arbitrarily small
+generic perturbation at shared contact points, the two arcs are proper
+simple crosscuts with common endpoints and no transverse intersections.
+The perturbation may be passed to a limit, exactly as in the proof of
+Proposition~\ref{prop:kite-contact-shell-isoperimetric}; point contacts
+and common initial or final pieces cause no difficulty.
+
+Two such left-to-bottom crosscuts are ordered by their corner-side Jordan
+regions.  Choose the outer one, say the route through \(X\).  The connected
+set \(Y^\circ\) is disjoint from this crosscut and contains points on its
+corner side, along the other route.  Hence all of \(Y^\circ\) lies on the
+corner side.  Laminarity puts every earlier component there as well.
+
+Straightening the three pieces of the chosen route inside the convex
+squares \(A,X,B\) preserves this separation; boundary coincidences are
+again handled by the same limiting perturbation.  We may therefore apply
+the polygonal shell argument with three square chords and with the other
+page \(Y^\circ\) charged as one additional enclosed unit square.  If \(m\)
+is the number of squares in the earlier components, then
+\[
+ m+1\leq
+ \frac32\left\{\cot\left(\frac{\pi}{12}\right)-1\right\}
+ =\frac32(1+\sqrt3)<5.
+\]
+Since \(m\) is integral, \(m\leq3\).
 \end{proof}
 
 \begin{corollary}[The nested \(4+4+9\) row is impossible]
@@ -5900,6 +6044,78 @@ one of its bottom-wall squares.  Its three wall rows consequently lie on
 three distinct squares in a \(2+1\) split, producing at least two missing
 edges.  It has at most four contact edges.  Component rank, however,
 requires at least \(8-3=5\).  This contradiction eliminates the row.
+\end{proof}
+
+\begin{corollary}[The nested \(4+5+8\) row is impossible]
+\label{cor:kite-no-P6-row-8-5-4}
+The row \(8+5+4\) in
+Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.
+Consequently only ten component partitions remain in the at-most-fifteen
+wall, \(P_6\)-free branch.
+\end{corollary}
+
+\begin{proof}
+The only inner-to-outer order is \(4,5,8\).  Write \(e_i,w_i\) for the
+actual contact-edge and wall-row counts.  The outer component has a
+four-edge geodesic, so
+Lemma~\ref{lem:kite-P6-four-edge-geodesic-ledger} gives
+\[
+ e_3\leq8,\qquad w_3\geq16-e_3\geq8.
+\]
+More importantly, all rows of the two inner components lie on the left
+and bottom walls.  The outer component consumes at least one row on each
+of those walls, so their four-per-side capacity gives
+\begin{equation}
+ w_1+w_2\leq6.
+ \label{eq:kite-458-inner-wall-capacity}
+\end{equation}
+
+Suppose first that \(w_1=2\).  Component rank and the four-vertex edge cap
+make \(e_1=6\).  Thus the first component is an exact physical \(K_4\),
+hence an anchored common-frame two-by-two block.  Let \(A\) and \(B\) be
+the selected left- and bottom-wall squares of the second component.
+Lemma~\ref{lem:kite-anchored-block-wall-followers} says that they neither
+meet nor have a common physical-contact neighbour.  Hence their graph
+distance is at least three.  The five-vertex spanning cap gives
+\[
+ e_2\leq6,\qquad w_2\geq10-e_2\geq4.
+\]
+Together with \eqref{eq:kite-458-inner-wall-capacity}, this forces
+\((e_2,w_2)=(6,4)\).
+
+The anchored block uses one row on each wall, and the outer component also
+needs one on each.  The four rows of the middle component therefore split
+two and two between the left and bottom walls.  No square carries both
+labels, by the same anchored-block lemma, so these are four distinct wall
+squares.  Among them only the left--left and bottom--bottom edges are
+possible.  The fifth vertex contributes at most four further edges.
+Reaching \(e_2=6\) consequently forces both same-wall edges and all four
+edges from the fifth vertex.  That vertex is then a common neighbour of a
+left- and a bottom-wall follower, the contradiction just excluded.
+
+It remains that \(w_1\geq3\).  If \(w_1+w_2\geq6\), exact same-wall
+separation forces the selected wall squares of the middle component to
+have graph distance at least three.  The same spanning cap would give
+\(w_2\geq4\), contradicting
+\eqref{eq:kite-458-inner-wall-capacity}.  Since every component has at
+least two wall rows, necessarily
+\[
+ (w_1,w_2)=(3,2).
+\]
+The middle component has a unique left-wall square \(A\) and a unique
+bottom-wall square \(B\).  Its shell encloses the four squares of the first
+component, so the polygonal shell bound makes \(A,B\) nonadjacent.
+Component rank and the physical five-vertex edge cap now give
+\[
+ e_2=8.
+\]
+Thus its graph is \(K_5\) with two edges deleted.  One missing edge is
+\(AB\); the other can prevent at most one of the remaining three vertices
+from being a common neighbour of \(A\) and \(B\).  There are therefore two
+distinct common neighbours.  Lemma~\ref{lem:kite-two-crosscut-page-charge}
+would allow at most three squares in the earlier shells, whereas this
+middle shell encloses four.  This final contradiction eliminates the row
+with every possible amount of wall-row slack.
 \end{proof}
 
 \begin{lemma}[Six wall neighbours cannot share a square]
@@ -5972,7 +6188,8 @@ squares.
 \label{cor:kite-no-P6-row-14-3}
 The row \(14+3\) in
 Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.  After
-Corollary~\ref{cor:kite-no-P6-row-9-4-4}, only ten component partitions
+Corollaries~\ref{cor:kite-no-P6-row-9-4-4}
+and~\ref{cor:kite-no-P6-row-8-5-4}, only nine component partitions
 remain in the at-most-fifteen-wall, \(P_6\)-free branch.
 \end{corollary}
 
