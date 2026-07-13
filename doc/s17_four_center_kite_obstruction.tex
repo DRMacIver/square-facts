@@ -3995,6 +3995,130 @@ spanning trees in a multigraph.  Applying it to the augmented contact graph
 proves the claim.
 \end{proof}
 
+\begin{proposition}[Transverse endpoint braces]
+\label{prop:kite-transverse-endpoint-braces}
+Let
+\[
+ A_0A_1\cdots A_k
+\]
+be any simple path in the physical contact graph.  At each endpoint there
+is an active contact or wall row, other than the incident path row, whose
+normal is not parallel to that path row.  If the displayed path is induced,
+this transverse brace is either a wall row or a contact with a square
+outside the path.
+
+Consequently, a contact component of graph diameter at least four contains
+an induced physical \(P_5\) with transverse external-or-wall braces at both
+ends.  Diameter at least five already gives a physical \(P_6\).
+\end{proposition}
+
+\begin{proof}
+Fix one endpoint \(A_0\).  The restrictions to its two center coordinates
+of all active rows incident to \(A_0\) span \(\mathbb R^2\).  Otherwise a
+nonzero displacement of \(A_0\), with every other center fixed, would
+annihilate the full active normal system, contrary to
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}.  The one path row
+therefore has a linearly independent incident row beside it.  The same
+argument applies at \(A_k\).  On an induced path a nonpath contact cannot
+join the endpoint to another displayed path vertex, which proves the first
+assertion.
+
+A shortest path is induced.  Taking five, or six, successive vertices of a
+geodesic proves the two diameter consequences.
+\end{proof}
+
+There is also a short exact list of the two-connected graphs which can
+escape the six-vertex alternative.  Here a \emph{book} with \(m\) pages is
+\(K_{2,m}\), optionally with the edge joining its two degree-\(m\) spine
+vertices.
+
+\begin{lemma}[The two-connected \(P_6\)-free exception]
+\label{lem:kite-two-connected-P6-book}
+Let \(H\) be a two-connected simple graph on at least six vertices.  If
+\(H\) has no path on six distinct vertices, then \(H\) is a book.
+\end{lemma}
+
+\begin{proof}
+The graph has no cycle of length at least six.  It also has no five-cycle:
+if \(C\) were one, connectedness and the presence of a vertex outside \(C\)
+would give an edge from an outside vertex to \(C\) along a shortest
+attachment path, and that edge followed by four successive edges of \(C\)
+would be a six-vertex path.  Thus every cycle has length at most four.
+
+Use the standard open-ear construction for a two-connected graph: start
+with a cycle and repeatedly add a path whose endpoints are old and whose
+internal vertices are new, postponing edges with no new vertex until the
+end.  For completeness, the next ear exists whenever vertices remain:
+take a component outside the current subgraph; two-connectivity gives two
+distinct attachment vertices, and a shortest path through the component
+between two attachments is an open ear.  If the initial cycle were a
+triangle, the first ear containing a new vertex, together with the
+two-edge arc of the triangle between its endpoints, would have length at
+most four.  That ear therefore has two edges and produces a four-cycle.
+We may consequently start the induction from
+\[
+ a\,p\,b\,q\,a,
+\]
+viewed as the two-page book with spine \(a,b\).
+
+Suppose the current vertex-containing ears form a book with spine \(a,b\)
+and at least two pages.  A new ear between \(a,b\), together with an old
+two-edge page, has length at most four; hence the ear has exactly two edges
+and simply adds a new page.  An ear between a spine vertex and a page
+vertex is impossible: another page supplies a three-edge path between its
+endpoints, which with the new ear would make a cycle of length at least
+five.  An ear between two page vertices must again have two edges.  Once
+there are at least three old pages, a four-edge old path between those
+endpoints makes this ear part of a six-cycle, impossible.  In the sole
+two-page case, the new two-edge ear merely changes the choice of opposite
+vertices: the result is the three-page book on the other spine.  A
+pre-existing old-spine edge would make a five-cycle in this last case and
+is therefore absent.
+
+Thus every ear which introduces a vertex adds one page to one fixed spine.
+The postponed edges can only include the spine edge.  Indeed, an edge
+between two page vertices, using any third page, lies on a five-cycle.
+This proves the classification.
+\end{proof}
+
+\begin{corollary}[Large two-connected components give a six-path]
+\label{cor:kite-large-two-connected-P6}
+A two-connected physical contact component with at least ten squares
+contains a physical \(P_6\).  If such a component is \(P_6\)-free and has a
+degree-eight vertex, it is exactly the nine-vertex book consisting of
+\(K_{2,7}\) and its spine edge.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:kite-two-connected-P6-book}, a \(P_6\)-free component on
+at least six vertices is a book.  The physical degree bound gives at most
+eight pages without the spine and at most seven with it.  The only
+ten-vertex possibility is therefore \(K_{2,8}\).  At either spine vertex,
+however, the eight neighbours have no contacts among themselves.  This
+contradicts the perimeter-saturation equality case for eight square
+neighbours~\cite{KlamkinLewisLiu1995}.  In that boundary accounting, the
+eight neighbours occupy
+pairwise disjoint relatively open subsets, each of length at least one, of
+the perimeter-eight concentric doubled square.  Equality makes their
+closures cover that connected boundary circle, so the closure-intersection
+graph is connected; an intersection gives a physical contact of the two
+neighbours.  This is the equality argument used again below.
+Thus every \(P_6\)-free two-connected component has at most nine vertices.
+
+If it has a degree-eight vertex, the same equality case again rules out the
+spine-free \(K_{2,8}\).  The degree count leaves exactly seven pages and the
+spine edge, which is the stated nine-vertex book.
+\end{proof}
+
+These statements are still only a bridge.  A transverse endpoint row need
+not point into either outward companion wedge of the transmitted-path
+stress.  Components with cut vertices are not covered by the book
+classification, and diameter at most three gives no induced geodesic
+\(P_5\).  The common \(4\)-by-\(4\) grid illustrates the latter
+small-diameter phenomenon, although its contact graph itself has much
+longer paths.  The remaining argument must use the geometry of the brace
+directions, the wall signature, or the exceptional block attachments.
+
 \begin{proposition}[The sixteen-wall signature]
 \label{prop:kite-sixteen-wall-signature}
 In the physical-contact vertex packing of
