@@ -2538,6 +2538,11 @@ def read_s_unavoidable_uppers(
         if not certificate.get("valid"):
             continue
         kind = certificate.get("certificate_kind")
+        if kind in (
+            "conditional_unavoidable_set_v1",
+            "halfplane_unavoidable_set_v1",
+        ):
+            continue
         if kind not in ("unavoidable_set_v1", "weighted_unavoidable_set_v1"):
             raise SystemExit(f"{path}: unexpected S unavoidable certificate kind")
         if kind == "weighted_unavoidable_set_v1":

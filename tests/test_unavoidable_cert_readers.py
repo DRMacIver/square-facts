@@ -95,6 +95,16 @@ def test_unknown_kind_rejected(tmp_path: Path) -> None:
         read_s_unavoidable_uppers(make_config(tmp_path))
 
 
+@pytest.mark.parametrize(
+    "kind", ["conditional_unavoidable_set_v1", "halfplane_unavoidable_set_v1"]
+)
+def test_non_atlas_certificate_kind_skipped(tmp_path: Path, kind: str) -> None:
+    write_cert(tmp_path, "conditional.json", base_unweighted(certificate_kind=kind))
+    uppers, count = read_s_unavoidable_uppers(make_config(tmp_path))
+    assert count == 0
+    assert uppers == {}
+
+
 def test_invalid_certificate_skipped(tmp_path: Path) -> None:
     write_cert(tmp_path, "invalid.json", base_weighted(valid=False))
     uppers, count = read_s_unavoidable_uppers(make_config(tmp_path))
