@@ -3511,6 +3511,188 @@ Proposition~\ref{prop:kite-variable-axis-two-companions} forces
 which proves the claim.
 \end{proof}
 
+\subsection{Minimum-side stress and its limitation}
+
+The fixed-chart Farkas inequality has a useful complementary form at a
+minimum container side.  Unlike the successive center minimization below,
+it puts nonnegative load only on contacts which actually transmit the
+container objective.
+
+\begin{proposition}[Minimum-side physical stress]
+\label{prop:kite-minimum-side-physical-stress}
+Freeze the frames of a hypothetical packing of seventeen unit squares in
+side \(23/5\), and minimize the container side \(L\) while retaining those
+frames.  There is a minimizing packing, a choice of one signed separating
+axis for every pair, and nonnegative multipliers on its tight pair and wall
+inequalities with the following properties.
+
+If a selected pair axis \(n_{ij}\) is directed from \(i\) to \(j\), write
+its constraint as
+\[
+ H_{ij}+n_{ij}\mathbin{\cdot}(z_i-z_j)\leq0
+\]
+and denote its multiplier by \(\lambda_{ij}\).  Denote the left, right,
+bottom, and top wall multipliers of square \(i\) by
+\(\ell_i,r_i,b_i,t_i\).  Then every square is in equilibrium,
+\begin{equation}
+ \sum_{i\to j}\lambda_{ij}n_{ij}
+ -\sum_{j\to i}\lambda_{ji}n_{ji}
+ -\ell_i e_x+r_i e_x-b_i e_y+t_i e_y=0,
+ \label{eq:kite-minimum-side-equilibrium}
+\end{equation}
+and the right and top loads have the normalization
+\begin{equation}
+ \sum_i(r_i+t_i)=1.
+ \label{eq:kite-minimum-side-normalization}
+\end{equation}
+Moreover every edge with \(\lambda_{ij}>0\) is a genuine physical contact.
+
+Let \(G_+\) be the graph of these positive pair multipliers.  For every
+component \(C\) of \(G_+\),
+\begin{equation}
+ \ell_C=r_C,\qquad b_C=t_C,
+ \label{eq:kite-minimum-side-component-balance}
+\end{equation}
+where, for example, \(\ell_C=\sum_{i\in C}\ell_i\).  Consequently some
+nontrivial positive-stress physical-contact component joins the left and
+right walls or joins the bottom and top walls.
+\end{proposition}
+
+\begin{proof}
+Restrict temporarily to \(L\leq23/5\).  With the frames frozen, the feasible
+set of centers and side lengths is a nonempty compact finite union of
+polytopes, one for each choice of signed separating axes.  It therefore has
+a minimizer \(L_*\).  At that minimizer choose a strictly separating branch
+for every pair whose closed squares do not meet, and a valid, necessarily
+tight branch for a pair which does meet.  The resulting polytope is
+contained in the full feasible union and contains the minimizer, so \(L_*\)
+is also the minimum of this one linear program.
+
+For a square whose reduced frame angle is \(\theta_i\), put
+\(a_i=(\cos\theta_i+\sin\theta_i)/2\).  Its four wall constraints are
+\[
+ a_i-x_i\leq0,\quad a_i+x_i-L\leq0,\quad
+ a_i-y_i\leq0,\quad a_i+y_i-L\leq0.
+\]
+Linear-programming duality, or the normal-cone criterion for minimizing
+\(L\), gives nonnegative multipliers on the active constraints.  Stationarity
+in \(z_i\) is exactly
+\eqref{eq:kite-minimum-side-equilibrium}; stationarity in \(L\) is
+\eqref{eq:kite-minimum-side-normalization}.  Complementary slackness makes
+every multiplier on a strict inequality zero.  In particular the branch
+chosen for a noncontact cannot carry load, so every edge of \(G_+\) is a
+physical contact.
+
+Sum \eqref{eq:kite-minimum-side-equilibrium} over the vertices of one
+component.  Its pair forces cancel internally, while no positive pair force
+leaves the component.  The two coordinate equations give
+\eqref{eq:kite-minimum-side-component-balance}.  By
+\eqref{eq:kite-minimum-side-normalization}, some component has positive
+right or top load, and hence by component balance also has the opposite wall
+load.  Positive wall load means that wall constraint is tight.  Finally
+\(L_*\geq\sqrt{17}>\sqrt2\) by area, so one square cannot touch two opposite
+walls.  The spanning component is therefore nontrivial.
+\end{proof}
+
+\begin{corollary}[A long contact or a physical five-path]
+\label{cor:kite-minimum-side-long-or-P5}
+The positive-stress component in
+Proposition~\ref{prop:kite-minimum-side-physical-stress} contains either a
+physical contact path on five distinct squares or a contact edge whose
+center length is at least
+\begin{equation}
+ d_*:=\frac{23\sqrt2+19}{51}
+     =1.0103316065\ldots
+     >h(\delta_0)=1.0084246400\ldots,
+ \label{eq:kite-minimum-side-long-contact}
+\end{equation}
+where \(\delta_0\) is the threshold in
+\eqref{eq:kite-variable-axis-long-edge}.
+\end{corollary}
+
+\begin{proof}
+Use the established lower bound
+\[
+ L_*\geq L_0:=\frac{40\sqrt2+19}{17}.
+\]
+Suppose, after interchanging coordinates if necessary, that a positive-load
+component joins the left and right walls.  Choose a shortest contact path
+\(Q_0,\ldots,Q_k\) in that component between squares carrying positive left
+and right wall load.  If \(p_i=\cos\theta_i+\sin\theta_i\), then its endpoint
+centers have horizontal separation
+\[
+ L_*-\frac{p_0+p_k}{2}\geq L_*-\sqrt2.
+\]
+Two physically touching unit squares have center distance at most
+\(\sqrt2\), since their closed circumdisks meet.  Now \(L_0>3\sqrt2\), so
+\(k\geq3\).  If \(k\geq4\), the first five path vertices give the asserted
+physical five-path.  If \(k=3\), one of its three edges has length at least
+\[
+ \frac{L_0-\sqrt2}{3}=\frac{23\sqrt2+19}{51}=d_*.
+\]
+
+For completeness, the strict comparison in
+\eqref{eq:kite-minimum-side-long-contact} needs no decimal approximation.
+Since \(\sin u\leq u\) and \(\cos u\leq1\) for \(u\geq0\),
+\[
+ h(\delta_0)\leq1+\frac{\delta_0}{2}.
+\]
+The desired \(d_*>1+\delta_0/2\), after clearing positive denominators, is
+equivalent to
+\[
+ 5583-4416\sqrt2+51\sqrt{178}>0.
+\]
+Using \(\sqrt2<99/70\) and \(\sqrt{178}>13\), its left side is greater than
+\[
+ 5583-\frac{4416\cdot99}{70}+663=\frac{18}{35}>0.
+\]
+The vertical case is identical.
+\end{proof}
+
+At a wall-free square incident with exactly two positive contact
+multipliers, equilibrium says that two positive multiples of unit separator
+normals sum to zero.  The normals are therefore opposite as force vectors
+and the multipliers are equal.  Along a path this says that the two signed
+path axes agree.  Thus three consecutive internal vertices of this kind do
+produce an exact four-edge transmitted path.  The converse obstruction is
+important: failure at one of those vertices gives a third positive contact
+or a positive wall reaction, but neither is automatically an outward
+endpoint companion of
+Proposition~\ref{prop:kite-variable-axis-two-companions}.
+
+There is a sharp small model of this limitation.  Pack the sixteen
+axis-parallel squares with centers
+\[
+ (i+1/2,j+1/2),\qquad 0\leq i,j\leq3,
+\]
+in side four.  Give every side-neighbour horizontal and vertical contact
+multiplier \(1/8\), and give each of the sixteen wall contacts multiplier
+\(1/8\).
+All square equilibria hold and the total right-plus-top load is one.  There
+are exactly four contacts on each wall, but every same-axis transmitted row
+or column has only three edges.  Branching together with the top and bottom
+reactions prevents the wall-contact cap alone from forcing the desired
+four-edge stretch.  A proof for seventeen squares must therefore charge the
+extra square or otherwise show that it cannot remain outside the positive
+stress support.
+
+The common-\(45^\circ\) elbow gives the complementary warning.  With the
+centers
+\[
+ (1/\sqrt2,5/\sqrt2),
+ (1/\sqrt2,3/\sqrt2),
+ (1/\sqrt2,1/\sqrt2),
+ (3/\sqrt2,1/\sqrt2),
+ (5/\sqrt2,1/\sqrt2),
+\]
+its four consecutive contacts all admit the same signed separator
+\((1,-1)/\sqrt2\), and its six left/bottom wall rows pin all ten center
+coordinates.  Nevertheless it cannot carry a nonzero minimum-side stress:
+component balance, with no right or top reaction available, first makes all
+six wall multipliers zero, and equilibrium at the leaves of the contact
+path then makes every pair multiplier zero.  Hence a rank-pinning physical
+five-path can be entirely invisible to the minimum-side dual stress.
+
 \begin{proposition}[Physical-contact vertex and the \(P_5\)-free reduction]
 \label{prop:kite-signed-chart-vertex-reduction}
 Freeze the frames of a hypothetical seventeen-square packing in side
