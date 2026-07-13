@@ -64,6 +64,12 @@ the one-upper-companion escape is confined to an explicit middle-angle,
 near-vertical branch.  Thus, once a four-edge transmitted chart is extracted
 from a five-core chain, it can escape only through a long adjacent edge, a
 quantified signed branch switch, or failure of the endpoint companions.
+A fixed-chart vertex reduction confines every $P_5$-free active graph to
+thirty-six component partitions.  In its saturated sixteen-wall branch there
+are exactly four corner, eight one-wall, and five wall-free squares.  For the
+exact axis-parallel boundary ring, a new four-point conditional transversal
+then caps the whole packing at sixteen; a sharp protruding square explains why
+this step cannot be replaced by an orientation-free inner-container bound.
 In the exact straight \(45^\circ\) chart, even an arbitrarily translated path
 becomes a barrier: two interval-certified cap transversals prove that the
 entire packing then has at most sixteen squares (and at most thirteen when
@@ -3678,6 +3684,126 @@ extremal edge count in \eqref{eq:kite-connected-P5-edges}; a row with
 \(R=15\) permits only one missing edge in total, and similarly for the
 remaining rows.  This completes the finite reduction.
 \end{proof}
+
+\begin{proposition}[The sixteen-wall signature]
+\label{prop:kite-sixteen-wall-signature}
+In the vertex packing of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, let $t_i$ be
+the number of tight container walls belonging to square $i$.  If all
+sixteen possible wall rows are tight, then
+\[
+ \{t_i:1\leq i\leq17\}=\{2^4,1^8,0^5\}.
+\]
+The four squares with $t_i=2$ occupy the four distinct container corners,
+and every vertex of the tight-separator graph satisfies
+\begin{equation}
+ \deg_G(i)+t_i\geq2.
+ \label{eq:kite-local-active-rank}
+\end{equation}
+
+If in addition $G$ is $P_5$-free and a component-size row has baseline
+demand $R=16$, every component is extremal: its graph is respectively
+$K_1,K_2,K_3,K_4$ in sizes one through four, and in every size $n\geq5$
+it is a triangle with all $n-3$ remaining vertices pendant at one triangle
+vertex.  A $K_1$ component is a corner square; a $K_2$ component consists
+of one corner square and one one-wall square; and every pendant vertex in a
+large component touches at least one wall.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ a=\frac{\sqrt2-1}{2},\qquad g=\sqrt{1-a^2}.
+\]
+Four wall rows on each side are necessary.  Consider the four squares on the
+left wall, ordered from bottom to top.  Their center $x$-coordinates differ
+by at most $a$, so their three consecutive vertical gaps are at least
+$g$.  Since $\sqrt2>7/5$, one has $a^2<1/20$, and hence
+$g>97/100$.  The bottom center on the left wall therefore has height at
+most $41/10-3g$.  The leftmost center on the bottom wall obeys the
+reflected bound.  If these two extreme squares were distinct, each coordinate
+difference between their centers would be smaller than
+\[
+ \frac{18}{5}-3g<\frac{69}{100}.
+\]
+Consequently their center distance would be smaller than
+\[
+ \sqrt2\frac{69}{100}<\frac{69}{70}<1,
+\]
+where $\sqrt2<10/7$.  This contradicts their disjoint radius-$1/2$
+incircles.  The two extreme squares therefore coincide.  Repeating the
+argument at all four corners gives four distinct two-wall squares.  No
+second square can touch the same adjacent wall pair, since two such centers
+would differ by at most $a$ in both coordinates and hence be less than one
+apart.  Thus the remaining eight wall rows belong to eight distinct
+one-wall squares, leaving five wall-free squares.
+
+If \eqref{eq:kite-local-active-rank} failed at $i$, there would be a
+nonzero displacement of its two center coordinates orthogonal to every
+active row involving $i$, with all other center displacements zero.  This
+would annihilate the full active normal system, contradicting its rank
+$34$.
+
+Finally $R=16$ forces equality in every edge bound
+\eqref{eq:kite-connected-P5-edges} and in every component row count.
+The equality classifications in the proof of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction} give the displayed
+graphs.  The local rank inequality forces both vertices of a $K_2$ to
+touch a wall; its three wall rows therefore have distribution $2+1$.
+It similarly forces every degree-one pendant vertex to touch a wall.
+\end{proof}
+
+\begin{proposition}[Exact axis-boundary ring]
+\label{prop:kite-exact-axis-boundary-ring}
+Let a packing in the square of side $23/5$ contain the twelve axis-parallel
+unit squares whose centers are
+\[
+ \{1/2,41/10\}\times\{1/2,17/10,29/10,41/10\}
+ \;\cup\;
+ \{17/10,29/10\}\times\{1/2,41/10\}.
+\]
+Then the whole packing contains at most sixteen squares.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ u=\frac{97323}{50000}=1.94646,
+ \qquad v=\frac{132677}{50000}=2.65354,
+ \qquad P=\{u,v\}^2.
+\]
+An outward-rounded interval enumeration of center $x$, center $y$, and
+reduced frame angle proves the following conditional transversal statement:
+every contained unit square either overlaps the interior of one of the twelve
+displayed obstacle squares or contains some point of $P$ with both
+square-frame coordinates of that point at most $49999/100000$ in absolute
+value.  Thus every square interior-disjoint from the boundary ring contains
+one of the four points strictly in its interior.  Distinct packed squares
+require distinct points, so at most four further squares can occur.
+
+The committed input file is
+\path{s17-axis-boundary-four-point.json} under
+\path{s_witnesses/unavoidable_inputs/}; the certificate with the same stem
+and suffix \path{.cert.json} is under \path{s_witnesses/unavoidable/}.  It
+has the non-atlas kind \texttt{conditional\_unavoidable\_set\_v1}.  It uses
+$27199$ interval boxes and is replayed by
+\texttt{make verify-s17-axis-boundary}.
+\end{proof}
+
+It is important that the last proposition is a conditional transversal, not
+an ordinary smaller-container reduction.  Even in this exact chart the other
+squares need not lie in the central square of side $13/5$.  For example the
+$45^\circ$ square centered at
+\[
+ \left(\frac9{10}+\frac1{\sqrt2},\frac{23}{10}\right)
+\]
+is interior-disjoint from the twelve boundary squares but has leftmost
+coordinate $9/10<1$.  Its two nearest left-wall separations are exact on
+its two diagonal frame axes.  Thus even the smallest possible centered
+inner-container conclusion would have side at least $14/5$, already above
+the $2+1/\sqrt2$ five-square threshold.  The four orientation-sensitive
+points above, rather than an orientation-free inner box, recover the missing
+tenth.
 
 \begin{lemma}[Four-square rigidity at the Euclidean threshold]
 \label{lem:kite-four-square-rigidity}
