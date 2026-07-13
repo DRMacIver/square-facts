@@ -117,7 +117,14 @@ Hoffman's circulation criterion recovers torque balance at actual common
 contact points.  A one-angle second-order lift then forces each positive
 vertex either to own a positive contact direction or to carry a positive
 wall cusp; in particular, a loaded type-A leaf is axial and transmits only
-its unshared coordinate reaction.
+its unshared coordinate reaction.  In all three residual cusp/fan orbits
+the stress must carry both horizontal and vertical wall load.  Physical
+three-force concurrency then caps the diagonal reach of the loaded
+type-A arm by \(1+5\sqrt{15}/9\).  The triangle circulation either
+collapses its three squares to a common point or lies in an exact
+reaction-sized rectangle.  At the opposite corner, the type-B arm cannot
+remain a two-force oblique transmitter: one of its single-wall siblings
+must be loaded, axial, and supply a coordinate force.
 Independently, a global multiplier-work budget caps total positive contact
 mass by \(18/5\); charging endpoint-fan cancellation to unavoidable extension
 edges forces every wall-free geodesic four-core carrying at least \(1/2\) unit
@@ -9943,10 +9950,10 @@ The axial corner square \(c_A\) occupies the top-left unit corner, and
 \(p\) also touches the top wall.  If \(p\) is axial, its center is
 \((3/2,L-1/2)\), so the \(ph\) application point \(P_0\) has
 \((P_0)_x=2\).  Hence every point \(P\in Q_h\) satisfies
-\[
+\begin{equation}
  P_x\leq2+\sqrt2.
  \label{eq:kite-vzero-hub-reach-axial-parent}
-\]
+\end{equation}
 If \(p\) is diagonal, its left support point lies on \(x=1\), so its
 right support point is the \(ph\) application point and has
 \[
@@ -9999,6 +10006,253 @@ tight horizontal contact of two axial squares changes the center
 again impossible in the established range \(4<L<5\).  Thus \(V>0\).
 \end{proof}
 
+\begin{lemma}[The type-\(A\) arm has a sharp diagonal reach]
+\label{lem:kite-type-a-arm-diagonal-reach}
+Use inward coordinates \((x,y)\) at the top-left corner, put
+\(d=(1,1)\), and let the axial corner leaf be
+\(C=[0,1]^2\).  Suppose its top-touching parent \(P\) has no positive
+rows other than \(CP\), a possibly zero top reaction, and \(PH\), and
+that \(CP\) transmits a positive horizontal force.  Then
+\begin{equation}
+ d\mathbin\cdot(z_H-z_C)
+ \leq A_*:=1+\frac{5\sqrt{15}}9.
+ \label{eq:kite-type-a-arm-centre-reach}
+\end{equation}
+Moreover every point \(X\in Q_H\) satisfies
+\begin{equation}
+ d\mathbin\cdot(X-z_C)\leq A_*+1.
+ \label{eq:kite-type-a-arm-point-reach}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If \(P\) is axial, its center is \((3/2,1/2)\).  The first edge advances
+by one in direction \(d\), a physical meeting advances the two centers by
+at most two, and a point of \(H\) lies at most one further than its center.
+This gives respectively the bounds \(3<A_*\) and \(4<A_*+1\).
+
+Suppose that \(P\) is nonaxial.  Its top row is then smooth, while the
+positive horizontal row \(CP\) cannot be owned by \(P\).  Lemma~\ref{lem:kite-nonsmooth-owner-or-wall-cusp}
+therefore makes \(P\) an owner of \(PH\).  Direct that owner axis inward
+and write
+\[
+ n=(c,s),\qquad m=(-s,c),\qquad c,s>0,qquad c^2+s^2=1,
+\]
+and put
+\[
+ r=\frac{c+s}{2}.
+\]
+The top reaction is positive: if it vanished, the two contact forces at
+\(P\) would be horizontal, contrary to \(P\)'s ownership of the nonaxial
+axis \(n\).
+The left and top supports of \(P\) give
+\[
+ z_P=(1+r,r).
+\]
+The application point of the horizontal force from \(C\) is \((1,c)\),
+and that of the top reaction is \((1+s,0)\).  The three force lines are
+concurrent, so the \(PH\) line passes through
+\[
+ X_0=(1+s,c).
+\]
+Write its application point on the positive \(n\)-face of \(P\) as
+\[
+ Y=z_P+\frac12n+\xi m.
+\]
+Concurrency gives
+\[
+ \xi=(X_0-z_P)\mathbin\cdot m
+     =\frac{c^2-s^2}{2}=r(c-s).
+\]
+Consequently
+\[
+ d\mathbin\cdot(Y-z_P)
+ =r+\xi(c-s)=r\{1+(c-s)^2\},
+\]
+whereas \(d\cdot(z_P-z_C)=2r\).  Since the unnormalised diagonal support
+radius of a unit square is at most one,
+\[
+ d\mathbin\cdot(z_H-z_C)
+ \leq1+3r+r(c-s)^2.
+\]
+Put \(u=c+s\in[1,\sqrt2]\).  Since \((c-s)^2=2-u^2\), the right side is
+\[
+ 1+\frac{u(5-u^2)}2
+ \leq1+\frac{5\sqrt{15}}9=A_*;
+\]
+the cubic is maximized at \(u=\sqrt{5/3}\).  Replacing the last
+center-to-application support radius by the full diagonal width, at most
+two, proves \eqref{eq:kite-type-a-arm-point-reach}.  Face degeneracies
+follow by continuity.
+\end{proof}
+
+\begin{corollary}[Every residual shell has the same loaded type-\(A\) arm]
+\label{cor:kite-nine-square-type-a-arm-reach}
+In each of the three residual representatives, the top-only sibling at the
+type-\(A\) parent, when present, has zero multiplier.  The path
+\(c_A-p-h\) therefore satisfies
+\eqref{eq:kite-type-a-arm-centre-reach}
+and~\eqref{eq:kite-type-a-arm-point-reach}.
+\end{corollary}
+
+\begin{proof}
+Only the two \((2,2)\) representatives have the additional sibling
+\(v:T\).  If \(pv\) were positive, center equilibrium and
+Corollary~\ref{cor:kite-nonsmooth-single-wall-leaf-coordinate} would make
+\(v\) axial and \(pv\) vertical.  But \(p\) and \(v\) both touch the top
+wall: their normal center gap is strictly smaller than the sum of their
+normal support radii, so a tight vertical separator is impossible.  Thus
+\(pv\) is zero.  The type-\(A\) leaf conclusions in
+Proposition~\ref{prop:kite-nine-square-residue-horizontal-load} now give
+all the hypotheses of
+Lemma~\ref{lem:kite-type-a-arm-diagonal-reach}.
+\end{proof}
+
+\begin{corollary}[The residual triangle either collapses or lies in a flow box]
+\label{cor:kite-nine-square-triangle-flow-box}
+Let \(R_a,R_b\) be the right-wall reactions at \(a,b\), and let \(T_b\)
+be the top reaction at \(b\).  Orient the triangle edges
+\(h\to a\), \(h\to b\), and \(a\to b\).  Its vector flow has the unique
+form
+\begin{equation}
+ X_{ha}=(R_a,0)+Z,\qquad
+ X_{hb}=(R_b,T_b)-Z,\qquad
+ X_{ab}=Z,
+ \label{eq:kite-nine-square-triangle-flow-parametrization}
+\end{equation}
+and one of the following holds:
+\begin{enumerate}
+\item the three squares \(h,a,b\) have a common point;
+\item the circulation parameter lies in the exact box
+\begin{equation}
+ \boxed{-R_a\leq Z_x\leq R_b,
+        \qquad 0\leq Z_y\leq T_b.}
+ \label{eq:kite-nine-square-triangle-flow-box}
+\end{equation}
+\end{enumerate}
+In the common-point alternative, every common point has right-wall depth
+at most one and top-wall depth at least one.
+\end{corollary}
+
+\begin{proof}
+The parametrization is just force balance at \(a\) and \(b\).  In cyclic
+orientation \(h\to a\to b\to h\), the three vertical components are
+\[
+ Z_y,\qquad Z_y,\qquad Z_y-T_b.
+\]
+If \(Z_y>T_b\), all are positive; if \(Z_y<0\), reversing the cycle makes
+all positive.  Lemma~\ref{lem:kite-upward-separator-cycle-common-point}
+then gives a common point of \(h,a,b\).  Thus, unless the first alternative
+holds, \(0\leq Z_y\leq T_b\).  Apply the same argument after interchanging
+the coordinates.  The cyclic horizontal components are
+\[
+ R_a+Z_x,\qquad Z_x,\qquad Z_x-R_b,
+\]
+which gives \(-R_a\leq Z_x\leq R_b\).
+
+For the final localization, let \(P\) be a common point and use inward
+coordinates at the top-right corner.  Since \(b\) touches the top wall,
+containment prevents \(a\) from lying above it on their common right wall.
+The same-wall depth lemma applied
+to \(a,b\) gives right depth at most one.  Write
+\(r_a,r_b\in[1/2,1/\sqrt2]\) for their right-wall support radii.  The
+corner square \(b\) has top-depth center coordinate \(r_b\), and exact
+same-wall separation puts the center of \(a\) below it by at least
+\(1+|r_a-r_b|\).  Every point of \(a\), hence \(P\), has top depth at
+least
+\[
+ r_b+1+|r_a-r_b|-r_a\geq1.
+\]
+\end{proof}
+
+\begin{proposition}[The type-\(B\) parent is a coordinate splitter]
+\label{prop:kite-type-b-parent-has-loaded-coordinate-sibling}
+In every residual representative, at least one single-wall leaf adjacent
+to the type-\(B\) parent \(q\) has positive wall and contact multiplier.
+Thus the leaf \(u:B\) is positive in the \((2,2)\)-\(B\) representative,
+the leaf \(u:R\) is positive in the \((2,2)\)-\(R\) representative, and at
+least one of \(u:B\), \(v:R\) is positive in the \((1,3)\)
+representative.  Every such positive sibling is axial and transmits a
+coordinate force.
+\end{proposition}
+
+\begin{proof}
+The type-\(A\) estimate above is available in every representative by
+Corollary~\ref{cor:kite-nine-square-type-a-arm-reach}.
+Suppose that every displayed single-wall sibling has zero multiplier.
+All bottom carriers lie in the type-\(B\) arm, and
+Proposition~\ref{prop:kite-nine-square-residue-vertical-load} gives
+positive bottom load.  Hence \(c_Bq\) and \(qh\) are positive, and \(q\)
+has positive-support degree two.  It is wall-free.  Lemma~\ref{lem:kite-nonsmooth-owner-or-wall-cusp}
+therefore makes it an owner of their common transmitted direction \(n\).
+Physical torque puts the two application points on one line parallel to
+\(n\).  They lie on opposite \(n\)-faces of \(q\), so their difference is
+exactly the unit vector \(n\).  In bottom-right inward coordinates put
+\[
+ u=|n_x|+|n_y|\in[1,\sqrt2]
+\]
+and let \(E_B\) be the unnormalised inward-diagonal center advance from
+\(c_B\) through \(q\) to \(h\).
+
+If \(c_B\) is axial, its center-to-contact advance is at most one, the
+chord through \(q\) contributes \(u\), and the final
+contact-to-\(h\)-center advance is at most one.  Hence
+\[
+ E_B\leq2+u\leq2+\sqrt2.
+\]
+Both opposite corner squares are now axial, so their center displacement
+is \(2L-2\).  Combining this bound with
+\eqref{eq:kite-type-a-arm-centre-reach} would give
+\begin{equation}
+ 2L-2\leq A_*+2+\sqrt2.
+ \label{eq:kite-type-b-two-force-axial-contradiction}
+\end{equation}
+
+Suppose instead that \(c_B\) is nonaxial.  Its bottom reaction is
+positive; if its right reaction vanished,
+Corollary~\ref{cor:kite-nonsmooth-single-wall-leaf-coordinate} would make
+it axial.  Thus both reactions are positive.  Its wall rows are smooth,
+so Lemma~\ref{lem:kite-nonsmooth-owner-or-wall-cusp} makes it an owner of
+\(c_Bq\).  Write the inward owner axis as \(n=(c,s)\), with \(c,s>0\),
+and retain \(u=c+s\).  The same three-force concurrency calculation as in
+Lemma~\ref{lem:kite-type-a-arm-diagonal-reach} puts the contact point at
+diagonal offset
+\[
+ \frac{u(3-u^2)}2
+\]
+from the center of \(c_B\).  The chord through \(q\) contributes \(u\),
+and the last support radius contributes at most one.  Therefore
+\[
+ E_B\leq1+\frac{u(5-u^2)}2.
+\]
+The corner projection width of \(c_B\) is \(u\), so the full opposite
+corner displacement and \eqref{eq:kite-type-a-arm-centre-reach} would give
+\begin{equation}
+ 2L-2
+ \leq A_*+\frac{u(7-u^2)}2
+ \leq A_*+\frac{5\sqrt2}{2}.
+ \label{eq:kite-type-b-two-force-nonaxial-contradiction}
+\end{equation}
+The middle function is increasing for \(1\leq u\leq\sqrt2\).
+
+Both displayed alternatives contradict the established lower range.
+Indeed at \(L=(40\sqrt2+19)/17\) their common left side is
+\((80\sqrt2+4)/17\).  Using \(\sqrt2>7/5\) and
+\(\sqrt{15}<31/8\), its excess over the right side of
+\eqref{eq:kite-type-b-two-force-axial-contradiction} is greater than
+\[
+ \frac{206}{85}-\frac{155}{72}>0,
+\]
+and its excess over the right side of
+\eqref{eq:kite-type-b-two-force-nonaxial-contradiction} is greater than
+\[
+ \frac{79}{34}-\frac{155}{72}>0.
+\]
+Thus a coordinate sibling is positive.  Its final axial and coordinate
+conclusions are
+Corollary~\ref{cor:kite-nonsmooth-single-wall-leaf-coordinate}.
+\end{proof}
+
 \begin{remark}[The nine-square residue is a cusp--fan problem]
 \label{rem:kite-nine-square-nonsmooth-residue}
 Every one of the 256 endpoint survivors has two double-corner graph leaves.
@@ -10029,13 +10283,16 @@ coordinate positive-support chain.  The former collapses the triangle to
 a common point and violates the sharp same-wall depth bound; the latter
 makes \(L-1\) an integer.
 
-This does not yet close the three orbits.  The positive horizontal force
-can split at the type-\(A\) parent or at the hub, while the required
-positive vertical load may use the wall-free type-\(B\) parent, a
-coordinate single-wall leaf, or the nonleaf \(RT\) corner page.  Thus the
-surviving mechanisms combine coordinate transmission through the
-type-\(A\) arm with a genuinely oblique type-\(B\) or triangle fan.  These
-are tightly constrained nonsmooth stress mechanisms, not certified global
+The diagonal-reach calculation sharpens this further.  The type-\(B\)
+parent cannot remain a two-force oblique transmitter: at least one of its
+single-wall children is loaded, axial, and supplies a coordinate force.
+Meanwhile the triangle circulation either collapses its three squares to
+one common point, with that point localized to the unit-depth corner
+strip, or lies in the exact rectangle
+\eqref{eq:kite-nine-square-triangle-flow-box}.  Thus the surviving
+mechanisms are genuine coordinate splitters at the wall-free type-\(B\)
+parent, coupled to this sharply bounded triangle fan.  These are tightly
+constrained nonsmooth stress mechanisms, not certified global
 realizations.
 \end{remark}
 
