@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Replay the smooth n=12, (e,w)=(12,13) unicyclic-shell audit.
+"""Replay the unconditional n=12, (e,w)=(12,13) unicyclic-shell audit.
 
 Every connected unicyclic graph is a cycle with one rooted tree attached at
 each cycle vertex.  The replay generates those graphs canonically, keeps the
 P6-free order-twelve graphs of maximum degree at most seven, and applies only
-the exact wall consequences recorded in the accompanying exposition.  It then
-checks the necessary escape from the corner-leaf torque obstruction.
+exact graph, wall-order, and metric consequences.  In particular, it first
+enumerates wall labels without a smooth wall-sandwich cut.  A rigid sandwich
+would create two cycles on four vertices, so unicyclicity removes it without
+an angular-smoothness hypothesis.  The two remaining wall-label orbits are
+then removed by the exact adjacent-wall endpoint-rank equality case.
 
 No floating-point geometry and no third-party packages are used.
 """
@@ -168,17 +171,9 @@ def unicyclic_graphs():
     return answer
 
 
-def side_subsets(vertices, size, adjacency):
-    """One wall, including the smooth wall-sandwich obstruction."""
-    answer = []
-    for choice in itertools.combinations(vertices, size):
-        side = frozenset(choice)
-        # Three same-wall neighbours of one square force the rigid
-        # axis-parallel sandwich, which is not a C^2 wall chart.
-        if any(len(side & neighbours) >= 3 for neighbours in adjacency):
-            continue
-        answer.append(side)
-    return answer
+def side_subsets(vertices, size):
+    """All subsets of the requested size; no smoothness cut is made here."""
+    return [frozenset(choice) for choice in itertools.combinations(vertices, size)]
 
 
 def wall_labellings(adjacency, distance):
@@ -194,7 +189,7 @@ def wall_labellings(adjacency, distance):
     )
     eligible = tuple(vertex for vertex in range(order) if vertex not in wallfree)
     by_size = {
-        size: side_subsets(eligible, size, adjacency) for size in (2, 3, 4)
+        size: side_subsets(eligible, size) for size in (2, 3, 4)
     }
     answer = []
 
@@ -286,50 +281,197 @@ def wall_labellings(adjacency, distance):
     return answer
 
 
-def owner_escape(adjacency, sides):
-    """Necessary escape from the positive corner-leaf obstruction."""
-    labels = [
-        frozenset(side for side, vertices in enumerate(sides) if v in vertices)
-        for v in range(len(adjacency))
-    ]
-    double = {vertex for vertex, label in enumerate(labels) if len(label) == 2}
-    for corner_leaf in double:
-        if len(adjacency[corner_leaf]) != 1:
+def has_wall_sandwich(adjacency, sides):
+    """Whether one parent has three neighbours on one wall.
+
+    The wall-sandwich equality makes those three wall squares a consecutive
+    axis-parallel row.  Its two consecutive wall contacts, together with the
+    three contacts to the parent, have cycle rank two on four vertices.  Such
+    a subgraph is impossible in the unicyclic contact graph.
+    """
+    return any(
+        len(side & adjacency[parent]) >= 3
+        for side in sides
+        for parent in range(len(adjacency))
+    )
+
+
+def wall_label_tuple(sides):
+    """Encode L, B, R, T labels as four bits at each vertex."""
+    return tuple(
+        sum(1 << side for side, vertices in enumerate(sides) if vertex in vertices)
+        for vertex in range(ORDER)
+    )
+
+
+def residual_automorphisms(adjacency):
+    """Automorphisms of the residual (1,2,3)-arm triangle graph."""
+    answer = []
+    for cycle_swap in (False, True):
+        for two_arm in itertools.permutations((6, 7)):
+            for three_arm in itertools.permutations((9, 10, 11)):
+                image = list(range(ORDER))
+                if cycle_swap:
+                    image[1], image[2] = 2, 1
+                image[6], image[7] = two_arm
+                image[9], image[10], image[11] = three_arm
+                assert all(
+                    {image[neighbour] for neighbour in adjacency[vertex]}
+                    == adjacency[image[vertex]]
+                    for vertex in range(ORDER)
+                )
+                answer.append(image)
+    assert len(answer) == 24
+    return answer
+
+
+def transform_wall_labels(labels, vertex_image, wall_image):
+    """Apply one graph automorphism and one container-diagonal reflection."""
+    answer = [0] * ORDER
+    for vertex, bits in enumerate(labels):
+        transformed = sum(
+            1 << wall_image[side]
+            for side in range(4)
+            if bits & (1 << side)
+        )
+        answer[vertex_image[vertex]] = transformed
+    return tuple(answer)
+
+
+def canonical_residual_labels(adjacency, sides):
+    """Canonicalize under graph automorphisms and reflection in x = y."""
+    labels = wall_label_tuple(sides)
+    wall_images = ((0, 1, 2, 3), (1, 0, 3, 2))
+    return min(
+        transform_wall_labels(labels, vertex_image, wall_image)
+        for vertex_image in residual_automorphisms(adjacency)
+        for wall_image in wall_images
+    )
+
+
+def wall_orders(side, sides, adjacency):
+    """All possible orders on L or T, with corner and contact constraints."""
+    assert side in (0, 3)
+    vertices = sides[side]
+    # Orders are bottom-to-top on L and left-to-right on T.
+    first_corner = sides[0] & sides[1] if side == 0 else sides[0] & sides[3]
+    last_corner = sides[0] & sides[3] if side == 0 else sides[2] & sides[3]
+    answer = []
+    for order in itertools.permutations(vertices):
+        if first_corner and order[0] not in first_corner:
             continue
-        parent = next(iter(adjacency[corner_leaf]))
-        # The torque lemma forbids a positive corner leaf whose parent carries
-        # either incident wall row.  Opposite rows are already impossible.
-        if labels[parent]:
+        if last_corner and order[-1] not in last_corner:
             continue
-        # A wallfree positive-support degree-two parent is an aligned-frame
-        # cusp.  In the sole residual topology, escaping needs a positive
-        # sibling leaf, which itself must be double-corner.
+        position = {vertex: index for index, vertex in enumerate(order)}
+        # Two physically meeting squares on one wall must be consecutive:
+        # an intervening wall row gives tangential center gap at least two.
         if any(
-            sibling != corner_leaf
-            and len(adjacency[sibling]) == 1
-            and sibling in double
-            for sibling in adjacency[parent]
+            abs(position[u] - position[v]) != 1
+            for u in vertices
+            for v in adjacency[u] & vertices
+            if u < v
         ):
-            return True
-    return False
+            continue
+        answer.append(order)
+    assert answer
+    return answer
+
+
+def endpoint_equality_supported(adjacency, sides, left_order, top_order, parent):
+    """Whether the exact rank-two LT elbow's forced contacts already exist."""
+    corner = sides[0] & sides[3]
+    if len(corner) != 1:
+        return False
+    corner_vertex = next(iter(corner))
+    left_rank_one = left_order[-2]
+    top_rank_one = top_order[1]
+    required = (
+        (parent, corner_vertex),
+        (parent, left_rank_one),
+        (parent, top_rank_one),
+        (corner_vertex, left_rank_one),
+        (corner_vertex, top_rank_one),
+    )
+    return all(v in adjacency[u] for u, v in required)
+
+
+def endpoint_rank_bad_at_lt(adjacency, sides):
+    """Whether every possible L/T order violates the LT endpoint lemma."""
+    left_orders = wall_orders(0, sides, adjacency)
+    top_orders = wall_orders(3, sides, adjacency)
+
+    def order_is_bad(left_order, top_order):
+        # Ranks count same-wall gaps from the top-left corner.
+        left_rank = {
+            vertex: len(left_order) - 1 - index
+            for index, vertex in enumerate(left_order)
+        }
+        top_rank = {vertex: index for index, vertex in enumerate(top_order)}
+        for parent in range(ORDER):
+            for left_vertex in adjacency[parent] & sides[0]:
+                for top_vertex in adjacency[parent] & sides[3]:
+                    p = left_rank[left_vertex]
+                    q = top_rank[top_vertex]
+                    if p < 2 or q < 2:
+                        continue
+                    if p != 2 or q != 2:
+                        return True
+                    if not endpoint_equality_supported(
+                        adjacency,
+                        sides,
+                        left_order,
+                        top_order,
+                        parent,
+                    ):
+                        return True
+        return False
+
+    return all(
+        order_is_bad(left_order, top_order)
+        for left_order in left_orders
+        for top_order in top_orders
+    )
+
+
+def endpoint_rank_bad(adjacency, sides):
+    """Whether LT or, after diagonal reflection, BR gives the contradiction."""
+    reflected = (sides[1], sides[0], sides[3], sides[2])
+    return endpoint_rank_bad_at_lt(
+        adjacency, sides
+    ) or endpoint_rank_bad_at_lt(adjacency, reflected)
 
 
 def main():
-    surviving_graphs = []
-    total_labellings = 0
-    total_escapes = 0
+    raw_graphs = []
+    raw_total = 0
     for row, adjacency, distance in unicyclic_graphs():
         labellings = wall_labellings(adjacency, distance)
         if not labellings:
             continue
-        surviving_graphs.append((row, adjacency, distance, labellings))
-        total_labellings += len(labellings)
-        total_escapes += sum(
-            owner_escape(adjacency, sides) for sides in labellings
-        )
+        raw_graphs.append((row, adjacency, distance, labellings))
+        raw_total += len(labellings)
+
+    assert len(raw_graphs) == 7
+    assert Counter(len(labellings) for _, _, _, labellings in raw_graphs) == Counter(
+        {2112: 1, 816: 1, 1362: 1, 288: 1, 584: 1, 1224: 1, 612: 1}
+    )
+    assert raw_total == 6998
+
+    surviving_graphs = []
+    sandwich_total = 0
+    for row, adjacency, distance, labellings in raw_graphs:
+        survivors = [
+            sides
+            for sides in labellings
+            if not has_wall_sandwich(adjacency, sides)
+        ]
+        sandwich_total += len(survivors)
+        if survivors:
+            surviving_graphs.append((row, adjacency, distance, survivors))
 
     assert len(surviving_graphs) == 1
     row, adjacency, distance, labellings = surviving_graphs[0]
+    assert sandwich_total == 72
     assert Counter(tuple(len(side) for side in sides) for sides in labellings) == Counter({
         (2, 3, 4, 4): 36,
         (3, 2, 4, 4): 36,
@@ -346,9 +488,23 @@ def main():
         for parent in nonleaves
         if any(len(adjacency[v]) == 1 for v in adjacency[parent])
     ) == [1, 2, 3]
-    assert total_labellings == 72
-    assert total_escapes == 0
-    print("graphs=29 wall-survivors=1 labellings=72 owner-escapes=0")
+
+    orbit_counts = Counter(
+        canonical_residual_labels(adjacency, sides) for sides in labellings
+    )
+    assert orbit_counts == Counter({
+        (0, 1, 1, 8, 9, 8, 4, 12, 0, 2, 4, 6): 24,
+        (0, 1, 8, 1, 9, 8, 4, 12, 0, 2, 4, 6): 48,
+    })
+
+    endpoint_survivors = [
+        sides for sides in labellings if not endpoint_rank_bad(adjacency, sides)
+    ]
+    assert not endpoint_survivors
+    print(
+        "graphs=29 raw-graphs=7 raw-labellings=6998 "
+        "after-sandwich=72 orbits=2 endpoint-survivors=0"
+    )
 
 
 if __name__ == "__main__":

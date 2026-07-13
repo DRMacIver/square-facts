@@ -105,8 +105,8 @@ shared-wall reach of any second wall square.  This new corner-dimer
 obstruction eliminates every smooth singly overbraced bow-tie shell.  An
 unconditional bow-tie wall cap then eliminates all exact rank-two
 order-ten and order-eleven branches, as well as every rank-two
-\(5+12\) row.  An exact unicyclic wall audit removes the remaining smooth
-rank-one escape, so the entire smooth order \(5+12\) branch is impossible.
+\(5+12\) row.  An exact unicyclic wall-order audit removes the remaining
+rank-one escape, so the entire order \(5+12\) branch is impossible.
 The same wall cap reduces order \(3+5+9\) unconditionally to a unicyclic
 outer shell, and a second exact owner audit removes its smooth branch.
 Thus the first rank-deficient rigid-body stratum
@@ -8689,11 +8689,10 @@ without any angular smoothness hypothesis, leaving only the displayed
 rank-one pattern.
 \end{proof}
 
-\begin{corollary}[The smooth order (5,12) is impossible]
-\label{cor:kite-no-smooth-order-five-twelve}
+\begin{corollary}[The order (5,12) is impossible]
+\label{cor:kite-no-order-five-twelve}
 At a global minimum-side physical-contact vertex in the \(P_6\)-free,
-at-most-fifteen-wall branch, the order \(5,12\) has no \(C^2\) selected
-active chart.
+at-most-fifteen-wall branch, the order \(5,12\) does not occur.
 
 The exact graph and wall-colouring replay is
 \[
@@ -8702,8 +8701,8 @@ The exact graph and wall-colouring replay is
 \end{corollary}
 
 \begin{proof}
-By Corollary~\ref{cor:kite-order-five-twelve-rank-one}, a contrary
-smooth chart has
+By Corollary~\ref{cor:kite-order-five-twelve-rank-one}, a contrary packing
+has
 \[
  (e_5,w_5)\mid(e_{12},w_{12})=(8,2)\mid(12,13).
 \]
@@ -8719,39 +8718,67 @@ outer wall rows have one of the four side patterns
  (2,3,4,4),\quad(3,2,4,4),\quad
  (3,3,3,4),\quad(3,3,4,3).
 \]
-The replay then imposes only the following necessary conditions already
+The replay first imposes only the following necessary conditions already
 proved above: outer left--bottom and opposite-wall graph distances are at
 least three; an eccentricity-two vertex is wall-free because all four walls
 occur; every graph leaf has a wall row; corner carriers are unique and there
 is no outer bottom-left corner; the bottom-right and top-left carriers have
-distance at least four; a smooth wall cannot contain three neighbours of one
-parent; and adjacent parents of triples on opposite walls violate the
-triple-depth bound.
+distance at least four; and adjacent parents of triples on opposite walls
+violate the triple-depth bound.  These tests leave seven graph types and
+6998 wall labellings.
 
-Exactly one graph type survives these tests, with seventy-two wall
-labellings.  It is a triangle at a hub \(h\), together with three height-two
-arms whose parents have respectively one, two, and three pendant leaves.
-Its six nonleaves are pairwise at graph distance at most two.
+No vertex can have three neighbours on one wall.  Indeed, put three such
+wall squares in tangential order \(A,E,C\), and call their common neighbour
+\(H\).  Lemma~\ref{lem:kite-wall-sandwich-closes} forces the physical
+contacts \(AE\) and \(EC\).  Together with \(HA,HE,HC\), these form a
+four-vertex subgraph of cycle rank two, impossible inside a unicyclic
+graph.  This unconditional wall-sandwich cut leaves exactly one graph type
+with seventy-two wall labellings.  It is a triangle \(hab\), together with
+three height-two arms at \(h\):
+\[
+ x_1-y_1,\qquad
+ x_2-\{y_{21},y_{22}\},\qquad
+ x_3-\{y_{31},y_{32},y_{33}\}.
+\]
 
-The outer component is singly overbraced, so its unique normalized stress
-has positive reactions on opposite walls and satisfies the owner conclusion
-of Corollary~\ref{cor:kite-singly-overbraced-outer-owner-cycle}.  Since the
-six nonleaves are mutually within distance two, some positive wall carrier
-is a pendant leaf \(c\).  Center balance and
-Corollary~\ref{cor:kite-thirty-five-single-wall-leaf} make \(c\) a positive
-double-corner leaf owning \(c\mathbin\to x\), where \(x\) is its arm parent.
+Graph automorphisms and reflection in the container diagonal reduce the
+seventy-two labellings to the following two orbits, of sizes twenty-four
+and forty-eight:
+\[
+\begin{array}{c|cccccccccccc}
+ &h&a&b&x_1&y_1&x_2&y_{21}&y_{22}&x_3&y_{31}&y_{32}&y_{33}\\
+\hline
+\mathrm I&-&L&L&T&LT&T&R&RT&-&B&R&BR\\
+\mathrm {II}&-&L&T&L&LT&T&R&RT&-&B&R&BR.
+\end{array}
+\]
 
-If \(x\) touches a wall, contact distance excludes the walls opposite those
-of \(c\), while
-Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer} excludes the two
-incident walls.  Hence \(x\) is wall-free.  If \(c\) is its only positive
-pendant child, the positive rows \(cx,xh\) make \(x\) the forbidden
-wall-free degree-two transmitter of
-Corollary~\ref{cor:kite-thirty-five-single-wall-leaf}.  Otherwise a positive
-sibling is itself a double-corner leaf.  Two such siblings have graph
-distance two, whereas distinct corner types contain an opposite-wall pair
-and duplicate carriers at one corner are impossible.  This last
-contradiction kills the sole residual topology and completes the proof.
+Listing both incident walls outwards from the top-left corner, orbit I has
+the forced top-wall order
+\[
+ y_1,x_1,x_2,y_{22},
+\]
+while the left-wall order is \(y_1,a,b\), with \(a,b\) interchangeable.
+The displayed contacts make \(y_1,x_1\) and \(x_2,y_{22}\) consecutive;
+an intervening wall square would put their tangential centers at distance
+at least two, above the physical-contact bound \(\sqrt2\).  Thus \(x_2\)
+and the farther of \(a,b\) both meet \(h\) at endpoint rank two from the
+top-left corner.  The reflected
+Lemma~\ref{lem:kite-wall-endpoint-rank-obstruction} forces \(h\) to meet
+the common corner square \(y_1\).
+
+In orbit II, the same consecutiveness gives the left and top orders
+\[
+ y_1,x_1,a,
+ \qquad
+ y_1,b,x_2,y_{22}.
+\]
+Now \(a\) and \(x_2\) are the two rank-two neighbours of \(h\), so the
+same endpoint-rank equality again forces the contact \(hy_1\).  Both
+orbits contradict the fact that \(y_1\) is a graph leaf whose sole
+neighbour is \(x_1\).  The replay asserts the raw, reduced, orbit, and
+zero-survivor counts, completing the proof without an angular smoothness
+hypothesis.
 \end{proof}
 
 \begin{corollary}[The order \(3,5,9\) has a rank-one outer shell]
@@ -9340,7 +9367,7 @@ Corollary~\ref{cor:kite-no-minimum-P6-row-4-13}.  The four orders with outer
 size ten or eleven are excluded by
 Corollary~\ref{cor:kite-no-four-rank-two-orders}.  The remaining orders
 \(5,12\) and \(3,5,9\) are excluded on a smooth chart by
-Corollaries~\ref{cor:kite-no-smooth-order-five-twelve}
+Corollaries~\ref{cor:kite-no-order-five-twelve}
 and~\ref{cor:kite-no-smooth-order-three-five-nine}, respectively.
 \end{proof}
 
