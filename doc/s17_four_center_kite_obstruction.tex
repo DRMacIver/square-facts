@@ -5157,6 +5157,217 @@ an induced \(P_5\); if there are three edges, the triangle inequality and
 \((19/5)/3=19/15\).
 \end{proof}
 
+\begin{corollary}[Four nested components force a six-path]
+\label{cor:kite-no-four-component-P6-row}
+In the at-most-fifteen-wall branch of
+Proposition~\ref{prop:kite-global-P6-component-ledger}, the physical
+contact graph cannot be both \(P_6\)-free and have four components.
+Thus neither of the two four-component rows in the global ledger occurs.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:kite-sole-four-component-P6-row} has already reduced
+the only possible row, in bottom-left nesting order, to
+\[
+ |C_1|,|C_2|,|C_3|,|C_4|=1,5,5,6,
+ \qquad (e_{C_3},w_{C_3})=(8,2).
+\]
+The graph of \(C_3\) is \(K_5\) with two edges deleted, so its diameter is
+at most two.  Let \(A\) and \(B\) be its unique left-wall and bottom-wall
+squares.  They are distinct: otherwise that square and the singleton
+\(C_1\) would both touch the left and bottom walls, so their center
+coordinates would differ by at most
+\((\sqrt2-1)/2\) in each direction and their radius-one-half incircles
+would overlap.
+
+Take a shortest contact-graph path from \(A\) to \(B\), of at most two
+edges.  Choose a physical meeting point for every edge of the path.  Join
+the left-wall trace of \(A\) to its center, each successive center to the
+chosen meeting point and then to the next center, and the center of \(B\)
+to its bottom-wall trace.  Every segment lies in one of the path squares.
+Writing \(\rho=1/\sqrt2\) for their circumradius, the resulting
+left-to-bottom curve has length at most
+\[
+ \rho+2(2\rho)+\rho=3\sqrt2.
+\]
+Erasing polygonal loops gives a simple crosscut \(\gamma\subset C_3\) no
+longer than this, with relative interior in the container interior.
+
+Join \(\gamma\) to the bottom-left corner by the corresponding left- and
+bottom-wall segments, and let \(\Omega\) be the enclosed Jordan domain.
+The nesting proof of
+Proposition~\ref{prop:kite-nested-left-bottom-crosscuts} applies to this
+chosen crosscut: the square unions \(C_1\) and \(C_2\) lie on its
+bottom-left side.  Their six pairwise interior-disjoint unit-square
+interiors lie in \(\Omega\), and hence
+\begin{equation}
+ |\Omega|\geq6.
+ \label{eq:kite-inner-six-shell-area}
+\end{equation}
+
+On the other hand, reflect \(\Omega\) across both walls through the
+bottom-left corner.  The four copies have total area \(4|\Omega|\); their
+wall segments become internal seams, so the reflected set has perimeter at
+most \(4\operatorname{len}(\gamma)\).  The planar isoperimetric inequality
+therefore gives the relative-quadrant estimate
+\[
+ 4|\Omega|
+ \leq \frac{\{4\operatorname{len}(\gamma)\}^2}{4\pi},
+ \qquad
+ |\Omega|\leq\frac{\operatorname{len}(\gamma)^2}{\pi}
+ \leq\frac{18}{\pi}<6.
+\]
+This contradicts \eqref{eq:kite-inner-six-shell-area}.
+\end{proof}
+
+\begin{proposition}[Laminar ordering of contact components]
+\label{prop:kite-laminar-contact-components}
+Let the physical-contact vertex have \(c\geq2\) contact components.
+They may be labelled \(C_1,\ldots,C_c\), from the bottom-left corner
+outward, so that \(C_i\) lies on the bottom-left side of a left-to-bottom
+crosscut contained in \(C_j\) whenever \(i<j\).  Consequently only the
+outermost component \(C_c\) can touch the top or right container wall.
+\end{proposition}
+
+\begin{proof}
+Every component meets both the left and bottom walls.  In each component,
+choose a simple arc from a point in the relative interior of its left-wall
+trace to a point in the relative interior of its bottom-wall trace, with
+the rest of the arc in the container interior.  Arcs belonging to distinct
+components are disjoint.  Two of them cannot have alternating boundary
+endpoints, by the Jordan curve theorem.  Their endpoint orders therefore
+give one common linear order, bottom-to-top on the left wall and
+left-to-right on the bottom wall.
+
+Adjoin to any chosen arc the two wall segments from its endpoints to the
+bottom-left corner.  An earlier arc has both endpoints on the corner-side
+wall segments and hence lies in the corner-side Jordan region.  Its entire
+contact component lies there as well: that component is connected and
+disjoint from the crosscut, and it cannot pass around a crosscut endpoint
+without leaving the container or meeting the outer component.  This proves
+the nesting.  The corner-side region does not meet the top or right wall,
+which proves the final assertion.
+\end{proof}
+
+\begin{proposition}[Relative-isoperimetric bound for a contact shell]
+\label{prop:kite-contact-shell-isoperimetric}
+Let a physical contact component contain a left-to-bottom crosscut which
+separates the interiors of \(m\) other packed unit squares from the top and
+right sides of the container.  Suppose that the two wall squares used by
+the crosscut are at graph distance at most \(d\) inside the component.
+Then
+\begin{equation}
+ m\leq \frac{2(d+1)^2}{\pi}.
+ \label{eq:kite-contact-shell-isoperimetric}
+\end{equation}
+In particular, enclosing six squares requires graph distance at least
+three, and enclosing eleven requires graph distance at least four.
+\end{proposition}
+
+\begin{proof}
+Choose a shortest contact path between the two wall squares.  Join the
+center of its first square to a point where that square meets the left
+wall, and similarly join the last center to the bottom wall.  Each of
+these two end pieces has length at most the square circumradius
+\(1/\sqrt2\).  For every physical contact along the path, route the curve
+from one center to the other through a point where the two closed squares
+meet.  The two center-to-contact pieces have total length at most
+\(2/\sqrt2=\sqrt2\).  Thus the resulting wall-to-wall curve lies in the
+component union and has length at most
+\[
+ \ell\leq \frac1{\sqrt2}+d\sqrt2+\frac1{\sqrt2}
+       =(d+1)\sqrt2.
+\]
+Loop erasure, followed if necessary by an arbitrarily small perturbation
+inside the component union, gives a simple crosscut of no greater limiting
+length.  Its corner-side Jordan region contains the interiors of the
+\(m\) separated squares and consequently has area at least \(m\).
+
+Reflect this corner region successively in the two supporting wall lines.
+The four reflected copies have total area four times the corner area, and
+their outer boundary has length at most \(4\ell\).  The planar
+isoperimetric inequality therefore gives
+\[
+ 4m\leq \frac{(4\ell)^2}{4\pi},
+ \qquad\hbox{so}\qquad
+ m\leq\frac{\ell^2}{\pi}
+   \leq\frac{2(d+1)^2}{\pi}.
+\]
+Finally \(18/\pi<6\) and \(32/\pi<11\), using only
+\(\pi>3\) and \(\pi>32/11\), respectively.
+\end{proof}
+
+\begin{corollary}[Nested-shell pruning of the \(P_6\)-free ledger]
+\label{cor:kite-P6-shell-ledger}
+In the at-most-fifteen-wall \(P_6\)-free branch, the following six
+three-component rows from
+Proposition~\ref{prop:kite-global-P6-component-ledger} are impossible:
+\[
+ 9+7+1,\quad 9+6+2,\quad 8+8+1,\quad
+ 8+7+2,\quad 8+6+3,\quad 7+7+3.
+\]
+Together with Corollary~\ref{cor:kite-no-four-component-P6-row}, this
+leaves nineteen rows: all six two-component rows and thirteen
+three-component rows.  The possible inner-to-outer orders and their
+minimum wall demands are replayed by
+\[
+ \texttt{python3 scripts/s17\_p6\_shell\_ledger.py}.
+\]
+\end{corollary}
+
+\begin{proof}
+Order the components by
+Proposition~\ref{prop:kite-laminar-contact-components}.  If a component
+has \(m\) squares in earlier shells, then
+Proposition~\ref{prop:kite-contact-shell-isoperimetric} forces its graph
+distance between the selected wall squares to be at least
+\[
+\begin{array}{c|ccccc}
+ m&0&1\text{--}2&3\text{--}5&6\text{--}10&11\text{--}15\\
+\hline
+ d&0&1&2&3&4.
+\end{array}
+\]
+The strict threshold comparisons use
+\[
+ \frac2\pi<1,\quad \frac8\pi<3,\quad
+ \frac{18}\pi<6,\quad \frac{32}\pi<11,\quad
+ \frac{50}\pi<16.
+\]
+All follow, for example, from the elementary lower bound
+\(\pi>333/106\).
+
+For \(d\geq3\), use the spanning edge cap
+\eqref{eq:kite-P6-spanning-edge-cap}.  We also need the elementary
+diameter-four refinement
+\begin{equation}
+ e\leq2n-6.
+ \label{eq:kite-P6-diameter-four-edge-cap}
+\end{equation}
+For \(n\geq8\), it follows already from
+\(F_{\rm sp}(n)\leq n+2\leq2n-6\).  For \(5\leq n\leq7\), take a
+four-edge geodesic \(v_0\cdots v_4\).  It is induced.  Any remaining
+vertex misses \(v_0,v_4\), and it cannot meet either consecutive pair
+\(\{v_1,v_2\}\), \(\{v_2,v_3\}\), since that would create a \(P_6\).
+It therefore has at most two neighbours on the geodesic, with equality
+possible only at \(\{v_1,v_3\}\).  This gives \(e=4\) for \(n=5\) and
+\(e\leq6\) for \(n=6\).  For \(n=7\), two nonadjacent remaining vertices
+give at most four path incidences.  If they are adjacent, a vertex meeting
+both \(v_1,v_3\) forces the other to miss the whole geodesic, while
+otherwise their total path incidence is at most two.  In either case
+\(e\leq8\), proving \eqref{eq:kite-P6-diameter-four-edge-cap}.
+
+The component rank inequality now turns every forced edge cap into the
+wall demand \(w_C\geq2n_C-e_C\).  Every nonouter component can touch only
+the left and bottom walls.  The outer component consumes at least one row
+on each, so all inner components together have at most six wall rows.
+The total wall demand is at most fifteen.  Enumerating the at most six
+orders of each displayed partition under precisely these integer
+conditions removes the six rows in the statement.  The cited replay script
+contains the transparent enumeration and asserts both the eliminated set
+and the nineteen-row survivor count.
+\end{proof}
+
 These statements are still only a bridge.  A transverse endpoint row need
 not point into either outward companion wedge of the transmitted-path
 stress.  Components with cut vertices are not covered by the book
