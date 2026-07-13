@@ -5394,6 +5394,144 @@ their diameter is \(\sqrt2\).  Lemma~\ref{lem:kite-four-square-rigidity}
 now recovers the common frame and the exact \(2\)-by-\(2\) block.
 \end{proof}
 
+\begin{corollary}[The opposite-wall \(P_5\)-free component is planar]
+\label{cor:kite-opposite-wall-P5-free-planar}
+Let a connected physical contact component meet two opposite walls of a
+container of side \(L>2\sqrt2\).  If the component has no path on five
+distinct vertices, its straight center-edge drawing is planar.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:kite-crossing-contact-edges}, a crossing supplies an
+exact \(K_4\) block.  If the component had any fifth vertex, a first vertex
+outside the block on a shortest path to it, followed by three distinct block
+vertices, would give a \(P_5\).  Thus the whole component would be the block.
+But a rotated side-two square has horizontal and vertical projection width
+at most \(2\sqrt2<L\), so it cannot meet two opposite walls.
+\end{proof}
+
+\begin{proposition}[The sharp \(13/5\)-by-\(23/5\) arm bound]
+\label{prop:kite-two-line-arm-bound}
+At most eight pairwise interior-disjoint unit squares can be contained in a
+rectangle of side lengths \(13/5\) and \(23/5\).
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+ W=\frac{13}{5},\qquad H=\frac{23}{5},\qquad
+ a=\frac{W}{3}=\frac{13}{15},\qquad b=2a.
+\]
+Use first the two vertical classifier lines \(x=a,b\).  Every horizontal
+projection interval has length
+\[
+ p=c+s\geq1,\qquad c=\cos\theta,\quad s=\sin\theta,
+ \quad 0\leq\theta\leq\frac{\pi}{4},
+\]
+and is contained in \([0,W]\).  Since the three gaps cut out by the two
+lines all have length \(a<1\), every projection meets at least one line.
+Call a square left-only, right-only, or a bridge according as it meets only
+\(a\), only \(b\), or both.
+
+We use the chord profile in edge-depth form.  Put \(m=sc\).  At a point
+whose horizontal distance from the nearer endpoint of the projection
+interval is \(z\), the vertical chord has length
+\begin{equation}
+ F_\theta(z)=\min\left\{\frac{z}{m},\frac1c\right\}.
+ \label{eq:kite-arm-edge-depth-chord}
+\end{equation}
+For \(\theta=0\), this has the evident limiting interpretation: every
+nonempty chord has length one.  The elementary maximum-gap estimate says
+that the total chord length on \(x=a,b\) is at least one.  Indeed, if a
+selected line meets the central flat part, its chord already has length at
+least one.  Otherwise the relevant taper edge-depths have sum at least
+\(p-a\), and their chord sum is at least
+\[
+ \frac{p-a}{m}\geq2(\sqrt2-a)>1;
+\]
+the middle expression decreases with \(p\in[1,\sqrt2]\).
+Consequently a classifier line contains at most four one-line squares.
+If there are no bridges, there are therefore at most eight squares.
+
+It remains to exclude nine squares when at least one bridge is present.
+Contract the classifier lines to
+\[
+ t=\sqrt2-\frac12,\qquad W-t,
+\]
+and put
+\[
+ \varepsilon=t-a=\sqrt2-\frac{41}{30}>0,\qquad
+ D=W-2t=\frac{18}{5}-2\sqrt2.
+\]
+Every left-only square has chord length at least one on \(x=t\).
+To see this, write its projection as \([u,u+p]\).  Then
+\(u\geq0\), \(u+p\leq b\), and both edge-depths at \(t\) are at least
+\(p-t\); for the left edge use \(2t>b\).  Moreover
+\[
+ p-m=c+s-sc\geq\sqrt2-\frac12=t,
+\]
+because its derivative is \((c-s)(1-p)\leq0\).  Thus \(p-t\geq m\),
+and \eqref{eq:kite-arm-edge-depth-chord} gives a chord of length at least
+one.  The right-only assertion on \(x=W-t\) is symmetric.
+
+Now consider a bridge.  Its projection contains \([a,b]\).  The two inner
+lines have edge-depths \(x,y\) from the left and right projection endpoints,
+respectively, and
+\begin{equation}
+ x,y\geq\varepsilon,\qquad x+y=p-D.
+ \label{eq:kite-arm-bridge-depths}
+\end{equation}
+The center lies between the two inner lines, so these are indeed the nearer
+edge-depths; this follows directly from
+\[
+ b-\frac p2\geq b-\frac{\sqrt2}{2}>t,\qquad
+ a+\frac p2\leq a+\frac{\sqrt2}{2}<W-t.
+\]
+The function \(F_\theta\) is nondecreasing and concave.  At fixed sum in
+\eqref{eq:kite-arm-bridge-depths},
+\(F_\theta(x)+F_\theta(y)\) is therefore minimized when
+\(x=\varepsilon\) or \(y=\varepsilon\).
+
+We claim that this minimum is strictly greater than \(6/5\).  If both
+terms are on the taper branch of
+\eqref{eq:kite-arm-edge-depth-chord}, their sum is
+\((p-D)/m\), and
+\[
+ p-\frac65m
+ \geq\sqrt2-\frac35
+ >\frac{18}{5}-2\sqrt2=D.
+\]
+The first minimum occurs at \(\theta=\pi/4\), since the derivative of
+\(p-\frac65m\) is
+\((c-s)(1-\frac65p)\leq0\); the strict final comparison is
+\(3\sqrt2>21/5\).
+
+In the mixed taper--flat case it is enough to prove
+\[
+ \varepsilon>s\left(\frac65c-1\right).
+\]
+Using \(c=\sqrt{1-s^2}\leq1-s^2/2\), the right side is at most
+\[
+ \frac{s(1-3s^2)}5\leq\frac{2}{45},
+\]
+whose maximum occurs at \(s=1/3\).  Finally
+\(\varepsilon>2/45\) is exactly
+\(\sqrt2>127/90\), and follows on squaring from
+\(16200>16129\).  If both terms are flat, their sum is at least two.
+This proves that every bridge contributes more than \(6/5\) total chord
+length on the two inner lines.
+
+Suppose finally that nine squares existed, with \(q\geq1\) bridges.
+Ignoring any additional chords, the total chord length on the two inner
+lines would be strictly greater than
+\[
+ (9-q)\cdot1+q\cdot\frac65
+ =9+\frac q5\geq\frac{46}{5}.
+\]
+But the two lines have total available length \(2H=46/5\), a
+contradiction.
+\end{proof}
+
 \begin{corollary}[The physical \(K_4\) branch]
 \label{cor:kite-active-K4-branch}
 At the physical-contact vertex of
