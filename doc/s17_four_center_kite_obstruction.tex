@@ -5770,7 +5770,7 @@ minimum wall demand, and forced wall-to-wall distance, are
 13+4&4,13&2,11&0,2\\
 12+5&5,12&2,10&0,3\\
 11+6&6,11&4,9&0,3\\
-10+7&7,10&5,8&0,3\\
+10+7&7,10&5,8&0,3\\[1mm]
 9+8&8,9&6,8&0,4\\[1mm]
 11+5+1&1,5,11&2,2,9&0,2,3\\
 10+5+2&2,5,10&3,2,8&0,2,3\\
@@ -6333,12 +6333,122 @@ at least nine unit-square interiors, whereas the proposition has integral
 capacity eight at distance three.  This contradiction proves \(w_9\geq8\).
 \end{proof}
 
+\begin{corollary}[The saturated inner corner elbow]
+\label{cor:kite-no-P6-row-9-8}
+The row \(9+8\) in
+Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.
+\end{corollary}
+
+\begin{proof}
+Its only inner-to-outer order is \(8,9\).  Let \(C\) be the inner
+component.  Only the outer component can touch the top or right wall, and
+it must use at least one row on each of the left and bottom walls.  The
+four-per-side wall capacity therefore gives \(w_C\leq6\).  Component rank
+and the order-eight edge cap give the reverse inequality, so
+\begin{equation}
+ e_C=10,\qquad w_C=6.
+ \label{eq:kite-89-inner-exact-data}
+\end{equation}
+The six rows split three on the left wall and three on the bottom wall.
+Together with the outer component's compulsory rows, both of those walls
+have exactly four contacts.
+
+We first record the graph equality forced by
+\eqref{eq:kite-89-inner-exact-data}.  The cycle-rank classification in the
+proof of Proposition~\ref{prop:kite-global-P6-component-ledger} leaves a
+\(K_4\) core or three triangles sharing one hub; the attachable
+five-vertex rank-three block is not physical.  In the \(K_4\) case, a
+bridge path of length two followed by a rooted Hamilton path through the
+clique would be a \(P_6\).  Thus the four remaining vertices are leaves.
+Leaves at two different clique vertices can be joined through a Hamilton
+path of the clique to make a \(P_6\), so all four attach to one vertex.
+In the three-triangle case, the sole remaining vertex is a leaf at the
+common hub: attachment at a peripheral triangle vertex, followed through
+that triangle and a second one, again gives a \(P_6\).  Consequently in
+both cases the graph of \(C\) has a universal vertex \(H\).
+
+The corner-coincidence calculation in
+Proposition~\ref{prop:kite-sixteen-wall-signature} uses only four left and
+four bottom contacts.  It therefore supplies a square \(T\) touching both
+walls.  Wall-trace laminarity places it in \(C\).  In tangential order,
+write the three left-wall squares and three bottom-wall squares of \(C\)
+as
+\[
+ T,A,U,\qquad T,B,V,
+\]
+respectively.  No second square can touch both walls, by the same
+corner-coincidence proof, so these five squares are distinct.
+
+For a wall square write its normal support radius in
+\([1/2,1/\sqrt2]\).  Put
+\[
+ z_T=(t,t),\qquad z_U=(u,y),\qquad z_V=(x,v).
+\]
+Twice applying exact same-wall separation, and then the triangle
+inequality for the intervening support radius, gives
+\[
+ y\geq t+2+|u-t|\geq2+u,
+ \qquad
+ x\geq t+2+|v-t|\geq2+v.
+\]
+Thus, with \(\Delta_x=x-u\) and \(\Delta_y=y-v\),
+\begin{equation}
+ |z_U-z_V|
+ \geq\frac{\Delta_x+\Delta_y}{\sqrt2}
+ \geq2\sqrt2.
+ \label{eq:kite-89-corner-span}
+\end{equation}
+In particular \(U,V\) are nonadjacent, so neither is the universal vertex
+\(H\).  Since \(H\) contacts both of them,
+\[
+ |z_U-z_V|\leq |z_U-z_H|+|z_H-z_V|\leq2\sqrt2.
+\]
+Equality holds throughout.  Hence
+\[
+ \Delta_x=\Delta_y=2,
+ \qquad z_H=\frac{z_U+z_V}{2},
+ \qquad |z_U-z_H|=|z_H-z_V|=\sqrt2.
+\]
+The two last contacts attain the sum of the two square circumradii.
+Equality in the circumradius triangle inequality makes each meeting point
+a circumvertex of both squares on the line of their centers.  Since
+\(z_H-z_U=z_V-z_H=(1,-1)\), this is a diagonal direction of each of
+\(U,H,V\), so all three squares are axis-parallel.  In particular
+\(u=v=1/2\), and
+\[
+ z_U=(1/2,5/2),\qquad z_H=(3/2,3/2),
+ \qquad z_V=(5/2,1/2).
+\]
+
+Let \(a\) be the support radius of the middle left-wall square \(A\).
+Returning to the unshortened same-wall telescope gives
+\[
+ \frac52
+ \geq t+2+|a-t|+|1/2-a|
+ \geq\frac32+2t
+ \geq\frac52.
+\]
+Every inequality is equality.  Thus \(t=a=1/2\), the two successive
+wall gaps are one, and
+\[
+ z_T=(1/2,1/2),\qquad z_A=(1/2,3/2).
+\]
+The reflected calculation gives \(z_B=(3/2,1/2)\).  All five wall
+squares are axis-parallel.  Their forced edge contacts, followed by the
+known contact with the universal square, now give the physical path
+\[
+ U\,A\,T\,B\,V\,H,
+\]
+on six distinct squares.  This is the required contradiction.
+\end{proof}
+
 \begin{corollary}[The \(14+3\) row is impossible]
 \label{cor:kite-no-P6-row-14-3}
 The row \(14+3\) in
 Corollary~\ref{cor:kite-P6-wall-distance-ledger} cannot occur.  After
 Corollaries~\ref{cor:kite-no-P6-row-9-4-4}
-and~\ref{cor:kite-no-P6-row-8-5-4}, only nine component partitions
+and~\ref{cor:kite-no-P6-row-8-5-4}, together with
+Corollary~\ref{cor:kite-no-P6-row-9-8}, only eight component partitions
 remain in the at-most-fifteen-wall, \(P_6\)-free branch.  With the two
 preceding wall charges, their strengthened minimum data are
 \[
@@ -6349,7 +6459,6 @@ preceding wall charges, their strengthened minimum data are
 12+5&5,12&2,10&0,3\\
 11+6&6,11&4,9&0,3\\
 10+7&7,10&5,8&0,3\\
-9+8&8,9&6,8&0,4\\[1mm]
 11+5+1&1,5,11&2,2,9&0,2,3\\
 10+5+2&2,5,10&3,2,8&0,2,3\\
 9+5+3&3,5,9&3,2,8&0,2,3\\
