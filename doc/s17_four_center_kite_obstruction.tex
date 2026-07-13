@@ -73,8 +73,11 @@ four-clique becomes an exact two-by-two block; its compulsory left-and-bottom
 anchoring is incompatible with the bottom-left corner square.  Thus all seven
 such rows are eliminated before any ring approximation is needed; the same
 collision removes the two four-component $R=15$ rows when exactly fifteen
-walls are active.  For the exact axis-parallel boundary ring, a new
-four-point conditional transversal
+walls are active.  A wall-corner distance argument removes all six
+$R=15$ rows: after one edge deficiency every non-corner component has
+contact diameter at most three, too short to join the forced opposite
+corners.  For the exact axis-parallel boundary ring, a new four-point
+conditional transversal
 then caps the whole packing at sixteen; a sharp protruding square explains why
 this step cannot be replaced by an orientation-free inner-container bound.
 In the exact straight \(45^\circ\) chart, even an arbitrarily translated path
@@ -3941,6 +3944,79 @@ The last two paragraphs of that proposition now apply without change.  The
 corner square $C$ cannot be a constituent of a side-two block having only
 two wall rows; if it lies outside the block, its radius-$1/2$ incircle
 overlaps the radius-one incircle of $B$.  Either case is a contradiction.
+\end{proof}
+
+\begin{proposition}[The six \(R=15\) rows force a five-path]
+\label{prop:kite-all-R15-P5}
+At the physical-contact vertex of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, a \(P_5\)-free
+contact graph cannot have baseline wall demand \(R=15\).  Explicitly, this
+eliminates all six component rows
+
+\[
+ 13+4,\quad 10+4+3,\quad 8+5+4,\quad 7+6+4,\quad
+ 7+4+3+3,\quad 5+5+4+3.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(W\) be the actual number of wall rows and put
+\[
+ D=\sum_C d_C=\sum_C\{f(n_C)-e_C\}.
+\]
+The deficiency ledger \eqref{eq:kite-P5-edge-deficiency} gives
+\[
+ D\leq1,\qquad W\geq15+D,\qquad W\leq16.
+\]
+
+We first record two distance consequences of physical contact.  Every
+contact edge has center length at most \(\sqrt2\).  Hence a contact component
+of graph diameter at most \(k\) has center diameter at most \(k\sqrt2\).
+Every component at the physical-contact vertex touches both the left and
+bottom walls.  If such a component contains a square at any container
+corner other than the bottom-left corner, it has two centers whose
+horizontal or vertical separation is at least
+\begin{equation}
+ \frac{23}{5}-\sqrt2>2\sqrt2;
+ \label{eq:kite-non-BL-corner-distance}
+\end{equation}
+the strict comparison is \(23/5>3\sqrt2\), whose square is
+\(529/25>18\).  Thus a component of graph diameter at most two can contain
+no corner square except possibly the bottom-left one.
+
+Suppose first that \(D=0\).  Every component is extremal in
+\eqref{eq:kite-connected-P5-edges}: a size-four component is \(K_4\), a
+size-three component is \(K_3\), and a component of size at least five is a
+triangle with all remaining vertices pendant at one triangle vertex.  Each
+of these graphs has diameter at most two.
+
+If \(W=15\), the four side-contact counts are \(4,4,4,3\) in some order.
+The corner-coincidence calculation in
+Proposition~\ref{prop:kite-sixteen-wall-signature} applies whenever two
+adjacent sides each have four contacts.  The three full sides therefore
+force two corner squares, at least one of which is not the bottom-left
+corner.  This contradicts
+\eqref{eq:kite-non-BL-corner-distance}.  If \(W=16\),
+Proposition~\ref{prop:kite-sixteen-wall-signature} supplies all four corner
+squares and gives the same contradiction.  Hence \(D\neq0\).
+
+It follows that \(D=1\) and \(W=16\).  There is a unique deficient component
+\(H\), while every other component is extremal and has graph diameter at
+most two.  The graph of \(H\) has diameter at most three.  Indeed, in size
+four it is \(K_4-e\), in size three it is \(P_3\), and in size at least five
+it has \(n_H-1\) edges, so it is a \(P_5\)-free tree and hence a star or a
+double star.
+
+The sixteen-wall signature supplies the top-left, bottom-right, and
+top-right corner squares.  None can lie in an extremal component by
+\eqref{eq:kite-non-BL-corner-distance}, so all three lie in \(H\).  But the
+top-left and bottom-right centers have distance at least
+\[
+ \sqrt2\left(\frac{23}{5}-\sqrt2\right)>3\sqrt2.
+\]
+The last comparison is \(23/5>3+\sqrt2\), which follows from
+\(8/5>\sqrt2\).  This contradicts the graph-diameter-three upper bound for
+\(H\), and eliminates all six rows.
 \end{proof}
 
 \begin{proposition}[Robust axis-boundary ring]
