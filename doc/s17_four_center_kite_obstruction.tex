@@ -77,7 +77,7 @@ walls are active.  A wall-corner distance argument removes all six
 $R=15$ rows: after one edge deficiency every non-corner component has
 contact diameter at most three, too short to join the forced opposite
 corners.  The same anchored-diameter ledger, together with the classical
-rigidity of the eight-neighbour square kissing arrangement, removes the last
+perimeter-saturation equality case for eight square neighbours, removes the last
 five rows.  Thus the physical-contact vertex always contains a genuine
 five-square contact path.  For the exact axis-parallel boundary ring, a new four-point
 conditional transversal
@@ -4552,6 +4552,133 @@ the exact transmitted path, all path--outsider separations, all cross-side
 separations, and \(126/136\) full separating-axis constraints still do not
 suffice.  A completion must aggregate at least one of the ten same-side
 conflict edges; no endpoint-local companion theorem can finish the argument.
+
+There is a second, sharper warning about the wall rows in the physical-contact
+vertex.  Even exact common-frame transmission and full local rank do not turn
+a contact path into a straight barrier.  The wall-only escape is nevertheless
+finite in the diagonal frame.
+
+\begin{proposition}[The finite wall terminal for a diagonal path]
+\label{prop:kite-diagonal-path-wall-terminal}
+Put
+\[
+ a=\frac{23}{5\sqrt2},\qquad b=a-1,
+\]
+and use the container-centered diagonal coordinates
+\[
+ U=\frac{x+y-23/5}{\sqrt2},\qquad V=\frac{y-x}{\sqrt2}.
+\]
+Suppose five common-frame squares, axis-parallel in the \(U,V\) coordinates,
+form a transmitted contact path with centers
+\[
+ (U_i,V_i)=(t+i,V_i),\qquad 0\leq i\leq4,
+\]
+and with the four tight path rows all using the signed \(+U\) axis.  Suppose
+also that the four path rows together with the container-wall rows incident
+to these five squares span all ten of their center coordinates.  Thus no
+nonpath contact row is being used to pin this five-square subsystem.
+
+Then there are exactly six incident wall rows.  Up to reflection in the
+\(U\)-axis, the path is one of the following three boundary arcs:
+\[
+\begin{array}{c|c}
+ t& (V_0,V_1,V_2,V_3,V_4)\\
+\hline
+ -b&(0,1,2,2b-3,2b-4)\\
+ -2&(b-2,b-1,b,b-1,b-2)\\
+ b-4&(2b-4,2b-3,2,1,0).
+\end{array}
+\]
+In particular, any other full-rank occurrence of this exact transmitted
+path has a genuine nonpath contact brace incident to one of its five
+squares.
+\end{proposition}
+
+\begin{proof}
+The center domain of a diagonal unit square is the eroded diamond
+\[
+ |U|+|V|\leq b.
+\]
+The four path rows have rank four, so at least six wall rows are needed to
+span ten coordinates.  More locally, every path square must touch a wall:
+if square \(i\) had no incident wall row, moving only its \(V_i\)-coordinate
+would annihilate every path row and every wall row under consideration.
+
+A contained unit square can touch at most two container walls, and two wall
+contacts put its center at one of the four vertices
+\[
+ (-b,0),\quad(0,b),\quad(b,0),\quad(0,-b)
+\]
+of the eroded diamond.  Seven wall rows would therefore give two path
+squares at diamond vertices.  Their \(U\)-coordinates would differ by
+\(b\), \(2b\), or zero.  On the other hand, two distinct path
+\(U\)-coordinates differ by an integer in \(\{1,2,3,4\}\).  This is
+impossible: \(b=23/(5\sqrt2)-1\), and hence both \(b\) and \(2b\) are
+irrational.  Thus there are exactly six wall rows, every square has at least
+one, and a unique square has two.
+
+Containment of the first and last centers gives
+\[
+ -b\leq t\leq b-4.
+\]
+The unique two-wall center has \(U\)-coordinate \(-b\), \(0\), or \(b\).
+Since \(2<b<3\), these three cases force, respectively,
+\[
+ t=-b,\qquad t=-2,\qquad t=b-4.
+\]
+Every other center has one wall contact, and hence
+\[
+ |V_i|=b-|t+i|.
+\]
+Finally, consecutive closed squares really meet, so
+\(|V_{i+1}-V_i|\leq1\).  For \(t=-2\), a change of sign would make one
+such difference at least
+\[
+ (b-2)+(b-1)=2b-3>1.
+\]
+For \(t=-b\), the nonzero absolute values are
+\[
+ 1,\quad2,\quad2b-3,\quad2b-4;
+\]
+any sign change again gives a consecutive difference greater than one, the
+smallest possible cross-sign sum being \(4b-7>1\).  The case \(t=b-4\)
+is the reflection.  Thus all nonzero \(V_i\) have one sign, and substitution
+gives exactly the three displayed rows.
+\end{proof}
+
+The middle row is a literal full-rank elbow.  In the original container
+coordinates take five \(45^\circ\) squares with centers
+\[
+ \left(\frac1{\sqrt2},\frac5{\sqrt2}\right),\quad
+ \left(\frac1{\sqrt2},\frac3{\sqrt2}\right),\quad
+ \left(\frac1{\sqrt2},\frac1{\sqrt2}\right),\quad
+ \left(\frac3{\sqrt2},\frac1{\sqrt2}\right),\quad
+ \left(\frac5{\sqrt2},\frac1{\sqrt2}\right).
+\]
+They fit already in the square of side \(3\sqrt2<23/5\).  Consecutive
+pairs touch corner-to-corner and all four pairs have the same tight signed
+separator
+\[
+ n=\frac{(1,-1)}{\sqrt2},\qquad
+ n\mathbin{\cdot}(z_{i+1}-z_i)=1.
+\]
+The first three squares touch the left wall, the last three touch the bottom
+wall, and the middle square touches both.  These six wall rows and the four
+path rows have rank ten.  Indeed, for an infinitesimal displacement
+\((\xi_i,\eta_i)\), the wall rows give
+\[
+ \xi_0=\xi_1=\xi_2=0,
+ \qquad
+ \eta_2=\eta_3=\eta_4=0.
+\]
+The path equations
+\((\xi_{i+1}-\eta_{i+1})-(\xi_i-\eta_i)=0\), propagated outward from
+the middle square, then make every remaining coordinate zero.  There is no
+sixth square to provide an endpoint companion, and the centers bend by a
+full right angle rather than entering the straight diagonal barrier.  This
+five-square example is not asserted to extend to a seventeen-square
+packing; it shows that rank and wall anchoring alone cannot supply the
+missing global step.
 
 There is nevertheless a strong global conclusion in the exact straight
 subchart.
