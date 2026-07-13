@@ -5268,7 +5268,7 @@ frame \((c,s),(-s,c)\).  At \((-q,1-r)\) the two frame coordinates are
 \]
 They all lie in \([-1/2,1/2]\).  Indeed
 \[
- E-\frac12=s(1-s-c)\leq0,qquad
+ E-\frac12=s(1-s-c)\leq0,\qquad
  F-\frac12=c(1-s-c)\leq0,
 \]
 while \(E\geq0\) and
@@ -5311,6 +5311,159 @@ the closed squares are disjoint, because then the displacement cannot lie
 even in the closed Minkowski sum.  This proves both assertions.
 \end{proof}
 
+\begin{lemma}[The angular same-wall gap]
+\label{lem:kite-angular-same-wall-gap}
+Let two packed unit squares touch one container wall, with reduced frame
+angles \(\alpha,\beta\in[-\pi/4,\pi/4]\).  If their tangential center
+coordinates are \(x_\alpha<x_\beta\), then
+\begin{equation}
+ x_\beta-x_\alpha\geq
+ \sec\!\left(\frac{|\alpha|+|\beta|}{2}\right).
+ \label{eq:kite-angular-same-wall-gap}
+\end{equation}
+Equality is possible only when the two reduced frames describe the same
+geometric frame.
+\end{lemma}
+
+\begin{proof}
+Use coordinates in which the first coordinate is tangential to the wall
+and the second points inward.  Put
+\[
+ a=|\alpha|,\qquad b=|\beta|,\qquad
+ m=\frac{a+b}{2},\qquad v=\frac{|a-b|}{2},
+\]
+and abbreviate
+\[
+ C=\cos m,\qquad S=\sin m,\qquad X=\sec m,
+ \qquad D=|r_\beta-r_\alpha|=(C-S)\sin v.
+\]
+We prove that
+\begin{equation}
+ p=(X,r_\beta-r_\alpha)\in K_\alpha+K_\beta.
+ \label{eq:kite-angular-gap-Minkowski-point}
+\end{equation}
+
+Let \(\Delta\in[0,\pi/4]\) be the reduced angle between the two square
+frames.  On every frame axis belonging to either summand, the support of
+the Minkowski sum is
+\[
+ h(\Delta)=\frac{1+\cos\Delta+\sin\Delta}{2}.
+\]
+These frame axes are all the edge normals of the Minkowski sum, so it is
+enough to check the corresponding support inequalities.  Orient such an
+axis to have positive tangential component.  For a frame of absolute
+angle \(t\), the absolute values of its two components are
+\((\cos t,\sin t)\), in one order or the other.  Since \(X\geq D\) and
+\(t\leq\pi/4\), its projection of \(p\) is at most
+\[
+ f(t)=X\cos t+D\sin t.
+\]
+Moreover
+\[
+ f(m-v)-f(m+v)
+ =2\sin v\left\{\frac{S}{C}-C(C-S)\sin v\right\}\geq0.
+\]
+For the last inequality, use \(\sin v\leq S\) and
+\(C^2(C-S)\leq1\).  Thus all four support tests are bounded by
+\begin{equation}
+ P=\frac{\cos(m-v)}{C}+\sin(m-v)(C-S)\sin v.
+ \label{eq:kite-angular-gap-P}
+\end{equation}
+
+Suppose first that the two angles have the same sign.  Then
+\(\Delta=2v\),
+\[
+ h(\Delta)=\cos v(\cos v+\sin v),
+ \qquad v\leq m\leq\frac\pi4-v.
+\]
+At fixed \(v\), differentiation of \eqref{eq:kite-angular-gap-P} gives
+\[
+ \frac{\partial P}{\partial m}
+ =\sin v\{\sec^2m+\cos(2m-v)-\sin(2m-v)\}\geq0.
+\]
+Consequently it is enough to put \(m=\pi/4-v\).  With
+\(t=\tan v\), \(q=\sqrt{1+t^2}\), and
+\(0\leq t\leq\sqrt2-1\), direct simplification gives
+\[
+ h-P=\frac{A-Bq}{(1+t)q^4},
+\]
+where
+\[
+ A=1+2t+t^2+3t^3+4t^4+t^5,\qquad
+ B=1+2t+2t^3-t^4.
+\]
+Both are positive, and
+\[
+ A^2-(1+t^2)B^2
+ =t^2(1+2t+11t^2+24t^3+11t^4+34t^5+17t^6+12t^7)
+ \geq0.
+\]
+Hence \(P\leq h\), strictly unless \(v=0\).
+
+Suppose next that the angles have opposite signs.  Now
+\[
+ \Delta=\min(2m,\pi/2-2m),
+ \qquad h(\Delta)=C(C+S).
+\]
+Equation~\eqref{eq:kite-angular-gap-P} and
+\(\sin(m-v)\leq S\) give
+\[
+ P\leq Q:=\cos v+\{\tan m+S(C-S)\}\sin v.
+\]
+The coefficient in braces is at least \(\tan m\geq\tan v\), so \(Q\)
+increases with \(v\).  It is therefore enough to take
+\(v=\min(m,\pi/4-m)\).
+
+If \(m\leq\pi/8\), put \(t=\tan m\) and
+\(q=\sqrt{1+t^2}\).  At \(v=m\),
+\[
+ Q=\frac{R}{q^3},\qquad h=\frac{1+t}{q^2},
+ \qquad R=1+3t^2-t^3+t^4.
+\]
+The difference of the relevant squares is
+\[
+ (1+t)^2q^2-R^2
+ =t(2-4t+4t^2-10t^3+6t^4-7t^5+2t^6-t^7)>0
+\]
+when \(t>0\).  Indeed \(t\leq\sqrt2-1<5/12\), and the polynomial in
+parentheses splits as
+\[
+ (2-4t)+2t^2(2-5t)+t^4(6-7t)+t^6(2-t)
+ \geq\frac13-\frac{25}{864}>0.
+\]
+If instead \(m\geq\pi/8\), then \(t=\tan m\in[\sqrt2-1,1]\), and at
+\(v=\pi/4-m\),
+\[
+ Q=\frac{N}{\sqrt2q^3},\qquad h=\frac{1+t}{q^2},
+ \qquad N=1+3t-2t^2+3t^3-t^4.
+\]
+Here
+\[
+ 2(1+t)^2q^2-N^2
+ =(1-t)^2(1-2t^2+6t^3-4t^4+4t^5-t^6)\geq0,
+\]
+because the last factor is at least
+\[
+ 1-2t^2+2t^3=1-2t^2(1-t)\geq\frac{19}{27}.
+\]
+This proves all support inequalities and hence
+\eqref{eq:kite-angular-gap-Minkowski-point}.  The inequalities are strict
+apart from \(\alpha=\beta\), or the equivalent reduced descriptions
+\(\{\alpha,\beta\}=\{-\pi/4,\pi/4\}\).
+
+Finally,
+\[
+ p_0=(0,r_\beta-r_\alpha)
+\]
+is in the interior of \(K_\alpha+K_\beta\): that sum contains the open
+unit disk, while
+\(|r_\beta-r_\alpha|\leq1/\sqrt2-1/2<1\).  By convexity, every point
+\((s,r_\beta-r_\alpha)\) with \(0\leq s<X\) is interior to the Minkowski
+sum.  Such a center displacement would make the two square interiors
+overlap.  Thus their tangential displacement is at least \(X\), proving
+\eqref{eq:kite-angular-same-wall-gap} and the equality statement.
+\end{proof}
+
 \begin{corollary}[The corner-triple obstruction]
 \label{cor:kite-corner-triple-obstruction}
 Let \(T\) be a unit square touching the left and bottom walls.  Let \(W\)
@@ -5332,7 +5485,7 @@ Write the centers as
 \]
 Put \(a=w-t\) and \(b=s-t\).  The same-wall lemma gives
 \[
- X-w\geq1+|b|-a,qquad
+ X-w\geq1+|b|-a,\qquad
  Y-s\geq1+|a|-b.
 \]
 Both coordinate differences are positive, and the sum of their two
@@ -5389,7 +5542,7 @@ transition the consecutive closed squares are disjoint, so at least one
 summand is strict.  The triangle inequality for the successive support
 radii gives
 \[
- y>p-1+r,qquad x>q-1+s.
+ y>p-1+r,\qquad x>q-1+s.
 \]
 Hence
 \[
@@ -6377,6 +6530,119 @@ Consequently
 \]
 The last inequality is Cauchy--Schwarz; equality in its trigonometric part
 occurs when \(\tan\theta=1/2\).
+\end{proof}
+
+\begin{lemma}[Two wall rows confine a common parent]
+\label{lem:kite-two-wall-rows-parent-depth}
+Let a packed unit square \(H\) meet two distinct packed unit squares which
+touch the same container wall.  Then the perpendicular distance \(Y\) from
+the center of \(H\) to that wall satisfies
+\begin{equation}
+ Y<\frac{79}{40}.
+ \label{eq:kite-two-wall-rows-parent-depth}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let the two wall-square centers be \(A,B\), let their absolute reduced
+frame angles be \(a,b\), and put \(m=(a+b)/2\).  Their normal support
+radii are
+\[
+ r(a)=\frac{\cos a+\sin a}{2},
+ \qquad
+ r(b)=\frac{\cos b+\sin b}{2}.
+\]
+The angular same-wall gap gives
+\[
+ |A-B|\geq\sec m.
+\]
+Since \(H\) meets both squares, each of \(|H-A|,|H-B|\) is at most
+\(\sqrt2\).  If \(M=(A+B)/2\), the parallelogram identity gives
+\[
+ |H-M|\leq\frac12\sqrt{8-|A-B|^2}.
+\]
+The function \(r\) is concave on \([0,\pi/4]\), so the wall-normal
+coordinate of \(M\) is at most \(r(m)\).  Therefore, on writing
+\(t=\tan m\in[0,1]\),
+\begin{equation}
+ Y\leq F(t):=
+ \frac{1+t}{2\sqrt{1+t^2}}+
+ \frac12\sqrt{7-t^2}.
+ \label{eq:kite-two-wall-rows-F}
+\end{equation}
+
+For completeness, we give an exact short certificate for the uniform
+bound on \(F\).  Put
+\[
+ G(t)=2F(t)=\frac{1+t}{\sqrt{1+t^2}}+\sqrt{7-t^2}.
+\]
+Both summands are strictly concave on \([0,1]\); explicitly their second
+derivatives are
+\[
+ \frac{2t^2-3t-1}{(1+t^2)^{5/2}}<0,
+ \qquad
+ -\frac7{(7-t^2)^{3/2}}<0.
+\]
+Take \(x=49/80\).  The derivative \(G'(x)\) is positive, as may be
+checked without decimals by squaring its two positive terms:
+\[
+ (1-x)^2(7-x^2)-x^2(1+x^2)^3
+ =\frac{32161045731199}{1677721600000000}>0.
+\]
+The tangent-line bound for a concave function consequently gives, for
+every \(t\in[0,1]\),
+\begin{align*}
+ G(t)
+ &\leq G(x)+G'(x)(t-x)\\
+ &\leq G(x)+G'(x)(1-x)\\
+ &=\frac{2-x+2x^2+x^3}{(1+x^2)^{3/2}}
+   +\frac{7-x}{\sqrt{7-x^2}}.
+\end{align*}
+The two terms on the final line are respectively less than
+\(5873/4000\) and \(9927/4000\).  Indeed, after squaring, the two positive
+differences are
+\[
+ \left(\frac{5873}{4000}\right)^2(1+x^2)^3
+ -(2-x+2x^2+x^3)^2
+ =\frac{2223701027977729}{4194304000000000000}
+\]
+and
+\[
+ \left(\frac{9927}{4000}\right)^2(7-x^2)-(7-x)^2
+ =\frac{287404271}{102400000000}.
+\]
+Their rational upper bounds add to \(79/20\).  Hence
+\(G(t)<79/20\), and \eqref{eq:kite-two-wall-rows-F} proves
+\eqref{eq:kite-two-wall-rows-parent-depth}.
+\end{proof}
+
+\begin{lemma}[A corner square defeats opposite paired wall rows]
+\label{lem:kite-corner-against-two-two-pairs}
+Suppose packed squares \(X,Y\) meet physically.  At one container corner,
+\(X\) meets a square touching both incident walls.  At the opposite
+corner, \(Y\) meets two distinct wall squares on each of the two incident
+walls.  Then this configuration is impossible in the side-\(23/5\)
+container.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:kite-contacted-corner-depth} bounds the first corner depth
+of \(X\) by \(1+\sqrt5\).  Applying
+Lemma~\ref{lem:kite-two-wall-rows-parent-depth} on both opposite walls
+bounds the opposite corner depth of \(Y\) by \(79/20\).  Thus the
+projection of \(z_Y-z_X\) on the unnormalised diagonal joining the two
+corners is greater than
+\[
+ 2\cdot\frac{23}{5}-(1+\sqrt5)-\frac{79}{20}
+ =\frac{17}{4}-\sqrt5>2;
+\]
+the last comparison is just \(\sqrt5<9/4\).  Physical meeting gives the
+reverse bound
+\[
+ |(z_Y-z_X)\mathbin{\boldsymbol\cdot}(1,1)|
+ \leq\sqrt2\,|z_Y-z_X|\leq2,
+\]
+a contradiction.
 \end{proof}
 
 \begin{lemma}[A corner square defeats an opposite \(3+1\) fan]
