@@ -3978,33 +3978,61 @@ at \(P_4\), of total weight
 \[
  N_4=\frac{Y_4-\tau s_4}{2}.
 \]
-Pair all remaining scalar incidences arbitrarily.  Splitting vertices along
-these prescribed transitions and applying the standard flow decomposition
-produces bottom-to-top paths and directed cycles containing all prescribed
-strands.
+Pair all remaining scalar incidences by finite transport matrices, and
+subdivide their entries until the resulting flow is a finite sum of
+weighted edge-simple bottom-to-top routes and directed cycles.  The local
+transition splitting is retained, so every occurrence of one of the
+prescribed fan-to-fan transitions belongs to one such elementary route
+with the full weight of that route.
 
-Every strand counted by \(N_0+N_4\) has already traversed two fan contacts.
-It cannot stop after precisely those two contacts: otherwise its two fan
-neighbour squares would carry bottom and top wall load and would be joined
-by a positive two-edge contact path.  But opposite-wall centres have
-coordinate gap at least
+We need a route-level count, because one route can contain several
+prescribed transitions.  Let \(\mathcal U\) be the union of the four core
+edges and the two endpoint fan sets.  A fan neighbour of \(P_j\) has no
+incidence in \(\mathcal U\) other than its edge to \(P_j\).  Indeed it is
+not a core vertex, by geodesicity and the exclusion of the adjacent core
+edge from the fan, and it cannot also be a fan neighbour of the opposite
+endpoint, since that would give a two-edge shortcut between \(P_0\) and
+\(P_4\).
+
+Consider two consecutive prescribed transitions on one elementary route,
+and label each transition by its endpoint \(j\in\{0,4\}\).  The connector
+between them, after the outgoing fan edge of the first and before the
+incoming fan edge of the second, is nonempty.  For equal labels, an empty
+connector would traverse the same directed fan edge twice in opposite
+directions.  For unequal labels, it would give a common fan neighbour and
+hence a two-edge shortcut.  The connector contains an edge outside
+\(\mathcal U\), because its first edge leaves a fan neighbour after the
+unique incident edge of \(\mathcal U\) has already been used.  If the two
+labels differ, it contains at least two such edges: otherwise its first
+and last fan neighbours would be adjacent, giving the three-edge shortcut
+\[
+ P_0\;-\;\hbox{fan neighbour}\;-\;\hbox{fan neighbour}\;-\;P_4.
+\]
+
+It follows that a directed cycle containing \(k\) prescribed transitions
+contains at least \(k\) distinct edge occurrences outside \(\mathcal U\),
+one in each cyclic connector.  A bottom-to-top route has \(k-1\) internal
+connectors and gains one additional outside edge from every change of
+endpoint label.  If there is no label change and neither exterior segment
+contains an outside edge, the route must start and finish at two fan
+neighbours of the same \(P_j\).  Those two squares carry bottom and top
+wall load and are joined through \(P_j\) by two physical contacts.  This is
+impossible: their coordinate gap is at least
 \[
  L-\sqrt2>2\sqrt2,
 \]
-whereas two physical contacts span at most \(2\sqrt2\).  A directed cycle
-also needs a further edge because the positive contact graph is simple.
-Thus every prescribed strand uses at least one further contact edge.
+whereas two physical contacts span at most \(2\sqrt2\).  Thus in the
+no-change case an exterior segment supplies the missing outside edge.
+Every elementary route with \(k\) prescribed transitions therefore
+contains at least \(k\) distinct edges outside \(\mathcal U\).
 
-Select the first such further edge on each strand.  The total selected
-strand weight on an edge \(e\) is at most its vertical capacity
-\(\lambda_e|(m_e)_y|\leq\lambda_e\), even if strands merge.  None of the
-selected edges is a fan edge, because the directed scalar flow cannot
-immediately backtrack.  None is a core edge: the first further edge is
-incident with a fan neighbour, and geodesicity in the full positive support
-excludes a fan neighbour which is a core vertex.  It also excludes a common
-neighbour of \(P_0,P_4\), so the two endpoint fan systems cannot create a
-shortcut or reuse the opposite fan.  Consequently contact multipliers
-outside the four core edges and the two fan sets have total mass at least
+Charge the \(k\) transition occurrences injectively to \(k\) such edge
+occurrences on their elementary route.  An elementary route uses an edge
+at most once, and the sum of the weights of all routes using \(e\) is at
+most its vertical capacity
+\(\lambda_e|(m_e)_y|\leq\lambda_e\).  Hence the aggregate charge on \(e\)
+is at most \(\lambda_e\).  Consequently contact multipliers outside the
+four core edges and the two fan sets have total mass at least
 \begin{equation}
  N_0+N_4
  =\frac Y2-\frac\tau2(s_1+s_4).
