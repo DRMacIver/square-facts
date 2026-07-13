@@ -3654,7 +3654,7 @@ Using \(\sqrt2<99/70\) and \(\sqrt{178}>13\), its left side is greater than
 The vertical case is identical.
 \end{proof}
 
-\begin{proposition}[Monotonicity and overlap budget for the four-chain branch]
+\begin{proposition}[Monotonicity and projection-penetration budget for the four-chain branch]
 \label{prop:kite-four-chain-monotone-crosscut}
 Put
 \[
@@ -3674,11 +3674,11 @@ reduced frame angle.  Then every path edge advances strictly to the right:
  =\frac{19-11\sqrt2}{17}>0.
  \label{eq:kite-four-chain-forward-gap}
 \end{equation}
-If
+If the signed horizontal projection penetration is
 \[
  o_i:=\frac{p_i+p_{i+1}}2-(x_{i+1}-x_i)
 \]
-is the overlap length of the two consecutive horizontal projections, then
+then
 \begin{equation}
  o_i\geq0,\qquad
  \sum_{i=0}^2o_i=\sum_{i=0}^3p_i-L
@@ -3707,8 +3707,9 @@ the other two contribute at most \(2\sqrt2\).  This proves
 \(19^2>2\cdot11^2\).
 
 Consecutive closed squares meet, so their horizontal projection intervals
-meet and \(o_i\geq0\).  Direct summation, using the endpoint identity above,
-gives
+meet and \(o_i\geq0\).  (If one interval contains the other, \(o_i\) is not
+the literal intersection length; only this nonnegative signed-penetration
+quantity is used.)  Direct summation, using the endpoint identity above, gives
 \[
  \sum_{i=0}^2o_i
  =\frac{p_0+2p_1+2p_2+p_3}{2}-(x_3-x_0)
