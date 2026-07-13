@@ -5751,6 +5751,70 @@ But the two lines have total available length \(2H=46/5\), a
 contradiction.
 \end{proof}
 
+\begin{proposition}[The complementary \(2\)-by-\(13/5\) cap bound]
+\label{prop:kite-two-line-cap-bound}
+At most four pairwise interior-disjoint unit squares can be contained in a
+rectangle of side lengths \(2\) and \(13/5\).
+\end{proposition}
+
+\begin{proof}
+Use the notation and chord profile
+\eqref{eq:kite-arm-edge-depth-chord}.  In the width-two direction put
+\[
+ a=\frac23,\qquad b=\frac43,\qquad
+ t=\sqrt2-\frac12,\qquad 2-t,
+\]
+and classify projections by the outer lines \(a,b\).  The same maximum-gap
+argument as in Proposition~\ref{prop:kite-two-line-arm-bound} makes every
+one-line chord on its classifier line at least one.  Hence, with no bridge,
+each line carries at most two squares and the total is at most four.
+The proof of the one-line inner estimate also applies unchanged:
+\(2t>b\) and \(p-t\geq m\), so every left-only or right-only square has a
+chord of length at least one on its corresponding inner line.
+
+It remains to estimate a bridge.  Put
+\[
+ \varepsilon=t-\frac23,\qquad
+ \delta=\frac43-t,
+ \qquad \varepsilon+\delta=\frac23.
+\]
+For fixed frame, the vertical chord length is a concave function of the
+horizontal line coordinate.  Its sum on the two inner lines is therefore a
+concave function of the projection's translation.  Subject to containing
+\([a,b]\), that sum is minimized when one projection endpoint equals \(a\)
+or \(b\).  By reflection take the right endpoint to be \(b\).  The nearer
+edge-depths of the two inner chords are then \(\varepsilon,\delta\).
+
+We claim
+\[
+ F_\theta(\varepsilon)+F_\theta(\delta)\geq\frac43.
+\]
+If both terms are tapering, this is
+\[
+ \frac{\varepsilon+\delta}{m}
+ =\frac{2}{3m}\geq\frac43.
+\]
+If one is flat, the only smaller mixed expression is
+\(\varepsilon/m+1/c\).  It is at least \(4/3\) provided
+\[
+ \varepsilon\geq s\left(\frac43c-1\right).
+\]
+The right side is at most \(\sqrt2/6\), while
+\[
+ \varepsilon-\frac{\sqrt2}{6}
+ =\frac{5\sqrt2-7}{6}>0.
+\]
+The two-flat case is immediate.
+
+If five squares existed and \(q\geq1\) were bridges, their total chord
+length on the inner lines would be at least
+\[
+ (5-q)+\frac{4q}{3}
+ =5+\frac q3>\frac{26}{5}.
+\]
+The two lines have total length \(2(13/5)=26/5\), a contradiction.
+\end{proof}
+
 \begin{proposition}[A diagonal corner escape pays a portal chord]
 \label{prop:kite-block-corner-portal}
 Let the axis-parallel side-two square
