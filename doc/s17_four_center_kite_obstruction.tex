@@ -99,9 +99,15 @@ cannot stop at the frozen-frame rank \(34\).  In the first possible smooth
 case, with \(35\) rows, there is a unique overbraced wall-spanning component;
 every square in its positive stress owns an outgoing positive contact, so
 that component contains a directed cycle of separator owners.  Moreover,
-single-wall leaves carry no such stress.  Thus the first rank-deficient
-rigid-body stratum already has orientation-labelled structure rather than an
-arbitrary infinitesimal flex.  A cyclic turning budget forces that owner
+single-wall leaves carry no such stress.  Force and torque balance at a
+positive corner leaf then locate its owned contact point strictly beyond the
+shared-wall reach of any second wall square.  This new corner-dimer
+obstruction eliminates every smooth singly overbraced bow-tie shell; in the
+\(P_6\)-free ledger it makes all exact rank-two order-ten and order-eleven
+branches nonsmooth and reduces the smooth order \(5+12\) branch to a
+rank-one outer shell.  Thus the first rank-deficient rigid-body stratum
+already has orientation-labelled structure rather than an arbitrary
+infinitesimal flex.  A cyclic turning budget forces that owner
 cycle either to switch its signed frame-axis branch or to contain a contact
 of center length at least \(1.1699\ldots\).  The unconditional thirty-five-row count
 eliminates the entire \(4+13\) split branch at a global minimum, including
@@ -5273,6 +5279,154 @@ function of \(x\) exactly at an aligned-frame cusp, contrary to the smooth
 chart hypothesis.
 \end{proof}
 
+\begin{lemma}[A stressed corner leaf cannot make a wall dimer]
+\label{lem:kite-stressed-corner-leaf-no-wall-dimer}
+In either smooth stress setting of
+Proposition~\ref{prop:kite-smooth-thirty-five-owner-cycle} or
+Corollary~\ref{cor:kite-singly-overbraced-outer-owner-cycle}, let \(c\) be a
+positive-support graph leaf.  If \(c\) carries positive reactions on two
+adjacent container walls, then its sole contact neighbour touches neither
+of those walls.
+\end{lemma}
+
+\begin{proof}
+It is enough to use the top-right corner.  Let \(x\) be the sole neighbour
+of \(c\).  The owner-cycle conclusion makes \(c\) the owner of the selected
+axis on \(cx\).  Center equilibrium at \(c\) makes that signed axis point
+strictly down and left: parallelism with either wall normal would put the
+frame of \(c\) on a wall-support cusp.  We may consequently write
+\[
+ u=(\cos\phi,\sin\phi),\qquad n=-u,\qquad 0<\phi<\frac\pi2,
+\]
+where \(n\) is directed from \(c\) to \(x\).  Put
+\[
+ v=(-\sin\phi,\cos\phi),\qquad
+ r=\frac{\cos\phi+\sin\phi}{2},\qquad
+ q=\frac{\cos\phi-\sin\phi}{2}.
+\]
+Relative to the center of \(c\), its rightmost and topmost support vertices
+are
+\[
+ R=(r,-q),\qquad T=(q,r).
+\]
+Thus the lines of action of the right- and top-wall reactions meet at
+\[
+ P=(q,-q).
+\]
+
+The center and angular KKT equations at \(c\) are exactly force and torque
+balance for its three positive rows.  Torque may be taken about \(P\), since
+force balance makes it independent of origin.  The two wall reactions have
+zero moment there, so the line of action of the contact force also passes
+through \(P\).  If \(V\) is the contact point on the \(n=-u\) face of
+\(c\), then \(u\cdot V=-1/2\), and hence
+\begin{equation}
+ V=P-Fu,
+ \qquad
+ F=\frac12+u\cdot P
+   =\frac12+2q^2>0.
+ \label{eq:kite-corner-leaf-concurrent-contact}
+\end{equation}
+The center of \(c\) is \((L-r,L-r)\).  Therefore the inward depth of \(V\)
+from the right wall is
+\begin{equation}
+ r-V_x=r-q+F\cos\phi
+       =\sin\phi+F\cos\phi>\sin\phi.
+ \label{eq:kite-corner-leaf-contact-depth}
+\end{equation}
+
+Suppose that \(x\) also touches the right wall.  Choose its unique
+northeast-pointing frame axis
+\(w=(\cos\psi,\sin\psi)\), with \(0<\psi<\pi/2\).  The selected contact
+row evaluates the support of \(x\) in direction \(u=-n\).  Smoothness gives
+\(\psi\ne\phi\), so that support point is a unique vertex.  If
+\(\psi<\phi\), it is the topmost vertex of \(x\), whose inward depth from
+the right wall is \(\sin\psi<\sin\phi\).  If \(\psi>\phi\), it is the
+rightmost vertex, of depth zero.  Either conclusion is incompatible with
+\eqref{eq:kite-corner-leaf-contact-depth}, because the two support points
+must be the same contact point \(V\).  Thus \(x\) cannot touch the right
+wall.  Interchanging the two coordinates gives the identical contradiction
+on the top wall.
+\end{proof}
+
+\begin{corollary}[There is no smooth singly overbraced bow-tie shell]
+\label{cor:kite-no-smooth-singly-overbraced-bow-tie}
+Let the outer component at a global minimum-side physical-contact vertex
+have exactly \(2n+1\) active rows.  Suppose its physical contact graph is a
+bow tie, with every attachment belonging to a rooted tree of height at most
+two at the common hub.  Then its selected active chart is not \(C^2\).
+\end{corollary}
+
+\begin{proof}
+Assume that the chart is \(C^2\).  The unique normalized outer stress
+carries positive reactions on a pair of opposite walls.  Vertices on
+opposite walls have graph distance at least three: their normal center gap
+is at least \(L-\sqrt2>2\sqrt2\), while two contact edges span at most
+\(2\sqrt2\).
+
+The hub, the four pages, and all arm parents are pairwise at graph distance
+at most two.  Hence one carrier of the positive opposite-wall pair is a
+depth-two pendant leaf; call it \(c\), and call its arm parent \(x\).
+Center equilibrium puts \(c\) in the positive contact support.  By
+Corollary~\ref{cor:kite-thirty-five-single-wall-leaf}, it carries two
+positive wall reactions and is therefore a corner square.
+
+There is at most one positive pendant child at \(x\).  Indeed, every such
+child would again be a double-wall corner leaf.  Two distinct corner types
+contain an opposite-wall pair, although sibling leaves have graph distance
+two; two copies of the same corner type are impossible because their centers
+would be less than one apart.  Thus \(c\) is the only positive child of
+\(x\).
+
+If \(x\) touches a wall, adjacency to the corner square \(c\) excludes both
+walls opposite the corner walls.  It cannot touch both incident walls,
+because the corner carrier is unique.  Its wall is consequently one of the
+two incident walls of \(c\), contrary to
+Lemma~\ref{lem:kite-stressed-corner-leaf-no-wall-dimer}.  If \(x\) is
+wall-free, its positive support consists locally of \(cx\) and \(xh\):
+center equilibrium forces the second row to be positive.  The final
+assertion of Corollary~\ref{cor:kite-thirty-five-single-wall-leaf} now gives
+the aligned-frame support cusp.  Both alternatives contradict smoothness.
+\end{proof}
+
+\begin{lemma}[The smooth bow-tie wall cap]
+\label{lem:kite-smooth-bow-tie-wall-cap}
+Let a physical contact component of order \(n\) meet all four walls and
+have a bow-tie core, with all attachments forming a rooted tree of height at
+most two at the common hub.  On a \(C^2\) selected-axis chart it has at most
+\(n-1\) active wall rows.
+\end{lemma}
+
+\begin{proof}
+Write \(k\) for the number of arm parents and \(\ell\) for the total number
+of their depth-two pendant children, so
+\[
+ n=5+k+\ell.
+\]
+The hub has eccentricity two.  Since the component meets opposite walls,
+the opposite-wall distance bound makes the hub wall-free.
+
+The four pages and the \(k\) arm parents are all neighbours of the hub and
+are pairwise at graph distance at most two.  Their wall labels therefore
+use at most two mutually compatible, hence adjacent, walls.  On either one
+of those walls at most two of these vertices can occur.  Otherwise three
+wall squares all meeting the hub would invoke
+Lemma~\ref{lem:kite-wall-sandwich-closes}, whose rigid equality case is
+axis-parallel and hence lies on a wall-support cusp.  The pages and parents
+consequently contribute at most four wall rows in total.
+
+Every depth-two leaf has at least one wall row, since its incident contact
+row alone cannot span its two center columns.  Within one arm at most one
+leaf has two wall rows: two distinct corner types contain opposite wall
+labels but siblings have distance two, and duplicate carriers at one corner
+are impossible.  Thus the leaves contribute at most \(\ell+k\) rows.  The
+total is at most
+\[
+ 4+\ell+k=n-1,
+\]
+as claimed.
+\end{proof}
+
 \begin{proposition}[The owner-cycle turning budget]
 \label{prop:kite-owner-cycle-turning-budget}
 Let \(Q_0,\ldots,Q_{k-1}\) be packed squares in a container of side \(L\),
@@ -7513,6 +7667,29 @@ Corollary~\ref{cor:kite-thirty-five-single-wall-leaf}.  Hence the diamond
 is impossible, leaving only the bow tie.
 \end{proof}
 
+\begin{corollary}[The four exact rank-two orders are nonsmooth]
+\label{cor:kite-four-rank-two-orders-nonsmooth}
+At a global minimum-side physical-contact vertex, none of the four
+\(P_6\)-free orders
+\[
+ 6,11,\qquad 1,5,11,\qquad 7,10,\qquad 2,5,10
+\]
+from Corollary~\ref{cor:kite-four-orders-exact-thirty-five} has a \(C^2\)
+selected active chart.
+\end{corollary}
+
+\begin{proof}
+Their outer components are singly overbraced.  Under the contrary
+smoothness hypothesis,
+Corollary~\ref{cor:kite-smooth-outer-core-bow-tie} makes the outer graph a
+bow tie with precisely the height-two hub attachments classified in the
+rank-two core audit.  This contradicts
+Corollary~\ref{cor:kite-no-smooth-singly-overbraced-bow-tie}.  Equivalently,
+the independent count in Lemma~\ref{lem:kite-smooth-bow-tie-wall-cap}
+would give \(w_{10}\leq9\) or \(w_{11}\leq10\), one below the exact wall
+counts in Corollary~\ref{cor:kite-four-orders-exact-thirty-five}.
+\end{proof}
+
 \begin{lemma}[The rank-two thirteen-square terminal]
 \label{lem:kite-thirteen-rank-two-terminal}
 In the \(P_6\)-free physical-contact-vertex branch, suppose the surviving
@@ -8469,6 +8646,27 @@ at most fifteen.  The connected edge caps now leave exactly the four
 displayed integer possibilities.  The outer component has exactly
 twenty-five rows in every case; the inner component has ten rows except in
 the third pattern, where it has eleven.
+\end{proof}
+
+\begin{corollary}[A smooth order (5,12) has a rank-one outer shell]
+\label{cor:kite-smooth-order-five-twelve-rank-one}
+Under the hypotheses of
+Corollary~\ref{cor:kite-order-five-twelve-row-patterns}, a \(C^2\) selected
+active chart can have only
+\[
+ (e_5,w_5)\mid(e_{12},w_{12})=(8,2)\mid(12,13).
+\]
+In particular its outer contact graph has cycle rank one.
+\end{corollary}
+
+\begin{proof}
+The first three row patterns have a singly overbraced outer component with
+\((e_{12},w_{12})=(13,12)\), hence cycle rank two.  The rank-two core audit
+in Lemma~\ref{lem:kite-twelve-square-second-deficiency} leaves the diamond
+and the bow tie.  The diamond carries at most ten wall rows, as shown there;
+the bow tie is forbidden by
+Corollary~\ref{cor:kite-no-smooth-singly-overbraced-bow-tie}.  Thus all three
+rank-two patterns fail, leaving only the displayed rank-one pattern.
 \end{proof}
 
 \begin{lemma}[The exact eleven-square outer shell pays a deficiency]
