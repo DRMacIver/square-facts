@@ -64,8 +64,9 @@ the one-upper-companion escape is confined to an explicit middle-angle,
 near-vertical branch.  Thus, once a four-edge transmitted chart is extracted
 from a five-core chain, it can escape only through a long adjacent edge, a
 quantified signed branch switch, or failure of the endpoint companions.
-A fixed-chart vertex reduction confines every $P_5$-free active graph to
-thirty-six component partitions.  In its saturated sixteen-wall branch there
+A nested extremum of the actual fixed-frame feasible union makes every active
+pair a physical contact, and confines every $P_5$-free contact graph to
+eighteen component partitions.  In its saturated sixteen-wall branch there
 are exactly four corner, eight one-wall, and five wall-free squares.  For the
 exact axis-parallel boundary ring, a new four-point conditional transversal
 then caps the whole packing at sixteen; a sharp protruding square explains why
@@ -3498,19 +3499,24 @@ Proposition~\ref{prop:kite-variable-axis-two-companions} forces
 which proves the claim.
 \end{proof}
 
-\begin{proposition}[Signed-chart vertex and the \(P_5\)-free reduction]
+\begin{proposition}[Physical-contact vertex and the \(P_5\)-free reduction]
 \label{prop:kite-signed-chart-vertex-reduction}
 Freeze the frames of a hypothetical seventeen-square packing in side
-\(23/5\), and for every pair choose one signed frame-axis separator which is
-valid at that packing.  There is another packing with the same frames and
-the same selected separators for which the following hold.  Make a graph
-\(G\) on the squares by joining a pair when its selected separator is tight,
-and record the tight wall inequalities.  Then
+\(23/5\).  First minimize the sum of the center \(x\)-coordinates over all
+packings with those frames.  On that minimizing set, minimize the sum of the
+center \(y\)-coordinates; finally, successively minimize the \(34\) center
+coordinates in any fixed order.  Call the resulting packing the
+\emph{physical-contact vertex}.  Make a graph \(G\) on the squares by
+joining two squares exactly when their closed boundaries meet, and record
+the wall contacts.  Then
 
 \begin{enumerate}
-\item the active separator and wall normals span all \(34\) center
-coordinates;
-\item at most \(16\) wall inequalities are tight;
+\item one can choose one valid separator for every pair so that the active
+separator and wall normals span all \(34\) center coordinates, and the
+active pair rows are exactly the physical contacts;
+\item every component of \(G\) touches both the left and bottom walls, so
+\(G\) has at most four components; at most \(16\) wall inequalities are
+tight;
 \item if a component \(C\) of \(G\) has \(n_C\) vertices, \(e_C\) edges,
 and \(w_C\) tight wall rows, then
 \begin{equation}
@@ -3518,30 +3524,21 @@ and \(w_C\) tight wall rows, then
  \label{eq:kite-component-rank}
 \end{equation}
 \item if \(G\) has no path on five distinct vertices, its component sizes
-belong to the \(36\) partitions listed below.
+belong to the \(18\) partitions listed below;
+\item every vertex of \(G\) has degree at most \(8\).  Consequently, if
+\(G\) is connected, then it contains a path on five distinct vertices.
 \end{enumerate}
 
 For the list, \(4^a+\lambda\) means \(a\) components of size four together
 with components whose sizes are the parts of \(\lambda\):
 
 \begin{itemize}
-\item \(4^4+1\);
-\item \(4^3+\lambda\), where
-\(\lambda\) is one of
-
-\[
- 5,\quad 3+2,\quad 3+1^2,\quad 2^2+1,\quad 2+1^3;
-\]
+\item \(4^3+5\);
 
 \item \(4^2+\lambda\), where
 
 \[
-\begin{split}
- \lambda\in\{&9, 8+1, 7+2, 7+1^2, 6+3, 6+2+1,
- 6+1^3,\\
- &5+3+1, 5+2^2, 5+2+1^2, 3^3,
- 3^2+2+1, 3^2+1^3, 3+2^3\};
-\end{split}
+ \lambda\in\{9,\ 8+1,\ 7+2,\ 6+3\};
 \]
 
 \item \(4+\lambda\), where
@@ -3550,28 +3547,64 @@ with components whose sizes are the parts of \(\lambda\):
 \begin{split}
  \lambda\in\{&13, 12+1, 11+2, 10+3, 9+3+1, 8+5,
  8+3+2, 7+6,\\
- &7+5+1, 7+3^2, 6^2+1, 6+5+2,
- 6+3^2+1, 5^2+3, 5+3^2+2, 3^4+1\}.
+ &7+5+1, 7+3^2, 6^2+1, 6+5+2, 5^2+3\}.
 \end{split}
 \]
 \end{itemize}
 
 This is a finite reduction, not a contradiction: the displayed component
 patterns still have to be excluded geometrically or made to yield the path
-and companions used above.  Also, a tight selected separator need not be a
-physical contact, because the two squares may remain offset in the
-tangential direction.
+and companions used above.  Its advantage over a vertex of one preselected
+chart is that every graph edge is now a genuine physical contact.
 \end{proposition}
 
 \begin{proof}
-For the frozen frames, the exact wall boxes and the \(136\) selected
-separator half-spaces define a nonempty compact polytope in the \(34\)
-center coordinates.  Replace the original center vector by a vertex of this
-polytope.  The normals of the inequalities active at a vertex span
+For the frozen frames, let \(\mathcal F\subset\mathbb R^{34}\) be the set of
+all feasible center vectors.  It is nonempty and compact.  More precisely,
+the separating-axis theorem writes it as a finite union of compact
+polytopes.  For each pair \(i,j\), choose one signed axis from the two frozen
+frames and impose the corresponding affine separating half-space.  There
+are only eight signed choices per pair, and the union over all choices for
+all pairs is exactly \(\mathcal F\).
+
+Let \(X=\sum_i x_i\) and \(Y=\sum_i y_i\).  The successive minimizations in
+the statement are well-defined because the minimizing sets remain nonempty
+and compact; denote the final center vector by \(z^*\).  At \(z^*\), choose
+the separating half-spaces as follows.  If two closed squares do not meet,
+the strict form of the separating-axis theorem supplies a signed frame axis
+on which their projection intervals have a positive gap; choose that strict
+branch.  If they do meet, choose any valid separating branch.  Such a branch
+must be tight, since a positive projection gap would give a positive
+distance between the two closed squares.  Let \(P\) be the compact polytope
+defined by these \(136\) chosen branches and the wall boxes.  Then
+\(z^*\in P\subset\mathcal F\).
+
+The point \(z^*\) is a vertex of \(P\).  Indeed, suppose
+\(z^*=(z'+z'')/2\) for distinct \(z',z''\in P\).  Minimality of \(X\)
+forces \(X(z')=X(z'')=X(z^*)\).  On that minimizing face, minimality of
+\(Y\) similarly forces \(Y(z')=Y(z'')=Y(z^*)\).  Take the first center
+coordinate in the final fixed order on which \(z'\) and \(z''\) differ.
+Their earlier coordinates agree with those of \(z^*\), and one of
+\(z',z''\) is smaller in this first differing coordinate, contrary to the
+successive minimality of \(z^*\).
+
+The normals of the inequalities active at a polytope vertex span
 \(\mathbb R^{34}\): otherwise a nonzero vector orthogonal to all of them
-could be added and subtracted with sufficiently small coefficient, producing
-two distinct feasible points whose midpoint is the vertex.  This proves the
-first assertion.
+could be added and subtracted with sufficiently small coefficient, making
+\(z^*\) a nontrivial midpoint in \(P\).  By construction, the active pair
+rows are exactly one row for each physical contact, while the active wall
+rows are exactly the wall contacts.  This proves the first assertion.
+
+There is also a useful consequence of the two preliminary objectives.  Every
+component of \(G\) touches the left wall.  Otherwise all squares in that
+component could be translated a sufficiently small common distance to the
+left.  Internal contacts are preserved, all other components have positive
+distance from it, and the component has positive left-wall slack, so the
+translated family remains feasible and has smaller \(X\).  After \(X\) has
+been minimized, the same argument with a small downward translation shows
+that every component touches the bottom wall.  Hence \(G\) has at most four
+components, since at most four squares can touch the left wall by the next
+paragraph.
 
 We next bound the number of active wall rows.  Suppose five squares touched
 the left wall.  If \(\alpha_i\) is the reduced frame angle and
@@ -3655,16 +3688,15 @@ Since \(R\leq16\),
 \end{equation}
 
 In particular at least one component has size four.  A singleton component
-needs two independent wall normals.  Since a unit square cannot touch two
-opposite walls of the side-\(23/5\) container, it touches exactly one
-horizontal and one vertical wall.  Two singleton components using the same adjacent
-wall pair would have both coordinate differences at most \(a\), and hence
-center distance at most \(a\sqrt2<1\).  Therefore at most one singleton
-uses each of the four corner pairs, and \(a_1\leq4\).
+touches both the left and bottom walls by the preliminary minimizations.
+Two such singleton squares would have both coordinate differences at most
+\(a\), and hence center distance at most \(a\sqrt2<1\).  Therefore
+\(a_1\leq1\).
 
 Partitioning \(17\) subject to
-\eqref{eq:kite-P5-four-component-pressure} and \(a_1\leq4\) gives exactly
-the \(36\) displayed partitions.  There is also a useful sharpness ledger.
+\eqref{eq:kite-P5-four-component-pressure}, \(a_1\leq1\), and at most four
+components gives exactly the \(18\) displayed partitions.  There is also a
+useful sharpness ledger.
 If
 
 \[
@@ -3683,11 +3715,67 @@ Thus a row of the list with \(R=16\) forces every component to attain the
 extremal edge count in \eqref{eq:kite-connected-P5-edges}; a row with
 \(R=15\) permits only one missing edge in total, and similarly for the
 remaining rows.  This completes the finite reduction.
+
+It remains to prove the degree bound.  Fix one square with center \(O\), and
+let \(Z_1,\ldots,Z_k\) be the centers of squares touching it.  The centered
+open radius-\(1/2\) disks and the circumradii of the squares give
+
+\[
+ |Z_i-Z_j|\geq1,
+ \qquad 1\leq |Z_i-O|\leq\sqrt2.
+\]
+
+Suppose \(k\geq9\), and order the rays \(OZ_i\) cyclically.  Two consecutive
+rays make an angle \(\theta\leq2\pi/9\).  Put
+\(r=|Z_i-O|\), \(s=|Z_j-O|\), and \(c=\cos(2\pi/9)\).  Then
+
+\[
+ |Z_i-Z_j|^2
+ \leq r^2+s^2-2crs.
+\]
+
+The expression on the right is convex on \([1,\sqrt2]^2\), so its maximum
+occurs at a corner of that rectangle.  Moreover \(c>3/4\).  Indeed
+\(c>1/2\), the polynomial \(4x^3-3x\) is strictly increasing for \(x>1/2\),
+and
+
+\[
+ 4(3/4)^3-3(3/4)=-\frac9{16}
+ < -\frac12=\cos\frac{2\pi}{3}=4c^3-3c.
+\]
+
+At the three possible kinds of corners we consequently have
+
+\[
+ 2-2c<1,\qquad
+ 3-2\sqrt2c<1,\qquad
+ 4-4c<1;
+\]
+
+for the middle inequality use \(c>3/4>1/\sqrt2\).  Thus
+\(|Z_i-Z_j|<1\), a contradiction.  Hence every contact degree is at most
+eight.
+
+Finally suppose that \(G\) is connected and has no five-vertex path.  If a
+longest path has at most two vertices, the component has at most two
+vertices.  If it has exactly three vertices, its middle vertex is adjacent
+to every vertex of the component, so there are at most \(9\) vertices.
+Otherwise write a longest path as \(a,b,c,d\).  As above, every outside
+vertex attaches to exactly one of \(b,c\).  If \(B,C\) are the two sets of
+outside vertices, then
+
+\[
+ 17=4+|B|+|C|
+ \leq \deg_G(b)+\deg_G(c)\leq16,
+\]
+
+a contradiction.  Therefore a connected physical contact graph on all
+seventeen squares contains a five-vertex path.
 \end{proof}
 
 \begin{proposition}[The sixteen-wall signature]
 \label{prop:kite-sixteen-wall-signature}
-In the vertex packing of
+In the physical-contact vertex packing of
 Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, let $t_i$ be
 the number of tight container walls belonging to square $i$.  If all
 sixteen possible wall rows are tight, then
@@ -3695,7 +3783,7 @@ sixteen possible wall rows are tight, then
  \{t_i:1\leq i\leq17\}=\{2^4,1^8,0^5\}.
 \]
 The four squares with $t_i=2$ occupy the four distinct container corners,
-and every vertex of the tight-separator graph satisfies
+and every vertex of the physical contact graph satisfies
 \begin{equation}
  \deg_G(i)+t_i\geq2.
  \label{eq:kite-local-active-rank}
@@ -3871,13 +3959,12 @@ axis of this common frame.  The four physical squares therefore form the
 claimed exact common-frame \(2\)-by-\(2\) block.
 \end{proof}
 
-\begin{corollary}[The active \(K_4\) branch]
+\begin{corollary}[The physical \(K_4\) branch]
 \label{cor:kite-active-K4-branch}
-At the signed-chart vertex of
-Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, suppose the active
-separator graph contains a \(K_4\).  Then its four squares form an exact
-common-frame \(2\)-by-\(2\) block, or one of its active selected separator
-edges has center length strictly greater than \(\sqrt2\).
+At the physical-contact vertex of
+Proposition~\ref{prop:kite-signed-chart-vertex-reduction}, suppose \(G\)
+contains a \(K_4\).  Then its four squares form an exact common-frame
+\(2\)-by-\(2\) block.
 
 More generally, retain the notation \(a_j,R,d_C\) from the proof of that
 proposition.  If
@@ -3887,15 +3974,15 @@ proposition.  If
  \label{eq:kite-P5-forced-K4}
 \end{equation}
 
-then every \(P_5\)-free signed-chart vertex has the same alternative.
+then every \(P_5\)-free physical-contact vertex contains such a block.
 Equivalently, using \(R=17+a_1+a_2-2a_4\), condition
 \eqref{eq:kite-P5-forced-K4} is \(a_4<a_1+a_2+1\).
 \end{corollary}
 
 \begin{proof}
-On a \(K_4\), the pair supplied by
-Lemma~\ref{lem:kite-four-square-rigidity} is itself an active selected edge,
-which proves the first assertion.  For the second, a four-vertex component
+Every physical contact has center length at most \(\sqrt2\).  Therefore
+Lemma~\ref{lem:kite-four-square-rigidity}, applied to the four vertices of a
+\(K_4\), proves the first assertion.  For the second, a four-vertex component
 which is not a \(K_4\) has
 \(d_C=6-e_C\geq1\).  If no four-vertex component were complete, their total
 deficiency would therefore be at least \(a_4\), contradicting
