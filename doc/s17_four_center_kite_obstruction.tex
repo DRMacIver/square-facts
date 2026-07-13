@@ -4433,44 +4433,89 @@ Use the container-centered coordinates
  u=\frac{x+y-23/5}{\sqrt2},
  \qquad v=\frac{y-x}{\sqrt2}.
 \]
-If a packing contains an exact centered common-\(45^\circ\)
-\(4\)-by-\(2\) block, then it has at most fourteen squares.  If it contains
-an exact common-\(45^\circ\) \(3\)-by-\(3\) block, with arbitrary allowed
-translation, then it has at most fifteen squares.  In the centered case the
-latter bound improves to thirteen.
+If a packing contains an exact common-\(45^\circ\) \(4\)-by-\(2\) block,
+with arbitrary allowed translation, then it has at most sixteen squares.
+In the centered case this improves to fourteen.  If it contains an exact
+common-\(45^\circ\) \(3\)-by-\(3\) block, with arbitrary allowed translation,
+then it has at most fifteen squares.  In the centered case the latter bound
+improves to thirteen.
 \end{proposition}
 
 \begin{proof}
-The \(4\)-by-\(2\) block fills
+Let the \(4\)-by-\(2\) block be translated by \((t,r)\), so it fills
 \[
- R=[-2,2]\times[-1,1].
+ R=[t-2,t+2]\times[r-1,r+1],
+ \qquad |t|+|r|\leq\delta.
 \]
 Lemma~\ref{lem:kite-four-side-diagonal-block} puts every outsider wholly in
-one of the four side caps.  The two caps beyond \(u=\pm2\) are empty.  Indeed,
-if \(Q\) lay wholly in \(u\geq2\), its center would satisfy
-\(u_Q\geq2+p\), whereas diamond containment gives \(u_Q\leq a-W\).
-But \(p+W\geq\sqrt2\) for \(X^2+Y^2=1\), \(X,Y\geq0\), and
-\(2+\sqrt2>a\).  The other cap is its reflection.
-
-The upper remaining cap \(v\geq1\) is the physical half-plane
-\(y-x\geq\sqrt2\).  Since
+one of the four side caps.  The two long-side caps cannot both be nonempty.
+Indeed, if a square \(Q\) lies wholly in the right cap
+\(u\geq t+2\), then its center satisfies
 \[
- 2-(1.4142)^2=\frac{959}{25000000}>0,
+ u_Q\geq t+2+p,
+ \qquad
+ u_Q\leq a-W,
 \]
-it is contained in the slightly larger certified cap
-\(y-x\geq1.4142\).  Conservative interval enumeration proves that every
+and hence
+\[
+ t\leq a-2-(p+W)\leq a-2-\sqrt2=-\kappa.
+\]
+Here \(p+W\geq\sqrt2\) for \(X^2+Y^2=1\), \(X,Y\geq0\), and
+\[
+ \kappa=2+\sqrt2-a
+ =2-\frac{13}{5\sqrt2}>0;
+\]
+the strict comparison is \(10\sqrt2>13\), whose square is \(200>169\).
+The reflected argument shows that a square in the left cap forces
+\(t\geq\kappa\), proving the claim.
+
+Whichever long-side cap can be nonempty has, after a symmetry of the
+container, physical threshold at least
+\[
+ \sqrt2(2-\delta)=5\sqrt2-\frac{23}{5}>\frac{19}{10}.
+\]
+The last comparison is again \(10\sqrt2>13\).  The one-point cap
+certificate at threshold \(19/10\), described below, therefore limits the
+union of the two long-side caps to one outsider.
+
+The physical thresholds of the two short-side caps are
+\[
+ d_+=\sqrt2(1+r),
+ \qquad
+ d_-=\sqrt2(1-r).
+\]
+At least one is at least \(\sqrt2>5/4\), where the strict comparison follows
+after squaring from \(32>25\).  That cap is contained in the larger certified
+cap \(y-x\geq5/4\).  Conservative interval enumeration proves that every
 unit square in that larger cap contains, with square-frame half-width
 \(0.49<1/2\), one of
 \[
  (0.980,3.615),\qquad(1.445,3.908),\qquad(0.552,3.011).
 \]
-The enumeration has \(1815\) boxes.  Its input and certificate are
+The enumeration has \(4371\) boxes.  Its input and certificate are
 \begin{center}
 \path{s_witnesses/unavoidable_inputs/s17-diagonal-cap-three-point.json},\\
 \path{s_witnesses/unavoidable/s17-diagonal-cap-three-point.cert.json}.
 \end{center}
-The strict interior hits limit this cap, and by reflection the lower cap,
-to three outsiders each.  Hence the total is at most
+The strict interior hits limit this short-side cap to three outsiders.
+
+The other short-side threshold is at least
+\[
+ \sqrt2(1-\delta)=4\sqrt2-\frac{23}{5}>\frac{139}{200}.
+\]
+Indeed, the strict comparison is \(800\sqrt2>1059\), whose square is
+\(1280000>1121481\).  The four-point cap certificate from
+Proposition~\ref{prop:kite-exact-diagonal-barrier} limits this cap to four
+outsiders.  Thus the translated block has at most
+\[
+ 8+1+3+4=16
+\]
+squares in total.
+
+If the \(4\)-by-\(2\) block is centered, the right-cap translation inequality
+and its reflection make both long-side caps empty, while both short-side
+thresholds equal \(\sqrt2\).  The three-point certificate limits each
+remaining cap to three outsiders, giving the sharper total
 \(8+3+3=14\).
 
 Now let the \(3\)-by-\(3\) block be translated by \((t,r)\), so
