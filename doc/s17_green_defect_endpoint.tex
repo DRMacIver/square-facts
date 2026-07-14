@@ -1,0 +1,853 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{defectred}{HTML}{A43F3F}
+\definecolor{meshgray}{HTML}{A0A6AD}
+\definecolor{pointblue}{HTML}{3973A5}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\lost}{\operatorname{lost}}
+
+\title{\textbf{The Green-Defect Endpoint Programme}\\
+\large Toward a strict improvement for \(s(17)\)}
+\author{Square Facts}
+\date{14 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Put
+\[
+ \Lambda=\frac{40\sqrt2+19}{17}=4.4452083820\ldots .
+\]
+It is enough to exclude a packing of seventeen unit squares at the exact
+side \(\Lambda\).  This note develops an almost-unavoidable sixteen-point
+scaffold for that endpoint.  Every contained unit square strictly avoiding
+the scaffold is threaded by one of six explicitly identified near-unit
+edges.  The proof is global in the square orientation: a boundary fence puts
+the square centre in an exact eighteen-face triangulation, and a short-leg
+triangle lemma forces the unique long edge of the centre-containing face to
+cross opposite square sides.
+
+The six failures can be charged rather than eliminated.  Exact incidence
+bookkeeping and a matching refinement reduce all twenty-four compatible
+tube patterns to local loss clauses.  A second theorem proved here removes
+the only dangerous co-hit edge: a square threaded by the lower-left defect
+edge alone prevents every disjoint contained square from containing the two
+adjacent bottom-row points.  The proof uses the exact unit rhombus around
+that defect and checks all four separating axes.
+
+No improved lower bound is claimed yet.  Two geometric steps remain:
+boundary-point collision bookkeeping and four wall-directed domino clauses.
+The point of the note is to isolate those steps after proving the global
+strict classification, adjacent-tube incompatibility, and the hardest
+finite-ledger collision theorem.
+\end{abstract}
+
+\section{The endpoint scaffold}
+
+Set
+\[
+ t=\frac{12+2\sqrt2}{17},\qquad
+ u=\frac{8\sqrt2-3}{17},\qquad
+ m_x=\sqrt2-\frac t2,\qquad
+ m_y=\sqrt2-\frac12.
+\]
+For \(j=0,1,2,3\), put the four points in row \(j\) at height
+\(m_y+jt\).  Their horizontal offsets from \(m_x\) are
+\[
+ (0,u,u+1,u+2)\quad(j\text{ even}),
+ \qquad
+ (0,1,2,u+2)\quad(j\text{ odd}).
+\]
+Index the resulting points row by row as \(p_0,\ldots,p_{15}\).
+The exact relations
+\begin{equation}
+ t^2+u^2=1,
+ \qquad
+ \Lambda-2m_x=u+2,
+ \qquad
+ \Lambda-2m_y=3t
+ \label{eq:green-basic-relations}
+\end{equation}
+will be used repeatedly.
+
+There are six distinguished inter-row edges:
+\begin{equation}
+ p_1p_5,\ p_2p_6,\ p_5p_9,\ p_6p_{10},\
+ p_9p_{13},\ p_{10}p_{14}.
+ \label{eq:green-defect-edges}
+\end{equation}
+Their common length is
+\begin{equation}
+ d=\sqrt{\frac{40-16\sqrt2}{17}}
+   =1.0108989302\ldots,
+ \qquad 1<d<2.
+ \label{eq:green-defect-length}
+\end{equation}
+We call the corresponding defect labels
+\(L0,R0,L1,R1,L2,R2\), in the order displayed in
+\eqref{eq:green-defect-edges}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.75,
+  mesh/.style={draw=meshgray,line width=.35pt},
+  defect/.style={draw=defectred,line width=1.3pt},
+  point/.style={circle,fill=pointblue,inner sep=1.3pt}]
+\coordinate (p0) at (0,0);
+\coordinate (p1) at (.489,0);
+\coordinate (p2) at (1.489,0);
+\coordinate (p3) at (2.489,0);
+\coordinate (p4) at (0,.872);
+\coordinate (p5) at (1,.872);
+\coordinate (p6) at (2,.872);
+\coordinate (p7) at (2.489,.872);
+\coordinate (p8) at (0,1.744);
+\coordinate (p9) at (.489,1.744);
+\coordinate (p10) at (1.489,1.744);
+\coordinate (p11) at (2.489,1.744);
+\coordinate (p12) at (0,2.616);
+\coordinate (p13) at (1,2.616);
+\coordinate (p14) at (2,2.616);
+\coordinate (p15) at (2.489,2.616);
+\foreach \a/\b in {
+ p0/p1,p0/p4,p1/p4,p1/p5,p4/p5,p1/p2,p2/p5,p2/p6,
+ p5/p6,p2/p3,p3/p6,p3/p7,p6/p7,
+ p4/p9,p5/p9,p4/p8,p8/p9,p5/p10,p6/p10,p9/p10,
+ p6/p11,p7/p11,p10/p11,
+ p8/p12,p9/p12,p9/p13,p12/p13,p9/p10,p10/p13,p10/p14,
+ p13/p14,p10/p11,p11/p14,p11/p15,p14/p15}
+  \draw[mesh] (\a)--(\b);
+\foreach \a/\b in {p1/p5,p2/p6,p5/p9,p6/p10,p9/p13,p10/p14}
+  \draw[defect] (\a)--(\b);
+\foreach \i in {0,...,15} \node[point] at (p\i) {};
+\node[below] at (p1) {$p_1$};
+\node[below] at (p2) {$p_2$};
+\node[left] at (p5) {$p_5$};
+\node[right] at (p6) {$p_6$};
+\node[left] at (p9) {$p_9$};
+\node[right] at (p10) {$p_{10}$};
+\node[above] at (p13) {$p_{13}$};
+\node[above] at (p14) {$p_{14}$};
+\end{tikzpicture}
+\caption{The exact eighteen-face triangulation, drawn schematically.  The six
+red edges are the only edges longer than one.}
+\label{fig:green-defect-triangulation}
+\end{figure}
+
+For a square \(S\), write
+\[
+ h(S)=\#\bigl(P\cap\interior S\bigr),
+ \qquad P=\{p_0,\ldots,p_{15}\}.
+\]
+A square with \(h(S)=0\) is called \emph{empty}.  It is \emph{strictly
+empty} if every point of \(P\) lies outside the closed square.
+
+\section{The defect and matching budgets}
+
+\begin{lemma}[Defect identity]
+\label{lem:green-defect-identity}
+Let \(\mathcal A\) be seventeen pairwise interior-disjoint squares.  Let
+\(E\) be the number with \(h(S)=0\), let \(U\) be the number of scaffold
+points in no square interior, and put
+\[
+ R=\sum_{S:\,h(S)\ge1}(h(S)-1).
+\]
+Then
+\begin{equation}
+ E=U+R+1.
+ \label{eq:green-defect-identity}
+\end{equation}
+If a point is called \emph{lost} when it is unused or lies in a square with
+at least two scaffold points, the number of lost points is at most
+\(2E-2\).
+\end{lemma}
+
+\begin{proof}
+Put \(H=\sum_Sh(S)\).  Disjoint interiors imply \(U=16-H\), while the
+\(17-E\) nonempty squares give \(R=H-(17-E)\).  Adding proves
+\eqref{eq:green-defect-identity}.  A square with \(h\ge2\) contributes
+\(h\) lost points but only \(h-1\) to \(R\), and
+\(h\le2(h-1)\).  Hence the lost-point count is at most
+\[
+ U+2R=2(E-1)-U\le2E-2.
+\]
+\end{proof}
+
+\begin{lemma}[Matching refinement]
+\label{lem:green-matching-budget}
+Let \(B\subseteq P\) be the lost-point set.  Let \(\Gamma\) be a graph on
+\(P\) such that every multi-point square contains the endpoints of some edge
+of \(\Gamma\).  Then
+\begin{equation}
+ U+R\ge |B|-\nu(\Gamma[B]),
+ \label{eq:green-matching-budget}
+\end{equation}
+where \(\nu\) is matching number.
+
+Suppose \(\Gamma\) contains every pair which can occur together in a square
+interior, and let \(D\) be a matching in \(\Gamma\).  If no packed square
+has scaffold hit-set exactly equal to an edge of \(D\), then
+\eqref{eq:green-matching-budget} remains valid with
+\(\Gamma\setminus D\).
+\end{lemma}
+
+\begin{proof}
+If \(q\) squares contain at least two scaffold points, then exactly
+\(U+R=|B|-q\).  Choose one graph edge from the hit-set of each such square.
+The chosen edges form a matching, so \(q\le\nu(\Gamma[B])\).
+
+For the deletion assertion, a two-point hit-set is not an edge of \(D\) by
+hypothesis.  A hit-set of size at least three contains a pair outside the
+matching \(D\).  Thus \(\Gamma\setminus D\) still supplies a representative
+edge for every multi-point square.
+\end{proof}
+
+\section{Every strict hole is threaded}
+
+\subsection{The boundary fence}
+
+Write a reduced square orientation as
+\[
+ 0\le s\le c,\qquad c^2+s^2=1,
+ \qquad p=c+s,\qquad h=\frac p2.
+\]
+The horizontal and vertical support radii are both \(h\).
+
+\begin{lemma}[Parallel section bound]
+\label{lem:green-section-bound}
+Let \(0\le r\le1\).  A container-parallel line at perpendicular distance
+\(\delta\) from the centre of the unit square cuts a segment of length at
+least \(r\) whenever
+\[
+ 0\le\delta\le h-rsc.
+\]
+\end{lemma}
+
+\begin{proof}
+Before the line reaches a vertex, the section has length \(1/c\ge1\).
+In either triangular cap its length is
+\((h-\delta)/(sc)\).  The asserted inequality is exactly the statement that
+this is at least \(r\).  The case \(s=0\) is direct.
+\end{proof}
+
+\begin{lemma}[Boundary fence]
+\label{lem:green-boundary-fence}
+The centre \((x,y)\) of a contained strictly empty unit square lies in
+\begin{equation}
+ (m_x,\Lambda-m_x)\times(m_y,\Lambda-m_y).
+ \label{eq:green-inner-rectangle}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Containment gives \(h\le x,y\le\Lambda-h\).  Suppose \(y\le m_y\).  The
+bottom-row line has offset \(\delta=m_y-y\le m_y-h\).  Since
+\(sc=(p^2-1)/2\),
+\[
+ p-sc=1-\frac{(p-1)^2}{2}\ge\sqrt2-\frac12=m_y.
+\]
+Thus \(\delta\le h-sc\), and
+Lemma~\ref{lem:green-section-bound} gives a bottom-row section of length at
+least one.  With the container walls adjoined, the successive horizontal
+gaps in that row are
+\[
+ m_x,\ u,\ 1,\ 1,\ m_x,
+\]
+all at most one.  The section contains a scaffold point, contradicting
+strict emptiness.  Reflection gives
+\[
+ m_y<y<\Lambda-m_y.
+ \label{eq:green-horizontal-fence}
+\]
+
+Now suppose \(x\le m_x\).  The left-column line has offset
+\(\delta=m_x-x\le m_x-h\).  The concave function
+\[
+ g(p)=p-\frac t2(p^2-1)
+\]
+has endpoint values \(g(1)=1\) and
+\(g(\sqrt2)=\sqrt2-t/2=m_x\).  Hence
+\(m_x\le p-tsc\), so the vertical section has length at least \(t\).
+Moreover \(m_x-x\le m_x-1/2<1/2\), and the open incircle shows that this
+section contains the ordinate \(y\).  By
+\eqref{eq:green-horizontal-fence}, \(y\) lies strictly between the first and
+last of the four left-column ordinates
+\[
+ m_y,\ m_y+t,\ m_y+2t,\ m_y+3t.
+\]
+An interval of length at least \(t\) containing such a point contains one of
+these four ordinates, again a contradiction.  Reflection handles the right
+column.
+\end{proof}
+
+\subsection{The exact mesh and its face lemma}
+
+\begin{lemma}[Short-leg face threading]
+\label{lem:green-short-leg-face}
+Let \(A,B,C\) lie outside a closed unit square \(Q\), suppose the centre of
+\(Q\) belongs to the closed triangle \(ABC\), and suppose
+\[
+ |A-C|\le1,\qquad |B-C|\le1.
+\]
+Then \(AB\) crosses \(Q\) between two opposite sides.
+\end{lemma}
+
+\begin{proof}
+Here ``outside'' means outside the closed square itself, not merely outside
+its interior.  Put \(Q=[-1/2,1/2]^2\).  Two of \(A,B,C\) lie beyond opposite supporting
+lines of \(Q\).  Otherwise all occupied exterior-side labels lie in two
+adjacent labels, which may be called right and top.  Every vertex would then
+satisfy \(x\ge-1/2\), \(y\ge-1/2\), and at least one of
+\(x>1/2\), \(y>1/2\); its coordinate sum would be positive, so the convex
+hull could not contain the origin.
+
+Points beyond opposite supporting lines are more than one apart.  The two
+short pairs cannot be the opposite pair, so it is \(A,B\).  After square
+symmetries arrange
+\[
+ A_x<-\frac12,\qquad B_x>\frac12.
+\]
+The short-edge inequalities give \(|C_x|<1/2\).  Reflect vertically so that
+\(C_y>1/2\); they also give \(A_y,B_y>-1/2\).
+
+The ray from \(C\) through the origin meets \(AB\) at a point
+\(R=-\lambda C\), \(\lambda>0\), unless the origin is already on \(AB\), in
+which case central symmetry proves the result.  The segment \(AB\) lies in
+the closed unit disk about \(C\), so
+\[
+ (1+\lambda)|C|=|C-R|\le1.
+\]
+It follows that \(\lambda<1\), that \(R\) is inside \(Q\), and, because
+\(C_y>|C_x|\), that
+\begin{equation}
+ R_y<-|R_x|.
+ \label{eq:green-bottom-sector}
+\end{equation}
+
+The chord \(AB\cap Q\) either joins opposite sides or adjacent sides.  An
+adjacent-side chord through the sector
+\eqref{eq:green-bottom-sector} must use the bottom side.  If it joins bottom
+to right, continuation to the left endpoint \(A\) puts \(A_y<-1/2\), whence
+\(C_y-A_y>1\), contrary to \(|A-C|\le1\).  The left-to-bottom case similarly
+contradicts \(|B-C|\le1\).  Hence the chord joins opposite sides.
+\end{proof}
+
+\begin{proposition}[Exact inner triangulation]
+\label{prop:green-inner-triangulation}
+The following eighteen faces triangulate the closed rectangle in
+\eqref{eq:green-inner-rectangle}:
+\[
+\begin{array}{rrrrrr}
+(0,1,4)&(1,4,5)&(1,2,5)&(2,5,6)&(2,3,6)&(3,6,7)\\
+(4,5,9)&(4,8,9)&(5,6,10)&(5,9,10)&(6,7,11)&(6,10,11)\\
+(8,9,12)&(9,12,13)&(9,10,13)&(10,13,14)&(10,11,14)&(11,14,15).
+\end{array}
+\]
+Every mesh edge has length at most one except the six edges in
+\eqref{eq:green-defect-edges}.  Each face contains at most one of them, and
+the other two sides of such a face have length one.
+\end{proposition}
+
+\begin{proof}
+Each displayed row is the monotone six-triangle stitching between two
+successive four-point rows.  Horizontal edge lengths are \(u\) or one.
+Inter-row vectors are among
+\[
+ (0,t),\qquad (\pm u,t),\qquad (\pm(1-u),t).
+\]
+Equation~\eqref{eq:green-basic-relations} makes the middle family unit
+length.  The last family gives exactly the six edges
+\eqref{eq:green-defect-edges}, with squared length
+\((40-16\sqrt2)/17>1\).  Inspection of the face list proves the last
+assertion.
+\end{proof}
+
+\begin{theorem}[Strict six-defect classification]
+\label{thm:green-strict-six-defect}
+Every contained strictly empty unit square is threaded by one of the six
+segments in \eqref{eq:green-defect-edges}: the segment intersects the square
+in a chord joining opposite sides, and that chord is contained in the defect
+segment.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:green-boundary-fence} puts the square centre in the inner
+rectangle.  Choose a face of the triangulation in
+Proposition~\ref{prop:green-inner-triangulation} containing that centre.
+Its vertices are outside the closed square.  The first paragraph of
+Lemma~\ref{lem:green-short-leg-face} forces two vertices onto opposite side
+labels, so their edge has length greater than one.  The triangulation audit
+says that this is the unique defect edge of the face and that its two
+incident sides have length at most one.  The full lemma proves that the
+defect edge crosses opposite square sides.  Both endpoints lie outside the
+closed square, so the chord is contained in the segment.
+\end{proof}
+
+\begin{corollary}[One square per strict tube]
+\label{cor:green-one-square-per-tube}
+Two interior-disjoint unit squares cannot be threaded by the same defect
+edge.
+\end{corollary}
+
+\begin{proof}
+Let \(v\) be a unit vector along the defect edge and let \(n\) be the normal
+to the crossed sides of one square.  Its chord has length
+\(1/|v\cdot n|\ge1\).  Two disjoint square interiors would cut two disjoint
+open intervals of length at least one from the same defect segment.  This
+requires segment length at least two, contrary to
+\eqref{eq:green-defect-length}.
+\end{proof}
+
+\subsection{Adjacent tubes are incompatible}
+
+Put \(a=1-u\) and \(D=\sqrt{4-d^2}\).  The points
+\(p_1,p_2,p_5,p_4\), in cyclic order, form a unit rhombus whose short
+diagonal is \(p_1p_5\), of length \(d\), and whose other diagonal has length
+\(D\).  The same is true of \(p_5,p_4,p_9,p_{10}\), with short diagonal
+\(p_5p_9\).  Their centres differ by \((0,t)\).
+
+\begin{lemma}[Threaded-rhombus chart]
+\label{lem:green-threaded-rhombus-chart}
+Let \(AC\) be the short diagonal of either unit rhombus and let \(O\) be
+the rhombus centre.  Choose unit vectors \(e,f\) along its short and long
+diagonals.  If an empty unit square \(S\) is threaded by \(AC\), then its
+frame and centre can be written
+\[
+ n=\cos\beta\,e+\sin\beta\,f,\qquad
+ s=-\sin\beta\,e+\cos\beta\,f,
+ \qquad c_S=O+xn+ys,
+\]
+where
+\begin{equation}
+ |\sin\beta|\le z_*:=\frac{\sqrt{d^2-1}}d
+ =\frac{2-\sqrt2}{4},\qquad
+ |x|\le\frac{d\cos\beta-1}{2},\qquad
+ |y|\le\frac{D\cos\beta-1}{2}.
+ \label{eq:green-threaded-rhombus-chart}
+\end{equation}
+Boundary contacts with scaffold points are allowed.
+\end{lemma}
+
+\begin{proof}
+Orient \(n\) along the threaded diagonal.  Crossing opposite faces gives
+\(d\cos\beta\ge1\), which proves the first bound, and the two endpoints
+beyond opposite \(n\)-faces give the bound on \(x\).
+
+The other two rhombus vertices are
+\(O\mathbin\pm(D/2)f\).  Their \(n\)-coordinates relative to the square
+centre are strictly between the two \(n\)-faces, since
+\[
+ \frac D2|\sin\beta|+\frac{d\cos\beta-1}{2}<\frac12;
+\]
+for example this follows from the exact bounds
+\(d<51/50\), \(D<2\), and \(z_*<3/20\).  Because \(S\) has no scaffold
+point in its interior, these two vertices must escape through its
+\(s\)-faces.  This gives either the stated bound on \(y\), or
+\[
+ |y|\ge\frac{D\cos\beta+1}{2}.
+\]
+The latter is impossible.  Indeed \(d^2<2\) and the first bound imply
+\(D\cos\beta>d|\sin\beta|\).  Hence every \(P\in AC\) would satisfy
+\[
+ |(P-c_S)\cdot s|
+ \ge |y|-\frac d2|\sin\beta|>\frac12,
+\]
+so the diagonal could not meet the square.
+\end{proof}
+
+For the lower adjacent pair use the rhombus frames
+\[
+ e_0=\frac1d(a,t),\quad f_0=\frac1d(-t,a),\qquad
+ e_1=\frac1d(-a,t),\quad f_1=\frac1d(-t,-a).
+\]
+Write \(z_i=\sin\beta_i\), \(q_i=\sqrt{1-z_i^2}\), and
+\[
+ n_i=q_i e_i+z_i f_i,\qquad s_i=-z_i e_i+q_i f_i,
+\]
+\[
+ X_i=\frac{dq_i-1}{2},\qquad Y_i=\frac{Dq_i-1}{2}.
+\]
+Lemma~\ref{lem:green-threaded-rhombus-chart} says that the centre difference
+of two squares in these tubes is
+\[
+ c_1-c_0=(0,t)+x_1n_1+y_1s_1-x_0n_0-y_0s_0,
+ \qquad |x_i|\le X_i,\quad |y_i|\le Y_i.
+\]
+On the candidate separating axes \(n_0,s_0\), the projection gap is at most
+\begin{align}
+ G_{n_0}={}&t|(n_0)_y|+X_0-\frac12
+ +(X_1-\tfrac12)|n_0\cdot n_1|
+ +(Y_1-\tfrac12)|n_0\cdot s_1|,\label{eq:green-Gn}\\
+ G_{s_0}={}&t|(s_0)_y|+Y_0-\frac12
+ +(X_1-\tfrac12)|s_0\cdot n_1|
+ +(Y_1-\tfrac12)|s_0\cdot s_1|.\label{eq:green-Gs}
+\end{align}
+The other two formulas exchange the indices.
+
+\begin{proposition}[Certified adjacent-tube gaps]
+\label{prop:green-adjacent-certificate}
+For all \((z_0,z_1)\in[-z_*,z_*]^2\), the four gap bounds satisfy
+\[
+ G_{n_0},G_{n_1}<-0.0266709,
+ \qquad G_{s_0},G_{s_1}<-0.0723126.
+\]
+\end{proposition}
+
+\begin{proof}
+An outward-rounded interval evaluation of
+\eqref{eq:green-Gn}--\eqref{eq:green-Gs} on the \(8\times8\) uniform
+subdivision of \([-z_*,z_*]^2\) gives the stronger rationally enclosed
+upper bounds
+\[
+ -0.0266709375888,\qquad -0.0723126499102.
+\]
+Every square root endpoint is checked by exact rational squaring.  The
+deterministic certificate and checker are replayed by
+\begin{verbatim}
+make verify-s17-green-adjacent-threading
+\end{verbatim}
+\end{proof}
+
+\begin{theorem}[Adjacent-tube incompatibility]
+\label{thm:green-adjacent-tubes}
+No two interior-disjoint empty unit squares can be threaded by adjacent
+edges in either three-edge defect chain.
+\end{theorem}
+
+\begin{proof}
+For \(L0,L1\), Proposition~\ref{prop:green-adjacent-certificate} says that
+none of the four frame axes separates the two squares.  The separating-axis
+theorem therefore makes their interiors overlap.  Translation by one in the
+horizontal direction gives the corresponding right-chain pair.  The
+isometry \((x,y)\mapsto(u+1-x,y+t)\) gives the upper adjacent pair and sends
+each \(z_i\) to \(-z_i\); the certified parameter domain is symmetric.
+\end{proof}
+
+\begin{remark}[Boundary points are a genuine separate branch]
+\label{rem:green-boundary-branch}
+If an empty packed square is not strict, every scaffold point on its boundary
+is unused by all packed-square interiors: an interior neighbourhood from a
+second square would meet the first square's interior.  Thus such a point is
+lost.  This does not by itself finish the charge, because several empty
+squares might name the same boundary point.  Nor can the case simply be
+obtained by taking closures: the axis-parallel square
+\[
+ [x(p_1),x(p_2)]\times[m_y-1/2,m_y+1/2]
+\]
+has only \(p_1,p_2\) on its boundary and is not threaded by a defect edge.
+\end{remark}
+
+\section{One outer defect excludes the dangerous doubleton}
+
+Translate \(p_1\) to the origin and put
+\[
+ H=p_2-p_1=(1,0),\qquad
+ A=p_4-p_1=(-u,t),\qquad
+ B=p_5-p_1=H+A=(a,t),\qquad a=1-u.
+\]
+The four points \(p_1,p_2,p_5,p_4\) form a unit rhombus:
+\(|H|=|A|=1\), while \(|B|=d\).
+
+\begin{lemma}[Small constants]
+\label{lem:green-doubleton-constants}
+Put
+\[
+ y_0=\sqrt2-\frac12,\qquad
+ \Delta=d-1,\qquad
+ k=\sqrt{1-y_0^2},\qquad
+ g=1-\frac{u+t}{\sqrt2}=\frac{14-9\sqrt2}{34}.
+\]
+Then
+\begin{equation}
+ \Delta<1-y_0,
+ \qquad
+ \Delta\frac{y_0}{k}<g.
+ \label{eq:green-doubleton-small-constants}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The rational bounds
+\[
+ \Delta<\frac3{250},\qquad
+ \frac{y_0}{k}<\frac73,\qquad
+ g>\frac3{100},\qquad
+ 1-y_0>\frac3{250}
+\]
+give both claims.  After squaring positive quantities, the first three reduce
+respectively to
+\[
+ \sqrt2>\frac{1411847}{10^6},\qquad
+ \sqrt2>\frac{163}{116},\qquad
+ \sqrt2<\frac{649}{450},
+\]
+which follow from the corresponding integer-square comparisons.  The last
+bound follows, for example, from \(\sqrt2<186/125\).
+\end{proof}
+
+\begin{theorem}[A left outer defect excludes the bottom co-hit]
+\label{thm:green-left-defect-excludes-doubleton}
+Let \(F\) be a contained empty unit square threaded by \(p_1p_5\).  No
+interior-disjoint contained unit square \(D\) can contain both \(p_1,p_2\)
+in its interior.  Additional scaffold points in \(D\) are allowed.
+\end{theorem}
+
+\begin{proof}
+Let \(e\) be the normal to the pair of crossed faces of \(F\), signed so
+that \(B\cdot e\ge1\), and write
+\[
+ e=(c,s),\qquad n=(-s,c),\qquad c,s>0.
+\]
+The threading condition gives \(B\cdot e\ge1\).  In fact \(s>c\): on the
+arc \(s\le c\), the largest value of \(B\cdot e\) is
+\((a+t)/\sqrt2<1\).  Thus the angle \(\theta\) of \(e\) belongs to
+\((\pi/4,\pi/2)\).
+
+Write the centre of \(F\) as \(p_1+Ue+Vn\).  Threading gives
+\begin{equation}
+ \frac12\le U\le B_e-\frac12\le d-\frac12,
+ \qquad B_e=ac+ts.
+ \label{eq:green-F-U}
+\end{equation}
+The points \(p_2,p_4\) lie strictly between these two \(e\)-faces.  For
+example, the four required inequalities follow from
+\[
+ 1+c-B_e=1+uc-ts>0,\qquad A\cdot e<1,\qquad c<1.
+\]
+The first inequality uses \(ts-uc<\sqrt{t^2+u^2}=1\); the other bounds use
+\(B_e=A\cdot e+c\) and \(|A|=1\), with strictness because \(e\) is not
+parallel to \(A\).
+Their common midpoint is also the midpoint of \(p_1p_5\), and it lies in
+the open chord: every length-one subinterval of an interval of length
+\(B_e<2\) contains the ambient midpoint.  Since \(F\) is empty,
+\(p_2,p_4\) are on or beyond opposite \(n\)-faces.  The sign of
+\[
+ (p_4-p_2)\cdot n=(1+u)s+tc>0
+\]
+therefore gives
+\begin{equation}
+ \frac12-s\le V\le us+tc-\frac12,
+ \qquad |V|\le\frac12.
+ \label{eq:green-F-V}
+\end{equation}
+
+Square symmetries and reflection in the horizontal axis let us give \(D\)
+the frame
+\[
+ f=(C,S),\qquad m=(-S,C),\qquad C,S\ge0,
+\]
+and write its centre as \(p_1+Xf+Ym\).  Containing \(p_1,p_2\) gives
+\begin{equation}
+ C-\frac12\le X\le\frac12,
+ \qquad
+ -\frac12\le Y\le\frac12-S.
+ \label{eq:green-D-rectangle}
+\end{equation}
+Bottom containment gives
+\begin{equation}
+ y_0+SX+CY\ge\frac{C+S}{2},
+ \label{eq:green-D-bottom}
+\end{equation}
+and hence, when the denominators are nonzero,
+\begin{equation}
+ X\ge C+\frac12-\frac{y_0}{S},
+ \qquad
+ Y\ge\frac12-\frac{y_0}{C}.
+ \label{eq:green-D-lower-bounds}
+\end{equation}
+
+Put
+\[
+ q=\cos(\theta-\phi)>0,\qquad
+ r=\sin(\theta-\phi),
+ \qquad
+ T=\frac{1+q+|r|}{2}.
+\]
+Here \(T\) is the sum of the projected halfwidths of \(F,D\) on either
+axis of \(D\).  The centre projections of \(F\) are
+\begin{equation}
+ F_f=qU-rV,\qquad F_m=rU+qV.
+ \label{eq:green-F-D-projections}
+\end{equation}
+We exclude separation on each of the four frame axes.
+
+On the \(e\)-axis, the projection of \(D\) contains \(0,c\), whereas
+\[
+ U+\frac12\ge1>0,\qquad
+ U-\frac12\le B_e-1<c.
+\]
+On the \(n\)-axis it contains \(0,-s\), whereas
+\[
+ V-\frac12<0,\qquad V+\frac12\ge1-s>-s.
+\]
+Thus neither axis of \(F\) separates.
+
+For the positive \(f\)-direction,
+\eqref{eq:green-F-U}--\eqref{eq:green-F-D-projections} give
+\[
+ F_f\le q\left(d-\frac12\right)+\frac{|r|}{2}.
+\]
+If \(S\le y_0\), then \(C\ge k\), and
+\[
+ F_f-X-T\le q\Delta-C<\Delta-k<0.
+\]
+If \(S\ge y_0\), the first bound in
+\eqref{eq:green-D-lower-bounds} gives
+\[
+ F_f-X-T\le q\Delta-C-1+\frac{y_0}{S}<0.
+\]
+Indeed \(CS\ge y_0(1-S)\), so
+\(C+1-y_0/S\ge1-y_0>\Delta\).
+For the negative \(f\)-direction,
+\[
+ F_f\ge\frac q2-\frac{|r|}{2},\qquad X\le\frac12,
+ \qquad X-F_f-T\le-q<0.
+\]
+
+For the positive \(m\)-direction, first let \(r<0\).  Then
+\(U\ge1/2\), \(V\le1/2\), and \(Y\ge-1/2\) give
+\[
+ F_m-Y-T\le r<0.
+\]
+The case \(r=0\) is strict from \(V<1/2\).  Now let \(r>0\).  Since
+\(\theta>\pi/4\), the function
+\(u\sin\theta+t\cos\theta\) is decreasing, so
+\[
+ V\le\frac{u+t}{\sqrt2}-\frac12=\frac12-g
+\]
+and
+\begin{equation}
+ F_m\le\frac{r+q}{2}+r\Delta-qg.
+ \label{eq:green-positive-m-upper}
+\end{equation}
+Put \(\phi_0=\arccos y_0\), so \(\sin\phi_0=k\).  If
+\(\phi\ge\phi_0\), then
+\[
+ \frac rq=\tan(\theta-\phi)<\cot\phi
+ \le\frac{y_0}{k},
+\]
+and Lemma~\ref{lem:green-doubleton-constants} gives
+\[
+ F_m-Y-T\le r\Delta-qg<0.
+\]
+If \(0\le\phi\le\phi_0\), use the second bound in
+\eqref{eq:green-D-lower-bounds}.  It is enough to prove
+\[
+ H(\theta,\phi)
+ =qg+1-\frac{y_0}{C}-r\Delta>0.
+\]
+For fixed \(\phi\), this decreases with \(\theta\), so it is bounded below
+by
+\[
+ h(\phi)=Sg+1-\frac{y_0}{C}-C\Delta.
+\]
+Moreover
+\[
+ h''(\phi)
+ =-Sg-y_0\left(\frac1C+\frac{2S^2}{C^3}\right)+C\Delta
+ \le-y_0+\Delta<0.
+\]
+Thus \(h\) is concave and its minimum is at an endpoint.  The two endpoint
+values are positive by
+\eqref{eq:green-doubleton-small-constants}:
+\[
+ h(0)=1-y_0-\Delta>0,
+ \qquad
+ h(\phi_0)=kg-y_0\Delta>0.
+\]
+
+It remains to exclude separation in the negative \(m\)-direction.  If
+\(r>0\), then
+\[
+ Y-F_m-T\le-r<0.
+\]
+The case \(r=0\) follows directly from
+\eqref{eq:green-F-V} and \eqref{eq:green-D-rectangle}.  If \(r<0\), then
+\[
+ Y-F_m-T
+ \le -S+q(s-1)+r(1-d)
+ \le -S+\Delta<0,
+\]
+because \(\phi>\theta>\pi/4\), hence
+\(S>1/\sqrt2>\Delta\).
+
+The separating-axis theorem requires one of these four axes to separate two
+interior-disjoint squares.  None does, a contradiction.
+\end{proof}
+
+\begin{corollary}[Half-turn image]
+\label{cor:green-top-doubleton}
+A contained empty square threaded by \(p_{10}p_{14}\) prevents every
+interior-disjoint contained square from containing both \(p_{13},p_{14}\).
+\end{corollary}
+
+\begin{proof}
+Rotate Theorem~\ref{thm:green-left-defect-excludes-doubleton} through
+\(\pi\) about the container centre.
+\end{proof}
+
+\section{The exact finite ledger and the remaining gap}
+
+Theorem~\ref{thm:green-adjacent-tubes}, together with one square per tube,
+leaves
+\[
+ 5^2-1=24
+\]
+nonempty tube subsets.  The wall-directed local geometry is expected to
+force the loss clauses
+\[
+\begin{array}{c|c}
+L0&p_1\\
+L1&(p_5\text{ or }p_2)\text{ and }(p_9\text{ or }p_{12})\\
+L2&p_{13}\\
+R0&p_2\\
+R1&(p_6\text{ or }p_3)\text{ and }(p_{10}\text{ or }p_{13})\\
+R2&p_{14}.
+\end{array}
+\]
+These clauses are not yet theorems.  Conditional on them, the exact
+\(\mathbb Q(\sqrt2)\) co-hit graph and all \(2^{16}\) lost sets are checked
+by
+\begin{verbatim}
+.venv/bin/python scripts/s17_green_defect_charge_ledger.py --format text
+\end{verbatim}
+Theorem~\ref{thm:green-left-defect-excludes-doubleton} allows deletion of
+the co-hit edge \(p_1p_2\) whenever \(L0\) occurs, and
+Corollary~\ref{cor:green-top-doubleton} deletes \(p_{13}p_{14}\) whenever
+\(R2\) occurs.  With these deletions the matching lower bound is at least
+\(E\) in all twenty-four cases, contradicting
+\(U+R=E-1\).
+
+The route to a strict lower-bound improvement is therefore reduced to the
+following proof obligations.
+\begin{enumerate}
+\item Control empty squares with scaffold points on their boundary, including
+      collisions in which several squares name the same lost point.
+\item Prove the four symmetry types of wall-directed loss clauses displayed
+      above.
+\end{enumerate}
+Once these are established, no seventeen-packing exists at side \(\Lambda\).
+Attainment of the packing optimum then gives the strict conclusion
+\[
+ s(17)>\Lambda.
+\]
+
+\end{document}
