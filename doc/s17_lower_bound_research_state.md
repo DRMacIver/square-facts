@@ -433,11 +433,15 @@ The two remaining clauses are both attached to a middle-left tube:
 with half-turn images on the right.  Their contrary configuration consists
 of one threaded empty square and two singleton squares.  After fixing the
 three orientations, all centre variables occur linearly.  The current inner
-LP reduction leaves a finite family of separating-axis and singleton-escape
-branches; global optimization gives strict negative common slack (about
-\(-0.0018\) in the currently strongest formulation), with all three frames
-equal at the hardest point.  This is strong evidence for a local
-LP-dual/interval proof, but the two clauses are not yet rigorous.
+LP reduction is exact at the branch level.  The lower clause has 192
+fixed-angle linear-feasibility cases; all are numerically negative, with a
+conservative worst optimized slack below \(-0.00116\) and the genuine
+extremal branch near \(-0.00180\).  The upper clause has 128 cases still to
+check after splitting on the additional neighbour \(p_8\); the apparent
+positive relaxed models all contain that point.  The hardest lower model has
+all three frames equal.  This is strong evidence for adaptive three-angle
+boxes with rationally checked Farkas duals for the translation LPs, but the
+two clauses are not yet rigorous.
 
 An exhaustive Boolean matching calculation over all \(2^{16}\) lost sets
 and all 24 compatible tube subsets closes seventeen cases immediately.  The
