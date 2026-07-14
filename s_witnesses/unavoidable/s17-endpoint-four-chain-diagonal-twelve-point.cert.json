@@ -14,9 +14,9 @@
   "obstacle_center_linf_radius": "0.02",
   "obstacle_angle_radius": "0.02",
   "source": "endpoint twelve-point conditional transversal outside the equal-shear common-45 four-square chain at Green's L0",
-  "nodes": 15867,
-  "covered_boxes": 3790,
-  "infeasible_boxes": 4144,
+  "nodes": 16035,
+  "covered_boxes": 3856,
+  "infeasible_boxes": 4162,
   "max_depth_seen": 28,
   "coverage_half_width": "0.49"
 }

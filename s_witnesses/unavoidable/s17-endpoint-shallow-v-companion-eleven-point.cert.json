@@ -14,9 +14,9 @@
   "obstacle_center_linf_radius": "0.000234375",
   "obstacle_angle_radius": "0.000234375",
   "source": "endpoint shallow-V common-diagonal route plus stress-direction-compatible upward companion; robust eleven-point conditional terminal patch",
-  "nodes": 10663,
-  "covered_boxes": 3661,
-  "infeasible_boxes": 1671,
+  "nodes": 10535,
+  "covered_boxes": 3664,
+  "infeasible_boxes": 1604,
   "max_depth_seen": 44,
   "coverage_half_width": "0.49"
 }
