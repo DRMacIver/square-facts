@@ -137,6 +137,12 @@ without a smoothness assumption.  A sign-independent wall-box sum then
 forces the five selected path axes to have total \(\ell^1\)-turn at least
 \((40-26\sqrt2)/(23-5\sqrt2)\); on a coherent owner branch, this gives a
 signed branch switch or a contact longer than \(1.0214\).
+Every physical contact edge is weak Gabriel.  Thus the long-contact
+alternative really enters the Delaunay complex: if an incident face has
+area below one half, its opposite longest edge exceeds \(1.5684\), and the
+long-edge ascent starts there.  An exact alternating six-square staircase
+shows the new remaining escape sharply---all four low faces can discharge
+immediately to the hull---so a hull or wall terminal charge is still needed.
 Independently, a global multiplier-work budget caps total positive contact
 mass by \(18/5\); charging endpoint-fan cancellation to unavoidable extension
 edges forces every wall-free geodesic four-core carrying at least \(1/2\) unit
@@ -11717,12 +11723,115 @@ of \(h\) give
 \]
 \end{proof}
 
+\begin{proposition}[Physical contacts are Gabriel edges]
+\label{prop:kite-physical-contacts-gabriel}
+Let \(AB\) be a physical contact edge between two packed unit squares and
+put \(r=|A-B|\).  Then \(1\leq r\leq\sqrt2\), and the open disk with
+diameter \(AB\) contains no third square center.  Thus \(AB\) is a weak
+Gabriel edge and can be included in a weak Delaunay triangulation.  If
+\(r<\sqrt2\), the closed diametral disk is empty of third centers, so the
+edge is strict Gabriel.
+
+Suppose a bounded Delaunay face on \(AB\) has area \(K<1/2\).  Then
+\(AB\) is a nonlongest side of that face.  If \(c\) is its longest side,
+then, for \(r>1\),
+\begin{equation}
+ c^2>r^2+1+2\sqrt{r^2-1}.
+ \label{eq:kite-contact-launches-delaunay-ascent}
+\end{equation}
+In particular, for the coherent-owner threshold in
+\eqref{eq:kite-six-path-long-edge}, put
+\[
+ r_6=h(\delta_6^{\rm own})=1.0214676655\ldots .
+\]
+A low face incident with a contact of length at least \(r_6\) launches its
+long-edge ascent across an edge longer than
+\begin{equation}
+ c_6:=
+ \sqrt{r_6^2+1+2\sqrt{r_6^2-1}}
+ =1.5684486745\ldots .
+ \label{eq:kite-six-path-delaunay-launch}
+\end{equation}
+Its edge charge in \eqref{eq:kite-delaunay-low-face-charge} is therefore
+strictly greater than \((c_6^2-2)/4=0.1150078\ldots\).
+\end{proposition}
+
+\begin{proof}
+Every unit square contains its open radius-\(1/2\) incircle, so distinct
+centers are at distance at least one.  Physical contact makes the two
+closed radius-\(1/\sqrt2\) circumdisks meet, and hence \(r\leq\sqrt2\).
+Let \(M=(A+B)/2\), and let \(X\) be any third center.  The parallelogram
+identity gives
+\[
+ |X-A|^2+|X-B|^2
+ =2|X-M|^2+\frac{r^2}{2}.
+\]
+The left side is at least two.  If \(|X-M|<r/2\), the right side is
+strictly less than \(r^2\leq2\), a contradiction.  If \(r<\sqrt2\),
+the same contradiction holds with \(|X-M|\leq r/2\).  This proves the
+Gabriel assertions.
+
+In a Delaunay face \(ABX\), the empty diametral disk says that the angle
+at \(X\), opposite \(AB\), is at most right.  On the other hand the
+center-area lemma says that a face of area below \(1/2\) is obtuse.
+Its obtuse angle is consequently at \(A\) or \(B\), so \(AB\) is not
+longest.  Let \(s\geq1\) be the other side incident with that obtuse
+angle.  The cosine and area formulas give
+\[
+ c^2=r^2+s^2+2\sqrt{r^2s^2-4K^2}
+ >r^2+1+2\sqrt{r^2-1},
+\]
+which is \eqref{eq:kite-contact-launches-delaunay-ascent}.  Substitution
+of \(r_6\) proves the two numerical conclusions.
+\end{proof}
+
+\begin{remark}[The alternating staircase discharges at the hull]
+\label{rem:kite-contact-ascent-hull-staircase}
+The preceding incidence is not yet a terminal charge.  Put
+\[
+ t=\frac14,\qquad e=(1,t),\qquad f=(t,1),
+\]
+and take six axis-parallel unit squares with centers
+\[
+ 0,\quad e,\quad e+f,\quad2e+f,\quad2e+2f,\quad3e+2f.
+\]
+Their interiors are pairwise disjoint: consecutive differences alternate
+between \(e\) and \(f\), while every nonconsecutive difference has
+\(\ell^\infty\)-norm greater than one.  The five consecutive pairs are
+physical contacts of common length
+\[
+ |e|=|f|=\frac{\sqrt{17}}4
+ =1.0307764064\ldots>r_6.
+\]
+The union has bounding-box dimensions \(9/2\) and \(15/4\), so it fits
+with strict room in the side-\(23/5\) container.
+
+The convex-hull order is
+\[
+ 0,\quad e,\quad2e+f,\quad3e+2f,\quad2e+2f,\quad e+f.
+\]
+Its three interior zigzag diagonals are the middle three consecutive
+contact edges.  They are strict Gabriel by
+Proposition~\ref{prop:kite-physical-contacts-gabriel}, so the four
+consecutive center triangles form a Delaunay triangulation of the hull.
+Each has area
+\[
+ \frac{1-t^2}{2}=\frac{15}{32}<\frac12,
+\]
+and its longest side is the two-step edge \(e+f\), of length
+\(5\sqrt2/4\).  These four two-step edges alternate along the two hull
+chains.  Thus every low-face ascent crosses its longest edge and terminates
+at the hull immediately.  The Gabriel bridge has transported the path
+incidence to the correct Delaunay corridor, but a completion must now charge
+the hull terminal, a wall support, or the alternating branch switch.
+\end{remark}
+
 This conclusion is still only a bridge.  The physical six-path is
 unlabelled.  The proposition now forces quantitative signed turn without
 endpoint companions, but its branch-switch and \(1.0214\ldots\)-edge
 alternatives are not contradictions by themselves.  The remaining
 argument must charge one of them to the surrounding contact shell, the
-wall signature, or the Delaunay ascent.
+wall signature, or the terminal end of the Delaunay ascent.
 
 \begin{proposition}[The sixteen-wall signature]
 \label{prop:kite-sixteen-wall-signature}
