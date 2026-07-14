@@ -62,8 +62,8 @@ def test_conditional_doubleton_deletions_close_all_24_cases() -> None:
 def test_deleting_doubleton_edge_preserves_third_point_pair_options() -> None:
     base = ledger.cohit_graph()
     for tubes, deleted in (
-        (("L0", "R0"), (1, 2)),
-        (("L2", "R2"), (13, 14)),
+        (("L0",), (1, 2)),
+        (("R2",), (13, 14)),
     ):
         edges = ledger.removed_collision_edges(tubes)
         assert edges == (deleted,)
@@ -78,14 +78,21 @@ def test_deleting_doubleton_edge_preserves_third_point_pair_options() -> None:
                 assert refined[right] & (1 << third)
 
 
+def test_doubleton_deletions_need_only_the_proved_one_sided_tube() -> None:
+    assert ledger.removed_collision_edges(("L0",)) == ((1, 2),)
+    assert ledger.removed_collision_edges(("R2",)) == ((13, 14),)
+    assert ledger.removed_collision_edges(("L0", "R2")) == (
+        (1, 2),
+        (13, 14),
+    )
+    assert ledger.removed_collision_edges(("R0", "L2")) == ()
+
+
 def test_text_and_json_reports_are_deterministic_and_complete() -> None:
     text = ledger.render_text()
     assert text == ledger.render_text()
     assert text.startswith("cohit_edges=39 cases=24\n")
-    assert (
-        "raw_failures=L0R0,L0R0R2,L2R2,L2R0R2,"
-        "L0L2R0,L0L2R2,L0L2R0R2\n"
-    ) in text
+    assert ("raw_failures=L0R0,L0R0R2,L2R2,L2R0R2,L0L2R0,L0L2R2,L0L2R0R2\n") in text
     assert text.endswith("refined_failures=none\n")
 
     rendered_json = ledger.render_json()

@@ -12,11 +12,12 @@ co-hit graph whose edges satisfy exact squared distance <= 2.  Hence
 
     U + R >= |B| - nu(G[B]).
 
-The raw graph leaves seven cases open.  Conditional deletion of edge {1,2}
-when tubes L0,R0 occur, and edge {13,14} when tubes L2,R2 occur, closes all 24
-independent tube subsets.  Deletion is sound after excluding the exact
-doubletons: a 3+-point hit set containing the deleted pair can contribute a
-representative pair through any third point instead.
+The raw graph leaves seven cases open.  The geometric doubleton theorem says
+that tube L0 alone excludes a packed square containing exactly points {1,2};
+its half-turn says that R2 alone excludes {13,14}.  Conditional deletion of
+those two edges closes all 24 independent tube subsets.  A 3+-point hit set
+containing a deleted pair can still contribute a representative pair through
+any third point, so the graph deletion is sound even when extra points occur.
 """
 
 from __future__ import annotations
@@ -195,11 +196,13 @@ def matching_solver(adjacency: Sequence[int]) -> Callable[[int], int]:
 
 
 def removed_collision_edges(tubes: Sequence[str]) -> tuple[tuple[int, int], ...]:
+    """Return co-hit edges excluded by the proved one-sided tube theorems."""
+
     selected = set(tubes)
     removed = []
-    if {"L0", "R0"}.issubset(selected):
+    if "L0" in selected:
         removed.append((1, 2))
-    if {"L2", "R2"}.issubset(selected):
+    if "R2" in selected:
         removed.append((13, 14))
     return tuple(removed)
 
