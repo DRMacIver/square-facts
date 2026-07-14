@@ -1,0 +1,22 @@
+{
+  "certificate_kind": "conditional_unavoidable_set_v1",
+  "method": "interval_perturbed_obstacle_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-endpoint-shallow-v-companion-eleven-point.json",
+  "scale": 100,
+  "a": "4.44521",
+  "b": "4.44521",
+  "strict_below_a_index": 444,
+  "strict_below_b_index": 444,
+  "upper_bound": 11,
+  "point_count": 11,
+  "obstacle_count": 5,
+  "obstacle_center_linf_radius": "0.000234375",
+  "obstacle_angle_radius": "0.000234375",
+  "source": "endpoint shallow-V common-diagonal route plus stress-direction-compatible upward companion; robust eleven-point conditional terminal patch",
+  "nodes": 10663,
+  "covered_boxes": 3661,
+  "infeasible_boxes": 1671,
+  "max_depth_seen": 44,
+  "coverage_half_width": "0.49"
+}

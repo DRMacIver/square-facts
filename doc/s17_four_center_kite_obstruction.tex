@@ -5832,6 +5832,475 @@ orbits have the displayed representatives.  The simplex for the \(a_i\)
 has dimension two and \(\zeta_0\) supplies one further interval parameter.
 \end{proof}
 
+\begin{proposition}[Positive stress adds two squares to a diagonal four-route]
+\label{prop:kite-endpoint-diagonal-route-positive-incidence}
+Retain a normalized minimum-side physical stress at side \(L_0\), and one
+simple left--right path
+\[
+ Q_0\longrightarrow Q_1\longrightarrow Q_2\longrightarrow Q_3
+\]
+in its horizontal scalar-flow decomposition.  Suppose that the four route
+squares have the common \(45^\circ\) frame.  Thus \(Q_0\) carries positive
+left-wall load and \(Q_3\) carries positive right-wall load.  Direct the
+selected stress axis on \(Q_iQ_{i+1}\) to have positive horizontal
+component, and write
+\[
+ n_i=\frac{(1,\sigma_i)}{\sqrt2},\qquad
+ \sigma_i\in\{-1,1\},\qquad \lambda_i>0,
+ \qquad 0\leq i\leq2,
+\]
+where \(\lambda_i\) is the positive pair multiplier.  At a corner contact
+with \(a_i=0\), both diagonal axes are geometrically tight; in that case
+\(\sigma_i\) denotes the one axis selected by the stress chart, not a sign
+recovered from the zero vertical center increment.  Let \(C\) be the
+component of the positive pair-support graph containing the route, and put
+\(R=\{Q_0,Q_1,Q_2,Q_3\}\).  Then
+\begin{equation}
+ \boxed{|C\setminus R|\geq2.}
+ \label{eq:kite-endpoint-diagonal-route-two-outsiders}
+\end{equation}
+
+There are also the following local alternatives.
+\begin{enumerate}
+\item Let \(k\in\{1,2\}\).  If \(Q_k\) has no positive pair contact other
+than its two route contacts, then
+\[
+ \lambda_{k-1}=\lambda_k=:\lambda
+\]
+and its bottom and top wall multipliers satisfy
+\begin{equation}
+ (b_k,t_k)=
+ \begin{cases}
+  (0,0),&\sigma_{k-1}=\sigma_k,\\
+  (0,\sqrt2\lambda),&(\sigma_{k-1},\sigma_k)=(1,-1),\\
+  (\sqrt2\lambda,0),&(\sigma_{k-1},\sigma_k)=(-1,1).
+ \end{cases}
+ \label{eq:kite-endpoint-diagonal-route-switch-table}
+\end{equation}
+Thus a selected \(+\) to \(-\) switch has a third positive contact unless
+the switching square carries top-wall load; a \(-\) to \(+\) switch has one
+unless it carries bottom-wall load.
+
+\item If \(Q_0\) has no nonroute positive pair contact, then
+\begin{equation}
+ \ell_0=\frac{\lambda_0}{\sqrt2},\qquad
+ (b_0,t_0)=
+ \begin{cases}
+  (\lambda_0/\sqrt2,0),&\sigma_0=1,\\
+  (0,\lambda_0/\sqrt2),&\sigma_0=-1.
+ \end{cases}
+ \label{eq:kite-endpoint-diagonal-route-left-table}
+\end{equation}
+If \(Q_3\) has no nonroute positive pair contact, then
+\begin{equation}
+ r_3=\frac{\lambda_2}{\sqrt2},\qquad
+ (b_3,t_3)=
+ \begin{cases}
+  (0,\lambda_2/\sqrt2),&\sigma_2=1,\\
+  (\lambda_2/\sqrt2,0),&\sigma_2=-1.
+ \end{cases}
+ \label{eq:kite-endpoint-diagonal-route-right-table}
+\end{equation}
+Consequently the left endpoint needs a nonroute positive contact unless it
+lies on the bottom wall for \(\sigma_0=1\), or on the top wall for
+\(\sigma_0=-1\).  The matching walls at the right endpoint are respectively
+top and bottom.
+
+\item For a nonroute positive contact \(QF\), reorient its selected axis
+from \(Q\) toward \(F\), and write \(p_{QF}\) for the resulting positive
+force contribution at \(Q\).  If an internal switching square carries no
+load on its indicated matching wall---top for a \(+\) to \(-\) switch and
+bottom for a \(-\) to \(+\) switch---then some incident nonroute positive
+contact satisfies
+\begin{equation}
+ \begin{array}{c|c}
+  (\sigma_{k-1},\sigma_k)&\text{forced sign of }(p_{Q_kF})_y\\ \hline
+  (1,-1)&>0\\
+  (-1,1)&<0.
+ \end{array}
+ \label{eq:kite-endpoint-diagonal-route-switch-companion-direction}
+\end{equation}
+If \(Q_0\) does not lie on its matching horizontal wall, some incident
+nonroute positive contact obeys
+\begin{equation}
+ \sigma_0(p_{Q_0F})_y<0,
+ \label{eq:kite-endpoint-diagonal-route-left-companion-direction}
+\end{equation}
+whereas if \(Q_3\) does not lie on its matching wall, some such contact
+obeys
+\begin{equation}
+ \sigma_2(p_{Q_3F})_y>0.
+ \label{eq:kite-endpoint-diagonal-route-right-companion-direction}
+\end{equation}
+These are existence statements among all incident nonroute positive
+contacts; they neither select nor assert uniqueness of a companion.
+\end{enumerate}
+
+In particular, if all three signs agree, at least one endpoint has a
+nonroute positive contact.  If neither endpoint lies on its matching
+horizontal wall, both endpoints have such contacts, and the two companion
+squares are distinct.  More generally, there are distinct squares
+\(F,G\in C\setminus R\) such that \(F\) has a positive contact with a route
+square and \(G\) has a positive contact with either a route square or \(F\).
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:kite-endpoint-common-diagonal-staircase-chart},
+after choosing the stress-selected signs at the \(a_i=0\) degeneracies, the
+route has
+\[
+ x_{i+1}-x_i=\sqrt2(1-a_i)>0,
+ \qquad
+ y_{i+1}-y_i=\sqrt2\sigma_i a_i.
+\]
+Thus \(Q_1,Q_2\) touch neither vertical wall.  The same proposition gives
+\begin{equation}
+ \max_i y_i-\min_i y_i\leq\sqrt2\eta,\qquad
+ L_0-\sqrt2=\sqrt2w,\qquad w-\eta>1,\qquad w>2.
+ \label{eq:kite-endpoint-diagonal-route-span-reserve}
+\end{equation}
+It also gives strict separation of all nonconsecutive route pairs.  In
+particular, a positive pair edge between route vertices is one of the three
+displayed path edges.
+
+Consider first an internal vertex \(Q_k\) with no third positive pair
+contact.  Its left- and right-wall multipliers vanish, and its equilibrium equation
+is
+\[
+ \lambda_k n_k-\lambda_{k-1}n_{k-1}
+       -b_k e_y+t_k e_y=0.
+\]
+The horizontal coordinate gives
+\(\lambda_{k-1}=\lambda_k=\lambda\).  The vertical coordinate is
+\[
+ \frac{\lambda}{\sqrt2}
+       (\sigma_k-\sigma_{k-1})-b_k+t_k=0.
+\]
+A unit square cannot touch the two opposite horizontal walls.  This proves
+\eqref{eq:kite-endpoint-diagonal-route-switch-table}, including the zero
+wall load in the same-sign case.
+
+The scalar-flow path begins at a square with positive left-wall load and
+ends at one with positive right-wall load.  Neither endpoint can touch both
+vertical walls.  If the left endpoint has no nonroute positive pair contact,
+its equilibrium equation is
+\[
+ \lambda_0n_0-\ell_0e_x-b_0e_y+t_0e_y=0.
+\]
+Its two coordinates give
+\eqref{eq:kite-endpoint-diagonal-route-left-table}.  The corresponding
+right-end equation
+\[
+ -\lambda_2n_2+r_3e_x-b_3e_y+t_3e_y=0
+\]
+gives \eqref{eq:kite-endpoint-diagonal-route-right-table}.  These
+calculations use only the axis actually selected in the stress.  They
+therefore remain valid when \(a_i=0\), although the same geometric corner
+also belongs to the chart with the other sign.
+
+For the directional statements, let \(P_Q\) be the sum of all the vectors
+\(p_{QF}\) over nonroute positive contacts incident with \(Q\).  At an
+internal vertex, the vertical equilibrium equation gives
+\[
+ (P_{Q_k})_y
+ =\frac{\lambda_{k-1}\sigma_{k-1}
+             -\lambda_k\sigma_k}{\sqrt2}+b_k-t_k.
+\]
+At a \(+\) to \(-\) switch, \(t_k=0\) and \(b_k\geq0\) make this sum
+strictly positive.  At a \(-\) to \(+\) switch, \(b_k=0\) and
+\(t_k\geq0\) make it strictly negative.  At least one summand has the same
+strict sign.  At the endpoints the corresponding identities are
+\[
+ (P_{Q_0})_y=-\frac{\lambda_0\sigma_0}{\sqrt2}+b_0-t_0,
+ \qquad
+ (P_{Q_3})_y= \frac{\lambda_2\sigma_2}{\sqrt2}+b_3-t_3.
+\]
+Setting the matching wall multiplier to zero shows respectively that these
+sums have signs \(-\sigma_0\) and \(+\sigma_2\), proving
+\eqref{eq:kite-endpoint-diagonal-route-switch-companion-direction}--
+\eqref{eq:kite-endpoint-diagonal-route-right-companion-direction}.
+
+We now prove \eqref{eq:kite-endpoint-diagonal-route-two-outsiders}.  Suppose
+that \(C\setminus R\) contains at most one square, denoted \(F\) when it
+exists.  The endpoint center separation obeys
+\[
+ |c_3-c_0|\geq x_3-x_0=\sqrt2w>2\sqrt2.
+\]
+Two physically touching unit squares have center distance at most
+\(\sqrt2\), since their closed circumdisks meet.  Hence \(F\) cannot touch
+both route endpoints.  Choose an endpoint \(E\) which does not touch \(F\);
+if \(F\) is absent, choose either endpoint.  Strict nonconsecutive route
+separation and the corresponding endpoint table show that \(E\) carries
+positive load on its matching horizontal wall \(W\).
+
+Component balance
+\eqref{eq:kite-minimum-side-component-balance} forces the same positive
+total load on the horizontal wall opposite \(W\).  No route square can
+touch that opposite wall: measured between the two horizontal center walls,
+\eqref{eq:kite-endpoint-diagonal-route-span-reserve} leaves the strict gap
+\[
+ \sqrt2(w-\eta)>\sqrt2
+\]
+between every route center and the opposite center wall.  If \(F\) is
+absent, the opposite load therefore has no carrier.  If \(F\) exists, it
+must carry that load.  The vertical projection half-width of an
+arbitrary-frame unit square is at most \(\rho=1/\sqrt2\).  Hence the center
+of \(F\), when it touches the opposite wall, lies at least as far toward
+that wall as the common-\(45^\circ\) center wall used in the displayed
+gap.  Its vertical center distance from every route square is therefore
+greater than \(\sqrt2\).  It cannot physically touch the route, so it
+cannot belong to the same positive pair-support component.  Both cases are
+contradictions, proving
+\eqref{eq:kite-endpoint-diagonal-route-two-outsiders}.
+
+For a same-sign route, the two endpoint tables name opposite matching
+horizontal walls.  The span bound shows that the route cannot meet both, so
+at least one endpoint has a companion.  If neither endpoint meets its
+matching wall, both do.  One square cannot supply both contacts because the
+endpoint center distance is greater than \(2\sqrt2\); hence the companions
+are distinct.
+
+Finally contract the connected route \(R\) to a root in a spanning tree of
+\(C\).  There are at least two other vertices.  If the root has two children,
+take them for \(F,G\).  Otherwise take its first child for \(F\) and the next
+vertex on a tree path for \(G\).  Positive pair-support edges are physical
+contacts, which proves the last assertion.
+\end{proof}
+
+\begin{proposition}[The arbitrary-axis positive-flow slope ledger]
+\label{prop:kite-positive-flow-local-slope-ledger}
+Retain a minimum-side physical stress in a container of side
+\(L>\sqrt2\), and let
+\[
+ Q_0\longrightarrow Q_1\longrightarrow\cdots
+ \longrightarrow Q_m
+\]
+be a directed simple path in its horizontal scalar-flow decomposition.
+For the path row \(Q_iQ_{i+1}\), use the axis actually selected by the
+stress chart, direct it forward, and write
+\[
+ n_i=(\alpha_i,\beta_i),\qquad
+ \alpha_i>0,\qquad \lambda_i>0,
+\]
+\begin{equation}
+ \tau_i:=\lambda_i\alpha_i>0,
+ \qquad q_i:=\frac{\beta_i}{\alpha_i},
+ \qquad \nu_i:=\tau_iq_i=\lambda_i\beta_i.
+ \label{eq:kite-positive-flow-slope-data}
+\end{equation}
+Thus \(\tau_i\) is the transmitted horizontal flow and \(q_i\) is the
+slope of the selected force axis.  For every route vertex \(Q_k\), direct
+each incident positive pair row not used by the path away from \(Q_k\),
+write its force contribution as \(p_{Q_kF}\), and put
+\[
+ P_k:=\sum_{Q_kF\ \mathrm{off\ the\ path}}p_{Q_kF}.
+\]
+This sum includes a positive chord to another route vertex, if one exists.
+Let \(\ell_k,r_k,b_k,t_k\) be the four wall multipliers.
+
+At an internal vertex \(1\leq k\leq m-1\), exact equilibrium gives the
+two-coordinate ledger
+\begin{equation}
+ \boxed{
+ \begin{aligned}
+  (P_k)_x&=\tau_{k-1}-\tau_k+\ell_k-r_k,\\
+  (P_k)_y&=\nu_{k-1}-\nu_k+b_k-t_k.
+ \end{aligned}}
+ \label{eq:kite-positive-flow-vector-ledger}
+\end{equation}
+Equivalently, with \(\delta_k:=\ell_k-r_k\),
+\begin{equation}
+ \boxed{
+ \begin{aligned}
+ b_k-t_k
+ &=\tau_{k-1}(q_k-q_{k-1})+\delta_kq_k
+   +(P_k)_y-q_k(P_k)_x\\
+ &=\tau_k(q_k-q_{k-1})+\delta_kq_{k-1}
+   +(P_k)_y-q_{k-1}(P_k)_x.
+ \end{aligned}}
+ \label{eq:kite-positive-flow-slope-ledger}
+\end{equation}
+The terms \(\delta_kq_i\) are the correction for load on the vertical
+walls.  In particular, if \(Q_k\) has no off-path positive pair row, then
+\begin{equation}
+ \tau_k=\tau_{k-1}+\ell_k-r_k,
+ \qquad
+ b_k-t_k=\tau_kq_k-\tau_{k-1}q_{k-1}.
+ \label{eq:kite-positive-flow-no-companion-correction}
+\end{equation}
+Put \(D_k:=\tau_kq_k-\tau_{k-1}q_{k-1}\).  The complete wall table in
+this case is
+\begin{equation}
+ (b_k,t_k)=
+ \begin{cases}
+  (D_k,0),&D_k>0,\\
+  (0,0),&D_k=0,\\
+  (0,-D_k),&D_k<0.
+ \end{cases}
+ \label{eq:kite-positive-flow-corrected-wall-table}
+\end{equation}
+If the vertex is also free of load on the vertical walls, then
+\(\tau_{k-1}=\tau_k=: \tau\), and this becomes the slope table
+\begin{equation}
+\begin{array}{c|c}
+ \text{slope relation}&(b_k,t_k)\\ \hline
+ q_k>q_{k-1}&(\tau(q_k-q_{k-1}),0)\\
+ q_k=q_{k-1}&(0,0)\\
+ q_k<q_{k-1}&(0,\tau(q_{k-1}-q_k)).
+\end{array}
+ \label{eq:kite-positive-flow-wall-free-slope-table}
+\end{equation}
+
+There are analogous endpoint tables.  If \(Q_0\) has no off-path positive
+pair row, then
+\begin{equation}
+ \ell_0=\tau_0,\qquad
+ (b_0,t_0)=
+ \begin{cases}
+  (\tau_0q_0,0),&q_0>0,\\
+  (0,0),&q_0=0,\\
+  (0,-\tau_0q_0),&q_0<0.
+ \end{cases}
+ \label{eq:kite-positive-flow-left-endpoint-table}
+\end{equation}
+If \(Q_m\) has no off-path positive pair row, then
+\begin{equation}
+ r_m=\tau_{m-1},\qquad
+ (b_m,t_m)=
+ \begin{cases}
+  (0,\tau_{m-1}q_{m-1}),&q_{m-1}>0,\\
+  (0,0),&q_{m-1}=0,\\
+  (-\tau_{m-1}q_{m-1},0),&q_{m-1}<0.
+ \end{cases}
+ \label{eq:kite-positive-flow-right-endpoint-table}
+\end{equation}
+
+The same ledger gives directional contrapositives without assuming the
+absence of other pair rows.  Write
+\(\Delta_k:=\nu_k-\nu_{k-1}\).  If the indicated horizontal-wall load
+vanishes, some incident off-path row has the displayed force direction:
+\begin{equation}
+\begin{array}{c|c|c}
+ \text{vertex condition}&\text{vanishing load}
+   &\text{some }p_{Q_kF}\text{ satisfies}\\ \hline
+ 1\leq k\leq m-1,\ \Delta_k>0&b_k=0&(p_{Q_kF})_y<0\\
+ 1\leq k\leq m-1,\ \Delta_k<0&t_k=0&(p_{Q_kF})_y>0\\
+ k=0,\ q_0>0&b_0=0&(p_{Q_0F})_y<0\\
+ k=0,\ q_0<0&t_0=0&(p_{Q_0F})_y>0\\
+ k=m,\ q_{m-1}>0&t_m=0&(p_{Q_mF})_y>0\\
+ k=m,\ q_{m-1}<0&b_m=0&(p_{Q_mF})_y<0.
+\end{array}
+ \label{eq:kite-positive-flow-directional-contrapositives}
+\end{equation}
+Equivalently, if every off-path force has the opposite weak vertical sign,
+then the indicated wall load is strictly positive.  The horizontal
+coordinate has the parallel corrected alternative: if
+\[
+ \Gamma_k:=\tau_k-\tau_{k-1}-(\ell_k-r_k)
+\]
+is positive, some off-path force has negative \(x\)-component, while if
+\(\Gamma_k<0\), some has positive \(x\)-component.
+
+All statements use stress-selected axes.  Thus they remain valid when a
+corner contact has several geometrically tight separating axes: the slope
+is that of the row carrying the multiplier, not one inferred from the
+center displacement.  There are three harmless degeneracies.  Equal
+slopes give the middle row of
+\eqref{eq:kite-positive-flow-wall-free-slope-table}; in the no-off-path
+case, vertical-wall load instead gives the correction
+\(D_k=(\ell_k-r_k)q_k\).  In the closure of a stress chart, a row with
+zero multiplier is absent from the positive support and has zero
+horizontal flow \(\tau=0\).  A positive row with vertical selected axis
+also has \(\tau=0\), but for the different reason that its horizontal axis
+component vanishes.  It therefore cannot be a path row here; if incident
+with a route vertex it belongs in \(P_k\), where
+\eqref{eq:kite-positive-flow-vector-ledger} handles it without assigning
+an infinite slope.  In particular, the vector ledger remains regular in
+zero-flow and vertical-axis limits even when the slope notation does not.
+Taking \(q_i=\sigma_i\) and
+\(\tau_i=\lambda_i/\sqrt2\) recovers all three local tables in
+Proposition~\ref{prop:kite-endpoint-diagonal-route-positive-incidence}.
+\end{proposition}
+
+\begin{proof}
+At an internal vertex, the two route forces are
+\[
+ \lambda_kn_k=(\tau_k,\nu_k),
+ \qquad
+ -\lambda_{k-1}n_{k-1}=(-\tau_{k-1},-\nu_{k-1}).
+\]
+Adding the off-path pair forces and the four wall forces in
+\eqref{eq:kite-minimum-side-equilibrium} proves
+\eqref{eq:kite-positive-flow-vector-ledger}.  Its first coordinate says
+\[
+ \tau_k-\tau_{k-1}=\delta_k-(P_k)_x.
+\]
+Substitute this identity into
+\(b_k-t_k=\nu_k-\nu_{k-1}+(P_k)_y\), once using the incoming flow and once
+using the outgoing flow.  This proves
+\eqref{eq:kite-positive-flow-slope-ledger}.
+
+When \(P_k=0\), these identities reduce to
+\eqref{eq:kite-positive-flow-no-companion-correction}.  Since
+\(L>\sqrt2\), no unit square touches both opposite horizontal walls.
+Thus at most one of \(b_k,t_k\) is positive, proving
+\eqref{eq:kite-positive-flow-corrected-wall-table} and its vertical-wall-free
+specialization
+\eqref{eq:kite-positive-flow-wall-free-slope-table}.
+
+The first path vertex has positive left-wall load, so it has no right-wall
+load; its equilibrium is
+\[
+ (\tau_0,\nu_0)+P_0-\ell_0e_x-b_0e_y+t_0e_y=0.
+\]
+Similarly the last vertex has no left-wall load and obeys
+\[
+ -(\tau_{m-1},\nu_{m-1})+P_m+r_me_x-b_me_y+t_me_y=0.
+\]
+Setting \(P_0=P_m=0\), and again using the impossibility of two opposite
+wall contacts, proves
+\eqref{eq:kite-positive-flow-left-endpoint-table} and
+\eqref{eq:kite-positive-flow-right-endpoint-table}.
+
+For the directional claims,
+\eqref{eq:kite-positive-flow-vector-ledger} reads
+\[
+ (P_k)_y=-\Delta_k+b_k-t_k.
+\]
+For example, \(\Delta_k>0\) and \(b_k=0\) make this sum strictly negative,
+so one of its summands has negative vertical component.  The other internal
+case is identical.  The endpoint equations give
+\[
+ (P_0)_y=-\nu_0+b_0-t_0,
+ \qquad
+ (P_m)_y=\nu_{m-1}+b_m-t_m,
+\]
+which prove the other four rows.  Finally the first coordinate of
+\eqref{eq:kite-positive-flow-vector-ledger} is
+\((P_k)_x=-\Gamma_k\), proving the horizontal alternative.  The statements
+about degeneracies follow directly from the definitions.
+\end{proof}
+
+\begin{remark}[Forced-companion chart dimensions]
+\label{rem:kite-endpoint-diagonal-forced-companion-charts}
+After finite owner-axis, sign, and chirality choices, a square physically
+contacting a fixed route square has two continuous parameters: its frame
+angle and the transverse face-intersection parameter in
+\eqref{eq:kite-four-chain-contact-parametrization}.  Thus adjoining one
+forced positive neighbour to the three-dimensional staircase chart gives
+charts of dimension at most five.  An eleven-point conditional transversal
+on those five obstacles would cap the packing at \(4+1+11=16\).
+
+The last assertion of
+Proposition~\ref{prop:kite-endpoint-diagonal-route-positive-incidence}
+similarly gives finite charts of dimension at most seven for the route
+together with two connected outside squares.  A ten-point conditional
+transversal would give
+\(4+2+10=16\).  The five-dimensional, eleven-point cover is the smaller
+first target; the two-companion version retains a stronger obstacle when
+that cover fails.
+\end{remark}
+
 There is one non-diagonal four-chain whose equality geometry is especially
 revealing.  It is not itself a terminal obstruction; rather, its first free
 layer collapses from a continuum to three exact contact sites.  This is the
@@ -6924,7 +7393,136 @@ by \texttt{make verify-s17-endpoint-}\allowbreak
 \texttt{four-chain-diagonal}.
 \end{proof}
 
-These two propositions supply open orientation-sensitive patches of the
+\begin{proposition}[A robust forced-companion terminal patch at the endpoint]
+\label{prop:kite-endpoint-shallow-v-companion-terminal}
+Put
+\[
+ L_0=\frac{40\sqrt2+19}{17}.
+\]
+Consider five nominal obstacle squares with center--angle data
+\[
+\begin{array}{c|c|c}
+ i&\widehat c_i&\widehat\theta_i\\ \hline
+0&(0.7071067811865475,\ 0.7071067811865475)&0.7853981633974483\\
+1&(1.515497409840623,\ 1.3129297149055668)&0.7853981633974483\\
+2&(2.929710972213718,\ 1.3129297149055668)&0.7853981633974483\\
+3&(3.7381016008677936,\ 0.7071067811865475)&0.7853981633974483\\
+4&(2.7476703603817865,\ 2.688213019989797)&1.0163976232202272.
+\end{array}
+\]
+Suppose a packing in the side-\(L_0\) square contains five indexed squares
+whose two center coordinates are each within \(1/5000\) of the corresponding
+coordinates of \(\widehat c_i\), and whose frame angles have representatives
+modulo \(\pi/2\) within \(1/5000\) radians of \(\widehat\theta_i\).  Then the
+whole packing contains at most sixteen squares.
+\end{proposition}
+
+\begin{proof}
+As in Proposition~\ref{prop:kite-endpoint-four-chain-diagonal-terminal}, use
+the rational enclosing side
+\[
+ \widehat L=4.44521>L_0.
+\]
+Take the following eleven points:
+\[
+\begin{gathered}
+ (0.8265163851900464,3.4638136870212093),\quad
+ (0.830928469308145,2.493222494486146),\\
+ (1.7224434858728774,3.6265075551735304),\quad
+ (2.271042163340249,0.9179841992674949),\\
+ (2.9473668695977624,0.9180318905122545),\quad
+ (3.505157199220802,2.6158852547580107),\\
+ (3.630961711333756,2.0305826335958703),\quad
+ (3.5250424657102744,3.505502795559643),\\
+ (3.6238111810225595,0.8213972010317803),\quad
+ (2.682594822819815,3.5159945901004868),\\
+ (1.457867362774695,2.9288775059783276).
+\end{gathered}
+\]
+The certificate lets every nominal obstacle center vary independently in
+both coordinates, and every nominal obstacle angle vary independently, by
+the common radius
+\[
+ r=0.000234375=\frac{15}{64000}.
+\]
+Since \(1/5000<15/64000\), all five indexed squares in the proposition lie
+in these certified obstacle boxes.
+
+An outward-rounded interval enumeration proves that every unit square
+contained in the side-\(\widehat L\) container either overlaps one uncertain
+obstacle in its interior for every allowed realization of that obstacle, or
+contains one of the eleven displayed points with both square-frame
+coordinates at most \(49/100\) in absolute value.  Hence every square in the
+packing other than the five indexed obstacles contains one of those points
+strictly in its interior.  Distinct packed squares require distinct points,
+so there are at most eleven further squares and at most sixteen in all.
+
+The certificate uses \(10663\) interval boxes.  Its committed input and
+non-atlas conditional certificate have stem
+\texttt{s17-endpoint-shallow-v-companion-}\allowbreak
+\texttt{eleven-point} in the usual unavoidable input and certificate
+directories.  It is replayed by
+\texttt{make verify-s17-endpoint-}\allowbreak
+\texttt{shallow-v-companion}.
+\end{proof}
+
+The patch contains an exact contact motif consistent with the stress-forced
+direction, not merely a floating-point obstacle tuple.  To see this, put
+\[
+ \rho=\frac1{\sqrt2},\qquad
+ e=\frac{56-19\sqrt2}{34},\qquad
+ d=\frac{2-e}{\sqrt2},\qquad h=\frac e{\sqrt2},
+\]
+and take the exact shallow-V route
+\[
+ Q_0=(\rho,\rho),\quad
+ Q_1=(\rho+d,\rho+h),\quad
+ Q_2=(\rho+d+\sqrt2,\rho+h),\quad
+ Q_3=(\rho+2d+\sqrt2,\rho).
+\]
+This is the \((+,+,-)\) staircase with
+\((a_0,a_1,a_2)=(e/2,0,e/2)\) and has both endpoints on the bottom wall.  Put
+\[
+ \theta=\frac{11\pi}{34},\qquad
+ m=\frac{(-1,1)}{\sqrt2},\qquad
+ n=\frac{(1,1)}{\sqrt2},\qquad
+ H=\frac12+\frac{\sin\theta}{\sqrt2},
+\]
+and give a fifth square frame angle \(\theta\) and center
+\begin{equation}
+ F=Q_2+H m+\frac{27}{32}n.
+ \label{eq:kite-endpoint-shallow-v-exact-companion}
+\end{equation}
+The selected route-owned separator is \(m\), directed from \(Q_2\) toward
+\(F\), and has positive vertical component, as required by
+\eqref{eq:kite-endpoint-diagonal-route-switch-companion-direction}.  Its
+support equality is exact by the definition of \(H\).  The transverse
+coordinate of the companion's supporting vertex on the route face is
+\[
+ \frac{27}{32}-\frac{\cos\theta}{\sqrt2}\in\left(-\frac12,\frac12\right),
+\]
+so the two square boundaries meet.  The other three route squares are
+strictly separated from \(F\); on the common-diagonal axes their separating
+projection margins are respectively greater than \(1\), \(7/10\), and
+\(9/10\).  The bounds below also put the whole of \(F\) strictly inside the
+side-\(L_0\) container.  The displayed force direction is a necessary local
+stress condition, not by itself a complete equilibrium certificate; further
+positive contacts are allowed among the squares counted by the transversal.
+
+For completeness, direct rational Taylor bounds give
+\[
+\begin{gathered}
+ 1.41421356237<\sqrt2<1.41421356238,\qquad
+ 3.14159265358<\pi<3.14159265360,\\
+ 0.85021713572<\sin(11\pi/34)<0.85021713574.
+\end{gathered}
+\]
+Substitution in the displayed exact formulas puts every coordinate and angle
+within \(10^{-10}\) of the five nominal rows in the proposition.  Thus the
+exact motif and a genuine open neighbourhood of it lie in the certified
+patch.
+
+These three terminal propositions supply open orientation-sensitive patches of the
 four-square branch in
 Corollary~\ref{cor:kite-minimum-side-long-or-P5}.  They do not yet prove that
 an arbitrary shortest four-square opposite-wall contact path lies in one of
