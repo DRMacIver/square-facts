@@ -39,7 +39,7 @@ terminalize every short route.
 | --- | --- |
 | Full proof-development archive | doc/s17_four_center_kite_obstruction.tex |
 | Rendered archive | make s17-kite-note |
-| This proof-facing state map | continuity-work/notes/s17-4p6-research-state.md |
+| This proof-facing state map | doc/s17_4p6_research_state.md |
 | Dominant numerical stress-chart branch | continuity-work/notes/s17-4p6-core-stress-certificate.md |
 | Exact local stress target | continuity-work/notes/s17-core-stress-proof-target.md |
 | Conditional unavoidable-set checker | tools/packing_search/src/bin/certify-unavoidable.rs |

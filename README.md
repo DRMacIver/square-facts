@@ -15,6 +15,10 @@ See `TODO.md` for current follow-up tasks and verification commands.
   proves the complete fourth-center strip threshold with reproducible exact
   Bernstein certificates.  The threshold chapter proves continuity through
   \(k=9\) and reduces every remaining jump to a positive integer width.
+- doc/s17_4p6_research_state.md is the proof-facing entry point for the
+  separate \(s(17)>4.6\) project.  It distinguishes established results,
+  conditional reductions, computational evidence, retired approaches, and
+  the remaining short-route branches.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
