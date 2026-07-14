@@ -25,21 +25,28 @@ squares has exactly \(E-1\) unused-or-repeat charge slots.  The intended
 geometric and matching argument demands at least \(E\) slots.  The cruder
 lost-point bound, useful in the easiest cases, is \(2E-2\).
 
-The finite charge table has passed its first deliberate falsification test.
-Adjacent tubes in either three-tube chain appear incompatible, leaving only
-\(5^2-1=24\) nonempty labelled tube subsets before symmetry.  An exhaustive
-exact-radical matching calculation over all \(2^{16}\) candidate lost-point
-sets reduces all 24 cases to one additional bottom-boundary collision lemma
-and its exact half-turn image.  The remaining proof has only five geometric
-packages:
+The global orientation-sensitive core is now rigorous for every empty
+square, including scaffold contacts on its boundary.  A boundary fence and
+closed short-leg face lemma assign a strict hole to one of six defect tubes.
+Every remaining hole has one of twenty-three exact boundary carrier pairs.
+Only six pairs of carrier labels can share a scaffold endpoint, and the
+selected carrier graph is a forest of paths.  One defect edge cannot thread
+two disjoint squares, while a 64-box outward-rounded certificate proves that
+adjacent edges in either three-tube chain cannot both occur.  Hence there are
+only \(5^2-1=24\) nonempty labelled tube subsets.
 
-1. classify every empty square into one of the six tubes in the
-   three-dimensional space \((c_x,c_y,\theta)\);
-2. deduce that one defect edge cannot carry two disjoint empty squares;
-3. certify adjacent-tube incompatibility;
-4. prove the small collection of wall-directed domino lemmas which generate
-   the loss clauses;
-5. exclude the one surviving doubleton charge collision.
+The boundary-extended ledger is also exact.  It enumerates 10,339 conservative
+carrier sets and all 25 tube cases, for 258,475 combined rows.  The only 286
+raw deficits are precisely the two tube--carrier collisions excluded by the
+closed doubleton theorem; all 183,875 geometrically valid rows close.
+
+Both outer wall-loss symmetry classes are now rigorous.  The clauses
+\(L0\Rightarrow p_1\) and \(R2\Rightarrow p_{14}\) have an analytic
+separating-axis proof.  The clauses \(R0\Rightarrow p_2\) and
+\(L2\Rightarrow p_{13}\) reduce to eight two-parameter overlap slacks and
+have a replayable outward-rounded certificate.  Only two local middle-tube
+domino clauses remain, related to the corresponding right-hand clauses by
+half-turn.
 
 This is not the orientation-free unavoidable-set relaxation which stalls
 near \(4.37\).  It uses the empty square's orientation, its tube label, and
@@ -55,7 +62,9 @@ disk relaxation gives especially strong evidence at the hardest common-
 \(45^\circ\) vertex, but its global occupancy lemma and arbitrary-frame route
 cover are longer tasks than the six-tube experiment.  The route work should
 resume as primary if one of the local defect or domino lemmas admits a
-counterexample.
+counterexample.  At present the local middle-domino optimization has a
+strict negative margin and no counterexample, so the defect-charge route
+remains decisively primary.
 
 ## Why excluding equality is enough
 
@@ -104,9 +113,20 @@ inequality.  No torque qualification is used in this reduction.
 | --- | --- |
 | Proof-development archive | `doc/s17_four_center_kite_obstruction.tex` |
 | Rendered archive | `make s17-kite-note` |
+| Focused Green endpoint note | `doc/s17_green_defect_endpoint.tex` |
+| Rendered Green endpoint note | `make s17-green-defect-note` |
 | Proof-facing state map | `doc/s17_lower_bound_research_state.md` |
+| Exact Green geometry audit | `make verify-s17-green-near-triangulation` |
+| Adjacent-tube certificate replay | `make verify-s17-green-adjacent-threading` |
+| Adjacent-tube certificate | `doc/certificates/s17-green-adjacent-threading.cert.json` |
 | Exact Green-defect charge ledger | `scripts/s17_green_defect_charge_ledger.py` |
 | Green-defect ledger tests | `tests/test_s17_green_defect_charge_ledger.py` |
+| Boundary-carrier geometry and ledger replay | `make verify-s17-green-boundary-ledger` |
+| Boundary-carrier geometry audit | `scripts/s17_green_boundary_carriers.py` |
+| Boundary-extended charge ledger | `scripts/s17_green_boundary_charge_ledger.py` |
+| Certified second outer-loss replay | `make verify-s17-green-r0-outer-loss` |
+| Second outer-loss certificate | `doc/certificates/s17-green-r0-outer-loss.cert.json` |
+| Second outer-loss checker | `scripts/s17_green_r0_outer_loss.py` |
 | Conditional unavoidable-set checker | `tools/packing_search/src/bin/certify-unavoidable.rs` |
 | Exact common-\(45^\circ\) outer-manifest checker | `scripts/s17_common45_outer_manifest.py` |
 | Outer-manifest unit tests | `tests/test_s17_common45_outer_manifest.py` |
@@ -126,15 +146,20 @@ strategy.
 
 ## Established theory
 
-The following pieces are rigorous.  The mathematical lemmas are in the TeX
-archive, while the finite defect ledger is in the listed replay script.
+The following pieces are rigorous.  The Green lemmas are in the focused TeX
+note, while the finite audits and ledgers are in the listed replay scripts.
 
 | Result | Exact role here |
 | --- | --- |
 | Common-frame exclusion | Seventeen common-frame squares do not fit, with reserve through side \(4.6018\).  This is a useful terminal, but not a promotion theorem from nearly common frames. |
 | Sixteen-point defect bookkeeping | For any sixteen marked points and any seventeen interior-disjoint squares, if \(E\) squares contain no marked point, \(U\) points are unused, and \(R\) is the total excess point incidence in multi-point squares, then \(E=U+R+1\).  The union of unused points and points in multi-point squares has size at most \(2E-2\). |
 | Matching refinement of the defect budget | If \(B\) is the lost-point set and \(\Gamma\) contains a possible co-hit edge from every multi-point square, then \(U+R\geq |B|-\nu(\Gamma[B])\).  This lets the finite charge table account exactly for two forced losses coalescing in one double-hit square. |
-| Exact finite defect ledger | Exact \(\mathbb Q(\sqrt2)\) distance comparisons give a conservative 39-edge co-hit graph.  Exhaustion of all \(2^{16}\) lost sets for each of the 24 independent tube subsets leaves exactly seven raw failures; conditionally deleting the two half-turn-related exact-doubleton edges closes all 24.  This is a rigorous finite implication from the still-unproved geometric tube, loss-clause, and doubleton hypotheses. |
+| Strict six-defect classification | Every contained unit square which avoids all sixteen scaffold points even on its boundary has centre in an exact eighteen-face triangulation and is threaded by one of precisely six near-unit defect edges.  The exact replay checks 18 faces, 33 edges, and the six long edges. |
+| Same- and adjacent-tube exclusion | A defect segment of length \(d<2\) cannot thread two disjoint unit squares.  An exact unit-rhombus chart plus a 64-box outward-rounded certificate proves that adjacent defect edges cannot thread disjoint empty squares; the tightest certified separating-axis reserve exceeds \(0.0266\). |
+| Exact boundary-carrier classification | Every non-tube empty square has one of 23 carrier pairs on its boundary.  An exact tangent audit of 17 mesh and 10 wall-diamond realizations leaves only six compatible shared-endpoint pairs.  Carrier labels do not repeat, their endpoint graph is a forest, and all carrier endpoints are unused. |
+| One-sided closed doubleton exclusion | A square threaded by \(L0=p_1p_5\) prevents every disjoint contained square whose closed set contains both \(p_1,p_2\), even with additional scaffold hits.  Half-turn gives the \(R2\), \(p_{13},p_{14}\) case. |
+| Boundary-extended finite ledger | Exact \(\mathbb Q(\sqrt2)\) matching over 10,339 carrier sets and 25 tube cases checks 258,475 rows.  Before geometric conflict removal there are 286 deficits, all using \(L0+(1,2)\), \(R2+(13,14)\), or both.  The closed doubleton theorem removes exactly these; the remaining 183,875 rows have no deficit. |
+| Outer wall-loss clauses | The analytic theorem \(L0\Rightarrow p_1\) and its half-turn \(R2\Rightarrow p_{14}\) use one excluded neighbour and bottom containment.  The second class \(R0\Rightarrow p_2\), \(L2\Rightarrow p_{13}\) reduces to eight explicit LP slacks on two triangular angle domains; an outward-rounded adaptive certificate has 23,486 leaves and strictly positive lower bounds. |
 | Minimum-side physical stress | After freezing frames and minimizing the side, a normalized LP stress is supported only on physical contacts, and some positive-stress component joins opposite walls. |
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
@@ -342,19 +367,34 @@ They form two chains of three tube labels, and all have exact length
    =1.010898930\ldots.
 \]
 
-Once a tube is defined by the long edge crossing the square between opposite
-sides, it contains at most one member of an interior-disjoint family.  Such a
-crossing cuts an open chord of length at least one from the defect segment;
-two disjoint threaded squares would require two disjoint such intervals and
-hence defect-edge length at least two.  This elementary uniqueness lemma is
-rigorous.  What remains open is proving that every empty square has the
-required threading description.
+The global strict classification is now proved without an orientation grid.
+A boundary-section fence puts the centre of every contained square strictly
+avoiding the scaffold in the rectangle spanned by the outer scaffold points.
+That rectangle has an exact eighteen-face triangulation with 33 edges; the
+six displayed edges are its only edges longer than one.  A short-leg triangle
+lemma then forces the unique long edge of the centre-containing face to cross
+opposite square sides.  The exact symbolic audit is replayed by
+`make verify-s17-green-near-triangulation`.
 
-Fine sampling of the complete contained-square parameter space finds exactly
-six major empty-square components, with preferred frame angles near
-\(59.64^\circ\) and \(30.36^\circ\).  The maximum empty clearance is about
-\((d-1)/2=0.00544946\), so these are narrow but genuine tubes.  None of this
-sampling is a certificate.
+A threaded edge contains the whole square chord.  Since that chord has length
+at least one and \(d<2\), one edge cannot thread two interior-disjoint squares.
+Adjacent edges are also incompatible.  Each is the short diagonal of a unit
+rhombus; the other two rhombus vertices give a two-coordinate centre chart,
+and all four separating-axis gaps reduce to two sine parameters.  The
+committed \(8\times8\) outward-rounded certificate gives upper gaps below
+\(-0.0266\) and is replayed by `make verify-s17-green-adjacent-threading`.
+
+The boundary-contact branch is now closed exactly.  A closed version of the
+short-leg face lemma and equality analysis in the four boundary fences assign
+every non-tube hole one of seventeen unit mesh carriers or six additional
+column-wall carriers.  Horizontal wall diamonds duplicate four mesh-pair
+labels, so the geometric audit retains 27 realizations but only 23 labels.
+Relative-side tangent compatibility leaves six possible shared-endpoint
+pairs.  A fixed carrier cannot repeat because its open segment would lie in
+both square interiors.  The selected carrier graph is therefore a forest of
+paths, and all of its endpoints are unused by every packed-square interior.
+The exact geometry is replayed by
+`make verify-s17-green-boundary-ledger`.
 
 For a hypothetical seventeen-packing, let \(h(S)\) be the number of scaffold
 points in the interior of a packed square.  Put
@@ -383,67 +423,68 @@ multi-point square, then the matching lemma gives
  U+R\geq |B|-\nu(\Gamma[B]).
 \]
 
-An outer tube directly forces a boundary endpoint loss.  A middle-left empty
-square numerically forces the two clauses
+The two remaining clauses are both attached to a middle-left tube:
 
 \[
  (p_5\text{ lost})\lor(p_2\text{ lost}),\qquad
  (p_9\text{ lost})\lor(p_{12}\text{ lost}),
 \]
 
-with reflected clauses on the right.  The weakest adversarial three-square
-optimization has common feasibility margin about \(-0.001429\); at its
-optimizer all three frames coincide and form a wall-directed domino chain.
-This strongly suggests a one-dimensional projection proof, but the clauses
-are not yet rigorous.
+with half-turn images on the right.  Their contrary configuration consists
+of one threaded empty square and two singleton squares.  After fixing the
+three orientations, all centre variables occur linearly.  The current inner
+LP reduction leaves a finite family of separating-axis and singleton-escape
+branches; global optimization gives strict negative common slack (about
+\(-0.0018\) in the currently strongest formulation), with all three frames
+equal at the hardest point.  This is strong evidence for a local
+LP-dual/interval proof, but the two clauses are not yet rigorous.
 
 An exhaustive Boolean matching calculation over all \(2^{16}\) lost sets
 and all 24 compatible tube subsets closes seventeen cases immediately.  The
-only apparent deficits in the other seven come from the co-hit edge
-\(p_1p_2\) when both bottom outer tubes occur, the half-turn edge
-\(p_{13}p_{14}\) when both top outer tubes occur, or both.  Removing just
-those conditional edges closes all 24 cases.  Thus the finite combinatorics
-reduces to one geometric statement, up to half-turn symmetry:
+other seven use only the co-hit edges \(p_1p_2\), \(p_{13}p_{14}\), or both.
+The required deletion theorem is now stronger than originally expected:
 
-> If disjoint empty squares occupy the two bottom outer tubes, no further
-> packed square has scaffold hit-set exactly \(\{p_1,p_2\}\).
+> If an empty square is threaded by \(L0=p_1p_5\), no disjoint contained
+> square can have both \(p_1,p_2\) in its closed set, even if it contains
+> additional scaffold points.
 
-This exact-doubleton formulation is sufficient.  The two conditionally
-deleted co-hit edges form a matching.  If a multi-point square contains the
-two endpoints of a deleted edge and also a third scaffold point, one chooses
-an undeleted pair involving that third point as the square's representative
-matching edge.  Thus only the exact two-point hit set can invalidate the
-matching bound.
+The proof uses the exact unit rhombus \(p_1,p_2,p_5,p_4\).  Threading fixes
+which opposite faces contain \(p_2,p_4\); exact radical inequalities then
+exclude separation on all four axes of a hypothetical doubleton square.  A
+half-turn gives the \(R2\), \(p_{13},p_{14}\) theorem.  Accordingly the
+ledger now deletes \(p_1p_2\) whenever \(L0\) alone occurs, and deletes
+\(p_{13}p_{14}\) whenever \(R2\) alone occurs.  If a multi-point square also
+contains a third scaffold point, an undeleted representative pair through
+that point preserves the matching argument.  All 24 cases then close.
 
-Three broad adversarial optimizations of the contrary three-square problem
-converge to common feasibility margin \(-0.023670656\).  This is a healthy
-numerical gap but not a certificate.
-
-The finite part is replayable with
+The carrier-extended finite part is replayable with
 
 ~~~bash
-.venv/bin/python scripts/s17_green_defect_charge_ledger.py --format text
-.venv/bin/python -m pytest -q tests/test_s17_green_defect_charge_ledger.py
+make verify-s17-green-boundary-ledger
 ~~~
 
-The order of work is:
+Both outer singleton clauses are also finished.  The first is analytic:
+\(L0\Rightarrow p_1\) and, by half-turn,
+\(R2\Rightarrow p_{14}\).  The second reduces fixed-angle centre geometry to
+eight explicit LP slacks.  Its adaptive two-parameter interval certificate
+has 19,047 and 4,439 leaves in the two angle-order branches, with minimum
+outward lower endpoint \(6.2679\times10^{-8}>0\).  It proves
+\(R0\Rightarrow p_2\) and \(L2\Rightarrow p_{13}\), and is replayed by
+`make verify-s17-green-r0-outer-loss`.
 
-1. certify the bottom doubleton-exclusion lemma, using half-turn symmetry for
-   the top case;
-2. prove the weakest domino clause and then the remaining symmetry types,
-   analytically
-   where the common-angle reduction is valid and by interval subdivision for
-   the residual charts;
-3. prove adjacent-tube incompatibility;
-4. prove the six-tube classification by a near-triangulation lemma plus a
-   small outward-rounded cover of \((c_x,c_y,\theta)\); and
-5. combine the matching contradiction with endpoint attainment.
+The order of work is now narrowly local:
 
-The finite decision gate found no feasible loss-collision pattern.  Proof
-production should now begin with the doubleton lemma and the weakest domino
-clause, since they are local and have direct numerical margins.  A failure
-there would still demote this route before the more expensive global
-six-tube classification is built.
+1. enumerate the valid singleton-escape branches for one lower middle-tube
+   domino clause and derive exact LP-dual slack formulas;
+2. certify the resulting three-angle formulas, analytically on the
+   common-angle branch and by outward interval subdivision elsewhere;
+3. repeat for the upper clause, using half-turn for both right-hand images;
+4. invoke the already closed boundary ledger and endpoint attainment.
+
+The global orientation problem, boundary contacts, same- and adjacent-tube
+collisions, doubleton deletion, and all four outer singleton clauses are no
+longer working hypotheses.  The two middle domino clauses are the sole proof
+frontier on the primary route.
 
 ## Fallback work programme: stressed-route capacity
 
@@ -705,9 +746,9 @@ that appear only later.
 
 ## Promotion and validation rules
 
-- **Established theorem:** numbered in the TeX archive, all hypotheses
-  explicit, exact proof present, `make s17-kite-note` clean, and affected
-  pages visually inspected.
+- **Established theorem:** numbered in the TeX archive or focused Green note,
+  all hypotheses explicit, exact proof present, the relevant PDF target clean,
+  and affected pages visually inspected.
 - **Computational certificate:** committed input and output, outward-rounded
   verifier, deterministic replay target, and a prose bridge from exact
   geometry to every decimal interval.
@@ -728,11 +769,18 @@ Useful validation commands are
 make verify-s17-endpoint-four-chain-diagonal
 make verify-s17-endpoint-shallow-v-companion
 make verify-s17-diagonal-wall-elbow
+make verify-s17-green-near-triangulation
+make verify-s17-green-adjacent-threading
+make verify-s17-green-boundary-ledger
+make verify-s17-green-r0-outer-loss
+make s17-green-defect-note
 make s17-kite-note
 rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_four_center_kite_obstruction.log
 ~~~
 
-The project is complete only when every cheap labelled four- and five-square
-route in the closed endpoint families is terminalized, or when a rigorously
+The primary endpoint proof is complete once the two middle-tube domino
+clauses are promoted and the already closed ledger is invoked.  If that line
+fails, the fallback is complete only when every cheap labelled four- and
+five-square route in the closed endpoint families is terminalized, or a
 stronger stress/incidence reduction removes the surviving route boxes.
