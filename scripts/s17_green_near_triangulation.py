@@ -219,6 +219,14 @@ def verify_doubleton_constants() -> None:
     assert _positive(G - DELTA * Y0 / K)
     assert _positive(K - (1 - Y0))
 
+    # Exact margins used by the lower-left outer-loss theorem.
+    assert _positive((1 - Y0) / 3 - sp.Rational(3, 250))
+    assert _positive(G - sp.Rational(9, 250))
+    assert _positive(1 - 2 * SQRT2 / 3 - sp.Rational(3, 250))
+    assert _positive(2 * SQRT2 * (1 - SHEAR) - ROW_STEP)
+    assert _positive(1 - (28 + 16 * SQRT2) / 51)
+    assert _positive(2 / (1 + SQRT2) - SHEAR)
+
 
 def run_audit() -> AuditSummary:
     """Replay every exact check and return the pinned combinatorial summary."""
