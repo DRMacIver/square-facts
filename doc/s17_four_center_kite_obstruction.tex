@@ -6186,11 +6186,42 @@ bounds this subfamily by twelve squares, so the whole packing has at most
 four plus twelve squares.
 \end{proof}
 
+\begin{corollary}[The branchwise two-site overhit criterion]
+\label{cor:kite-branchwise-two-site-overhit-criterion}
+In Corollary~\ref{cor:kite-endpoint-diagonal-route-two-site-companion},
+let \(\mathcal F_0(R)\) contain every possible companion supplying the
+first directed contact, and let \(\mathcal F_j(R)\) contain every possible
+companion supplying the second.  For each \(r\in\{0,j\}\), suppose there is
+a finite weighted point set with hit function \(H_r\), total weight \(W_r\),
+and a number \(\delta_r>0\), such that
+\begin{equation}
+ H_r(S)\geq1\quad(S\in\mathcal O(R)),\qquad
+ H_r(F)\geq1+\delta_r\quad(F\in\mathcal F_r(R)),\qquad
+ W_r<13+\delta_r.
+ \label{eq:kite-branchwise-two-site-overhit-criterion}
+\end{equation}
+Then the packing contains at most sixteen squares.  The two point sets,
+their weights, and their bonuses may be different.
+\end{corollary}
+
+\begin{proof}
+If the first alternative of
+Corollary~\ref{cor:kite-endpoint-diagonal-route-two-site-companion} occurs,
+apply Lemma~\ref{lem:kite-directed-companion-overhit-charge} with the
+\(r=0\) point set.  If it does not occur, the second alternative does, and
+the same lemma applies with the \(r=j\) point set.  In either case there are
+at most twelve squares outside the four-square route.
+\end{proof}
+
 For an interval implementation it is safe to replace
 \(\mathcal F_\sigma(R)\) by the closure obtained by weakening the strict
 direction signs.  A terminal route cell must use one point set and one set
 of weights uniformly over the cell, or be subdivided, and must cover both
 sites and every owner-axis branch in their union.
+The branchwise criterion is weaker and usually preferable: it permits one
+uniform point system for each directed site family, with a case split between
+the two systems.  Each system must still cover every owner-axis branch and
+every companion in its own family.
 
 \begin{proposition}[The arbitrary-axis positive-flow slope ledger]
 \label{prop:kite-positive-flow-local-slope-ledger}
