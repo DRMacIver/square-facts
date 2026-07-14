@@ -6067,6 +6067,131 @@ vertex on a tree path for \(G\).  Positive pair-support edges are physical
 contacts, which proves the last assertion.
 \end{proof}
 
+\begin{corollary}[A two-site directed companion alternative]
+\label{cor:kite-endpoint-diagonal-route-two-site-companion}
+Under the hypotheses and notation of
+Proposition~\ref{prop:kite-endpoint-diagonal-route-positive-incidence},
+let \(j\) be the first index in \(\{1,2\}\) for which
+\(\sigma_{j-1}\ne\sigma_j\).  If there is no such index, put \(j=3\).
+Then at least one of the following alternatives holds.
+\begin{enumerate}
+\item Some nonroute square \(F\) has a positive contact with \(Q_0\) for
+which
+\begin{equation}
+ \sigma_0(p_{Q_0F})_y<0.
+ \label{eq:kite-two-site-left-direction}
+\end{equation}
+\item Some nonroute square \(F\) has a positive contact with \(Q_j\) for
+which
+\begin{equation}
+ \sigma_0(p_{Q_jF})_y>0.
+ \label{eq:kite-two-site-switch-direction}
+\end{equation}
+\end{enumerate}
+Thus, after the stress sign word has been fixed, only two route sites and
+two opposite vertical force directions need be covered.  At a first sign
+switch the second site is the switching square; for a constant sign word it
+is the right endpoint.
+\end{corollary}
+
+\begin{proof}
+Suppose that the first alternative fails.  The left-endpoint directional
+statement in
+Proposition~\ref{prop:kite-endpoint-diagonal-route-positive-incidence}
+then puts \(Q_0\) on its matching horizontal wall: the bottom wall when
+\(\sigma_0=1\), and the top wall when \(\sigma_0=-1\).
+
+If \(j\leq2\), the signs before the first switch equal \(\sigma_0\), so the
+switch is \(+\) to \(-\) when \(\sigma_0=1\), and \(-\) to \(+\) when
+\(\sigma_0=-1\).  Failure of the second alternative and the internal
+switch directional statement therefore put \(Q_j\) on the opposite
+horizontal wall.  If \(j=3\), then \(\sigma_2=\sigma_0\), and the
+right-endpoint directional statement gives the same conclusion.
+
+The two route centers would consequently have vertical separation
+\(L_0-\sqrt2=\sqrt2w\).  But
+\eqref{eq:kite-endpoint-diagonal-route-span-reserve} bounds the entire
+route's vertical center span by \(\sqrt2\eta\), and \(\eta<w\).  This is
+a contradiction.
+\end{proof}
+
+\begin{lemma}[A directed companion can pay one unit of transversal charge]
+\label{lem:kite-directed-companion-overhit-charge}
+Fix a four-square obstacle route \(R\), and let \(\mathcal O(R)\) be the
+contained unit squares whose interiors are disjoint from every square of
+\(R\).  Let \(P\) be a finite set of points with nonnegative weights
+\(w_p\), and put
+\[
+ W=\sum_{p\in P}w_p,
+ \qquad
+ H(S)=\sum_{p\in P\cap\operatorname{int}S}w_p.
+\]
+Suppose that
+\begin{equation}
+ H(S)\geq1\quad(S\in\mathcal O(R)).
+ \label{eq:kite-overhit-base-cover}
+\end{equation}
+Let \(\mathcal F\subseteq\mathcal O(R)\) be a family of possible
+companions, and suppose that for some \(\delta>0\),
+\begin{equation}
+ H(F)\geq1+\delta\quad(F\in\mathcal F),
+ \qquad W<13+\delta.
+ \label{eq:kite-overhit-companion-cover}
+\end{equation}
+Then any pairwise interior-disjoint family in \(\mathcal O(R)\) which
+contains a member of \(\mathcal F\) has at most twelve squares.
+
+In particular, thirteen unit-weight points suffice if every outsider
+contains a point in its interior and every possible companion contains at
+least two of the points in its interior.
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal A\subseteq\mathcal O(R)\) be pairwise interior-disjoint and
+choose \(F\in\mathcal A\cap\mathcal F\).  No point of \(P\) belongs to the
+interiors of two members of \(\mathcal A\).  Hence
+\[
+ W\geq\sum_{S\in\mathcal A}H(S)
+ \geq |\mathcal A|+\delta.
+\]
+Together with \(W<13+\delta\), this gives
+\(|\mathcal A|<13\), and the assertion follows.
+\end{proof}
+
+\begin{corollary}[The two-site overhit criterion]
+\label{cor:kite-two-site-overhit-criterion}
+Retain the hypotheses of
+Corollary~\ref{cor:kite-endpoint-diagonal-route-two-site-companion}, and
+fix the resulting stress sign word.  Let \(\mathcal F_\sigma(R)\) be any
+subfamily of \(\mathcal O(R)\) which contains every square capable of
+supplying either of the two directed positive contacts in that corollary,
+for every admissible stress-selected owner axis at a multiple-axis contact.
+If a weighted point set satisfies
+\begin{equation}
+ H(S)\geq1\quad(S\in\mathcal O(R)),\qquad
+ H(F)\geq1+\delta\quad(F\in\mathcal F_\sigma(R)),\qquad
+ W<13+\delta,
+ \label{eq:kite-two-site-overhit-criterion}
+\end{equation}
+for some \(\delta>0\), then the packing contains at most sixteen squares.
+The point set and weights may depend on the route and its sign word.
+\end{corollary}
+
+\begin{proof}
+The two-site companion alternative supplies an actual nonroute square
+\(F\in\mathcal F_\sigma(R)\).  The members of the packing outside the
+four-square route form a pairwise interior-disjoint subfamily of
+\(\mathcal O(R)\) containing \(F\).  Lemma~\ref{lem:kite-directed-companion-overhit-charge}
+bounds this subfamily by twelve squares, so the whole packing has at most
+four plus twelve squares.
+\end{proof}
+
+For an interval implementation it is safe to replace
+\(\mathcal F_\sigma(R)\) by the closure obtained by weakening the strict
+direction signs.  A terminal route cell must use one point set and one set
+of weights uniformly over the cell, or be subdivided, and must cover both
+sites and every owner-axis branch in their union.
+
 \begin{proposition}[The arbitrary-axis positive-flow slope ledger]
 \label{prop:kite-positive-flow-local-slope-ledger}
 Retain a minimum-side physical stress in a container of side
@@ -7385,7 +7510,7 @@ square in the original side-\(L_0\) packing contains one of the points
 strictly in its interior.  Distinct packed squares require distinct points,
 so there are at most twelve further squares and at most sixteen in all.
 
-The certificate uses \(15867\) interval boxes.  Its committed input and
+The certificate uses \(16035\) interval boxes.  Its committed input and
 non-atlas conditional certificate have stem
 \texttt{s17-endpoint-four-chain-diagonal-}\allowbreak\texttt{twelve-point}
 in the usual unavoidable input and certificate directories.  It is replayed
@@ -7457,7 +7582,7 @@ packing other than the five indexed obstacles contains one of those points
 strictly in its interior.  Distinct packed squares require distinct points,
 so there are at most eleven further squares and at most sixteen in all.
 
-The certificate uses \(10663\) interval boxes.  Its committed input and
+The certificate uses \(10535\) interval boxes.  Its committed input and
 non-atlas conditional certificate have stem
 \texttt{s17-endpoint-shallow-v-companion-}\allowbreak
 \texttt{eleven-point} in the usual unavoidable input and certificate

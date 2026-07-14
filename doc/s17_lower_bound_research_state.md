@@ -20,27 +20,30 @@ The best-founded route to an improvement is now:
    contact route of four or five squares across opposite walls;
 3. first try to terminalize each four-route box by a twelve-point
    orientation-sensitive conditional transversal;
-4. on the hard wall and tangency strata, use the stress equilibrium at a
-   route vertex to force a fifth, positively contacting square in a
-   prescribed direction, and terminalize the resulting five-obstacle chart
-   with eleven points;
-5. cover the remaining cheap four- and five-route charts by the same
+4. on a hard wall or tangency stratum, use stress equilibrium to force a
+   companion in the union of two directed contact families, and first try a
+   weighted *overhit* certificate: every compatible outsider has hit weight
+   at least \(1\), every possible forced companion has weight at least
+   \(1+\delta\), and the total weight is less than \(13+\delta\);
+5. where that charge is unavailable, cover the whole universally quantified
+   companion family as five-obstacle charts with eleven points;
+6. cover the remaining cheap four- and five-route charts by the same
    proof-producing outer subdivision.
 
-The count is then at most \(4+12=16\) or \(5+11=16\), contradicting a
-seventeen-square packing.  This route does not require the unresolved
-actual-contact torque bridge.  It also attacks exactly the orientation data
-which the global branch-and-bound and orientation-free unavoidable-set
-relaxations discard.
+The count is then at most \(4+12=16\), with the forced companion paying the
+extra transversal charge, or \(5+11=16\) in the explicit-obstacle fallback.
+This route does not require the unresolved actual-contact torque bridge.  It
+also attacks exactly the orientation data which the global branch-and-bound
+and orientation-free unavoidable-set relaxations discard.
 
 The immediate research target should therefore be a proof-producing outer
-cover of the common-\(45^\circ\) four-route stratum, with a forced-companion
-fallback on its hard faces.  The bare route is a three-dimensional compact
-polyhedral family.  A square physically contacting a specified route square
-adds only an angle and a transverse contact parameter, so the fallback is a
-finite family of charts of dimension at most five.  This is substantially
-smaller than the original seventeen-square configuration space and exercises
-every essential part of the proposed verifier.
+cover of the common-\(45^\circ\) four-route stratum.  The bare route is a
+three-dimensional compact polyhedral family.  The preferred hard leaf keeps
+that dimension and verifies the two-site overhit inequalities.  If that
+fails, a square physically contacting a specified route square adds only an
+angle and a transverse contact parameter, giving finitely many fallback
+charts of dimension at most five.  Both problems are substantially smaller
+than the original seventeen-square configuration space.
 
 ## Why excluding equality is enough
 
@@ -90,6 +93,8 @@ inequality.  No torque qualification is used in this reduction.
 | Rendered archive | `make s17-kite-note` |
 | Proof-facing state map | `doc/s17_lower_bound_research_state.md` |
 | Conditional unavoidable-set checker | `tools/packing_search/src/bin/certify-unavoidable.rs` |
+| Exact common-\(45^\circ\) outer-manifest checker | `scripts/s17_common45_outer_manifest.py` |
+| Outer-manifest unit tests | `tests/test_s17_common45_outer_manifest.py` |
 | Endpoint four-route input | `s_witnesses/unavoidable_inputs/s17-endpoint-four-chain-diagonal-twelve-point.json` |
 | Endpoint four-route certificate | `s_witnesses/unavoidable/s17-endpoint-four-chain-diagonal-twelve-point.cert.json` |
 | Endpoint replay | `make verify-s17-endpoint-four-chain-diagonal` |
@@ -116,9 +121,11 @@ The following pieces are already rigorous in the TeX archive.
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
 | Four-route charts | After finite chirality, owner-axis, and sign choices, the family at fixed \(L\) lies in compact semianalytic charts of dimension at most seven. |
 | Common-diagonal endpoint chart | The complete fixed-\(45^\circ\) branch at \(L_0\) reduces, modulo container symmetries, to three compact polyhedral charts of dimension at most three.  Nonconsecutive disjointness is automatic and every route has \(\widetilde W=5/\sqrt2<L_0\). |
-| Positive-stress companions on the diagonal chart | The positive-contact component containing a common-\(45^\circ\) four-route has at least two further squares.  Endpoint and sign-switch equilibrium often forces a direct companion at a specified route vertex and fixes the sign of its vertical force.  Route plus one companion has finite charts of dimension at most five and needs only eleven transversal points. |
+| Positive-stress companions on the diagonal chart | The positive-contact component containing a common-\(45^\circ\) four-route has at least two further squares.  For every stress sign word, one actual companion is forced in the union of just two directed contact families: the left endpoint in one vertical direction, or the first sign-switch square (the right endpoint for a constant word) in the opposite direction.  Route plus one companion has finite charts of dimension at most five and needs only eleven transversal points. |
+| Directed companion overhit criterion | If a weighted point set gives every route-compatible outsider weight at least \(1\), every member of the union of the two forced companion families weight at least \(1+\delta\), and has total weight \(W<13+\delta\), then there are at most twelve outsiders.  This preserves the existential stress information without selecting a favourable fifth square. |
 | Arbitrary-axis slope ledger | At any horizontal positive-flow route vertex, exact force balance relates incoming and outgoing horizontal flow, selected-axis slope, wall reactions, and off-route contact force.  Away from vertical walls, a slope increase demands bottom load and a slope decrease demands top load unless a directionally constrained companion is present; endpoint analogues and zero/vertical-axis degeneracies are explicit. |
 | Conditional transversal verifier | Given fixed points and interval-uncertain obstacle squares, outward-rounded interval enumeration proves that every compatible outsider overlaps an obstacle or strictly contains a point. |
+| Exact outer-cover foundation | The committed manifest checker exactly verifies all 14 tetrahedra covering the three common-\(45^\circ\) route polytopes, exact edge-split child coverage, radical-to-decimal obstacle enclosures, SHA-bound terminal inputs and certificates, strict point hits, and terminal replay.  It deliberately rejects companion leaves until their universal branch quantifier is represented. |
 | Torque-qualified trichotomy | If a compatible actual-point torque stress exists, short routes create ears, extra wall load, or an isolated five-square path.  This remains useful only as a fallback because its universal nonsmooth torque bridge is open. |
 
 Two qualifications are important.
@@ -174,7 +181,7 @@ contains one of twelve points strictly in its interior, so the packing has at
 most sixteen squares.
 
 The verifier uses the rational enclosing side \(4.44521>L_0\), strict point
-half-width \(0.49\), and 15,867 interval boxes.  Replay it with
+half-width \(0.49\), and 16,035 interval boxes.  Replay it with
 
 ~~~bash
 make verify-s17-endpoint-four-chain-diagonal
@@ -209,18 +216,21 @@ obstacle-aware CEGAR pilot gives the following picture.
   certified.  Any production search must therefore use verifier-driven
   CEGAR, not random sampling alone.
 
-Stress equilibrium explains why the hard vertices are special.  For a
-common-diagonal positive-flow route, an internal selected-sign switch which
-does not lie on its matching horizontal wall has a nonroute positive contact;
-the vertical sign of that companion force is fixed.  The analogous endpoint
-statement applies when an endpoint misses its matching wall.  Globally the
-positive-contact component contains at least two squares outside the route.
+Stress equilibrium explains why the hard vertices are special.  More
+strongly, fix the selected-sign word and let \(j\) be its first switch, or
+\(j=3\) for a constant word.  The route always has a direct companion either
+at \(Q_0\), with vertical force sign opposite to \(\sigma_0\), or at \(Q_j\),
+with the opposite force direction.  If neither existed, those two route
+squares would have to lie on opposite horizontal walls, contradicting the
+strict route-span bound.  Thus every common-diagonal route has a uniformly
+two-site directed companion alternative.  Globally the positive-contact
+component contains at least two squares outside the route.
 
 At the hardest shallow-V vertex, the sign switch forces an upward companion
 at the raised route square.  A pilot over arbitrary-frame physical contacts
 found a nontrivial such companion for which eleven points have already been
 rigorously certified against the five obstacles even when every obstacle
-center and angle varies independently by \(0.000234375\) (10,663 interval
+center and angle varies independently by \(0.000234375\) (10,535 interval
 boxes).  Thus the extra obstacle removes the apparent point-count obstruction
 on one genuine open contact patch.  Replay it with
 
@@ -229,7 +239,19 @@ make verify-s17-endpoint-shallow-v-companion
 ~~~
 
 The remaining task is a cover of *all* allowed companions, not evidence that
-eleven points can work.
+eleven points can work.  One need not necessarily introduce the companion as
+a fifth interval obstacle.  A weighted hitting system of total weight \(W\)
+which hits every compatible outsider by at least \(1\) and every square in
+the union of the two possible companion families by at least \(1+\delta\)
+already suffices when \(W-\delta<13\).  The actual forced companion pays the
+extra charge, while disjoint interiors prevent any point weight from being
+spent twice.  This is the preferred lower-dimensional hard-leaf test.
+
+Initial sampled weighted LPs are inconclusive.  Without a continuous
+adversarial outsider oracle they collapse to \(\delta=0\) and exploit holes
+between samples; such solutions are not evidence for the criterion.  The
+next pilot must impose a positive bonus and alternate exact or locally
+optimized outsider and companion counterexamples with the weight solve.
 An independent packing pilot tested 25 admissible upward-companion branches
 at this vertex and found no arrangement of twelve further unit squares.  Its
 weakest branch admits twelve outsiders of side \(0.895\), but continuation
@@ -317,8 +339,9 @@ volume sums are respectively
 \]
 
 which agree with direct integration of these facet descriptions.  The
-production manifest checker should nevertheless verify the initial cover
-from this data rather than treating the prose as a certificate.
+committed outer-manifest checker independently verifies the vertex lists,
+facets, pairwise interior separation, exact volumes, and all fourteen
+tetrahedra rather than treating this prose as a certificate.
 
 Use the established contact parametrization.  A chart records four frame
 angles, three transverse contact parameters, and one initial transverse
@@ -334,11 +357,14 @@ For every chart cell, a proof-producing driver should:
 2. enclose each of the four obstacle centers and angles;
 3. find twelve candidate hitting points for the compatible outsiders;
 4. invoke the existing outward-rounded conditional checker;
-5. if that fails on a cell with a uniform matching-wall gap, enumerate the
-   stress-forced companion contact branches, add the companion as a fifth
-   obstacle, and search for eleven points;
-6. subdivide if either geometry or terminality is unresolved;
-7. emit a manifest whose child cells cover the exact initial chart and whose
+5. if that fails on a cell with a fixed stress sign word, search for a
+   weighted base cover with an extra \(\delta\) hit on the union of both
+   two-site directed companion families;
+6. if the overhit charge fails, enumerate *all* stress-forced companion
+   contact branches, add the companion as a fifth obstacle, and search for
+   eleven points;
+7. subdivide if either geometry or terminality is unresolved;
+8. emit a manifest whose child cells cover the exact initial chart and whose
    leaves reference replayable interval certificates.
 
 The checker now accepts per-obstacle rectangular center radii and angle
@@ -350,12 +376,25 @@ triangulations into 3, 5, and 6 tetrahedra.  Longest-edge bisection gives an
 especially simple auditable outer tree: each child pair covers its parent
 simplex exactly.
 
+The exact manifest layer is implemented.  It SHA-binds each terminal input
+and certificate, checks its independently derived route-center enclosure,
+requires at most twelve strict hitting points and no hidden half-plane
+restriction, and replays the certificate by default.  At present it accepts
+only bare-route terminals.  It intentionally rejects a companion terminal
+because one favourable fifth obstacle does not discharge the universal
+companion quantifier.  The missing verifier primitive is either the weighted
+two-site overhit condition or a manifest node covering every companion
+branch.
+
 A scratch obstacle-aware CEGAR optimizer now exists and has exposed the
 correct boundary cases, but it is not yet a proof-producing outer driver.
 The production version should treat the interval verifier's failure midpoint
-as the primary separation oracle.  For a companion branch, use its frame
-angle and normalized transverse contact coordinate as the two extra
-parameters; retain the force-direction sign supplied by the stress theorem.
+as the primary separation oracle.  For an overhit leaf, it must search
+against the union of both directed companion families and certify
+\(W-\delta<13\); a sampled LP with \(\delta=0\) is merely an ordinary,
+incomplete base cover.  For an explicit companion branch, use its frame angle
+and normalized transverse contact coordinate as the two extra parameters and
+retain the force-direction sign supplied by the stress theorem.
 
 The initial chart domain must include all degeneracies: common-frame
 edge--edge contacts, vertex contacts, contacts with more than one valid owner
@@ -364,12 +403,13 @@ and internal wall contacts.  A route is simple but need not be induced.  It
 is safe for several labelled charts to cover the same degenerate geometry.
 
 Start with a hybrid cover of the exact common-\(45^\circ\) polytope: bare
-twelve-point leaves in its easy interior, and route-plus-companion
-eleven-point leaves near the hard facets.  It is small enough to expose
-schema and quantifier errors, but broad enough that success would be a real
-theorem rather than another local patch.  Next use the established
-arbitrary-axis slope ledger while allowing one, two, and finally all four
-frame angles to vary.
+twelve-point leaves in its easy interior, weighted two-site leaves where
+possible, and universally covered route-plus-companion eleven-point leaves
+on the remaining hard cells.  It is small enough to expose schema and
+quantifier errors, but broad enough that success would be a real theorem
+rather than another local patch.  Next use the established arbitrary-axis
+slope ledger while allowing one, two, and finally all four frame angles to
+vary.
 
 ### 2. Add the five-route chart theorem
 
