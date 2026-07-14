@@ -264,9 +264,13 @@ certifies that every contained unit square either overlaps one of those
 obstacles in its interior or contains a listed point.  Optional global fields
 `obstacle_center_linf_radius` and `obstacle_angle_radius` let each obstacle
 vary independently in an axis-parallel center box and an angular interval
-in radians about its nominal axis-parallel frame.  These artifacts have the
-dedicated `conditional_unavoidable_set_v1` kind and are deliberately not atlas
-sources.
+in radians about its nominal frame.  An individual obstacle may additionally
+specify `center_x_radius`, `center_y_radius`, and `angle_radius`; these
+axis-specific radii are added to the corresponding global radii.  This retains
+rectangular coordinate bounds when an obstacle is the affine image of a
+parameter cell instead of replacing them by one worst-case square bound.
+These artifacts have the dedicated `conditional_unavoidable_set_v1` kind and
+are deliberately not atlas sources.
 The strict four-point conditional certificate outside a small neighborhood of
 the twelve-square axis-parallel boundary ring is replayed by:
 

@@ -79,6 +79,9 @@ struct ObstacleText {
     x: NumberText,
     y: NumberText,
     theta: NumberText,
+    center_x_radius: NumberText,
+    center_y_radius: NumberText,
+    angle_radius: NumberText,
 }
 
 #[derive(Debug)]
@@ -291,6 +294,9 @@ fn read_input(path: &Path) -> Result<Input> {
             x: number_text(required(obstacle, "x", &path)?, &format!("{path}.x"))?,
             y: number_text(required(obstacle, "y", &path)?, &format!("{path}.y"))?,
             theta: optional_number_text(obstacle, "theta", &path)?,
+            center_x_radius: optional_number_text(obstacle, "center_x_radius", &path)?,
+            center_y_radius: optional_number_text(obstacle, "center_y_radius", &path)?,
+            angle_radius: optional_number_text(obstacle, "angle_radius", &path)?,
         });
     }
 
@@ -506,13 +512,21 @@ fn obstacle_overlaps_every_square_in_box(
         return Ok(false);
     }
 
-    let center_error = interval_from_f64(-center_linf_radius.sup(), center_linf_radius.sup())?;
+    // Per-obstacle rectangular radii supplement the legacy global symmetric
+    // radii.  The outer route-chart verifier can therefore retain the exact
+    // affine coordinate ranges of each obstacle instead of replacing all of
+    // them by one worst-case L-infinity ball.
+    let center_x_radius = center_linf_radius + obstacle.center_x_radius.interval()?;
+    let center_y_radius = center_linf_radius + obstacle.center_y_radius.interval()?;
+    let center_x_error = interval_from_f64(-center_x_radius.sup(), center_x_radius.sup())?;
+    let center_y_error = interval_from_f64(-center_y_radius.sup(), center_y_radius.sup())?;
     let delta = (
-        x - (obstacle.x.interval()? + center_error),
-        y - (obstacle.y.interval()? + center_error),
+        x - (obstacle.x.interval()? + center_x_error),
+        y - (obstacle.y.interval()? + center_y_error),
     );
-    let obstacle_theta =
-        obstacle.theta.interval()? + interval_from_f64(-angle_radius.sup(), angle_radius.sup())?;
+    let total_angle_radius = angle_radius + obstacle.angle_radius.interval()?;
+    let obstacle_theta = obstacle.theta.interval()?
+        + interval_from_f64(-total_angle_radius.sup(), total_angle_radius.sup())?;
     let relative_theta = theta - obstacle_theta;
     let threshold = half
         * (interval_from_decimal("1")? + relative_theta.cos().abs() + relative_theta.sin().abs());
@@ -737,8 +751,20 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     let obstacle_center_linf_radius_interval = input.obstacle_center_linf_radius.interval()?;
     let obstacle_angle_radius_interval = input.obstacle_angle_radius.interval()?;
     let mut has_rotated_obstacle = false;
-    for obstacle in &input.obstacles {
+    let mut has_per_obstacle_uncertainty = false;
+    for (index, obstacle) in input.obstacles.iter().enumerate() {
         has_rotated_obstacle |= obstacle.theta.as_f64()? != 0.0;
+        for (name, radius) in [
+            ("center_x_radius", &obstacle.center_x_radius),
+            ("center_y_radius", &obstacle.center_y_radius),
+            ("angle_radius", &obstacle.angle_radius),
+        ] {
+            let interval = radius.interval()?;
+            if interval.inf() < 0.0 {
+                bail!("$.axis_aligned_unit_square_obstacles[{index}].{name} must be nonnegative");
+            }
+            has_per_obstacle_uncertainty |= interval.sup() > 0.0;
+        }
     }
     if coverage_half_width_interval.inf() <= 0.0 || coverage_half_width_interval.sup() > 0.5 {
         bail!("--coverage-half-width must lie in (0, 0.5]");
@@ -833,7 +859,8 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         },
         method: if !input.obstacles.is_empty()
             && (obstacle_center_linf_radius_interval.sup() > 0.0
-                || obstacle_angle_radius_interval.sup() > 0.0)
+                || obstacle_angle_radius_interval.sup() > 0.0
+                || has_per_obstacle_uncertainty)
         {
             "interval_perturbed_obstacle_unavoidable_inari".to_string()
         } else if has_rotated_obstacle {
@@ -977,6 +1004,22 @@ mod tests {
             x: NumberText(x.to_string()),
             y: NumberText(y.to_string()),
             theta: NumberText(theta.to_string()),
+            center_x_radius: NumberText("0".to_string()),
+            center_y_radius: NumberText("0".to_string()),
+            angle_radius: NumberText("0".to_string()),
+        }
+    }
+
+    fn obstacle_with_rectangular_radius(
+        x: &str,
+        y: &str,
+        center_x_radius: &str,
+        center_y_radius: &str,
+    ) -> ObstacleText {
+        ObstacleText {
+            center_x_radius: NumberText(center_x_radius.to_string()),
+            center_y_radius: NumberText(center_y_radius.to_string()),
+            ..obstacle(x, y)
         }
     }
 
@@ -1065,6 +1108,30 @@ mod tests {
             side,
             center_radius,
             angle_radius,
+        )
+        .unwrap());
+    }
+
+    #[test]
+    fn per_obstacle_rectangular_radius_is_axis_specific() {
+        let side = interval_from_decimal("4.6").unwrap();
+        let zero = interval_from_decimal("0").unwrap();
+        assert!(obstacle_overlaps_every_square_in_box(
+            singleton_box(1.49, 0.5, 0.0),
+            &obstacle_with_rectangular_radius("0.5", "0.5", "0", "0.2"),
+            side,
+            side,
+            zero,
+            zero,
+        )
+        .unwrap());
+        assert!(!obstacle_overlaps_every_square_in_box(
+            singleton_box(1.49, 0.5, 0.0),
+            &obstacle_with_rectangular_radius("0.5", "0.5", "0.02", "0"),
+            side,
+            side,
+            zero,
+            zero,
         )
         .unwrap());
     }
