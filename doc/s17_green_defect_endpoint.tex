@@ -56,9 +56,10 @@ rhombus around that defect and checks all four separating axes.
 
 No improved lower bound is claimed yet.  The global classification and
 charge ledger are complete conditional on four symmetry types of
-wall-directed loss clauses.  One of those local clauses, and its half-turn
-image, is also proved here.  The remaining task is therefore wall-local,
-not a further orientation-free unavoidable-set search.
+wall-directed loss clauses.  Both outer symmetry types are also proved here,
+one analytically and one by an outward-rounded two-parameter certificate.
+Only the two middle-tube domino clauses remain.  The task is therefore
+wall-local, not a further orientation-free unavoidable-set search.
 \end{abstract}
 
 \section{The endpoint scaffold}
@@ -1151,6 +1152,187 @@ An \(R2\)-labelled empty square forces \(p_{14}\) to be lost.
 Half-turn sends \((L0,p_1,p_0)\) to \((R2,p_{14},p_{15})\).
 \end{proof}
 
+\subsection{The other outer symmetry class}
+
+Translate \(p_2\) to the origin.  Then
+\[
+ p_1=(-1,0),\qquad p_6=(a,t).
+\]
+Give an \(R0\)-threaded square \(F\) the frame and centre
+\[
+ e=(c,s),\qquad n=(-s,c),\qquad c_F=Ue+Vn.
+\]
+Put
+\[
+ \delta=ac+ts-1.
+\]
+The same threaded-rhombus argument as before gives
+\begin{equation}
+ 0\le\delta\le\Delta,\qquad
+ \frac12\le U\le\frac12+\delta,\qquad
+ \frac12-s\le V\le us+tc-\frac12.
+ \label{eq:green-R0-threaded-chart}
+\end{equation}
+
+\begin{lemma}[Exact outer-angle enclosure]
+\label{lem:green-R0-angle}
+Threading \(p_2p_6\) forces
+\[
+ \frac34<s<\frac{15}{16}.
+\]
+\end{lemma}
+
+\begin{proof}
+Threading gives \(ac+ts\ge1\).  Since \(1-ts>0\), squaring shows that
+\[
+ P(s):=d^2s^2-2ts+1-a^2\le0.
+\]
+The vertex \(t/d^2\) lies strictly between \(3/4\) and \(15/16\), because
+\[
+ 4t-3d^2=\frac{-72+56\sqrt2}{17}>0,
+ \qquad 15d^2-16t=24-16\sqrt2>0.
+\]
+At the two endpoints,
+\[
+ P(3/4)=\frac{-325+232\sqrt2}{578}>0,qquad
+ P(15/16)=\frac{-763+550\sqrt2}{9248}>0.
+\]
+All signs follow by integer squaring.  Since \(P\) is an upward quadratic,
+its nonpositive interval lies strictly between the displayed endpoints.
+\end{proof}
+
+Let \(D\) be a contained square whose interior contains \(p_2\), with frame
+and shifted centre coordinates
+\[
+ f=(C,S),\qquad m=(-S,C),\qquad
+ c_D=Xf+Ym,qquad x=X+\frac12,quad y=Y+\frac12.
+\]
+Thus \(0<x,y<1\).  If \(p_1\notin\interior D\), one of the two escape
+branches
+\begin{equation}
+ A:\ x\ge1-C,qquad B:\ y\le S
+ \label{eq:green-R0-escape}
+\end{equation}
+holds.  Bottom containment is
+\begin{equation}
+ Sx+Cy\ge C+S-y_0.
+ \label{eq:green-R0-bottom}
+\end{equation}
+Put
+\[
+ q=cC+sS,qquad K=C+S-y_0-CS,qquad h=1-us-tc.
+\]
+For \(S\le s\), put \(r=sC-cS\ge0\); for \(S\ge s\), put
+\(w=cS-sC\ge0\).
+
+The four scaled overlap slacks in the first orientation branch are
+\begin{align}
+ E_A^+C&=Cq(1-C)+r(C-y_0+CS)-\delta C,\notag\\
+ E_B^+S&=qK+rS^2-\delta S,\notag\\
+ F_A^+&=1-C-q\delta+r(1-s),\label{eq:green-R0-plus-slacks}\\
+ F_B^+S&=K-q\delta S+r(1-s)S.\notag
+\end{align}
+In the second orientation branch they are
+\begin{align}
+ E_A^-&=q(1-C)-\delta,\notag\\
+ E_B^-S&=qK+w(1-S)S-\delta S,\notag\\
+ F_A^-&=1-C-q\delta+wh,\label{eq:green-R0-minus-slacks}\\
+ F_B^-S&=K-q\delta S+whS.\notag
+\end{align}
+
+\begin{proposition}[Certified \(R0\) overlap slacks]
+\label{prop:green-R0-certificate}
+All eight displayed scaled expressions in
+\eqref{eq:green-R0-plus-slacks}--\eqref{eq:green-R0-minus-slacks} are
+strictly positive on their respective closed parameter domains.  Each scale
+factor \(C\) or \(S\) is positive whenever its associated escape branch is
+feasible.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:green-R0-angle} permits the enlarged closed domain
+\[
+ \frac34\le s\le\frac{15}{16}.
+\]
+The two triangular orientation domains are parameterized by
+\[
+ S=\lambda s\quad(S\le s),qquad
+ S=s+\lambda(1-s)\quad(S\ge s),qquad 0\le\lambda\le1.
+\]
+Adaptive outward-rounded binary64 interval evaluation gives 19,047 leaves
+of maximum depth 21 in the first domain and 4,439 leaves of maximum depth 18
+in the second.  Every square-root endpoint and every endpoint of the second,
+non-product parameterization is checked by exact rational arithmetic.  The
+smallest certified lower endpoint is
+\[
+ 6.267936153263319\mathbin\cdot10^{-8}>0.
+\]
+The compact certificate binds every leaf interval into a SHA-256 transcript
+and is replayed by
+\begin{verbatim}
+make verify-s17-green-r0-outer-loss
+\end{verbatim}
+\end{proof}
+
+\begin{theorem}[Lower-right outer loss]
+\label{thm:green-R0-loss}
+Let \(F\) be a contained empty unit square threaded by \(R0=p_2p_6\).
+Every contained square \(D\), interior-disjoint from \(F\), whose interior
+contains \(p_2\), also contains \(p_1\) in its interior.  Consequently an
+\(R0\)-labelled empty square forces \(p_2\) to be lost.
+\end{theorem}
+
+\begin{proof}
+Suppose otherwise.  The \(n\)-projections overlap at the origin by
+\eqref{eq:green-R0-threaded-chart}.  The \(m\)-projection of \(F\) also
+contains the origin strictly, by the two sign cases in the proof of
+Theorem~\ref{thm:green-L0-loss}.  Indeed the \(r\ge0\) case uses
+\(qg>r\Delta\), while the \(r<0\) case uses \(q>|r|\) and
+\(1-s>\Delta\); Lemma~\ref{lem:green-R0-angle} only strengthens those
+bounds.
+
+It remains to exclude separation on \(e\) and \(f\).  If \(S\le s\), the
+positive support of \(D\) on \(e\) is \(qx+ry\).  Minimizing it subject to
+\eqref{eq:green-R0-escape}--\eqref{eq:green-R0-bottom} gives the first two
+slacks in \eqref{eq:green-R0-plus-slacks}; the coefficient identity
+\[
+ qC-rS=c>0
+\]
+selects the displayed boundary optimizer.  The lower endpoint of the
+\(F\)-projection on \(f\) is at most
+\(q\delta-r(1-s)\).  The bounds \(x\ge1-C\) in branch \(A\) and
+\(Sx\ge K\) in branch \(B\) give the other two plus slacks.
+
+If \(S\ge s\), the positive \(e\)-support is
+\(qx+w(1-y)\), and
+\[
+ qC+wS=c>0.
+\]
+The same linear minimization gives the two minus \(E\)-slacks.  The lower
+\(f\)-endpoint of \(F\) is at most \(q\delta-wh\), giving the two minus
+\(F\)-slacks.  In branch \(B\), the factor \(S\) is positive; in branch
+\(A\), the harmless bound \(y<1\) is retained.
+
+Proposition~\ref{prop:green-R0-certificate} makes every relevant positive
+support strictly exceed the corresponding lower endpoint.  The other
+projection endpoint is positive, while \(D\) contains the origin in its
+interior.  Thus the open projections overlap on \(e,f\) as well.  No frame
+axis separates \(F,D\), a contradiction.
+
+If \(p_2\) were not lost, the unique packed square whose interior contains
+it would be singleton and would exclude \(p_1\), producing the forbidden
+square \(D\).
+\end{proof}
+
+\begin{corollary}[Half-turn outer loss, second class]
+\label{cor:green-L2-loss}
+An \(L2\)-labelled empty square forces \(p_{13}\) to be lost.
+\end{corollary}
+
+\begin{proof}
+Half-turn sends \((R0,p_2,p_1)\) to \((L2,p_{13},p_{14})\).
+\end{proof}
+
 \section{The exact finite ledger and the remaining gap}
 
 Theorem~\ref{thm:green-adjacent-tubes}, together with one square per tube,
@@ -1164,15 +1346,14 @@ loss clauses
 \begin{array}{c|c}
 L0&p_1\quad\text{(Theorem~\ref{thm:green-L0-loss})}\\
 L1&(p_5\text{ or }p_2)\text{ and }(p_9\text{ or }p_{12})\\
-L2&p_{13}\\
-R0&p_2\\
+L2&p_{13}\quad\text{(Corollary~\ref{cor:green-L2-loss})}\\
+R0&p_2\quad\text{(Theorem~\ref{thm:green-R0-loss})}\\
 R1&(p_6\text{ or }p_3)\text{ and }(p_{10}\text{ or }p_{13})\\
 R2&p_{14}\quad\text{(Corollary~\ref{cor:green-R2-loss})}.
 \end{array}
 \]
-The other four rows are not yet theorems.  Up to half-turn, they comprise
-three remaining symmetry types: the \(R0/L2\) outer loss and the two
-wall-directed clauses of \(L1/R1\).
+Only the two middle rows remain.  Up to half-turn, they comprise two local
+wall-directed domino clauses.
 
 Here is the exact finite consequence, conditional on those clauses.  Let
 \(T\) be the canonical tube-label set and \(C\) the carrier set supplied by
@@ -1215,8 +1396,8 @@ The deterministic replay is
 make verify-s17-green-boundary-ledger
 \end{verbatim}
 Thus \eqref{eq:green-boundary-matching} contradicts the defect identity
-\(U+R=E-1\) as soon as the three remaining wall-loss symmetry types are
-proved.  There is no longer a global boundary-contact or orientation-space
+\(U+R=E-1\) as soon as the two remaining middle-tube domino clauses are
+proved.  There is no longer a global boundary-contact or outer-tube
 obligation.
 
 Once those local clauses are established, no seventeen-packing exists at

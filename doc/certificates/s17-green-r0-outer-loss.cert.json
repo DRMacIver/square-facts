@@ -1,0 +1,70 @@
+{
+  "branches": {
+    "S<=s": {
+      "leaf_count": 19047,
+      "maximum_depth": 21,
+      "minimum_lower_bounds": {
+        "eA*C": 0.04821135900021639,
+        "eB*S": 1.3002985667122378e-06,
+        "fA": 0.05104936309979392,
+        "fB*S": 6.267936153263319e-08
+      },
+      "transcript_sha256": "b88f3e3449cd5964c9675f1967a8891f5e1053f581906e0c6aafe1e9f0cbeeb3",
+      "visited_node_count": 38093
+    },
+    "S>=s": {
+      "leaf_count": 4439,
+      "maximum_depth": 18,
+      "minimum_lower_bounds": {
+        "eA": 0.34489224787583306,
+        "eB*S": 5.09749777327977e-06,
+        "fA": 0.34567920896593163,
+        "fB*S": 3.1730874515238644e-07
+      },
+      "transcript_sha256": "f3e553386351312141af0751debf5f3fe610decfc0dd24bb76f3f6b6c492d18b",
+      "visited_node_count": 8877
+    }
+  },
+  "exact_angle_checks": {
+    "defect_squared": [
+      "40/17",
+      "-16/17"
+    ],
+    "polynomial_at_lower": [
+      "-325/578",
+      "116/289"
+    ],
+    "polynomial_at_upper": [
+      "-763/9248",
+      "275/4624"
+    ],
+    "vertex_above_lower": [
+      "-72/17",
+      "56/17"
+    ],
+    "vertex_below_upper": [
+      "24",
+      "-16"
+    ]
+  },
+  "kind": "s17_green_r0_outer_loss_v1",
+  "parameterization": {
+    "lambda_interval": [
+      0.0,
+      1.0
+    ],
+    "lower_orientation": "S=lambda*s",
+    "maximum_depth_limit": 24,
+    "threaded_sine_interval": [
+      0.75,
+      0.9375
+    ],
+    "upper_orientation": "S=s+lambda*(1-s)"
+  },
+  "statement": {
+    "forced_lost_point": "p2",
+    "half_turn_image": "L2=>p13_lost",
+    "threaded_tube": "R0=p2p6"
+  },
+  "status": "certified"
+}
