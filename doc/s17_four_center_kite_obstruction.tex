@@ -21,7 +21,7 @@
 \title{\textbf{A Four-Center Kite Obstruction}\\
 \large A frame-labelled global direction for \(s(17)>4.6\)}
 \author{Square Facts}
-\date{13 July 2026}
+\date{14 July 2026}
 
 \begin{document}
 \maketitle
@@ -144,10 +144,13 @@ long-edge ascent starts there.  An exact alternating six-square staircase
 shows the new remaining escape sharply---all four low faces can discharge
 immediately to the hull---so a hull or wall terminal charge is still needed.
 Independently, a global multiplier-work budget caps total positive contact
-mass by \(18/5\); charging endpoint-fan cancellation to unavoidable extension
-edges forces every wall-free geodesic four-core carrying at least \(1/2\) unit
-of normalized coordinate flow in a common quadrant to turn by more than
-\(0.225158\ldots\) in \(\ell^1\).  Physical torque supplies a complementary
+mass by \(18/5\).  Simultaneous horizontal and vertical flow decomposition
+then forces at least \(0.302943\ldots\) of the normalized wall flow onto
+routes of only three, four, or five contacts.  Charging endpoint-fan
+cancellation to unavoidable extension edges forces every wall-free geodesic
+four-core carrying at least \(1/2\) unit of normalized coordinate flow in a
+common quadrant to turn by more than \(0.225158\ldots\) in \(\ell^1\).
+Physical torque supplies a complementary
 short-route terminal: in a smooth angular KKT chart, or in a singly
 overbraced component covered by the nonsmooth Hoffman theorem, the positive
 support cannot consist of only a three-contact left--right path.  If that
@@ -156,7 +159,16 @@ exceed the total \(\ell^1\)-length of its three contacts; if it does not,
 torque quantizes every frame to the axial or diagonal class, leaving a
 discrete list of five container sides which misses \([L_0,23/5]\).  An exact
 alternating-frame path shows that frozen-frame force balance and the work
-identity alone do not imply this torque conclusion.  A separate exact
+identity alone do not imply this torque conclusion.  More globally, an
+actual-point torque stress cannot use only horizontal and vertical contact
+forces: coordinate torque quantizes every stressed frame to the axial or
+diagonal class, after which an opposite-wall flow path gives the same
+forbidden discrete side list.  Compactness therefore gives a strictly
+positive global oblique-orientation charge.  A route-by-route coercivity
+estimate makes this explicit: the multiplier-weighted oblique-contact mass
+is at least
+\(\frac{5(23\sqrt2-32)}{884}=0.002980\ldots\).
+A separate exact
 tilted four-square bottom crosscut has an orientation-rigid first layer:
 every further square, at any angle, has physical bottom at least
 \(0.914410\ldots\), and equality occurs only at three same-frame bridge
@@ -3869,6 +3881,97 @@ Every unit square has \(H_e\geq1\) and \(\rho_i(W)\geq1/2\).  Hence
 which proves \eqref{eq:kite-global-contact-multiplier-budget}.
 \end{proof}
 
+\begin{proposition}[A positive amount of stress uses short wall routes]
+\label{prop:kite-global-short-route-flow}
+Normalize a minimum-side physical stress at
+\[
+ L_0\leq L\leq\frac{23}{5}
+\]
+by \eqref{eq:kite-minimum-side-normalization}.  Decompose its horizontal
+and vertical scalar contact flows into simple left--right and bottom--top
+paths.  Let \(S_k\) be the total path weight on routes with exactly \(k\)
+contact edges, and put
+\[
+ S_{\leq5}:=S_3+S_4+S_5.
+\]
+Then
+\begin{equation}
+ \boxed{
+ S_{\leq5}\geq
+ 2-\frac{\sqrt2}{3}(L-1)
+ \geq2-\frac{6\sqrt2}{5}
+ =0.3029437251\ldots .}
+ \label{eq:kite-global-short-route-mass}
+\end{equation}
+In particular, one of the three route lengths \(3,4,5\) carries total
+weight at least
+\[
+ \frac13\left(2-\frac{6\sqrt2}{5}\right)
+ =0.1009812417\ldots .
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+ H=\sum_i r_i=\sum_i\ell_i,\qquad
+ V=\sum_i t_i=\sum_i b_i,
+\]
+so \(H+V=1\).  For the horizontal decomposition, reorient every positive
+contact with nonzero horizontal component so that \((n_e)_x>0\), and give
+it capacity
+\[
+ f_e^x=\lambda_e|(n_e)_x|.
+\]
+Horizontal center equilibrium says that this directed capacitated graph has
+divergence \(\ell_i-r_i\).  The standard finite-flow decomposition removes
+directed cycles and leaves weighted simple left--right paths of total
+weight \(H\).  If \(u_e^x\) is their aggregate use of \(e\), then
+\[
+ u_e^x\leq\lambda_e|(n_e)_x|.
+\]
+Independently orient by positive vertical component and decompose into
+simple bottom--top paths of total weight \(V\), with
+\[
+ u_e^y\leq\lambda_e|(n_e)_y|.
+\]
+The two decompositions may both use the same contact, but their combined
+use obeys the exact capacity estimate
+\[
+ u_e^x+u_e^y
+ \leq\lambda_e\bigl(|(n_e)_x|+|(n_e)_y|\bigr)
+ \leq\sqrt2\,\lambda_e.
+\]
+Consequently the aggregate weighted route length is
+\begin{equation}
+ \mathcal C
+ :=\sum_Pw_P|E(P)|
+ =\sum_e(u_e^x+u_e^y)
+ \leq\sqrt2\,\mathcal M
+ \leq\sqrt2(L-1).
+ \label{eq:kite-global-route-length-budget}
+\end{equation}
+
+Every wall-to-wall route has at least three contact edges.  Indeed, the
+two wall carriers have center-coordinate gap at least
+\[
+ L-\frac{p_0+p_k}{2}\geq L-\sqrt2
+ \geq L_0-\sqrt2>2\sqrt2,
+\]
+whereas two physical contacts have total coordinate span at most
+\(2\sqrt2\).  The total weight of all routes is \(H+V=1\).  Routes counted
+by \(S_{\leq5}\) have length at least three, and every other route has
+length at least six.  Therefore
+\[
+ \mathcal C\geq3S_{\leq5}+6(1-S_{\leq5})
+ =6-3S_{\leq5}.
+\]
+Combining this with
+\eqref{eq:kite-global-route-length-budget} proves
+\eqref{eq:kite-global-short-route-mass}.  The final assertion is the
+pigeonhole principle.
+\end{proof}
+
 For the following charge, the established lower bound
 \[
  L\geq L_0:=\frac{40\sqrt2+19}{17}>3\sqrt2
@@ -4326,6 +4429,527 @@ balance.  Frozen-frame duality, even together with the exact work budget,
 therefore cannot prove
 Proposition~\ref{prop:kite-torque-three-edge-terminal}.
 \end{remark}
+
+\begin{proposition}[A torque-qualified stress must use an oblique contact]
+\label{prop:kite-torque-forces-oblique-contact}
+Let \(C\) be a nonzero positive-stress component at
+\[
+ L_0\leq L\leq\frac{23}{5},
+\]
+and suppose its positive forces balance torque at actual contact and wall
+application points.  Then some positive contact force in \(C\) has normal
+not parallel to a container axis.
+\end{proposition}
+
+\begin{proof}
+Suppose instead that every positive contact force is horizontal or
+vertical.  At any square of \(C\), center equilibrium makes the total
+magnitude \(h\) of its left-going forces equal to that of its right-going
+forces, and similarly gives a common magnitude \(v\) for its bottom- and
+top-going forces.
+
+Consider a reduced frame angle \(0<\theta<\pi/4\), and put
+\[
+ \Delta=\cos\theta-\sin\theta>0.
+\]
+The horizontal support points are unique antipodal vertices.  The equal
+left and right forces contribute total moment \(\pm h\Delta\), where the
+sign is determined by the frame chirality.  The equal bottom and top forces
+contribute \(\pm v\Delta\) with the same sign.  Thus the total moment is
+\[
+ \pm(h+v)\Delta.
+\]
+Every vertex of the positive support has \(h+v>0\), so actual-point torque
+balance forces its reduced frame angle to be either \(0\) or \(\pi/4\).
+Its coordinate projection width is consequently
+\[
+ p_i\in\{1,\sqrt2\}.
+\]
+
+A nonzero positive component carries positive load on some pair of
+opposite walls.  Indeed, a wall-free positive component is impossible:
+multiplying its center equilibria by the centers and summing would give
+zero on the left and a strictly positive sum of tight contact works on the
+right.  Suppose, after interchanging coordinates if necessary, that the
+component has positive left and right load.  Its horizontal scalar flow
+contains a simple positive left--right path
+\[
+ Q_0-Q_1-\cdots-Q_k.
+\]
+Every edge of this path is a tight horizontal contact.  Endpoint wall
+tightness and the contact equalities telescope to
+\[
+ L=\sum_{i=0}^k p_i.
+\]
+Since \(L<5\), one has \(k\leq3\).  On the other hand the opposite-wall
+center gap is at least \(L-\sqrt2>2\sqrt2\), so at least three contacts are
+necessary.  Hence \(k=3\), and
+\[
+ L=4-m+m\sqrt2,\qquad0\leq m\leq4.
+\]
+But
+\[
+ 3+\sqrt2<L_0,\qquad
+ 2+2\sqrt2>\frac{23}{5},
+\]
+so none of these five values belongs to the target interval.  This is the
+required contradiction.
+\end{proof}
+
+\begin{corollary}[Uniform orientation charge under actual torque]
+\label{cor:kite-uniform-oblique-orientation-charge}
+There is a constant \(\omega_0>0\) such that every normalized minimum-side
+stress on seventeen squares with \(L\in[L_0,23/5]\), whenever its torque
+is balanced at actual application points, satisfies
+\begin{equation}
+ \sum_e\lambda_e
+ \operatorname{dist}\bigl(n_e,\{\pm e_x,\pm e_y\}\bigr)
+ \geq\omega_0.
+ \label{eq:kite-uniform-oblique-orientation-charge}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+There are only finitely many contact graphs, owner axes, and wall labels.
+On each such chart, the centers, frames, side, physical application points,
+and nonnegative multipliers range over a compact set: containment bounds
+the centers, the frame circle and contact faces are compact, normalization
+and
+Lemma~\ref{lem:kite-global-contact-multiplier-budget} bound the
+multipliers, and all contact, force, and actual-point moment equations are
+closed.  The left side of
+\eqref{eq:kite-uniform-oblique-orientation-charge} is continuous on each
+chart.  If its minimum over the finite union were zero, every positive
+contact at a minimizing stress would be coordinate-parallel, contradicting
+Proposition~\ref{prop:kite-torque-forces-oblique-contact}.
+\end{proof}
+
+\begin{proposition}[An explicit global oblique-contact charge]
+\label{prop:kite-explicit-global-oblique-charge}
+Let a normalized minimum-side physical stress at
+\[
+ L_0\leq L\leq\frac{23}{5}
+\]
+balance torque at actual contact and wall application points.  For every
+positive contact row \(e\), let \(n_e\) be its selected unit normal and
+\(\lambda_e\) its multiplier.  Then
+\begin{equation}
+ \boxed{
+ \Omega:=\sum_e\lambda_e|(n_e)_x(n_e)_y|
+ \geq
+ \omega_*:=\frac{5(23\sqrt2-32)}{884}
+ =0.0029802711\ldots .}
+ \label{eq:kite-explicit-global-oblique-charge}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For square \(i\), write its reduced frame data as
+\[
+ c_i=\cos\theta_i,\quad s_i=\sin\theta_i,\quad
+ d_i=c_i-s_i,\quad p_i=c_i+s_i,\quad
+ \chi_i=s_id_i,
+\]
+and let \(\varepsilon_i\in\{-1,1\}\) record its frame chirality.  For an
+incident contact or wall row \(a\), let \(u_{ia}\) be its outward unit
+normal, let \(q_{ia}\) be its actual application point relative to the
+center, and put
+\[
+ m_{ia}=q_{ia}\mathbin{\times}u_{ia}.
+\]
+Use \(\gamma_a\) for the multiplier of either kind of row, and define
+\[
+ T_i=\sum_{a\ni i}\gamma_a\lVert u_{ia}\rVert_1,
+ \qquad
+ \Omega_i=
+ \sum_{\substack{e\ni i\\ e\ {\rm contact}}}
+ \lambda_e|(n_e)_x(n_e)_y|.
+\]
+We first prove the local actual-torque inequality
+\begin{equation}
+ \frac{\chi_i}{2}T_i\leq\Omega_i.
+ \label{eq:kite-local-oblique-torque-charge}
+\end{equation}
+
+Square symmetries reduce one row to positive chirality and
+\(u=(\cos\beta,\sin\beta)\), \(0\leq\beta\leq\pi/2\).  Suppress the
+index \(i\), and put \(c=\cos\theta,s=\sin\theta,d=c-s,p=c+s\).
+Tight physical contact puts the application point in the \(u\)-exposed
+support face.  At the appropriate support vertex, its moment is
+\[
+ m=
+ \begin{cases}
+ (p\sin\beta+d\cos\beta)/2,&\beta\leq\theta,\\
+ (d\sin\beta-p\cos\beta)/2,&\beta\geq\theta.
+ \end{cases}
+\]
+When \(\beta=\theta\), these are the two endpoints of the exposed face,
+and every actual application point gives an intermediate moment.  In both
+cases,
+\begin{equation}
+ sm\geq
+ \frac{sd}{2}(\cos\beta+\sin\beta)
+ -\cos\beta\sin\beta.
+ \label{eq:kite-row-oblique-torque-charge}
+\end{equation}
+For \(\beta\leq\theta\), the left side minus the right is
+\(s^2\sin\beta+\cos\beta\sin\beta\geq0\); for
+\(\beta\geq\theta\), it is
+\(\cos\beta(\sin\beta-sc)\geq0\).
+Quarter turns and antipodal symmetry handle all normal quadrants.
+Reflection changes both chirality and moment sign, so in general
+\[
+ s_i\varepsilon_i m_{ia}
+ \geq
+ \frac{\chi_i}{2}\lVert u_{ia}\rVert_1
+ -|(u_{ia})_x(u_{ia})_y|.
+\]
+Multiply by \(\gamma_a\) and sum at square \(i\).  Actual torque balance
+kills the left side.  Wall normals have coordinate product zero, proving
+\eqref{eq:kite-local-oblique-torque-charge}.
+
+Now use the horizontal and vertical flow decompositions from
+Proposition~\ref{prop:kite-global-short-route-flow}.  For a horizontal
+route \(P\), give an edge the defect
+\[
+ a_e=|(n_e)_y|,
+\]
+and for a vertical route put \(a_e=|(n_e)_x|\).  If \(u_e^x,u_e^y\) are
+the aggregate uses of a contact by the two path families, then
+\[
+ \sum_{P\ {\rm horizontal}}w_P\sum_{e\in P}a_e
+ =\sum_eu_e^x|(n_e)_y|\leq\Omega,
+\]
+and the corresponding vertical sum is also at most \(\Omega\).
+Thus the total weighted edge defect is at most \(2\Omega\).
+
+Let
+\[
+ F_i=\sum_{P\ni i}w_P
+\]
+over both path families, regarding each route as including its source and
+sink wall arcs.  Every occurrence of \(i\) uses two incidences.  Contact
+incidence capacity across the two decompositions is at most
+\(\lambda_e\lVert n_e\rVert_1\), and wall incidence capacity is at most
+its wall multiplier.  Therefore
+\[
+ 2F_i\leq T_i.
+\]
+By \eqref{eq:kite-local-oblique-torque-charge},
+\[
+ \sum_Pw_P\sum_{i\in P}\chi_i
+ =\sum_iF_i\chi_i
+ \leq\sum_i\frac{\chi_iT_i}{2}
+ \leq\sum_i\Omega_i=2\Omega.
+\]
+
+We need two elementary estimates.  First,
+\begin{equation}
+ \operatorname{dist}(p_i,\{1,\sqrt2\})\leq\frac65\chi_i.
+ \label{eq:kite-frame-width-endpoint-charge}
+\end{equation}
+Put \(m=(1+\sqrt2)/2\).  If \(p_i\leq m\), then
+putting \(t_i=\tan\theta_i\) gives
+\[
+ \frac{p_i-1}{\chi_i}
+ =\frac{2}{(1-t_i)(p_i+1)}.
+\]
+The denominator is strictly decreasing in \(t_i\): indeed
+\(p_i'=(1-t_i)/(1+t_i^2)^{3/2}\), so
+\[
+ \frac{d}{dt_i}\bigl((1-t_i)(p_i+1)\bigr)
+ =-(p_i+1)+(1-t_i)p_i'<0.
+\]
+Here \(0\leq(1-t_i)p_i'\leq1<p_i+1\).  The two endpoint
+angles are immediate, so the ratio argument only concerns
+\(0<\theta_i<\pi/4\).
+If \(p_i\geq m\), then instead
+\[
+ \frac{\sqrt2-p_i}{\chi_i}
+ =\frac{d_i}{s_i(\sqrt2+p_i)},
+\]
+which decreases as \(\theta_i\) increases.  Thus the maximum of the ratio
+in \eqref{eq:kite-frame-width-endpoint-charge} occurs at \(p_i=m\).  There
+\[
+ d_i=\frac12\sqrt{5-2\sqrt2},
+ \qquad s_i=\frac{m-d_i}{2}.
+\]
+The assertion that the resulting ratio is at most \(6/5\), after clearing
+positive factors and squaring, is equivalent to
+\[
+ (5-2\sqrt2)(13+9\sqrt2)^2
+ \leq9(7+4\sqrt2)^2;
+\]
+the right side minus the left is \(10-4\sqrt2>0\).  This proves
+\eqref{eq:kite-frame-width-endpoint-charge}.
+
+Second, suppose every edge defect on an actual-contact wall route is at
+most \(1/4\).  Then
+\begin{equation}
+ \left|L-\sum_{i\in P}p_i\right|
+ \leq4\sum_{e\in P}a_e.
+ \label{eq:kite-oblique-route-width-error}
+\end{equation}
+It is enough to treat a horizontal route
+\(Q_0,\ldots,Q_k\).  Orient its \(j\)-th normal forward as
+\[
+ n_j=(\alpha_j,\eta_j),\qquad
+ \alpha_j>0,\qquad a_j=|\eta_j|\leq\frac14,
+\]
+put \(\Delta z_j=z_{j+1}-z_j\), and set
+\[
+ B_j=\frac{p_j+p_{j+1}}2.
+\]
+Tightness gives
+\[
+ \alpha_j\Delta x_j+\eta_j\Delta y_j=B_j+E_j,
+ \qquad |E_j|\leq2a_j.
+\]
+Indeed, a centered unit square lies in its radius-\(1/\sqrt2\) circumdisk,
+\(\lVert n_j-e_x\rVert\leq\sqrt2a_j\), and hence each support radius
+changes from its horizontal value by at most \(a_j\).  Physical contact
+also gives \(|\Delta y_j|\leq\sqrt2\).  Since
+\[
+ \alpha_j\geq\frac{\sqrt{15}}4>\frac{15}{16},
+\]
+we obtain
+\[
+ |\Delta x_j-B_j|
+ \leq(\alpha_j^{-1}-1)B_j
+ +\alpha_j^{-1}(2a_j+a_j|\Delta y_j|)
+ <4a_j.
+\]
+For an explicit check, use
+\[
+ B_j<\frac32,\quad
+ \alpha_j^{-1}\leq\frac{16}{15},\quad
+ \alpha_j^{-1}-1
+ \leq\frac{256a_j^2}{465};
+\]
+the resulting coefficient of \(a_j\) is
+\[
+ \frac{32}{155}+\frac{32}{15}+\frac85
+ =\frac{1832}{465}<4.
+\]
+Endpoint wall tightness gives
+\[
+ x_0=p_0/2,\qquad x_k=L-p_k/2.
+\]
+Summing the edge inequalities proves
+\eqref{eq:kite-oblique-route-width-error}.  The vertical case is identical.
+
+Finally put
+\[
+ g=L_0-(3+\sqrt2)=\frac{23\sqrt2-32}{17}.
+\]
+No discrete sum of \(1\)'s and \(\sqrt2\)'s lies at distance less than \(g\)
+from
+the target interval.  With at most three terms it is at most \(3\sqrt2\);
+with four terms the closest value is \(3+\sqrt2\), whose distance from
+\(L_0\) is exactly \(g\); and with at least five terms it is at least five.
+For the first and last assertions, note that
+\[
+ L_0-3\sqrt2=g+3-2\sqrt2>g,
+ \qquad
+ 5-\frac{23}{5}=\frac25>g.
+\]
+The next four-term value also lies farther away, since
+\[
+ \left(2+2\sqrt2-\frac{23}{5}\right)-g
+ =\frac{55\sqrt2-61}{85}>0.
+\]
+
+We claim that every horizontal or vertical wall route \(P\) in the two
+flow decompositions satisfies the route-coercivity inequality
+\begin{equation}
+ \boxed{
+ 4\sum_{e\in P}a_e+\frac65\sum_{i\in P}\chi_i\geq g.}
+ \label{eq:kite-oblique-route-coercivity}
+\end{equation}
+If some edge has \(a_e\geq1/4\), this is immediate because the left side
+is at least one and \(g<1\).  Otherwise
+\eqref{eq:kite-oblique-route-width-error} applies.  Choose
+\(q_i\in\{1,\sqrt2\}\) nearest to \(p_i\).  The discrete-gap observation,
+\eqref{eq:kite-frame-width-endpoint-charge}, and
+\eqref{eq:kite-oblique-route-width-error} give
+\[
+ g\leq\left|L-\sum_{i\in P}q_i\right|
+ \leq4\sum_{e\in P}a_e+\frac65\sum_{i\in P}\chi_i,
+\]
+proving the claim.
+
+The total route weight is one.  Multiply
+\eqref{eq:kite-oblique-route-coercivity} by the route weights and sum.
+The weighted edge-defect and frame-charge bounds above give
+\[
+ g\leq4(2\Omega)+\frac65(2\Omega)=\frac{52}{5}\Omega.
+\]
+Therefore
+\[
+ \Omega\geq\frac{5g}{52}
+ =\frac{5(23\sqrt2-32)}{884},
+\]
+as claimed.
+\end{proof}
+
+In particular, the constant in
+Corollary~\ref{cor:kite-uniform-oblique-orientation-charge} may be taken to
+be \(\omega_*\).  Indeed, for a unit vector \(n\), put
+\(b=\max(|n_x|,|n_y|)\).  Then
+\[
+ \operatorname{dist}\bigl(n,\{\pm e_x,\pm e_y\}\bigr)^2=2(1-b),
+ \qquad
+ |n_xn_y|^2=(1-b)(1+b)b^2\leq2(1-b),
+\]
+so the distance charge termwise dominates the product charge.
+
+\begin{corollary}[Every three-edge wall route creates an ear or new wall load]
+\label{cor:kite-three-edge-route-ear-or-wall}
+Let \(C\) be a torque-qualified positive-stress component in the target
+side interval, and suppose it contains a positive left--right or
+bottom--top route
+\[
+ Q_0-Q_1-Q_2-Q_3
+\]
+of three contact edges.  Then \(C-\{Q_0,Q_1,Q_2,Q_3\}\) has a component
+which either carries a positive wall row or has at least two positive
+contact edges back to the displayed path.  In the latter case the path
+belongs to a genuine positive-stress ear or cycle.
+\end{corollary}
+
+\begin{proof}
+Treat a left--right route.  No route across opposite walls has at most two
+contact edges, by the center-gap estimate in the proof of
+Proposition~\ref{prop:kite-global-short-route-flow}.  The displayed route
+is therefore geodesic and has no nonconsecutive positive chord.
+
+It cannot be the whole contact component, by
+Proposition~\ref{prop:kite-torque-three-edge-terminal}.  Let \(K\) be a
+component left after deleting its four vertices.  If \(K\) has no positive
+wall row and only one positive attachment edge back to the path, sum center
+force equilibrium over the vertices of \(K\).  Internal forces cancel,
+leaving one nonzero attachment force equal to zero, an impossibility.
+Thus every wall-free \(K\) has at least two attachment edges.  Such two
+attachments, together with a path inside \(K\), give the claimed positive
+ear or cycle.
+\end{proof}
+
+\begin{proposition}[Quantitative torque charge for a horizontal three-route]
+\label{prop:kite-horizontal-three-route-torque-charge}
+Let a normalized minimum-side physical stress at
+\[
+ L_0\leq L\leq\frac{23}{5}
+\]
+balance torque at actual application points, and let one of the directed
+horizontal scalar-flow routes from
+Proposition~\ref{prop:kite-global-short-route-flow} be
+\[
+ Q_0-Q_1-Q_2-Q_3
+\]
+with all three contact normals horizontal.
+Suppose
+the three contact multipliers and the endpoint left- and right-wall
+multipliers are all at least \(\delta>0\).  Subtract \(\delta\) from these
+five rows.  Let \(R_c\) be the total residual contact multiplier on rows
+incident with the four displayed squares, counting each contact row once,
+and let \(R_w\) be their total residual wall multiplier.  Then
+\begin{equation}
+ \frac{1+\sqrt2}{2}\,R_c+\frac{R_w}{\sqrt2}
+ \geq\delta d_0,
+ \qquad
+ d_0:=\frac15\sqrt{130\sqrt2-169}
+ =0.7706559053\ldots .
+ \label{eq:kite-horizontal-three-route-torque-charge}
+\end{equation}
+Consequently the global contact mass satisfies
+\begin{equation}
+ \mathcal M\geq
+ 3\delta+
+ \frac{
+  \bigl[\delta d_0-\sqrt2(1-\delta)\bigr]_+
+ }{(1+\sqrt2)/2}.
+ \label{eq:kite-horizontal-three-route-global-mass}
+\end{equation}
+In particular, a full normalized horizontal bottleneck with
+\(\delta=1\) would force
+\[
+ \mathcal M\geq3+2(\sqrt2-1)d_0
+ =3.6384322557\ldots>\frac{18}{5},
+\]
+and is impossible.
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+ p_i=\cos\theta_i+\sin\theta_i
+\]
+for the horizontal projection width of \(Q_i\).  Horizontal tightness and
+the endpoint wall rows telescope to
+\begin{equation}
+ \sum_{i=0}^3p_i=L.
+ \label{eq:kite-horizontal-three-route-width-sum}
+\end{equation}
+For \(1<p<\sqrt2\), the unique left and right support vertices of a square
+of width \(p\) have vertical separation
+\[
+ \varphi(p):=\sqrt{2-p^2}.
+\]
+There is no positive universal moment gap at either endpoint, so put
+\(\varphi(1)=\varphi(\sqrt2)=0\).
+
+The function \(\sqrt{2-p^2}\) is strictly concave on
+\((1,\sqrt2)\).  If two widths are interior, vary them oppositely while
+holding their sum fixed until one reaches an endpoint.  Concavity makes the
+minimum occur at a boundary of this interval, and replacing the limiting
+endpoint value by the declared value zero cannot increase it.  Iteration
+therefore pushes all but at most one of the four widths to the two
+endpoints.  Throughout the target side interval the only feasible endpoint
+pattern has two axial widths, one diagonal width, and
+\[
+ p=L-2-\sqrt2
+\]
+as the remaining width.  Since \(\varphi\) decreases with \(p\), its
+minimum occurs at \(L=23/5\).  Hence
+\begin{equation}
+ \sum_{i=0}^3\varphi(p_i)
+ \geq
+ \sqrt{2-\left(\frac{13}{5}-\sqrt2\right)^2}
+ =d_0.
+ \label{eq:kite-horizontal-three-route-moment-gap}
+\end{equation}
+
+The five subtracted forces balance at every center.  At \(Q_i\), however,
+their two opposite horizontal applications have moment gap at least
+\(\delta\varphi(p_i)\).  Sum the absolute values of the four residual
+torque equations.  A residual contact row of multiplier \(\mu\) contributes
+at most
+\[
+ \left(\frac12+\frac1{\sqrt2}\right)\mu
+ =\frac{1+\sqrt2}{2}\mu
+\]
+to this sum: on the square which owns its selected axis the transverse
+face lever is at most \(1/2\), and on the other square the lever is at most
+the circumradius \(1/\sqrt2\).  A wall row contributes at most
+\(\mu/\sqrt2\).  Inequality
+\eqref{eq:kite-horizontal-three-route-torque-charge} now follows from
+\eqref{eq:kite-horizontal-three-route-moment-gap}.
+
+The total wall multiplier is two.  After subtracting the two endpoint rows,
+\[
+ R_w\leq2(1-\delta).
+\]
+The three path contacts already contribute \(3\delta\) to
+\(\mathcal M\).  Solving
+\eqref{eq:kite-horizontal-three-route-torque-charge} for the nonnegative
+residual contact mass gives
+\eqref{eq:kite-horizontal-three-route-global-mass}.  At \(\delta=1\), the
+last strict rational comparison is equivalent to
+\[
+ 2912\sqrt2>4117,
+\]
+whose squared sides differ by \(9799\).
+\end{proof}
 
 \begin{proposition}[Monotonicity and projection-penetration budget for the four-chain branch]
 \label{prop:kite-four-chain-monotone-crosscut}
@@ -5084,6 +5708,191 @@ Two such centers at distance less than one force interior overlap, proving
 the lemma.
 \end{proof}
 
+\begin{lemma}[The exceptional corner completes the translated row]
+\label{lem:kite-tilted-row-exception-completes-portal}
+Let
+\[
+ E_k
+\]
+denote the common-frame square centered at \(B_k+d e_y\).  If \(E_0\) is
+present and a further packed square \(Q\) uses the first moving portal
+\(P_1(e)\), then \(Q=E_1\).  After horizontal translation, the same
+assertion holds from \(E_k\) and \(P_{k+1}(e)\) to \(E_{k+1}\), for
+\(k=0,1,2\).
+\end{lemma}
+
+\begin{proof}
+The center of \(E_0\) is
+\[
+ Z_0=(r,r+d).
+\]
+Write the lowest vertex of \(Q\) as
+\[
+ q_*=(d+\delta,c+e),\qquad
+ 0\leq e\leq e_0,\qquad -te\leq\delta\leq e/t,
+\]
+and put
+\[
+ a=\tan\phi,\qquad C=\cos\phi,\qquad S=\sin\phi.
+\]
+The row peak adjacent to this portal is
+\[
+ P=(d+c,p).
+\]
+The portal alone is not enough below; we repeatedly use that the lower
+boundary of \(Q\) must lie above this peak.
+
+First suppose that \(Q\) has type~A chirality, with
+\[
+ u_\phi=(C,S),\qquad v_\phi=(-S,C),\qquad
+ Z=q_*+\frac{u_\phi+v_\phi}{2},\qquad D=Z-Z_0.
+\]
+For the \(u\)-axis of \(E_0\), direct substitution gives the signed
+separation margin
+\begin{equation}
+ M_u=
+ \begin{cases}
+ c\delta+se-t,&\phi\leq\theta,\\
+ c\delta+se-t-\sin(\phi-\theta),&\phi\geq\theta.
+ \end{cases}
+ \label{eq:kite-tilted-row-corner-u-margin}
+\end{equation}
+The portal upper bound gives
+\[
+ c\delta+se-t\leq\frac es-t\leq0.
+\]
+Equality forces \(e=e_0\) and \(\delta=s\).  The signed projection really
+is positive: the lower portal bound gives
+\[
+ (q_*-Z_0)\mathbin{\cdot}u\geq\frac12-t>0,
+\]
+and \((u_\phi+v_\phi)\cdot u>0\) throughout the reduced-angle range.
+Thus \eqref{eq:kite-tilted-row-corner-u-margin} controls the absolute
+separating-axis condition.  If equality held with \(\phi<\theta\), the
+peak \(P\) would lie on the right bottom edge of \(Q\), and row-disjointness
+would require
+\[
+ e_0+a(c-s)\geq s,
+\]
+or \(a\geq t\), a contradiction.  Hence equality on the \(u\)-axis already
+forces \(\phi=\theta\).
+
+For the \(u_\phi\)-axis of \(Q\), the signed separation margin divided by
+\(C\) is
+\begin{equation}
+ \frac{M_\phi}{C}=
+ \begin{cases}
+ \delta-(s-e_0)-a(s+e_0-e),&0\leq a\leq t,\\
+ e_0+\delta-a(p+e_0-e),&t\leq a\leq1.
+ \end{cases}
+ \label{eq:kite-tilted-row-corner-uphi-margin}
+\end{equation}
+For \(a\geq t\), the portal bound gives
+\[
+ \frac{M_\phi}{C}
+ \leq e_0+\frac et-t(p+e_0-e)
+ =\left(t+\frac1t\right)(e-e_0)\leq0.
+\]
+Equality again forces \(e=e_0\), \(\delta=s\), and \(a=t\).
+
+Suppose \(0<a\leq t\) and \(M_\phi\geq0\).  Then
+\(\delta\geq s-e_0\), so \(P\) lies in the horizontal range of the right
+bottom edge, and
+\[
+ e+a(c-\delta)\geq s.
+\]
+Put \(A=s-e\geq s-e_0\).  Then
+\(\delta\leq c-A/a\), and
+\[
+ \frac{M_\phi}{C}
+ \leq d-s-\left\{\frac Aa+a(A+e_0)\right\}.
+\]
+For fixed \(A\), the braced function decreases on \((0,t]\), because
+\[
+ a^2\leq t^2<\frac14<1-t\leq\frac{A}{A+e_0};
+\]
+it also increases with \(A\).  Therefore
+\[
+ \frac Aa+a(A+e_0)
+ \geq\frac{s-e_0}{t}+t\bigl((s-e_0)+e_0\bigr)
+ =(c-s)+ts=d-s.
+\]
+Again the margin is nonpositive, with equality only at
+\(a=t,e=e_0,\delta=s\).  At \(a=0\), the peak inequality would require
+\(e\geq s\), which is impossible.
+
+For completeness, the remaining two axes are excluded with a small exact
+box.  In terms of \(t\), the closure equation is
+\[
+ P(t):=25(4+t+3t^2)^2-529(1+t^2)=0.
+\]
+This polynomial has exact signs
+\[
+ P\left(\frac{2213}{5000}\right)
+ =-\frac{858239990551}{25000000000000}<0,
+\qquad
+ P\left(\frac{4427}{10000}\right)
+ =\frac{4316981310169}{400000000000000}>0.
+\]
+Monotonicity of the unsquared closure function gives
+\[
+ .442<t<.443.
+\]
+Monotone rational squaring then yields
+\[
+\begin{gathered}
+ .914<c<.915,\quad .404<s<.405,\quad
+ 1.093<d<1.094,\\
+ .179<e_0<.180,\quad .659<r<.660,\quad te_0<.080.
+\end{gathered}
+\]
+For type~A these bounds give
+\[
+ -.854<D\cdot v<-.097,
+\qquad
+ -.935<D\cdot v_\phi<.5.
+\]
+Both absolute projections are below one, while the corresponding sums of
+support radii are at least one.  Moreover
+\[
+ D\cdot u_\phi
+ >\frac12+\frac{.353-.840}{\sqrt2}>.15,
+\]
+so the signed \(u_\phi\)-margin above also controls its absolute value.
+No separating axis exists unless all the equality conditions already found
+hold.
+
+For type~B chirality, take
+\[
+ u_\phi=(C,-S),\qquad v_\phi=(S,C),\qquad
+ Z=q_*+\frac{-u_\phi+v_\phi}{2}.
+\]
+The same rational box gives
+\[
+ -.147<D_x<.840,\qquad -.340<D_y<.049,
+\]
+and hence
+\[
+ \lVert D\rVert
+ <\sqrt{.840^2+.340^2}<.907<1.
+\]
+Every separating-axis support sum for two unit squares is at least one, so
+type~B cannot be disjoint from \(E_0\).
+
+We are left with
+\[
+ e=e_0,\qquad\delta=s,\qquad\phi=\theta,
+\]
+and then
+\[
+ Z=q_*+\frac{u+v}{2}=(r+d,r+d),
+\]
+which is the center of \(E_1\).  Conversely \(E_1-E_0=d e_x\) is a
+common-frame physical contact.  Translating every horizontal coordinate by
+\(kd\) reproduces the same portal, peak, and separating-axis calculation,
+proving the assertions for \(k=1,2\).
+\end{proof}
+
 \begin{corollary}[Sharp capacity of the first tilted band]
 \label{cor:kite-tilted-row-first-band-capacity}
 Above the tilted bottom row,
@@ -5092,15 +5901,13 @@ Above the tilted bottom row,
 \qquad
  \#\{Q:c\leq b(Q)\leq d\}\leq4.
 \]
-If the closed band contains four squares, one of them is necessarily the
-exceptional square centered at \(B_0+d e_y\).  The bound four is sharp:
-the four squares centered at
+The closed band contains four squares if and only if they are the four
+squares centered at
 \[
  B_k+d e_y,\qquad0\leq k\leq3,
 \]
-form a translated copy of the bottom row.  The first is the exceptional
-placement, and the other three use the right endpoints of \(P_1(e_0)\),
-\(P_2(e_0)\), and \(P_3(e_0)\).
+which form a translated copy of the bottom row.  Otherwise the closed band
+contains at most three squares.
 \end{corollary}
 
 \begin{proof}
@@ -5108,8 +5915,13 @@ Below \(d\), Proposition~\ref{prop:kite-tilted-row-robust-portals} gives
 only the three disjoint portals, and
 Lemma~\ref{lem:kite-tilted-row-one-per-portal} permits at most one square
 in each.  At \(d\), the unique exceptional placement supplies at most one
-more.  For sharpness, translation by \(d e_y\) preserves every contact
-inside the row.  More generally, the displacement from the bottom square
+more.  If four squares occur, all four slots are used.  The exceptional
+square is \(E_0\); Lemma~\ref{lem:kite-tilted-row-exception-completes-portal}
+successively forces the occupants of \(P_1,P_2,P_3\) to be
+\(E_1,E_2,E_3\).
+
+Conversely, translation by \(d e_y\) preserves every contact inside the
+row.  More generally, the displacement from the bottom square
 centered at \(B_\ell\) to the translated square centered at
 \(B_k+d e_y\) has common-frame coordinates
 \[
@@ -5118,7 +5930,7 @@ centered at \(B_\ell\) to the translated square centered at
 For \(k=\ell\) the second coordinate is one; for every other integer
 \(k-\ell\), one of the two coordinates has absolute value at least one.
 Thus the two rows are interior-disjoint.  The lowest vertices of the
-translated squares have coordinates \(s+kd\), as claimed.
+translated squares have horizontal coordinates \(s+kd\), as claimed.
 \end{proof}
 
 \begin{remark}[Why the tilted row must branch under physical torque]
