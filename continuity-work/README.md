@@ -115,6 +115,10 @@ adding another research module to the book wrapper.
 
 ## Working Notes
 
+- notes/s17-4p6-research-state.md: proof-facing status of the
+  \(s(17)>4.6\) project, separating established theory, live short-route
+  branches, computational evidence, countermodels, and prioritized next
+  steps.
 - `notes/research-map.md`: current proof-strategy map.
 - `notes/normal-form-roadmap.md`: detailed chain of reductions and remaining
   obstruction families.
