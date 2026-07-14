@@ -5664,6 +5664,174 @@ If it is parallel, both support faces are unit intervals and their difference
 has length two.  This proves the final assertion.
 \end{proof}
 
+\begin{proposition}[Exact staircase chart for the common-diagonal endpoint]
+\label{prop:kite-endpoint-common-diagonal-staircase-chart}
+Put
+\[
+ L_0=\frac{40\sqrt2+19}{17},\qquad
+ \rho=\frac1{\sqrt2},\qquad
+ w=\frac{L_0\sqrt2-2}{2}
+   =\frac{46+19\sqrt2}{34},
+ \qquad
+ \eta=3-w=\frac{56-19\sqrt2}{34}.
+\]
+Then
+\[
+ 2<w<3,\qquad 0<\eta<1.
+\]
+For signs \(\sigma_0,\sigma_1,\sigma_2\in\{-1,1\}\), choose
+\[
+ a_0,a_1,a_2\geq0,\qquad a_0+a_1+a_2=\eta,
+\]
+and put
+\[
+ A_i=\sum_{j<i}a_j,\qquad
+ s_i=\sum_{j<i}\sigma_j a_j,\qquad 0\leq i\leq3.
+\]
+The interval
+\begin{equation}
+ -\min_{0\leq i\leq3}s_i
+ \leq \zeta_0\leq
+ w-\max_{0\leq i\leq3}s_i
+ \label{eq:kite-endpoint-diagonal-zeta-interval}
+\end{equation}
+is nonempty.  For any \(\zeta_0\) in that interval, four
+common-\(45^\circ\) squares with centers
+\begin{equation}
+ c_i=\left(
+  \rho+\sqrt2(i-A_i),
+  \rho+\sqrt2(\zeta_0+s_i)
+ \right),\qquad 0\leq i\leq3,
+ \label{eq:kite-endpoint-diagonal-staircase-centers}
+\end{equation}
+form a contained left--right physical contact path in the side-\(L_0\)
+square.  Their nonconsecutive interiors are disjoint.
+
+Conversely, every common-\(45^\circ\) four-square physical path from the
+left wall to the right wall at side \(L_0\) has the form
+\eqref{eq:kite-endpoint-diagonal-staircase-centers}, with ambiguity of
+\(\sigma_i\) only when \(a_i=0\).  Every such route has augmented work
+\begin{equation}
+ \widetilde W(P)=\frac5{\sqrt2}<L_0.
+ \label{eq:kite-endpoint-diagonal-staircase-work}
+\end{equation}
+Up to reflection in a horizontal midline and reflection in a vertical
+midline followed by route reversal, the eight sign patterns reduce to
+\[
+ (+,+,+),\qquad (+,+,-),\qquad (+,-,+).
+\]
+Modulo these container symmetries, the common-diagonal branch is represented
+by three compact polyhedral charts of dimension at most three.
+\end{proposition}
+
+\begin{proof}
+The displayed formulas and the elementary bounds
+\(22<19\sqrt2<56\) give \(2<w<3\) and \(0<\eta<1\).
+The range of the four partial sums \(s_i\) is at most
+\(a_0+a_1+a_2=\eta\).  Hence the length of the interval in
+\eqref{eq:kite-endpoint-diagonal-zeta-interval} is at least
+\(w-\eta>1\), proving that it is nonempty.
+
+Use diagonal coordinates
+\[
+ U=\frac{x+y}{\sqrt2},\qquad V=\frac{y-x}{\sqrt2}.
+\]
+A common-\(45^\circ\) unit square is axis-parallel and has side one in
+these coordinates.  The center step prescribed by
+\eqref{eq:kite-endpoint-diagonal-staircase-centers} is
+\[
+ (\Delta x_i,\Delta y_i)
+ =\left(\sqrt2(1-a_i),\sqrt2\sigma_i a_i\right).
+\]
+If \(\sigma_i=1\), then
+\[
+ (\Delta U_i,\Delta V_i)=(1,2a_i-1),
+\]
+whereas if \(\sigma_i=-1\), then
+\[
+ (\Delta U_i,\Delta V_i)=(1-2a_i,-1).
+\]
+Since \(0\leq a_i\leq\eta<1\), consecutive squares have disjoint
+interiors and meeting boundaries.  Thus they are in physical contact.
+
+Condition \eqref{eq:kite-endpoint-diagonal-zeta-interval} says precisely
+that every normalized vertical center coordinate
+\(\zeta_0+s_i\) lies in \([0,w]\).  Therefore every physical
+\(y\)-coordinate lies in the containment interval
+\([\rho,L_0-\rho]\).  Every horizontal step is positive.  The first
+center has \(x_0=\rho\), and
+\[
+ x_3=\rho+\sqrt2(3-\eta)
+     =\rho+\sqrt2w=L_0-\rho.
+\]
+Consequently all four horizontal coordinates are contained and the two
+endpoint squares touch the left and right walls.
+
+It remains to check nonconsecutive pairs.  Across two steps of the same
+sign, the total \(U\)-increment is two in the positive case, and the total
+\(V\)-increment is minus two in the negative case.  Across two steps of
+opposite signs, the two potentially separating diagonal-coordinate
+magnitudes are
+\[
+ 2(1-a_i),\qquad 2(1-a_{i+1}).
+\]
+They cannot both be less than one because
+\(a_i+a_{i+1}\leq\eta<1\).  Hence \(Q_i\) and \(Q_{i+2}\) have disjoint
+interiors.  More precisely, at least one of the two magnitudes is at least
+\[
+ 2-\eta=w-1>1,
+\]
+so every two-step nonconsecutive pair has uniform diagonal-coordinate
+clearance at least \(w-2\).  Finally, the first and last center
+\(x\)-coordinates differ by
+\(L_0-\sqrt2>\sqrt2\), so their horizontal projection intervals are
+disjoint.
+
+Conversely, begin with a common-diagonal path as in
+Proposition~\ref{prop:kite-four-chain-monotone-crosscut}.  Its three
+horizontal center increments are positive.  In diagonal coordinates a
+physical contact of two common-frame squares satisfies
+\[
+ \max\{|\Delta U_i|,|\Delta V_i|\}=1.
+\]
+Positivity of \(\Delta x_i=(\Delta U_i-\Delta V_i)/\sqrt2\) rules out
+\(\Delta U_i=-1\) and \(\Delta V_i=1\).  Thus either
+\[
+ \Delta U_i=1,\qquad
+ a_i=\frac{1+\Delta V_i}{2},\qquad \sigma_i=1,
+\]
+or
+\[
+ \Delta V_i=-1,\qquad
+ a_i=\frac{1-\Delta U_i}{2},\qquad \sigma_i=-1.
+\]
+At \((\Delta U_i,\Delta V_i)=(1,-1)\), both descriptions give
+\(a_i=0\).  Summing the horizontal steps between the two wall contacts
+gives
+\[
+ L_0-\sqrt2
+ =\sqrt2\left(3-\sum_{i=0}^2a_i\right),
+\]
+so \(\sum_i a_i=3-w=\eta\).  Normalizing the first vertical coordinate
+as \(y_0=\rho+\sqrt2\zeta_0\) now gives exactly
+\eqref{eq:kite-endpoint-diagonal-zeta-interval} and
+\eqref{eq:kite-endpoint-diagonal-staircase-centers}.
+
+For every selected contact axis, the contact support sum is one and the
+axis has container \(\ell^1\)-norm \(\sqrt2\).  Both endpoint squares
+have horizontal projection width \(\sqrt2\).  Therefore
+\[
+ \widetilde W(P)=\frac3{\sqrt2}+\sqrt2=\frac5{\sqrt2}.
+\]
+The strict comparison with \(L_0\) follows from \(38>5\sqrt2\).
+
+Horizontal reflection negates the sign sequence.  Reflecting vertically
+and reversing the route sends it to the negated reverse sequence.  Hence
+the equivalence relation is generated by negation and reversal, whose three
+orbits have the displayed representatives.  The simplex for the \(a_i\)
+has dimension two and \(\zeta_0\) supplies one further interval parameter.
+\end{proof}
+
 There is one non-diagonal four-chain whose equality geometry is especially
 revealing.  It is not itself a terminal obstruction; rather, its first free
 layer collapses from a continuum to three exact contact sites.  This is the

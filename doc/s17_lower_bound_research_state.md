@@ -106,6 +106,7 @@ The following pieces are already rigorous in the TeX archive.
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
 | Four-route charts | After finite chirality, owner-axis, and sign choices, the family at fixed \(L\) lies in compact semianalytic charts of dimension at most seven. |
+| Common-diagonal endpoint chart | The complete fixed-\(45^\circ\) branch at \(L_0\) reduces, modulo container symmetries, to three compact polyhedral charts of dimension at most three.  Nonconsecutive disjointness is automatic and every route has \(\widetilde W=5/\sqrt2<L_0\). |
 | Conditional transversal verifier | Given fixed points and interval-uncertain obstacle squares, outward-rounded interval enumeration proves that every compatible outsider overlaps an obstacle or strictly contains a point. |
 | Torque-qualified trichotomy | If a compatible actual-point torque stress exists, short routes create ears, extra wall load, or an isolated five-square path.  This remains useful only as a fallback because its universal nonsmooth torque bridge is open. |
 
@@ -195,6 +196,19 @@ cover of route space.
 
 ### 1. Build the outer four-route verifier
 
+The fixed-\(45^\circ\) initial domain is now exact.  Its three sign
+representatives are \((+,+,+)\), \((+,+,-)\), and \((+,-,+)\).  In each,
+the three nonnegative contact-rise parameters have fixed sum
+
+\[
+ \eta=\frac{56-19\sqrt2}{34}<1,
+\]
+
+and one vertical translation is cut out by explicit linear containment
+inequalities.  This is a three-dimensional polytope, not merely a sampled
+parameterization.  Its exact theorem is
+`prop:kite-endpoint-common-diagonal-staircase-chart` in the proof archive.
+
 Use the established contact parametrization.  A chart records four frame
 angles, three transverse contact parameters, and one initial transverse
 coordinate, subject to one wall-closure equation.  Finite choices record
@@ -223,10 +237,10 @@ axis, nonconsecutive route contacts, endpoint contact with adjacent walls,
 and internal wall contacts.  A route is simple but need not be induced.  It
 is safe for several labelled charts to cover the same degenerate geometry.
 
-Start with the entire common-\(45^\circ\) four-route stratum.  It is small
-enough to expose schema and quantifier errors, but broad enough that success
-would be a real theorem rather than another local patch.  Then allow one,
-two, and finally all four frame angles to vary.
+Start by terminalizing the entire exact common-\(45^\circ\) polytope.  It is
+small enough to expose schema and quantifier errors, but broad enough that
+success would be a real theorem rather than another local patch.  Then allow
+one, two, and finally all four frame angles to vary.
 
 ### 2. Add the five-route chart theorem
 
