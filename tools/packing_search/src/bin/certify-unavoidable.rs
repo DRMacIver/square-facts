@@ -733,6 +733,24 @@ fn split(search_box: SearchBox) -> [SearchBox; 2] {
     }
 }
 
+fn initial_search_box(a: f64, b: f64) -> SearchBox {
+    // Decimal inputs and the standard pi/2 constant are first represented by
+    // their nearest binary64 values.  A nearest value may lie just below the
+    // requested real endpoint (4.6 and pi/2 both do), so using it directly
+    // can omit a one-ULP boundary strip.  Expanding every upper endpoint once
+    // is conservative regardless of the rounding direction.  Containment is
+    // still tested against the exact decimal intervals inside `classify`.
+    SearchBox {
+        x_low: 0.0,
+        x_high: a.next_up(),
+        y_low: 0.0,
+        y_high: b.next_up(),
+        theta_low: 0.0,
+        theta_high: std::f64::consts::FRAC_PI_2.next_up(),
+        depth: 0,
+    }
+}
+
 fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     if let Some(certificate) = friedman_corner_certificate(args, input)? {
         return Ok(certificate);
@@ -771,8 +789,8 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     }
     let a = input.a.as_f64()?;
     let b = input.b.as_f64()?;
-    if a <= 0.0 || b <= 0.0 {
-        bail!("rectangle sides must be positive");
+    if !a.is_finite() || !b.is_finite() || a <= 0.0 || b <= 0.0 {
+        bail!("rectangle sides must be positive and finite");
     }
     if obstacle_center_linf_radius_interval.inf() < 0.0 {
         bail!("$.obstacle_center_linf_radius must be nonnegative");
@@ -781,15 +799,7 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         bail!("$.obstacle_angle_radius must be nonnegative");
     }
 
-    let mut stack = vec![SearchBox {
-        x_low: 0.0,
-        x_high: a,
-        y_low: 0.0,
-        y_high: b,
-        theta_low: 0.0,
-        theta_high: std::f64::consts::FRAC_PI_2,
-        depth: 0,
-    }];
+    let mut stack = vec![initial_search_box(a, b)];
     let mut nodes = 0usize;
     let mut covered_boxes = 0usize;
     let mut infeasible_boxes = 0usize;
@@ -934,6 +944,21 @@ mod tests {
             theta_high: theta,
             depth: 0,
         }
+    }
+
+    #[test]
+    fn initial_box_outward_rounds_all_upper_endpoints() {
+        // The nearest binary64 representation of decimal 4.6 lies below the
+        // exact decimal.  One next-up step lies strictly beyond it.
+        let search_box = initial_search_box(4.6, 4.6);
+        let exact_side = interval_from_decimal("4.6").unwrap();
+        let nearest_side = interval_from_f64(4.6, 4.6).unwrap();
+        let outward_side = interval_from_f64(search_box.x_high, search_box.x_high).unwrap();
+        assert!(nearest_side.sup() <= exact_side.inf());
+        assert!(outward_side.sup() >= exact_side.sup());
+        assert_eq!(search_box.x_high, 4.6f64.next_up());
+        assert_eq!(search_box.y_high, 4.6f64.next_up());
+        assert_eq!(search_box.theta_high, std::f64::consts::FRAC_PI_2.next_up());
     }
 
     #[test]
