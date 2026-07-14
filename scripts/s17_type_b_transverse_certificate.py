@@ -100,16 +100,6 @@ def main():
     x = Q(2, 7)
     assert x**3 + x**2 + 3 * x - 1 < 0
 
-    # The G13 endpoint constant delta is <1/7.  If a0 is the root of
-    # a^4-2a+1=0 in (1/2,1), monotonicity on [543/1000,11/20] and these
-    # two signs give 543/1000<a0<11/20.  With v=1-a0^3 this implies
-    # v<21/25 and v-a0<3/10, hence
-    # delta=a0*v*(v-a0)<(11/20)(21/25)(3/10)<1/7.
-    lo, hi = Q(543, 1000), Q(11, 20)
-    quartic = lambda z: z**4 - 2 * z + 1
-    assert quartic(lo) > 0 > quartic(hi)
-    assert Q(11, 20) * Q(21, 25) * Q(3, 10) < Q(1, 7)
-
     for name, coefficients in certificates.items():
         print(
             f"{name}: degree {len(coefficients) - 1}, "

@@ -127,10 +127,11 @@ remain a two-force oblique transmitter: one of its single-wall siblings
 must be loaded, axial, and supply a coordinate force.  Recording the
 signed transverse coordinate of both physical bridge application points
 inside the common hub supplies the missing coupling.  An exact Bernstein
-certificate bounds the type-B drift by \(1/7\), while the type-A point has
-a fixed transverse bias; the resulting diagonal--transverse circle and a
-finite support-face ledger close all three cusp/fan orbits, including the
-coordinate-vertical fan.  Consequently every low-wall
+certificate bounds the positive-corner splitter drift by \(1/7\), while
+an elementary cubic bound handles the zero-corner row and the type-A point
+has a fixed transverse bias.  The resulting diagonal--transverse circle
+and a finite support-face ledger close all three cusp/fan orbits, including
+the coordinate-vertical fan.  Consequently every low-wall
 minimum-side vertex has a genuine six-square physical contact path,
 without a smoothness assumption.
 Independently, a global multiplier-work budget caps total positive contact
@@ -10455,8 +10456,10 @@ More precisely:
  \[
   -\frac17<t_B\leq0,
  \]
- and the two nonaxial \((1,3)\) branches have
- \(\lvert t_B\rvert<1/7\);
+ and a nonaxial \((1,3)\) branch with exactly one positive coordinate
+ sibling obeys the corresponding one of these same two bounds.  The case
+ in which both coordinate siblings and \(c_Bq\) are positive is
+ impossible;
 \item if \(c_Bq\) is positive, \(c_B\) is axial, and the transmitted
  direction \(qh\) has finite nonzero slope, then \(q\) is axial and
  \[
@@ -10568,59 +10571,53 @@ Thus every feasible bottom-sibling branch has \(A>0\).  Reflection in
 the container anti-diagonal negates \(t_B\) and proves the
 \((2,2)\)-\(R\) assertion.
 
-In the nonaxial \((1,3)\) branch, the two coordinate supports make the
-force polygon discrete.  In the unreflected branch the right sibling is
-loaded.  Its horizontal application point \(P_R\) and the \(c_Bq\)
-application point \(P_c\) are adjacent support vertices of \(q\); the
-tight coordinate levels give
+Now consider the \((1,3)\) representative.  If exactly one coordinate
+sibling is positive, delete the zero row from equilibrium and torque.
+The resulting positive local mechanism is literally the corresponding
+\((2,2)\)-\(B\) or \((2,2)\)-\(R\) splitter; the additional zero
+physical contact can only restrict its feasible subfamily.  The same
+Bernstein bounds therefore apply.
+
+Suppose instead that both coordinate siblings and \(c_Bq\) are positive.
+The siblings are axial by
+Corollary~\ref{cor:kite-nonsmooth-single-wall-leaf-coordinate}.  If \(q\)
+is nonaxial, write its inward axes as
 \[
- (P_c)_y=v+a^3=1.
+ e=(C,S),\qquad f=(S,-C),\qquad C,S>0.
 \]
-Thus \(v=1-a^3\), and \(a^2+v^2=1\) reduces, after removing the
-nonzero factor \(a^2\), to \(a^4-2a+1=0\).  Put \(a=a_0\), where
+Its minimum-\(X\) and minimum-\(Y\) coordinate support vertices are
 \[
- a_0^4-2a_0+1=0,\qquad
- \frac{543}{1000}<a_0<\frac{11}{20},
+ P_R=(1,1+C),\qquad P_U=(1+S,1).
 \]
-and put
+The wall-free square \(q\) cannot own either coordinate row, so
+Lemma~\ref{lem:kite-nonsmooth-owner-or-wall-cusp} makes it own one of
+the two positive oblique rows \(c_Bq,qh\).  If it owns \(qh\) but not
+\(c_Bq\), the latter application point \(P_c\) is one of \(P_R,P_U\).
+Then \(c_B\) and the corresponding coordinate sibling share \(P_c\),
+giving a forbidden extra physical contact with the graph leaf \(c_B\).
+
+It remains that \(q\) owns \(c_Bq\).  Since the loaded corner \(c_B\)
+also owns this row, \(q\) and \(c_B\) share the axis \((a,v)\).
+The two coordinate supports give
+\(\min_X(q)=\min_Y(q)=1\); the two equally oriented square centers
+therefore differ by exactly \((1,1)\).  Tightness along their common
+owned axis would require
 \[
- v=1-a_0^3,\qquad
- \delta=a_0+v^3-1=a_0v(v-a_0).
+ (a,v)\mathbin\cdot(1,1)=1,
+ \qquad\hbox{that is,}\qquad a+v=1,
 \]
-Then
+which is impossible for a positive unit vector.  The boundary between
+this case and the preceding one is precisely co-ownership of \(c_Bq\),
+so it is already included here.
+
+Finally, if \(q\) is axial, the two coordinate supports put
+\(q=[1,2]^2\), and an oblique \(c_Bq\) contact would require
 \[
- 0<\delta<
- \frac{11}{20}\frac{21}{25}\frac3{10}<\frac17.
+ a+v^3=1,\qquad v+a^3=1.
 \]
-In the unreflected branch put
-\[
- C=\sqrt{1-\delta^2},\qquad
- e=(C,\delta),\qquad f=(\delta,-C).
-\]
-If \(P_R\) is the application point of the loaded horizontal sibling,
-then \(P_c=P_R+f\).  The parent owns \(qh\); write its application
-point as
-\[
- Y_B=P_R+e+\lambda f.
-\]
-Force balance against the \(c_Bq\) direction \((a,v)\) and the
-horizontal sibling makes the \(qh\) magnitude proportional to
-\(v/\delta\), and torque about \(P_R\) gives
-\[
- \lambda=\delta\left(\delta+\frac{aC}{v}\right)>0.
-\]
-Consequently
-\[
- t_B=-\delta+\lambda(C+\delta)>-\delta.
-\]
-Moreover \(\lambda(C+\delta)<\delta\) is equivalent to
-\[
- (a+v)\delta<(v-a)C.
-\]
-Using \(\delta=av(v-a)\), this reduces to \(av(a+v)<C\);
-after squaring it is exactly \(2a^2v^2<1\).  Thus
-\(-\delta<t_B<0\).  Reflection gives \(0<t_B<\delta\), and the
-loaded-corner reach bound gives \(F_B\leq B_*+2\).
+Subtracting shows \(a=v\); then \(a=v=1/\sqrt2\) makes either left side
+\(3/(2\sqrt2)>1\), another contradiction.  Thus the both-positive
+\(c_Bq>0\) case does not occur.
 
 Now suppose \(c_B\) is axial and \(c_Bq\) is positive.  A genuinely
 oblique \(c_Bq\) contact occurs at the unique inward corner of \(c_B\).
