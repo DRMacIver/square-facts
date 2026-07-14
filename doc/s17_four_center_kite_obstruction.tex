@@ -168,6 +168,18 @@ positive global oblique-orientation charge.  A route-by-route coercivity
 estimate makes this explicit: the multiplier-weighted oblique-contact mass
 is at least
 \(\frac{5(23\sqrt2-32)}{884}=0.002980\ldots\).
+A contact-work rather than contact-count average first controls
+three-, four-, and five-contact routes; in the five-edge case its total
+adjacent-frame mismatch is at most \(0.345733\ldots\) radians.  Assigning
+the actual endpoint wall work to the same scalar-flow paths then removes
+the five-contact outcome from the cheap-route alternative: at least
+\(0.161522\ldots\) of the normalized wall flow uses only three or four
+contacts.  Most importantly, summing actual moments
+retains a signed transverse invariant.  Every contact shear is bounded by
+one, every wall lever by one half, and coherent shear has an exact residual
+multiplier cost.  All contacts and wall reactions in the exact tilted
+\(4\times4\) lattice have the same torque sign, so that efficient
+frozen-frame model cannot be a full-variable terminal.
 A separate exact
 tilted four-square bottom crosscut has an orientation-rigid first layer:
 every further square, at any angle, has physical bottom at least
@@ -204,6 +216,22 @@ global target must force the exact or near-exact branch, or charge the right,
 obtuse, long-edge, and area-heavy faces, while retaining the
 orientation-dependent wall supports.
 \end{abstract}
+
+\paragraph{Status and navigation.}
+This is a proof-development archive, not a completed proof of
+\(s(17)>4.6\).  As of 14 July 2026 the strongest unconditional lower bound
+used here is
+\[
+ s(17)\geq L_0=\frac{40\sqrt2+19}{17}=4.445208\ldots .
+\]
+The unconditional global stress reduction forces positive normalized flow
+onto three- or four-contact opposite-wall routes.  The subsequent ear,
+extra-wall, and isolated five-square trichotomy requires a compatible
+actual-point torque stress.  Extending that bridge to the remaining
+nonsmooth supports and closing those branches remain open.  The short proof-facing map,
+including established results, live branches, computational evidence, and
+retired approaches, is
+\path{continuity-work/notes/s17-4p6-research-state.md}.
 
 \section{The two-frame input}
 
@@ -3972,6 +4000,276 @@ Combining this with
 pigeonhole principle.
 \end{proof}
 
+\begin{proposition}[A contact-work-cheap short wall route]
+\label{prop:kite-contact-work-cheap-route}
+Retain the normalized horizontal and vertical wall-route decompositions of
+Proposition~\ref{prop:kite-global-short-route-flow}.  For a positive contact
+row \(e\), put
+\[
+ \ell_e=|(n_e)_x|+|(n_e)_y|,
+\]
+and let \(H_e\) be the sum of the two square support radii in its selected
+normal.  For a route \(P\), define
+\[
+ B(P)=\sum_{e\in P}\frac1{\ell_e},
+ \qquad
+ W(P)=\sum_{e\in P}\frac{H_e}{\ell_e}.
+\]
+Then
+\begin{align}
+ \sum_Pw_PB(P)&\leq\mathcal M,
+ \label{eq:kite-canonical-route-mass}\\
+ \sum_Pw_PW(P)&\leq\sum_e\lambda_eH_e
+ \leq L-1\leq\frac{18}{5}.
+ \label{eq:kite-canonical-route-work}
+\end{align}
+Consequently some horizontal or vertical wall route \(P\) has
+\begin{equation}
+ W(P)\leq\frac{18}{5},
+ \label{eq:kite-contact-work-cheap-route}
+\end{equation}
+and every such route has exactly three, four, or five contact edges.
+\end{proposition}
+
+\begin{proof}
+Let \(u_e^x,u_e^y\) be the aggregate uses of \(e\) by the two scalar-flow
+path families.  Their coordinate capacities give
+\[
+ u_e^x+u_e^y
+ \leq\lambda_e\bigl(|(n_e)_x|+|(n_e)_y|\bigr)
+ =\lambda_e\ell_e.
+\]
+Interchanging the edge and route sums therefore gives
+\[
+ \sum_Pw_PB(P)
+ =\sum_e\frac{u_e^x+u_e^y}{\ell_e}
+ \leq\sum_e\lambda_e,
+\]
+and, after multiplication by \(H_e\),
+\[
+ \sum_Pw_PW(P)
+ =\sum_eH_e\frac{u_e^x+u_e^y}{\ell_e}
+ \leq\sum_e\lambda_eH_e.
+\]
+The wall term in the work identity
+\eqref{eq:kite-global-stress-work-identity} is at least one: the total wall
+multiplier is two and every square wall support radius is at least \(1/2\).
+This proves both displayed bounds.
+
+The route weights total one, so
+\eqref{eq:kite-canonical-route-work} selects a route satisfying
+\eqref{eq:kite-contact-work-cheap-route}.  Every contact support sum is at
+least one and \(\ell_e\leq\sqrt2\), so an edge costs at least
+\(1/\sqrt2\).  A route of six contacts would therefore cost at least
+\(3\sqrt2>18/5\).  Proposition~\ref{prop:kite-global-short-route-flow}
+already shows that every wall route has at least three contacts.
+\end{proof}
+
+Although the stronger augmented-work argument below supersedes the
+five-route alternative for existence, the following diagnostic records what
+contact work alone says about that branch.
+
+\begin{proposition}[Rigidity of a contact-work-cheap five-route]
+\label{prop:kite-contact-work-cheap-five-route}
+Suppose the route selected in
+Proposition~\ref{prop:kite-contact-work-cheap-route} has five contact
+edges.  For each edge \(e\), let
+\(\alpha_e\in[0,\pi/4]\) be the reduced mismatch between the two incident
+square frames.  Put
+\[
+ q_5=\frac{18}{5}-2\sqrt2,
+ \qquad
+ \ell_5=\frac1{q_5}=\frac{45+25\sqrt2}{62},
+\]
+and
+\[
+ A_5=
+ \frac{\pi(18\sqrt2/5-5)}{2(\sqrt2-1)}
+ =0.3457338622\ldots .
+\]
+Then every edge of the route satisfies
+\begin{equation}
+ \frac{H_e}{\ell_e}\leq q_5,\qquad
+ \ell_e\geq\ell_5,\qquad
+ H_e\leq\sqrt2q_5=1.0911688245\ldots ,
+ \label{eq:kite-cheap-five-edge-bounds}
+\end{equation}
+and
+\begin{equation}
+ \sum_{e\in P}\alpha_e\leq A_5<\frac{\pi}{4}.
+ \label{eq:kite-cheap-five-total-frame-turn}
+\end{equation}
+In particular, each selected normal has both coordinate magnitudes at least
+\[
+ b_5:=
+ \frac{\ell_5-\sqrt{2-\ell_5^2}}2
+ =0.3650762242\ldots ,
+\]
+and the nonowner frame at that contact has an axis within
+\[
+ \alpha_5:=
+ \frac12\arcsin\!\left(
+  \bigl(2\sqrt2q_5-1\bigr)^2-1
+ \right)
+ =0.2046255129\ldots
+\]
+of the selected normal or its perpendicular.
+\end{proposition}
+
+\begin{proof}
+The other four edges each cost at least \(1/\sqrt2\), so
+\[
+ \frac{H_e}{\ell_e}
+ \leq\frac{18}{5}-\frac4{\sqrt2}=q_5.
+\]
+Now \(H_e\geq1\) and \(\ell_e\leq\sqrt2\), proving
+\eqref{eq:kite-cheap-five-edge-bounds}.  If
+\(\ell_e=a_e+b_e\), where \(a_e,b_e\geq0\) and
+\(a_e^2+b_e^2=1\), solving the quadratic at
+\(a_e+b_e=\ell_5\) gives the stated lower bound on both coordinates.
+
+The selected normal is a frame axis of one incident square.  Hence
+\[
+ H_e=1+
+ \frac{\cos\alpha_e+\sin\alpha_e-1}{2}.
+\]
+Since \(\ell_e\leq\sqrt2\),
+\[
+ \sum_{e\in P}(H_e-1)
+ \leq\sqrt2\,W(P)-5
+ \leq\frac{18\sqrt2}{5}-5.
+\]
+The concave function
+\[
+ g(\alpha)=\frac{\cos\alpha+\sin\alpha-1}{2}
+\]
+lies above its chord on \([0,\pi/4]\), and therefore
+\[
+ g(\alpha)\geq\frac{2(\sqrt2-1)}{\pi}\alpha.
+\]
+This proves \eqref{eq:kite-cheap-five-total-frame-turn}.
+The advertised strict comparison \(A_5<\pi/4\) is equivalent to
+\(31\sqrt2<45\), whose square is \(1922<2025\).
+
+Finally the nonowner support width in the selected direction is
+\[
+ 2H_e-1=\cos\alpha_e+\sin\alpha_e
+ \leq2\sqrt2q_5-1.
+\]
+Since
+\((\cos\alpha+\sin\alpha)^2=1+\sin(2\alpha)\), inversion on
+\([0,\pi/4]\) gives the displayed \(\alpha_5\).
+\end{proof}
+
+\begin{proposition}[Wall work forces a three- or four-contact route]
+\label{prop:kite-augmented-work-four-route}
+Retain the normalized route decompositions of
+Proposition~\ref{prop:kite-global-short-route-flow}, with
+\(L_0\leq L\leq23/5\).  For a horizontal wall route \(P\), let \(Q_-\) and
+\(Q_+\) be its left-
+and right-wall endpoint squares; for a vertical route use its bottom- and
+top-wall endpoints.  If \(p_Q\) is the common horizontal and vertical
+projection width of \(Q\), define the augmented route work
+\begin{equation}
+ \widetilde W(P)=
+ \sum_{e\in P}\frac{H_e}{\ell_e}
+ +\frac{p_{Q_-}+p_{Q_+}}2.
+ \label{eq:kite-augmented-route-work}
+\end{equation}
+Then
+\begin{equation}
+ \sum_Pw_P\widetilde W(P)\leq L.
+ \label{eq:kite-augmented-route-work-average}
+\end{equation}
+Every route with \(k\geq3\) contacts satisfies
+\begin{equation}
+ \boxed{
+ \widetilde W(P)\geq
+ 2+\frac{k-1}{\sqrt2}.}
+ \label{eq:kite-augmented-route-work-lower}
+\end{equation}
+Consequently some positive scalar-flow wall route has exactly three or four
+contact edges.  More globally, if
+\(\mathcal C=\sum_Pw_P|E(P)|\) is the weighted route length, then
+\begin{align}
+ \mathcal C&\leq1+\sqrt2(L-2),
+ \label{eq:kite-augmented-route-length-budget}\\
+ S_3+S_4&\geq
+ 2-\frac{L-2}{\sqrt2}
+ \geq2-\frac{13\sqrt2}{10}
+ =0.1615223689\ldots .
+ \label{eq:kite-three-four-route-mass}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The horizontal path decomposition exhausts each left-wall source and each
+right-wall sink multiplier; the vertical decomposition does the same for
+the bottom and top walls.  Hence the route-weighted sum of the two endpoint
+terms in \eqref{eq:kite-augmented-route-work} is exactly
+\[
+ \sum_{i,W}\mu_{iW}\rho_i(W),
+\]
+because every coordinate-wall support radius of square \(i\) is \(p_i/2\).
+The contact part is at most
+\(\sum_e\lambda_eH_e\), by the proof of
+Proposition~\ref{prop:kite-contact-work-cheap-route}.  The exact work
+identity \eqref{eq:kite-global-stress-work-identity} now proves
+\eqref{eq:kite-augmented-route-work-average}.
+
+We need a sharper bound at each end of a route.  Let \(Q\) be the endpoint,
+let \(R\) be its path neighbour, and let \(n\) be the selected normal of
+their contact.  If \(Q\) owns \(n\), then
+\(\ell=\lVert n\rVert_1=p_Q\), and
+\[
+ \frac H\ell+\frac{p_Q}{2}
+ \geq\frac1{p_Q}+\frac{p_Q}{2}
+ \geq\sqrt2
+ >1+\frac1{2\sqrt2}.
+\]
+If \(R\) owns \(n\), then \(\ell=p_R\).  The first universal support
+inequality, Lemma~\ref{lem:kite-two-universal-supports}, applied to \(Q\)
+in direction \(-n\), gives
+\[
+ r_Q(-n)+\frac{\ell}{2}p_Q\geq\ell.
+\]
+Since \(H=1/2+r_Q(-n)\),
+\begin{equation}
+ \frac H\ell+\frac{p_Q}{2}
+ \geq1+\frac1{2\ell}
+ \geq1+\frac1{2\sqrt2}.
+ \label{eq:kite-augmented-route-end-cost}
+\end{equation}
+Thus the two endpoint contact--wall pairs together cost at least
+\(2+1/\sqrt2\).  Each of the other \(k-2\) contacts costs at least
+\(1/\sqrt2\), proving
+\eqref{eq:kite-augmented-route-work-lower}.
+
+The route weights total one, so
+\eqref{eq:kite-augmented-route-work-average} selects a route with
+\(\widetilde W(P)\leq L\).  If it had five or more contacts, then
+\[
+ \widetilde W(P)\geq2+2\sqrt2
+ >\frac{23}{5}\geq L;
+\]
+the strict comparison is \(10\sqrt2>13\).  Every route has at least three
+contacts, leaving only three and four.
+
+Finally, multiply
+\eqref{eq:kite-augmented-route-work-lower} by route weights and sum:
+\[
+ L\geq2+\frac{\mathcal C-1}{\sqrt2}.
+\]
+This is \eqref{eq:kite-augmented-route-length-budget}.  If
+\(S=S_3+S_4\), then
+\[
+ \mathcal C\geq3S+5(1-S)=5-2S.
+\]
+Combining the last two inequalities proves
+\eqref{eq:kite-three-four-route-mass}; the final numerical bound uses
+\(L\leq23/5\).
+\end{proof}
+
 For the following charge, the established lower bound
 \[
  L\geq L_0:=\frac{40\sqrt2+19}{17}>3\sqrt2
@@ -4803,6 +5101,194 @@ be \(\omega_*\).  Indeed, for a unit vector \(n\), put
 \]
 so the distance charge termwise dominates the product charge.
 
+\begin{proposition}[Weighted coercivity of the short-route distribution]
+\label{prop:kite-weighted-short-route-coercivity}
+Under the hypotheses of
+Proposition~\ref{prop:kite-explicit-global-oblique-charge}, let \(S_k\)
+be the total scalar-flow weight on routes with \(k\) contact edges.  Then
+\begin{align}
+ (5-L)S_4+\sum_{k\geq5}S_k&\leq8\Omega,
+ \label{eq:kite-weighted-long-route-obliquity}\\
+ gS_3&\leq12\Omega,
+ \qquad
+ g:=\frac{23\sqrt2-32}{17}.
+ \label{eq:kite-weighted-three-route-obliquity}
+\end{align}
+The first inequality drives small oblique-contact mass towards three-edge
+routes, while the second charges that residue as well.  Thus no route-length
+class is free of quantitative obliquity.
+\end{proposition}
+
+\begin{proof}
+For one horizontal route \(P\), put
+\[
+ A(P)=\sum_{e\in P}|(n_e)_y|;
+\]
+use the horizontal component for a vertical route.  Suppose first that
+\(P\) has \(k\geq4\) edges.  If some edge defect exceeds \(1/4\), then
+\(4A(P)>1\).  Otherwise
+\eqref{eq:kite-oblique-route-width-error} applies, and the \(k+1\) frame
+widths on the route are each at least one.  Hence
+\[
+ 4A(P)\geq
+ \left|L-\sum_{i\in P}p_i\right|
+ =\sum_{i\in P}p_i-L
+ \geq k+1-L.
+\]
+Consequently
+\[
+ 4A(P)\geq
+ \begin{cases}
+ 5-L,&k=4,\\
+ 1,&k\geq5.
+ \end{cases}
+\]
+Multiply by route weights and sum.  The total weighted edge defect is at
+most \(2\Omega\), as proved in
+Proposition~\ref{prop:kite-explicit-global-oblique-charge}, giving
+\eqref{eq:kite-weighted-long-route-obliquity}.
+
+For a three-edge route,
+\eqref{eq:kite-oblique-route-coercivity} gives
+\[
+ g\leq4A(P)+\frac65\sum_{i\in P}\chi_i
+ \leq4A(P)+2\sum_{i\in P}\chi_i.
+\]
+After weighted summation, the edge term is at most \(8\Omega\), while the
+frame term is at most \(4\Omega\).  This proves
+\eqref{eq:kite-weighted-three-route-obliquity}.
+\end{proof}
+
+\begin{proposition}[The global signed transverse-torque identity]
+\label{prop:kite-global-signed-transverse-torque}
+Let a positive minimum-side stress balance torque at actual contact and
+wall application points.  Orient a positive contact row \(e=i\to j\) by
+its selected unit normal \(n_e\), put \(t_e=Jn_e\), and write
+\begin{equation}
+ z_j-z_i=H_en_e+\tau_et_e.
+ \label{eq:kite-contact-normal-transverse-decomposition}
+\end{equation}
+For a positive wall incidence \((i,W)\), let \(w_{iW}\) be its unit force
+direction as it appears in
+\eqref{eq:kite-minimum-side-equilibrium}, let \(q_{iW}\) be the actual
+application point relative to the square center, and put
+\[
+ \kappa_{iW}=q_{iW}\mathbin{\times}w_{iW}.
+\]
+Then
+\begin{equation}
+ \boxed{
+ -\sum_e\lambda_e\tau_e+
+ \sum_{i,W}\mu_{iW}\kappa_{iW}=0.}
+ \label{eq:kite-global-signed-transverse-torque}
+\end{equation}
+Moreover the exact rowwise bounds are
+\begin{equation}
+ |\tau_e|\leq1,\qquad
+ |\kappa_{iW}|\leq\frac12.
+ \label{eq:kite-transverse-torque-row-bounds}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(P_e\) be the common physical application point of contact \(e=i\to
+j\), and put \(q_i=P_e-z_i\), \(q_j=P_e-z_j\).  The contact forces in the
+equilibrium convention are \(+\lambda_en_e\) at \(i\) and
+\(-\lambda_en_e\) at \(j\).  Their total moment about the two square
+centers is
+\[
+ \lambda_e(q_i-q_j)\mathbin{\times}n_e
+ =\lambda_e(z_j-z_i)\mathbin{\times}n_e
+ =-\lambda_e\tau_e,
+\]
+because \(Jn_e\times n_e=-1\).  Sum the actual torque equations over all
+squares.  Contact pairs combine as above and wall rows contribute
+\(\mu_{iW}\kappa_{iW}\), proving
+\eqref{eq:kite-global-signed-transverse-torque}.
+
+For the first bound, the selected normal is a frame axis of at least one
+incident square.  On an \(n_e\)-support face, the transverse coordinate
+of the owner application point lies in \([-1/2,1/2]\).  For the other
+square the support face is either another unit face, with the same bound,
+or a vertex.  If its reduced mismatch from \(n_e\) is \(\alpha\), that
+vertex has transverse coordinate
+\(\pm(\cos\alpha-\sin\alpha)/2\), again of magnitude at most \(1/2\).
+Since
+\[
+ \tau_e=(q_i-q_j)\mathbin{\cdot}t_e,
+\]
+one has \(|\tau_e|\leq1\).
+
+For a coordinate wall, a nonaxial square has a unique support vertex whose
+coordinate transverse to the wall has magnitude
+\((\cos\theta-\sin\theta)/2\leq1/2\).  In the axial case the exposed unit
+face itself has transverse interval \([-1/2,1/2]\).  Reflections and
+quarter turns cover all walls and chiralities, proving the second bound.
+\end{proof}
+
+\begin{corollary}[Coherent signed shear has an exact repair cost]
+\label{cor:kite-signed-shear-repair-cost}
+In the setting of
+Proposition~\ref{prop:kite-global-signed-transverse-torque}, let
+\(\mathcal E_-\) be a set of contact rows on which
+\[
+ \tau_e\leq-\tau_0
+\]
+for some \(\tau_0>0\), and let \(\mathcal W_+\) be a set of wall rows on
+which
+\[
+ \kappa_{iW}\geq\eta_0
+\]
+for some \(\eta_0>0\).  Put
+\[
+ M_-=\sum_{e\in\mathcal E_-}\lambda_e,\qquad
+ U_+=\sum_{(i,W)\in\mathcal W_+}\mu_{iW},
+\]
+and let \(R_c,R_w\) be the contact and wall multiplier masses outside
+these two sets.  Then
+\begin{equation}
+ \boxed{
+ R_c+\frac12R_w\geq\tau_0M_-+\eta_0U_+.}
+ \label{eq:kite-signed-shear-repair-cost}
+\end{equation}
+In a normalized stress, where the total wall mass is two, this implies
+\begin{equation}
+ \mathcal M\geq
+ M_-+
+ \left[
+ \tau_0M_-+\eta_0U_+-\frac{2-U_+}{2}
+ \right]_+.
+ \label{eq:kite-signed-shear-global-contact-cost}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The selected rows contribute at least
+\(\tau_0M_-+\eta_0U_+\) with the positive sign in
+\eqref{eq:kite-global-signed-transverse-torque}.  All remaining contact
+and wall rows together can cancel at most
+\(R_c+R_w/2\), by
+\eqref{eq:kite-transverse-torque-row-bounds}.  This proves the first
+claim.  Finally \(R_w\leq2-U_+\) and
+\(\mathcal M\geq M_-+R_c\), which gives the second.
+\end{proof}
+
+\begin{remark}[Why the scalar charges alone cannot close]
+\label{rem:kite-scalar-charge-countermodel}
+The new sign is essential.  For example, the abstract assignment
+\[
+ \mathcal M=3,\qquad S_4=1,\qquad
+ S_k=0\ (k\ne4),\qquad\Omega=\frac12
+\]
+satisfies the multiplier budget, the route-length budget,
+Proposition~\ref{prop:kite-global-short-route-flow}, and
+Proposition~\ref{prop:kite-weighted-short-route-coercivity}.  It is not
+claimed to arise from a packing; it proves only that no algebraic
+combination of those scalar conclusions can give the desired
+contradiction.  A successful terminal must retain signed transverse
+geometry, incidence structure, or both.
+\end{remark}
+
 \begin{corollary}[Every three-edge wall route creates an ear or new wall load]
 \label{cor:kite-three-edge-route-ear-or-wall}
 Let \(C\) be a torque-qualified positive-stress component in the target
@@ -4832,6 +5318,65 @@ leaving one nonzero attachment force equal to zero, an impossibility.
 Thus every wall-free \(K\) has at least two attachment edges.  Such two
 attachments, together with a path inside \(K\), give the claimed positive
 ear or cycle.
+\end{proof}
+
+\begin{proposition}[The short-route structural trichotomy]
+\label{prop:kite-short-route-structural-terminal}
+Let \(C\) be a torque-qualified positive-stress component in the target
+side interval, and suppose it contains a positive route across a pair of
+opposite walls with at most four contact edges.  Choose a shortest such
+route \(P\).  Then one of the following holds:
+\begin{enumerate}
+\item \(P\) has three edges and creates the ear or new wall load of
+Corollary~\ref{cor:kite-three-edge-route-ear-or-wall};
+\item \(P\) has four edges and a component of \(C-V(P)\) either carries a
+positive wall row or has at least two positive attachments to \(P\), hence
+creates a positive-stress ear or cycle;
+\item \(C=P=Q_0-Q_1-Q_2-Q_3-Q_4\), and one of the route endpoints
+\(Q_0,Q_4\) carries a positive wall row in the transverse coordinate as
+well as its route wall row.  Thus the isolated five-square path has a
+genuine adjacent-wall corner carrier and positive load in both coordinate
+directions.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The opposite-wall center-gap estimate shows that \(P\) has at least three
+edges.  The three-edge case is exactly
+Corollary~\ref{cor:kite-three-edge-route-ear-or-wall}, so suppose
+\[
+ P=Q_0-Q_1-Q_2-Q_3-Q_4.
+\]
+Shortestness makes \(P\) geodesic and excludes every nonconsecutive
+positive chord.
+
+Let \(K\) be a component of \(C-V(P)\).  If \(K\) has no positive wall row,
+sum center equilibrium over its vertices.  Internal contact forces cancel.
+It cannot have only one attachment to \(P\), since the remaining single
+nonzero force could not vanish.  Hence it has at least two attachments,
+which together with a path through \(K\) give a positive ear or cycle.
+This proves the second alternative unless \(C=P\).
+
+Assume \(C=P\), and write \(V_C\) for its common bottom and top load.  If
+\(V_C=0\), shortestness makes \(Q_0\) and \(Q_4\) the only possible
+route-coordinate wall carriers.  Every path edge is a bridge; summing
+equilibrium on either side of it therefore makes its contact force parallel
+to the route coordinate.  All positive contacts would be
+coordinate-parallel, contradicting
+Proposition~\ref{prop:kite-torque-forces-oblique-contact}.  Thus \(V_C>0\).
+
+Choose positive bottom and top carriers \(Q_b,Q_t\).  Their index distance
+is at least three.  Otherwise at most two physical contacts would span
+their center-coordinate gap, whereas
+\[
+ L-\sqrt2>2\sqrt2.
+\]
+The only index pairs in a five-vertex path at distance at least three are
+\[
+ \{0,3\},\qquad\{0,4\},\qquad\{1,4\}.
+\]
+Each contains a route endpoint, which therefore carries an adjacent
+transverse wall row.  This is the third alternative.
 \end{proof}
 
 \begin{proposition}[Quantitative torque charge for a horizontal three-route]
@@ -5931,6 +6476,69 @@ For \(k=\ell\) the second coordinate is one; for every other integer
 \(k-\ell\), one of the two coordinates has absolute value at least one.
 Thus the two rows are interior-disjoint.  The lowest vertices of the
 translated squares have horizontal coordinates \(s+kd\), as claimed.
+\end{proof}
+
+\begin{corollary}[The exact tilted \(4\times4\) lattice has one-signed torque]
+\label{cor:kite-tilted-four-by-four-signed-torque}
+With the notation of
+Proposition~\ref{prop:kite-tilted-bottom-row-slots}, place sixteen
+common-frame squares at
+\[
+ Z_{k\ell}=B_k+\ell d e_y,
+ \qquad0\leq k,\ell\leq3.
+\]
+They form a packing in the side-\(23/5\) container.  However, no nonzero
+nonnegative stress supported on its physical contact and wall rows can
+balance torque at the actual application points.  In particular, this
+efficient scalar and frozen-frame model is not a full-variable
+minimum-side terminal.
+\end{corollary}
+
+\begin{proof}
+Put \(t=s/c\) and \(\Delta=c-s>0\).  In the common frame \(u,v\), the
+center displacement with integer grid difference \((a,b)\) has coordinates
+\[
+ d(ae_x+be_y)=(a+bt)u+(b-at)v.
+\]
+If exactly one of \(a,b\) is nonzero, one coordinate has absolute value at
+least one.  If both are nonzero, the sum of their squared common-frame
+coordinates is
+\[
+ (1+t^2)(a^2+b^2)>2,
+\]
+so again one absolute coordinate exceeds one.  Thus the sixteen squares
+are interior-disjoint.  Since \(p+3d=23/5\), the four boundary rows meet
+the four container walls.  Equality in the preceding separation check
+also shows that the only contacts are horizontal and vertical nearest
+neighbours.
+
+Orient a horizontal contact to the right.  Its selected normal is \(u\),
+its transverse unit vector is \(v\), and
+\[
+ d e_x=u-tv,\qquad \tau=-t.
+\]
+Orient a vertical contact upwards.  Its selected normal is \(v\), its
+transverse unit vector is \(Jv=-u\), and
+\[
+ d e_y=tu+v,\qquad \tau=-t.
+\]
+Hence every positive contact row contributes
+\(-\lambda_e\tau_e=t\lambda_e>0\) to
+\eqref{eq:kite-global-signed-transverse-torque}.
+
+The four coordinate-wall force directions in the equilibrium convention
+are
+\[
+ -e_x,\quad e_x,\quad-e_y,\quad e_y.
+\]
+At the corresponding support vertices of this positive-chirality frame,
+direct calculation gives
+\[
+ q_{iW}\mathbin{\times}w_{iW}=\frac{\Delta}{2}>0
+\]
+on every wall.  Thus every nonzero term in
+\eqref{eq:kite-global-signed-transverse-torque} is positive, contradicting
+the identity.
 \end{proof}
 
 \begin{remark}[Why the tilted row must branch under physical torque]
