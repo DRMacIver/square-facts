@@ -6656,11 +6656,112 @@ usual unavoidable input and certificate directories.  They are replayed by
 \texttt{make verify-s17-four-chain-diagonal}.
 \end{proof}
 
-This proposition supplies an open orientation-sensitive patch of the
+The same conditional transversal has substantially more room at the
+published endpoint.  The next proposition records a rational enclosure of
+that endpoint computation, rather than relying on a decimal evaluation of
+Green's constant.
+
+\begin{proposition}[A robust endpoint four-square terminal patch]
+\label{prop:kite-endpoint-four-chain-diagonal-terminal}
+Put
+\[
+ L_0=\frac{40\sqrt2+19}{17},\qquad
+ d_0=\frac{L_0-\sqrt2}{3},\qquad
+ e_0=\frac{4\sqrt2-L_0}{3},
+\]
+and let four nominal \(45^\circ\) squares have centers
+\[
+ C_i^0=\left(\frac1{\sqrt2}+i d_0,
+              L_0-2\sqrt2+i e_0\right),
+ \qquad 0\leq i\leq3.
+\]
+Suppose a packing in the side-\(L_0\) square contains four indexed squares
+whose center coordinates are each within \(19/1000\) of the corresponding
+coordinates of \(C_i^0\), and whose reduced frame angles are each within
+\(19/1000\) radians of \(\pi/4\).  Then the whole packing contains at most
+sixteen squares.
+\end{proposition}
+
+\begin{proof}
+The nominal squares form a left--right physical contact chain.  Indeed,
+the endpoint squares touch the two vertical walls, while
+\[
+ d_0+e_0=\sqrt2.
+\]
+Thus the component of each consecutive center difference on the common
+diagonal frame axis is one.  Its transverse component lies strictly between
+\(-1\) and \(1\), and nonconsecutive squares are separated by at least two
+on the first diagonal coordinate.
+
+For the interval computation use the rational container side
+\[
+ \widehat L=4.44521>L_0.
+\]
+This comparison is exact: it is equivalent to
+\(\sqrt2<5656857/4000000\), and
+\[
+ 5656857^2-2\mathbin{\cdot}4000000^2=31118449>0.
+\]
+Take the following twelve points in the side-\(\widehat L\) square:
+\[
+\begin{gathered}
+ (0.4348573417,3.5271762162),\quad
+ (0.9180321659,0.4348573417),\\
+ (0.9180321659,2.9473664272),\quad
+ (1.3045720252,3.5271762162),\\
+ (1.4012069900,0.7247622362),\quad
+ (2.1742867086,3.5271762162),\\
+ (2.2709216734,0.9180321659),\quad
+ (2.9473664272,0.9180321659),\\
+ (3.0767446810,3.7563792197),\quad
+ (3.5271762162,1.2079370603),\\
+ (3.5271762162,4.0103510403),\quad
+ (3.6238111810,0.8213972010).
+\end{gathered}
+\]
+The four decimal obstacle centers used by the certificate are
+\[
+\begin{gathered}
+ (0.7071067812,1.6167812573),\quad
+ (1.7174383877,2.0206632131),\\
+ (2.7277699943,2.4245451689),\quad
+ (3.7381016009,2.8284271247),
+\end{gathered}
+\]
+with decimal frame angle \(0.7853981634\).  The elementary bounds
+\(1.4142<\sqrt2<1.4143\) put every coordinate of \(C_i^0\) within
+\(2/10000\) of the corresponding displayed center: use
+\[
+ d_0=\frac{23\sqrt2+19}{51},\qquad
+ e_0=\frac{28\sqrt2-19}{51}
+\]
+to check the four rows directly.  The usual bounds
+\(3.14<\pi<22/7\) put \(\pi/4\) within \(1/1000\) of the displayed angle.
+Consequently the four squares in the proposition lie inside the independent
+center and angle uncertainty radii \(1/50\) used by the certificate.
+
+An outward-rounded interval enumeration proves that every unit square
+contained in the side-\(\widehat L\) container either overlaps one uncertain
+obstacle in its interior for every allowed realization of that obstacle, or
+contains one of the twelve displayed points with both square-frame
+coordinates at most \(49/100\) in absolute value.  Therefore every further
+square in the original side-\(L_0\) packing contains one of the points
+strictly in its interior.  Distinct packed squares require distinct points,
+so there are at most twelve further squares and at most sixteen in all.
+
+The certificate uses \(15867\) interval boxes.  Its committed input and
+non-atlas conditional certificate have stem
+\texttt{s17-endpoint-four-chain-diagonal-}\allowbreak\texttt{twelve-point}
+in the usual unavoidable input and certificate directories.  It is replayed
+by \texttt{make verify-s17-endpoint-}\allowbreak
+\texttt{four-chain-diagonal}.
+\end{proof}
+
+These two propositions supply open orientation-sensitive patches of the
 four-square branch in
-Corollary~\ref{cor:kite-minimum-side-long-or-P5}.  It does not yet prove
-that an arbitrary shortest four-square opposite-wall contact path lies in
-this patch; covering or analytically reducing the remaining chain
+Corollary~\ref{cor:kite-minimum-side-long-or-P5}.  They do not yet prove that
+an arbitrary shortest four-square opposite-wall contact path lies in one of
+the patches; covering or analytically reducing the remaining chain
 configuration space is still the global bridge.
 
 At a wall-free square incident with exactly two positive contact

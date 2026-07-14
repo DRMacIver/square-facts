@@ -1,0 +1,22 @@
+{
+  "certificate_kind": "conditional_unavoidable_set_v1",
+  "method": "interval_perturbed_obstacle_unavoidable_inari",
+  "valid": true,
+  "input": "s_witnesses/unavoidable_inputs/s17-endpoint-four-chain-diagonal-twelve-point.json",
+  "scale": 100,
+  "a": "4.44521",
+  "b": "4.44521",
+  "strict_below_a_index": 444,
+  "strict_below_b_index": 444,
+  "upper_bound": 12,
+  "point_count": 12,
+  "obstacle_count": 4,
+  "obstacle_center_linf_radius": "0.02",
+  "obstacle_angle_radius": "0.02",
+  "source": "endpoint twelve-point conditional transversal outside the equal-shear common-45 four-square chain at Green's L0",
+  "nodes": 15867,
+  "covered_boxes": 3790,
+  "infeasible_boxes": 4144,
+  "max_depth_seen": 28,
+  "coverage_half_width": "0.49"
+}
