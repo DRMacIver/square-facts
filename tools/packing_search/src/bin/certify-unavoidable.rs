@@ -35,6 +35,18 @@ struct Args {
     #[arg(long)]
     y_minus_x_min: Option<String>,
 
+    /// Optionally restrict square placements to the half-plane
+    /// nx * x + ny * y >= min, accounting for the square support in the
+    /// supplied (not necessarily unit) normal.  Supply all three options.
+    #[arg(long, allow_negative_numbers = true)]
+    halfplane_nx: Option<String>,
+
+    #[arg(long, allow_negative_numbers = true)]
+    halfplane_ny: Option<String>,
+
+    #[arg(long, allow_negative_numbers = true)]
+    halfplane_min: Option<String>,
+
     /// Certify that a point lies this far from the square center in both
     /// square-frame coordinates.  Values below 0.5 give strict interior hits.
     #[arg(long, default_value = "0.5")]
@@ -124,6 +136,12 @@ struct Certificate {
     max_depth_seen: usize,
     #[serde(skip_serializing_if = "Option::is_none")]
     y_minus_x_min: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    halfplane_nx: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    halfplane_ny: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    halfplane_min: Option<String>,
     coverage_half_width: String,
 }
 
@@ -168,6 +186,12 @@ struct FailureArtifact {
     max_depth_seen: usize,
     #[serde(skip_serializing_if = "Option::is_none")]
     y_minus_x_min: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    halfplane_nx: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    halfplane_ny: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    halfplane_min: Option<String>,
     coverage_half_width: String,
     search_box: FailureBox,
     midpoint_square: MidpointSquare,
@@ -302,6 +326,9 @@ fn friedman_corner_certificate(args: &Args, input: &Input) -> Result<Option<Cert
     if input.points.len() != 1
         || !input.obstacles.is_empty()
         || args.y_minus_x_min.is_some()
+        || args.halfplane_nx.is_some()
+        || args.halfplane_ny.is_some()
+        || args.halfplane_min.is_some()
         || args.coverage_half_width != "0.5"
     {
         return Ok(None);
@@ -334,6 +361,9 @@ fn friedman_corner_certificate(args: &Args, input: &Input) -> Result<Option<Cert
         infeasible_boxes: 0,
         max_depth_seen: 0,
         y_minus_x_min: None,
+        halfplane_nx: None,
+        halfplane_ny: None,
+        halfplane_min: None,
         coverage_half_width: args.coverage_half_width.clone(),
     }))
 }
@@ -356,11 +386,41 @@ fn square_box_intervals(search_box: SearchBox) -> Result<(Interval, Interval, In
     ))
 }
 
+type Halfplane = (Interval, Interval, Interval);
+
+fn general_halfplane(args: &Args) -> Result<Option<Halfplane>> {
+    match (
+        args.halfplane_nx.as_ref(),
+        args.halfplane_ny.as_ref(),
+        args.halfplane_min.as_ref(),
+    ) {
+        (None, None, None) => Ok(None),
+        (Some(nx), Some(ny), Some(minimum)) => {
+            let nx_interval = interval_from_decimal(nx).context("invalid --halfplane-nx")?;
+            let ny_interval = interval_from_decimal(ny).context("invalid --halfplane-ny")?;
+            if nx_interval.inf() == 0.0
+                && nx_interval.sup() == 0.0
+                && ny_interval.inf() == 0.0
+                && ny_interval.sup() == 0.0
+            {
+                bail!("general half-plane normal must be nonzero");
+            }
+            Ok(Some((
+                nx_interval,
+                ny_interval,
+                interval_from_decimal(minimum).context("invalid --halfplane-min")?,
+            )))
+        }
+        _ => bail!("--halfplane-nx, --halfplane-ny, and --halfplane-min must be supplied together"),
+    }
+}
+
 fn no_contained_square_possible(
     search_box: SearchBox,
     a: Interval,
     b: Interval,
     y_minus_x_min: Option<Interval>,
+    halfplane: Option<Halfplane>,
 ) -> Result<bool> {
     let (x, y, theta) = square_box_intervals(search_box)?;
     let half = interval_from_decimal("0.5")?;
@@ -384,6 +444,16 @@ fn no_contained_square_possible(
         let diagonal_support = half * ((s - c).abs() + s + c);
         let required_center_difference = diagonal_min + diagonal_support;
         if y.sup() - x.inf() < required_center_difference.inf() {
+            return Ok(true);
+        }
+    }
+
+    if let Some((nx, ny, minimum)) = halfplane {
+        let frame_axes = axes(theta);
+        let normal = (nx, ny);
+        let support = half * (dot(normal, frame_axes[0]).abs() + dot(normal, frame_axes[1]).abs());
+        let center_projection = nx * x + ny * y;
+        if (center_projection - support).sup() < minimum.inf() {
             return Ok(true);
         }
     }
@@ -541,6 +611,9 @@ fn write_failure_artifact(
         infeasible_boxes,
         max_depth_seen,
         y_minus_x_min: args.y_minus_x_min.clone(),
+        halfplane_nx: args.halfplane_nx.clone(),
+        halfplane_ny: args.halfplane_ny.clone(),
+        halfplane_min: args.halfplane_min.clone(),
         coverage_half_width: args.coverage_half_width.clone(),
         search_box: FailureBox {
             x_low: search_box.x_low,
@@ -570,9 +643,10 @@ fn classify(
     obstacle_center_linf_radius: Interval,
     obstacle_angle_radius: Interval,
     y_minus_x_min: Option<Interval>,
+    halfplane: Option<Halfplane>,
     coverage_half_width: Interval,
 ) -> Result<BoxStatus> {
-    if no_contained_square_possible(search_box, a, b, y_minus_x_min)? {
+    if no_contained_square_possible(search_box, a, b, y_minus_x_min, halfplane)? {
         return Ok(BoxStatus::Infeasible);
     }
     for point in points {
@@ -657,6 +731,7 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         .as_ref()
         .map(|text| interval_from_decimal(text))
         .transpose()?;
+    let halfplane_interval = general_halfplane(args)?;
     let coverage_half_width_interval = interval_from_decimal(&args.coverage_half_width)
         .context("invalid --coverage-half-width")?;
     let obstacle_center_linf_radius_interval = input.obstacle_center_linf_radius.interval()?;
@@ -722,6 +797,7 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
             obstacle_center_linf_radius_interval,
             obstacle_angle_radius_interval,
             y_minus_x_min_interval,
+            halfplane_interval,
             coverage_half_width_interval,
         )? {
             BoxStatus::Covered => covered_boxes += 1,
@@ -750,7 +826,7 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
     Ok(Certificate {
         certificate_kind: if !input.obstacles.is_empty() {
             "conditional_unavoidable_set_v1".to_string()
-        } else if args.y_minus_x_min.is_some() {
+        } else if args.y_minus_x_min.is_some() || halfplane_interval.is_some() {
             "halfplane_unavoidable_set_v1".to_string()
         } else {
             "unavoidable_set_v1".to_string()
@@ -764,7 +840,7 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
             "interval_rotated_obstacle_unavoidable_inari".to_string()
         } else if !input.obstacles.is_empty() {
             "interval_axis_obstacle_unavoidable_inari".to_string()
-        } else if args.y_minus_x_min.is_some() {
+        } else if args.y_minus_x_min.is_some() || halfplane_interval.is_some() {
             "interval_halfplane_unavoidable_inari".to_string()
         } else {
             "interval_unavoidable_inari".to_string()
@@ -787,6 +863,9 @@ fn certify(args: &Args, input: &Input) -> Result<Certificate> {
         infeasible_boxes,
         max_depth_seen,
         y_minus_x_min: args.y_minus_x_min.clone(),
+        halfplane_nx: args.halfplane_nx.clone(),
+        halfplane_ny: args.halfplane_ny.clone(),
+        halfplane_min: args.halfplane_min.clone(),
         coverage_half_width: args.coverage_half_width.clone(),
     })
 }
@@ -834,7 +913,10 @@ mod tests {
     fn halfplane_prunes_square_crossing_diagonal_boundary() {
         let a = interval_from_decimal("4.6").unwrap();
         let d = interval_from_decimal("0.7071067811865475").unwrap();
-        assert!(no_contained_square_possible(singleton_box(1.0, 1.0, 0.0), a, a, Some(d)).unwrap());
+        assert!(
+            no_contained_square_possible(singleton_box(1.0, 1.0, 0.0), a, a, Some(d), None,)
+                .unwrap()
+        );
     }
 
     #[test]
@@ -842,8 +924,52 @@ mod tests {
         let a = interval_from_decimal("4.6").unwrap();
         let d = interval_from_decimal("0.7071067811865475").unwrap();
         assert!(
-            !no_contained_square_possible(singleton_box(0.5, 2.3, 0.0), a, a, Some(d)).unwrap()
+            !no_contained_square_possible(singleton_box(0.5, 2.3, 0.0), a, a, Some(d), None,)
+                .unwrap()
         );
+    }
+
+    #[test]
+    fn general_halfplane_accounts_for_square_support() {
+        let side = interval_from_decimal("4.6").unwrap();
+        let nx = interval_from_decimal("-0.6").unwrap();
+        let ny = interval_from_decimal("0.8").unwrap();
+        let minimum = interval_from_decimal("0.2").unwrap();
+        let halfplane = Some((nx, ny, minimum));
+        assert!(no_contained_square_possible(
+            singleton_box(1.0, 1.0, 0.0),
+            side,
+            side,
+            None,
+            halfplane,
+        )
+        .unwrap());
+        assert!(!no_contained_square_possible(
+            singleton_box(0.6, 2.0, 0.0),
+            side,
+            side,
+            None,
+            halfplane,
+        )
+        .unwrap());
+    }
+
+    #[test]
+    fn general_halfplane_accepts_negative_cli_components() {
+        let args = Args::try_parse_from([
+            "certify-unavoidable",
+            "dummy.json",
+            "--halfplane-nx",
+            "-1",
+            "--halfplane-ny",
+            "1",
+            "--halfplane-min",
+            "-0.25",
+        ])
+        .unwrap();
+        assert_eq!(args.halfplane_nx.as_deref(), Some("-1"));
+        assert_eq!(args.halfplane_ny.as_deref(), Some("1"));
+        assert_eq!(args.halfplane_min.as_deref(), Some("-0.25"));
     }
 
     fn obstacle_at(x: &str, y: &str, theta: &str) -> ObstacleText {

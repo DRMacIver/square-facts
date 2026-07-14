@@ -238,6 +238,14 @@ counterexample certificate.
 For conditional half-plane domains, `certify-unavoidable` also accepts
 `--y-minus-x-min d`.  The resulting
 `halfplane_unavoidable_set_v1` artifact is deliberately not an atlas source.
+For an arbitrary closed half-plane, supply the all-or-none triple
+`--halfplane-nx nx --halfplane-ny ny --halfplane-min d`.  The admissible unit
+square must lie wholly in `nx*x + ny*y >= d`; the checker subtracts its exact
+orientation-dependent support `(abs(n.u) + abs(n.v))/2` from the center
+projection.  The normal need not be normalized.  If the diagonal shortcut and
+the general triple are both supplied, their intersection is imposed.  These
+artifacts likewise remain non-atlas sources; with obstacle squares present,
+their kind is `conditional_unavoidable_set_v1`.
 Use `--coverage-half-width r` with `r < 0.5` when the application needs each
 hit to lie strictly inside the packed square.  The four-point certificate for
 the narrow triangular cap and the seven-point certificate for the largest cap
