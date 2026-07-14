@@ -61,7 +61,7 @@ FOUR_CENTER_SHARD_COUNT ?= 4
 FOUR_CENTER_SHARD_INDEX ?= 0
 export PDFLATEX
 
-.PHONY: all pdf doc center-area-paper s17-defect-note s17-kite-note s17-green-defect-note verify-s17-green-near-triangulation verify-s17-green-adjacent-threading verify-s17-green-boundary-ledger verify-s17-green-r0-outer-loss verify-s17-green-l1-central verify-s17-diagonal-cap verify-s17-axis-boundary verify-s17-diagonal-wall-elbow verify-s17-diagonal-wall-arc verify-s17-four-chain-diagonal verify-s17-endpoint-four-chain-diagonal verify-s17-endpoint-shallow-v-companion literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc center-area-paper s17-defect-note s17-kite-note s17-green-defect-note verify-s17-green-near-triangulation verify-s17-green-adjacent-threading verify-s17-green-boundary-ledger verify-s17-green-r0-outer-loss verify-s17-green-l1-branch-pruning verify-s17-green-l1-central verify-s17-diagonal-cap verify-s17-axis-boundary verify-s17-diagonal-wall-elbow verify-s17-diagonal-wall-arc verify-s17-four-chain-diagonal verify-s17-endpoint-four-chain-diagonal verify-s17-endpoint-shallow-v-companion literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 
 all: lean pdf rust
 
@@ -91,6 +91,9 @@ verify-s17-green-boundary-ledger:
 verify-s17-green-r0-outer-loss:
 	$(PYTHON) scripts/s17_green_r0_outer_loss.py --certificate \
 		doc/certificates/s17-green-r0-outer-loss.cert.json
+
+verify-s17-green-l1-branch-pruning:
+	$(PYTHON) scripts/s17_green_l1_branch_pruning.py
 
 verify-s17-green-l1-central:
 	$(PYTHON) scripts/s17_green_l1_central.py
