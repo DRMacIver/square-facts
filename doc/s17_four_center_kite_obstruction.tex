@@ -6223,6 +6223,144 @@ uniform point system for each directed site family, with a case split between
 the two systems.  Each system must still cover every owner-axis branch and
 every companion in its own family.
 
+\begin{lemma}[The sixteen-point defect budget]
+\label{lem:kite-sixteen-point-defect-budget}
+Let \(P\) be a set of sixteen points, and let \(\mathcal A\) be a family of
+seventeen pairwise interior-disjoint squares.  For \(S\in\mathcal A\), put
+\[
+ h(S)=\#(P\cap\operatorname{int}S).
+\]
+Let \(E\) be the number of squares with \(h(S)=0\), let \(U\) be the number
+of points of \(P\) which lie in no square interior, and put
+\[
+ R=\sum_{S:\,h(S)\geq1}\bigl(h(S)-1\bigr).
+\]
+Then
+\begin{equation}
+ E=U+R+1.
+ \label{eq:kite-sixteen-point-defect-identity}
+\end{equation}
+Call a point \emph{lost} if it is unused or lies in the interior of a square
+which contains at least two points of \(P\).  The number of lost points is at
+most
+\begin{equation}
+ 2E-2.
+ \label{eq:kite-sixteen-point-lost-budget}
+\end{equation}
+Consequently, any geometric argument which forces at least \(2E-1\)
+distinct lost points from the \(E\) empty squares rules out the family.
+\end{lemma}
+
+\begin{proof}
+Put \(H=\sum_{S\in\mathcal A}h(S)\).  Interior disjointness means that no
+point of \(P\) contributes to two summands, so \(U=16-H\).  There are
+\(17-E\) nonempty squares, and hence
+\[
+ R=H-(17-E).
+\]
+Adding the two identities gives \(U+R=E-1\), which proves
+\eqref{eq:kite-sixteen-point-defect-identity}.
+
+The lost points consist of the \(U\) unused points and all points counted by
+squares with \(h(S)\geq2\).  Since \(h\leq2(h-1)\) for every integer
+\(h\geq2\), their number is at most
+\[
+ U+2R=2(E-1)-U\leq2E-2.
+\]
+The last assertion is immediate.
+\end{proof}
+
+\begin{lemma}[Matching refinement of the defect budget]
+\label{lem:kite-sixteen-point-defect-matching-budget}
+Retain the notation of
+Lemma~\ref{lem:kite-sixteen-point-defect-budget}, and let \(B\subseteq P\)
+be the lost-point set.  Let \(\Gamma\) be a graph on \(P\) with the property
+that, whenever a square of \(\mathcal A\) contains at least two points of
+\(P\), at least one pair among those points is an edge of \(\Gamma\).  If
+\(\nu(\Gamma[B])\) is the matching number of the subgraph induced by \(B\),
+then
+\begin{equation}
+ U+R\geq |B|-\nu(\Gamma[B]).
+ \label{eq:kite-sixteen-point-defect-matching-budget}
+\end{equation}
+Thus a collection of empty-square loss clauses is contradictory whenever
+every lost set satisfying the clauses obeys
+\(|B|-\nu(\Gamma[B])\geq E\).
+
+Suppose more specifically that \(\Gamma\) contains every pair of points
+which can occur together in a square interior.  Let \(D\) be a matching in
+\(\Gamma\), and suppose no square of \(\mathcal A\) has
+\(P\)-hit set exactly equal to an edge of \(D\).  Then the same conclusions
+hold with \(\Gamma\setminus D\) in place of \(\Gamma\).
+\end{lemma}
+
+\begin{proof}
+Let \(q\) be the number of squares which contain at least two points of
+\(P\).  The definition of \(B\) gives the exact identity
+\[
+ U+R
+ =U+\sum_{S:\,h(S)\geq2}(h(S)-1)
+ =|B|-q.
+\]
+Choose in each of the \(q\) multi-point squares one edge of \(\Gamma\)
+between two of its points.  Distinct square interiors contain disjoint
+subsets of \(P\), so the chosen edges form a matching in \(\Gamma[B]\).
+Consequently \(q\leq\nu(\Gamma[B])\), which proves
+\eqref{eq:kite-sixteen-point-defect-matching-budget}.  Finally
+Lemma~\ref{lem:kite-sixteen-point-defect-budget} gives \(U+R=E-1\), so the
+displayed sufficient condition is impossible.
+
+For the final assertion, consider the \(P\)-hit set \(K\) of a multi-point
+square.  If \(|K|=2\), its unique pair is not in \(D\) by hypothesis.  If
+\(|K|\geq3\), not all pairs from \(K\) can lie in the matching \(D\), so
+some pair remains in \(\Gamma\setminus D\).  Thus this deleted-edge graph
+still has the property required in the first paragraph.
+\end{proof}
+
+\begin{lemma}[A short defect segment carries at most one threaded square]
+\label{lem:kite-short-defect-segment-unique-thread}
+Let \(pq\) be a segment of length less than two.  There do not exist two
+interior-disjoint unit squares such that, for each square, the line through
+\(pq\) crosses the square between a pair of opposite sides and the resulting
+open chord is contained in \(pq\).
+\end{lemma}
+
+\begin{proof}
+Let \(v\) be a unit vector along the line, and let \(n\) be the unit normal
+to the crossed pair of opposite sides of one square.  Those sides are at
+distance one, so the open chord has length
+\[
+ \frac1{|v\mathbin{\cdot}n|}\geq1.
+\]
+The two square interiors therefore cut from \(pq\) two open intervals, each
+of length at least one.  Interior disjointness makes the intervals disjoint,
+which requires \(|pq|\geq2\), a contradiction.
+\end{proof}
+
+\begin{lemma}[Route-conditioned incircle relaxation]
+\label{lem:kite-route-conditioned-incircle-relaxation}
+Let \(R\) be a packed family of unit squares in a square container, and let
+\(\mathcal O\) be a further packed family whose members are
+interior-disjoint from every member of \(R\).  The open disks of radius
+\(1/2\) about the centers of the squares in \(\mathcal O\) are contained in
+the container, are pairwise disjoint, and avoid the interiors of the route
+squares.
+
+Consequently, if no thirteen open radius-\(1/2\) disks with these properties
+fit around \(R\), then \(|\mathcal O|\leq12\).  In particular, a four-square
+route with this disk-capacity property belongs to a packing of at most
+sixteen unit squares.
+\end{lemma}
+
+\begin{proof}
+The open incircle of a unit square has radius \(1/2\) and lies in the
+square's interior.  Thus the incircles inherit containment and every stated
+interior-disjointness relation from the corresponding packed squares.  A
+family of thirteen outsider squares would therefore supply thirteen disks
+with the forbidden properties.  Taking the contrapositive proves the first
+count, and adding the four route squares proves the last assertion.
+\end{proof}
+
 \begin{proposition}[The arbitrary-axis positive-flow slope ledger]
 \label{prop:kite-positive-flow-local-slope-ledger}
 Retain a minimum-side physical stress in a container of side

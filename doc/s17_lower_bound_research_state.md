@@ -13,37 +13,49 @@ this repository is
 
 attributed to T. Green (2000, private communication) in Friedman's survey.
 
-The best-founded route to an improvement is now:
+The best immediate line of attack is now a *defect-charge* argument based on
+the natural exact sixteen-point scaffold suggested by Green's published
+figure.  That scaffold is not unavoidable: it has six narrow families of
+empty unit squares.  The useful observation is that the six failures are
+highly structured.  They lie numerically in six orientation-sensitive tubes,
+three in each of two chains, and an empty square in a tube forces nearby
+scaffold points to be unused or absorbed into multi-point squares.  A simple
+incidence count says that a hypothetical seventeen-packing with \(E\) empty
+squares has exactly \(E-1\) unused-or-repeat charge slots.  The intended
+geometric and matching argument demands at least \(E\) slots.  The cruder
+lost-point bound, useful in the easiest cases, is \(2E-2\).
 
-1. work at the exact endpoint \(L=L_0\);
-2. use frozen-frame minimum-side stress to force a labelled, cheap physical
-   contact route of four or five squares across opposite walls;
-3. first try to terminalize each four-route box by a twelve-point
-   orientation-sensitive conditional transversal;
-4. on a hard wall or tangency stratum, use stress equilibrium to force one
-   of two directed companion families, and first try a pair of branchwise
-   weighted *overhit* certificates: each system hits every compatible
-   outsider by at least \(1\), overhits every companion in its own branch by
-   at least \(1+\delta\), and has total weight less than \(13+\delta\);
-5. where that charge is unavailable, cover the whole universally quantified
-   companion family as five-obstacle charts with eleven points;
-6. cover the remaining cheap four- and five-route charts by the same
-   proof-producing outer subdivision.
+The finite charge table has passed its first deliberate falsification test.
+Adjacent tubes in either three-tube chain appear incompatible, leaving only
+\(5^2-1=24\) nonempty labelled tube subsets before symmetry.  An exhaustive
+exact-radical matching calculation over all \(2^{16}\) candidate lost-point
+sets reduces all 24 cases to one additional bottom-boundary collision lemma
+and its exact half-turn image.  The remaining proof has only five geometric
+packages:
 
-The count is then at most \(4+12=16\), with the forced companion paying the
-extra transversal charge, or \(5+11=16\) in the explicit-obstacle fallback.
-This route does not require the unresolved actual-contact torque bridge.  It
-also attacks exactly the orientation data which the global branch-and-bound
-and orientation-free unavoidable-set relaxations discard.
+1. classify every empty square into one of the six tubes in the
+   three-dimensional space \((c_x,c_y,\theta)\);
+2. deduce that one defect edge cannot carry two disjoint empty squares;
+3. certify adjacent-tube incompatibility;
+4. prove the small collection of wall-directed domino lemmas which generate
+   the loss clauses;
+5. exclude the one surviving doubleton charge collision.
 
-The immediate research target should therefore be a proof-producing outer
-cover of the common-\(45^\circ\) four-route stratum.  The bare route is a
-three-dimensional compact polyhedral family.  The preferred hard leaf keeps
-that dimension and verifies two branchwise overhit systems.  If that
-fails, a square physically contacting a specified route square adds only an
-angle and a transverse contact parameter, giving finitely many fallback
-charts of dimension at most five.  Both problems are substantially smaller
-than the original seventeen-square configuration space.
+This is not the orientation-free unavoidable-set relaxation which stalls
+near \(4.37\).  It uses the empty square's orientation, its tube label, and
+its disjointness from the singleton square assigned to each nonlost point.
+It also treats arbitrary square orientations globally, rather than extending
+one route chart one frame angle at a time.
+
+The established stressed-route programme remains the main fallback.  At the
+endpoint it forces a cheap four- or five-square physical route.  Easy route
+cells have conditional point transversals; hard cells have branchwise
+companion charges or explicit fifth-obstacle covers.  A new route-conditioned
+disk relaxation gives especially strong evidence at the hardest common-
+\(45^\circ\) vertex, but its global occupancy lemma and arbitrary-frame route
+cover are longer tasks than the six-tube experiment.  The route work should
+resume as primary if one of the local defect or domino lemmas admits a
+counterexample.
 
 ## Why excluding equality is enough
 
@@ -65,7 +77,8 @@ This need not initially supply a decimal \(\varepsilon\).  A finite endpoint
 cover whose inequalities retain positive margins should in practice persist
 to \(L_0+\varepsilon\), and can then yield an explicit rational improvement.
 
-Now suppose for contradiction that seventeen squares pack at \(L_0\).  Freeze
+For the fallback route argument, suppose for contradiction that seventeen
+squares pack at \(L_0\).  Freeze
 their orientations and minimize the container side.  Green's lower bound
 forces the frozen-frame minimum to remain exactly \(L_0\).  The established
 minimum-side LP stress is supported on genuine physical contacts and has a
@@ -92,6 +105,8 @@ inequality.  No torque qualification is used in this reduction.
 | Proof-development archive | `doc/s17_four_center_kite_obstruction.tex` |
 | Rendered archive | `make s17-kite-note` |
 | Proof-facing state map | `doc/s17_lower_bound_research_state.md` |
+| Exact Green-defect charge ledger | `scripts/s17_green_defect_charge_ledger.py` |
+| Green-defect ledger tests | `tests/test_s17_green_defect_charge_ledger.py` |
 | Conditional unavoidable-set checker | `tools/packing_search/src/bin/certify-unavoidable.rs` |
 | Exact common-\(45^\circ\) outer-manifest checker | `scripts/s17_common45_outer_manifest.py` |
 | Outer-manifest unit tests | `tests/test_s17_common45_outer_manifest.py` |
@@ -111,11 +126,15 @@ strategy.
 
 ## Established theory
 
-The following pieces are already rigorous in the TeX archive.
+The following pieces are rigorous.  The mathematical lemmas are in the TeX
+archive, while the finite defect ledger is in the listed replay script.
 
 | Result | Exact role here |
 | --- | --- |
 | Common-frame exclusion | Seventeen common-frame squares do not fit, with reserve through side \(4.6018\).  This is a useful terminal, but not a promotion theorem from nearly common frames. |
+| Sixteen-point defect bookkeeping | For any sixteen marked points and any seventeen interior-disjoint squares, if \(E\) squares contain no marked point, \(U\) points are unused, and \(R\) is the total excess point incidence in multi-point squares, then \(E=U+R+1\).  The union of unused points and points in multi-point squares has size at most \(2E-2\). |
+| Matching refinement of the defect budget | If \(B\) is the lost-point set and \(\Gamma\) contains a possible co-hit edge from every multi-point square, then \(U+R\geq |B|-\nu(\Gamma[B])\).  This lets the finite charge table account exactly for two forced losses coalescing in one double-hit square. |
+| Exact finite defect ledger | Exact \(\mathbb Q(\sqrt2)\) distance comparisons give a conservative 39-edge co-hit graph.  Exhaustion of all \(2^{16}\) lost sets for each of the 24 independent tube subsets leaves exactly seven raw failures; conditionally deleting the two half-turn-related exact-doubleton edges closes all 24.  This is a rigorous finite implication from the still-unproved geometric tube, loss-clause, and doubleton hypotheses. |
 | Minimum-side physical stress | After freezing frames and minimizing the side, a normalized LP stress is supported only on physical contacts, and some positive-stress component joins opposite walls. |
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
@@ -238,10 +257,11 @@ on one genuine open contact patch.  Replay it with
 make verify-s17-endpoint-shallow-v-companion
 ~~~
 
-The remaining task is a cover of *all* allowed companions, not evidence that
-eleven points can work.  One need not necessarily introduce the companion as
-a fifth interval obstacle.  For each directed family, a weighted hitting
-system of total weight \(W\) which hits every compatible outsider by at least
+The remaining task on this fallback branch is a cover of *all* allowed
+companions, not evidence that eleven points can work.  One need not
+necessarily introduce the companion as a fifth interval obstacle.  For each
+directed family, a weighted hitting system of total weight \(W\) which hits
+every compatible outsider by at least
 \(1\) and every companion in that family by at least \(1+\delta\) suffices
 when \(W-\delta<13\).  The two systems may differ: if the first contact
 exists, use its system; otherwise stress forces the second contact and its
@@ -278,7 +298,154 @@ These computations support one conclusion: the local checker already has
 ample power near the known motifs.  The missing object is a complete outer
 cover of route space.
 
-## Primary work programme
+### Route-conditioned half-disk capacity
+
+There is a useful intermediate relaxation which does not discard the route's
+orientation data.  Keep the actual four route squares as obstacles, but
+replace every outsider square by its open inscribed disk of radius \(1/2\).
+The disks are contained, pairwise interior-disjoint, and interior-disjoint
+from the route.  Consequently, if thirteen such disks cannot fit around a
+route \(R\), then \(\nu(R)\leq12\).
+
+At the hardest class-4 vertex of the exact common-diagonal chart, nine
+independent long numerical searches converge to the same largest common
+radius
+
+\[
+ r_*=0.49827021987936\ldots<\frac12.
+\]
+
+The apparent optimum has one disk in a small bottom pocket, two slack side
+ear disks, and a rigid symmetric ten-disk upper core.  The core reduces to
+two scalar contact equations; at \(r=1/2\) the final forced contact misses by
+about \(0.01493\).  This is only numerical evidence.  The hard missing lemma
+is global: twelve disks in the main component must have the observed
+occupancy and order.  A generic exact nonlinear solve already times out on
+the easier twelve-disk feasibility instance, so the promising proof route is
+a finite pocket/order analysis followed by exact radical inequalities, not
+an unrestricted nonlinear certificate.
+
+## Primary work programme: Green-defect charge
+
+Index the natural radical scaffold row-by-row from \(p_0\) to \(p_{15}\).
+Its six slightly long inter-row edges are
+
+\[
+ p_1p_5,\ p_2p_6,\ p_5p_9,\ p_6p_{10},\
+ p_9p_{13},\ p_{10}p_{14}.
+\]
+
+They form two chains of three tube labels, and all have exact length
+
+\[
+ d=\sqrt{\frac{40-16\sqrt2}{17}}
+   =1.010898930\ldots.
+\]
+
+Once a tube is defined by the long edge crossing the square between opposite
+sides, it contains at most one member of an interior-disjoint family.  Such a
+crossing cuts an open chord of length at least one from the defect segment;
+two disjoint threaded squares would require two disjoint such intervals and
+hence defect-edge length at least two.  This elementary uniqueness lemma is
+rigorous.  What remains open is proving that every empty square has the
+required threading description.
+
+Fine sampling of the complete contained-square parameter space finds exactly
+six major empty-square components, with preferred frame angles near
+\(59.64^\circ\) and \(30.36^\circ\).  The maximum empty clearance is about
+\((d-1)/2=0.00544946\), so these are narrow but genuine tubes.  None of this
+sampling is a certificate.
+
+For a hypothetical seventeen-packing, let \(h(S)\) be the number of scaffold
+points in the interior of a packed square.  Put
+
+\[
+ E=\#\{S:h(S)=0\},\qquad
+ U=16-\sum_S h(S),\qquad
+ R=\sum_{S:\,h(S)\geq1}(h(S)-1).
+\]
+
+Interior disjointness ensures that a scaffold point is counted at most once,
+and direct algebra gives \(E=U+R+1\).  Call a scaffold point *lost* if it is
+unused or belongs to a square with at least two scaffold points.  Since
+\(h\leq2(h-1)\) for \(h\geq2\),
+
+\[
+ \#\{\text{lost points}\}\leq U+2R\leq2E-2.
+\]
+
+It therefore suffices to force \(2E-1\) distinct lost points from the \(E\)
+empty-square tube labels.  More sharply, if \(B\) is the lost-point set and
+\(\Gamma\) is a graph containing a possible co-hit pair from every
+multi-point square, then the matching lemma gives
+
+\[
+ U+R\geq |B|-\nu(\Gamma[B]).
+\]
+
+An outer tube directly forces a boundary endpoint loss.  A middle-left empty
+square numerically forces the two clauses
+
+\[
+ (p_5\text{ lost})\lor(p_2\text{ lost}),\qquad
+ (p_9\text{ lost})\lor(p_{12}\text{ lost}),
+\]
+
+with reflected clauses on the right.  The weakest adversarial three-square
+optimization has common feasibility margin about \(-0.001429\); at its
+optimizer all three frames coincide and form a wall-directed domino chain.
+This strongly suggests a one-dimensional projection proof, but the clauses
+are not yet rigorous.
+
+An exhaustive Boolean matching calculation over all \(2^{16}\) lost sets
+and all 24 compatible tube subsets closes seventeen cases immediately.  The
+only apparent deficits in the other seven come from the co-hit edge
+\(p_1p_2\) when both bottom outer tubes occur, the half-turn edge
+\(p_{13}p_{14}\) when both top outer tubes occur, or both.  Removing just
+those conditional edges closes all 24 cases.  Thus the finite combinatorics
+reduces to one geometric statement, up to half-turn symmetry:
+
+> If disjoint empty squares occupy the two bottom outer tubes, no further
+> packed square has scaffold hit-set exactly \(\{p_1,p_2\}\).
+
+This exact-doubleton formulation is sufficient.  The two conditionally
+deleted co-hit edges form a matching.  If a multi-point square contains the
+two endpoints of a deleted edge and also a third scaffold point, one chooses
+an undeleted pair involving that third point as the square's representative
+matching edge.  Thus only the exact two-point hit set can invalidate the
+matching bound.
+
+Three broad adversarial optimizations of the contrary three-square problem
+converge to common feasibility margin \(-0.023670656\).  This is a healthy
+numerical gap but not a certificate.
+
+The finite part is replayable with
+
+~~~bash
+.venv/bin/python scripts/s17_green_defect_charge_ledger.py --format text
+.venv/bin/python -m pytest -q tests/test_s17_green_defect_charge_ledger.py
+~~~
+
+The order of work is:
+
+1. certify the bottom doubleton-exclusion lemma, using half-turn symmetry for
+   the top case;
+2. prove the weakest domino clause and then the remaining symmetry types,
+   analytically
+   where the common-angle reduction is valid and by interval subdivision for
+   the residual charts;
+3. prove adjacent-tube incompatibility;
+4. prove the six-tube classification by a near-triangulation lemma plus a
+   small outward-rounded cover of \((c_x,c_y,\theta)\); and
+5. combine the matching contradiction with endpoint attainment.
+
+The finite decision gate found no feasible loss-collision pattern.  Proof
+production should now begin with the doubleton lemma and the weakest domino
+clause, since they are local and have direct numerical margins.  A failure
+there would still demote this route before the more expensive global
+six-tube classification is built.
+
+## Fallback work programme: stressed-route capacity
 
 ### 1. Build the outer four-route verifier
 
@@ -435,7 +602,7 @@ interval margins and then rerun the finite cover over
 certificates will not determine the first \(\delta\); chart coverage or a
 new route type is more likely to do so.
 
-## Secondary route: recover Green's equality structure
+## Exact Green-shaped scaffold diagnostics
 
 If Green's exact sixteen-point unavoidable set at \(L_0\) can be recovered,
 a minimal Hall-deficient family in a hypothetical seventeen-packing has a
@@ -451,7 +618,9 @@ more elegant proof than route-space covering.  At present, however, the
 published survey gives a theorem, a schematic figure, and the private-
 communication attribution, but no exact coordinates or proof.
 
-The most natural exact reading of the schematic is false.  Put
+The most natural exact reading of the schematic is false *as an unavoidable
+set*, but it is the scaffold used in the primary defect-charge programme.
+Put
 
 \[
  t=\frac{12+2\sqrt2}{17},\qquad
@@ -496,9 +665,9 @@ using \(p=4/\sqrt{65}\), \(q=8/\sqrt{65}\), and
 \(h=7/\sqrt{65}\).  Boundary rectangles close at equality and the interior
 triangulates with edge lengths at most one because
 \(h^2+p^2=1\).  This is a useful exact reconstruction of the published
-lemmas, but it falls short of Green by \(0.0043297076\ldots\).  Until the
-missing rhombus ingredient or the original communication is found, the Hall
-route should remain secondary.
+lemmas, but it falls short of Green by \(0.0043297076\ldots\).  The new
+programme does not try to repair the empty rhombi one point at a time.  It
+uses their six tube labels to charge losses elsewhere in the packing.
 
 ## Working ideas retained as fallbacks
 
@@ -522,7 +691,7 @@ capacity programme produces genuine survivor families.
 | --- | --- |
 | Orientation-free unavoidable points | Computation plateaus near side \(4.37\); the supplied 17-point sheared four-column pattern is already unavoidable there.  Removing orientation cannot bridge the endpoint gap. |
 | Generic placement branch-and-bound | The parallel solver stalls near \(4.416\).  More subdivision of the same relaxation is not the planned route. |
-| Reading exact Green coordinates from Figure 34 | The natural radical reconstruction has a robust \(60^\circ\) empty square, as above. |
+| Treating the natural Green-shaped scaffold as unavoidable | It has six robust empty-square tubes.  The retained approach is to classify and charge these defects, not to deny them. |
 | Scalar stress, route length, or obliquity alone | Abstract assignments satisfy all current scalar budgets.  Signed geometry or actual incidence is essential. |
 | Frozen-frame force without actual torque | Alternating-frame paths can satisfy force and work while failing moment balance. |
 | Ruling out every isolated five-path by equilibrium | False: genuine torque-balanced thrust arches exist above the endpoint.  They must be used as barriers or capacity obstacles. |
