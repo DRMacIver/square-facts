@@ -147,7 +147,22 @@ Independently, a global multiplier-work budget caps total positive contact
 mass by \(18/5\); charging endpoint-fan cancellation to unavoidable extension
 edges forces every wall-free geodesic four-core carrying at least \(1/2\) unit
 of normalized coordinate flow in a common quadrant to turn by more than
-\(0.225158\ldots\) in \(\ell^1\).
+\(0.225158\ldots\) in \(\ell^1\).  Physical torque supplies a complementary
+short-route terminal: in a smooth angular KKT chart, or in a singly
+overbraced component covered by the nonsmooth Hoffman theorem, the positive
+support cannot consist of only a three-contact left--right path.  If that
+component also carries vertical load, its two opposite-wall spans already
+exceed the total \(\ell^1\)-length of its three contacts; if it does not,
+torque quantizes every frame to the axial or diagonal class, leaving a
+discrete list of five container sides which misses \([L_0,23/5]\).  An exact
+alternating-frame path shows that frozen-frame force balance and the work
+identity alone do not imply this torque conclusion.  A separate exact
+tilted four-square bottom crosscut has an orientation-rigid first layer:
+every further square, at any angle, has physical bottom at least
+\(0.914410\ldots\), and equality occurs only at three same-frame bridge
+sites forming the next \(3\)-chain.  Actual-point torque forces that
+crosscut to branch, making these \(4,3,\ldots\) layers a concrete
+stress-propagation target rather than an orientation-free hitting set.
 Thus the first rank-deficient rigid-body stratum
 already has orientation-labelled structure rather than an arbitrary
 infinitesimal flex.  A cyclic turning budget forces that owner
@@ -4196,6 +4211,118 @@ On the other hand, \(\sqrt2<99/70\) gives
 The vertical case is identical.
 \end{proof}
 
+\begin{proposition}[A torque-qualified three-edge terminal is impossible]
+\label{prop:kite-torque-three-edge-terminal}
+Let a weak component of the positive minimum-side stress consist of the four
+squares
+\[
+ Q_0-Q_1-Q_2-Q_3
+\]
+and precisely the three displayed positive contact rows.  Suppose \(Q_0\)
+carries positive left-wall load, \(Q_3\) carries positive right-wall load,
+and
+\[
+ L_0:=\frac{40\sqrt2+19}{17}\leq L\leq\frac{23}{5}.
+\]
+Suppose in addition that the positive forces balance torque at actual
+contact and wall application points.  This last hypothesis holds, in
+particular, on a smooth angular KKT chart, and under the hypotheses of
+Proposition~\ref{prop:kite-nonsmooth-physical-torque}.  Then this positive
+component cannot occur.
+\end{proposition}
+
+\begin{proof}
+Write \(V_C=b_C=t_C\) for its common bottom and top load.  Suppose first
+that \(V_C>0\).  A bottom carrier and a top carrier both belong to the four
+displayed squares.  Their center-coordinate gap is at least
+\(L-\sqrt2\), and the left and right carriers \(Q_0,Q_3\) have the same
+lower bound on their horizontal center-coordinate gap.  Consequently
+\[
+ \sum_{i=0}^2\lVert z_{i+1}-z_i\rVert_1
+ \geq2(L-\sqrt2).
+\]
+Every physical contact has Euclidean center length at most \(\sqrt2\), so
+each summand on the left is at most two.  This gives
+\[
+ 6\geq2(L-\sqrt2)>6,
+\]
+where the strict comparison follows from
+\[
+ L_0-(3+\sqrt2)=\frac{23\sqrt2-32}{17}>0;
+\]
+the last inequality squares to \(1058>1024\).  Thus \(V_C=0\).
+
+All external positive forces are now horizontal.  Each path edge is a
+bridge, so summing force balance over either side of it makes its contact
+force horizontal.  No internal path vertex can touch the left or right
+wall: its graph distance to the carrier on the opposite wall is at most
+two, whereas
+\[
+ L-\sqrt2>2\sqrt2.
+\]
+Hence the only positive wall rows are the displayed endpoint rows, and all
+three contact multipliers are equal.
+
+Torque balance at each square says that its two opposite horizontal forces
+have application points at the same height.  For a reduced frame angle
+\(0<\theta<\pi/4\), the horizontal support points are the unique antipodal
+vertices, and their height gap is \(\cos\theta-\sin\theta\).  Thus the
+only possibilities are
+\[
+ \theta=0\quad\hbox{or}\quad\theta=\frac\pi4.
+\]
+At the axial value the exposed faces themselves contain a common-height
+pair, so this conclusion includes the wall and aligned-face cusps.  Put
+\(p_i=\cos\theta_i+\sin\theta_i\).  Tightness of the three horizontal
+contacts and the two endpoint wall rows telescopes to
+\[
+ L=\sum_{i=0}^3p_i,
+ \qquad p_i\in\{1,\sqrt2\}.
+\]
+The five possible sums are \(4-k+k\sqrt2\), \(0\leq k\leq4\).  But
+\[
+ 3+\sqrt2<L_0,
+ \qquad
+ 2+2\sqrt2>\frac{23}{5},
+\]
+the second comparison being \(10\sqrt2>13\).  None lies in the stated
+container interval, which is the final contradiction.
+\end{proof}
+
+The torque qualification in the proposition cannot be deleted.  The next
+family satisfies every frozen-frame force and work identity while retaining
+an uncancelled angular moment.
+
+\begin{remark}[Exact frozen-frame three-edge countermodel]
+\label{rem:kite-frozen-three-edge-countermodel}
+Fix \(4<L<2+2\sqrt2\), put
+\[
+ p=\frac{L-2}{2},\qquad a=\frac L4=\frac{1+p}{2},
+\]
+and choose \(\theta\in(0,\pi/4)\) with
+\(\cos\theta+\sin\theta=p\).  Take
+\[
+ z_i=(1/2+ia,L/2),\qquad
+ (\theta_0,\theta_1,\theta_2,\theta_3)=(0,\theta,0,\theta).
+\]
+Consecutive horizontal projection intervals meet exactly, and each
+horizontal separator is owned by an axial endpoint.  Thus the three pairs
+are genuine physical contacts, while nonconsecutive pairs are strictly
+separated.  The first and last squares touch the left and right walls.
+
+Unit multipliers on the three contacts and the two wall rows give exact
+center-force balance.  They have contact mass three, and the work identity
+is
+\[
+ 3a+\frac{1+p}{2}=4a=L.
+\]
+The rotated squares nevertheless have horizontal support vertices whose
+height difference is \(\cos\theta-\sin\theta\ne0\).  Their torque does not
+balance.  Frozen-frame duality, even together with the exact work budget,
+therefore cannot prove
+Proposition~\ref{prop:kite-torque-three-edge-terminal}.
+\end{remark}
+
 \begin{proposition}[Monotonicity and projection-penetration budget for the four-chain branch]
 \label{prop:kite-four-chain-monotone-crosscut}
 Put
@@ -4364,6 +4491,380 @@ support face is a single vertex, so the difference interval has length one.
 If it is parallel, both support faces are unit intervals and their difference
 has length two.  This proves the final assertion.
 \end{proof}
+
+There is one non-diagonal four-chain whose equality geometry is especially
+revealing.  It is not itself a terminal obstruction; rather, its first free
+layer collapses from a continuum to three exact contact sites.  This is the
+beginning of a recursive \(4,3,2,1\) contact lattice.
+
+\begin{proposition}[The tilted bottom row has three rigid first-layer slots]
+\label{prop:kite-tilted-bottom-row-slots}
+Let \(\theta\in(0,\pi/4)\) be the unique solution of
+\begin{equation}
+ 3\sec\theta+\cos\theta+\sin\theta=\frac{23}{5}.
+ \label{eq:kite-tilted-row-closure}
+\end{equation}
+Put
+\[
+ c=\cos\theta,\quad s=\sin\theta,\quad p=c+s,
+ \quad r=\frac p2,\quad d=\frac1c,
+\]
+so numerically
+\[
+ \theta=0.4167466886\ldots,\quad
+ c=0.9144106775\ldots,\quad d=1.0936005281\ldots.
+\]
+Give four unit squares the common frame
+\[
+ u=(c,s),\qquad v=(-s,c),
+\]
+and centers
+\begin{equation}
+ B_k=(r+kd,r),\qquad0\leq k\leq3.
+ \label{eq:kite-tilted-bottom-row-centers}
+\end{equation}
+They form a left--right physical contact crosscut, and every one touches
+the bottom wall.
+
+Now let \(Q\) be a further square with the same frame, physical bottom
+coordinate \(c+e\), and interior disjoint from the four squares centered
+at the \(B_k\), where
+\[
+ 0\leq e<e_{\max}:=\frac{s^2}{c}
+ =0.1791898505\ldots.
+\]
+If \(X\) is its center \(x\)-coordinate, then
+\begin{equation}
+ X\in\bigcup_{i=0}^2G_i(e),
+ \label{eq:kite-tilted-row-gap-union}
+\end{equation}
+where
+\begin{equation}
+ G_i(e)=
+ \left[
+ r+(i+1)d-s-\frac sc e,
+ r+(i+1)d-s+\frac cs e
+ \right].
+ \label{eq:kite-tilted-row-gap-slots}
+\end{equation}
+Each slot has width \(e/(sc)\).  At \(e=0\) the three slots collapse to
+the centers
+\begin{equation}
+ U_i=\bigl(r+(i+1)d-s,r+c\bigr),
+ \qquad0\leq i\leq2.
+ \label{eq:kite-tilted-row-rigid-upper-centers}
+\end{equation}
+The three upper squares form the same horizontal contact chain, and each
+\(U_i\) square touches the squares centered at \(B_i\) and \(B_{i+1}\).
+\end{proposition}
+
+\begin{proof}
+The function on the left of
+\eqref{eq:kite-tilted-row-closure} increases strictly from four to
+\(4\sqrt2\), so the stated angle exists uniquely.  The first and last
+squares in \eqref{eq:kite-tilted-bottom-row-centers} touch the left and
+right walls because
+\[
+ p+3d=\frac{23}{5},
+\]
+and their common bottom support is zero.  Consecutive center differences
+are \(d e_x\), whose \(u,v\)-coordinates are
+\[
+ (1,-s/c).
+\]
+Thus consecutive squares touch, while nonconsecutive squares are separated
+by their \(u\)-projections.
+
+For orientation, the upper envelope \(T(x)\) of the row is the exact
+three-tooth sawtooth
+\[
+ T(x)=
+ \begin{cases}
+ c+\dfrac sc(x-kd),&kd\leq x\leq kd+c,\\[4pt]
+ p-\dfrac cs(x-kd-c),&kd+c\leq x\leq(k+1)d,
+ \end{cases}
+ \qquad 0\leq k\leq2,
+\]
+with the same rising piece for \(k=3\) and the final descending edge
+continued to \(x=3d+p=23/5\).  Adjacent descending and rising pieces meet
+at height \(c\).  The identity behind this exact meeting is
+\[
+ d-c=\frac{s^2}{c}.
+\]
+
+The center of \(Q\) has \(y\)-coordinate \(r+c+e\).  Relative to \(B_k\),
+write its horizontal center displacement as \(h\).  The two common-frame
+coordinates of the center difference are
+\[
+ ch+s(c+e),\qquad -sh+c(c+e).
+\]
+The two square interiors overlap exactly when both absolute values are
+strictly smaller than one.  On the present slice this is the open interval
+\begin{equation}
+ -s+\frac cs e<h<d-s-\frac sc e.
+ \label{eq:kite-tilted-row-forbidden-slice}
+\end{equation}
+Indeed the two displayed endpoints make the second and first coordinate,
+respectively, equal to one; throughout the interval the unused lower
+inequalities are strict.  Thus the interiors of the four forbidden center
+intervals are
+\[
+ I_k^\circ(e)=
+ \left(
+ r+kd-s+\frac cs e,
+ r+(k+1)d-s-\frac sc e
+ \right),
+\]
+with endpoints allowed because boundary contact is allowed.
+
+The allowed center interval from container containment is
+\([r,r+3d]\).  The bound \(e<s^2/c\) makes the left endpoint of
+\(I_0^\circ(e)\) strictly smaller than \(r\).  The right endpoint of
+\(I_3^\circ(e)\) is no smaller than \(r+3d\), since at the worst endpoint
+its excess has sign
+\[
+ c^2\left(d-s-\frac sc\frac{s^2}{c}\right)
+ =c-s>0.
+\]
+The only remaining gaps are consequently the three intervals between
+\(I_i^\circ(e)\) and \(I_{i+1}^\circ(e)\), which are exactly
+\eqref{eq:kite-tilted-row-gap-slots}.  Their widths are
+\[
+ \left(\frac cs+\frac sc\right)e=\frac{e}{sc}.
+\]
+At the excluded endpoint \(e=e_{\max}\), the additional boundary point
+\(X=r\) opens: its displacement from \(B_0\) is \((0,d)\), with
+\(v\)-coordinate one.
+
+At \(e=0\), the three allowed points are
+\eqref{eq:kite-tilted-row-rigid-upper-centers}.  Directly,
+\[
+ U_i-B_i=(d-s,c)=u+(1-\tan\theta)v,
+ \qquad
+ U_i-B_{i+1}=(-s,c)=v.
+\]
+Both displacements are common-frame contacts, and
+\(U_{i+1}-U_i=d e_x\).  This proves every assertion.
+\end{proof}
+
+\begin{proposition}[Arbitrary frames do not lower the first layer]
+\label{prop:kite-tilted-bottom-row-arbitrary-frame}
+Use the notation of
+Proposition~\ref{prop:kite-tilted-bottom-row-slots}.  Let
+\[
+ \mathcal B_k
+ :=B_k+\{au+bv:|a|\leq1/2,\ |b|\leq1/2\},
+ \qquad
+ K:=\bigcup_{k=0}^3\mathcal B_k,
+\]
+and let \(Q\) be any further contained unit square whose interior is
+disjoint from \(K\).  If
+\[
+ b(Q):=\min\{y:(x,y)\in Q\}
+\]
+is its physical bottom support coordinate, then
+\[
+ b(Q)\geq c.
+\]
+Equality holds precisely when \(Q\) has the common frame of the \(B_k\)
+and center \(U_i\), for some \(0\leq i\leq2\).  In that case it touches
+both \(\mathcal B_i\) and \(\mathcal B_{i+1}\).
+\end{proposition}
+
+\begin{proof}
+The horizontal projection of \(\mathcal B_k\) is \([kd,kd+p]\).  Moreover,
+\[
+ p-d=c+s-\frac1c=\frac{s(c-s)}c>0,
+ \qquad p<2d,
+\]
+so only consecutive projections overlap.  Write a point of the positive
+\(u\)-face of \(\mathcal B_k\) as
+\[
+ B_k+\frac u2+bv.
+\]
+Since \(d e_x=u-\tan\theta\,v\), its common part with the negative
+\(u\)-face of \(\mathcal B_{k+1}\) has
+\[
+ -\frac12\leq b\leq\frac12-\tan\theta.
+\]
+The \(x\)-projection of this common face segment is exactly
+\([(k+1)d,kd+p]\).  It follows that every vertical section of \(K\) is a
+nonempty closed interval
+\[
+ K_x=[\ell(x),T(x)].
+\]
+Indeed, on the overlap of two consecutive projections the two individual
+vertical intervals meet at their physical contact point.
+
+The lower boundary of \(\mathcal B_k\) runs through the three vertices
+\[
+ (kd,c),\qquad(kd+s,0),\qquad(kd+p,s).
+\]
+Consequently \(\ell(x)\leq c\) everywhere.  The lower complementary
+component is therefore contained in the strip \(0<y<c\).  Since \(c<1\)
+whereas the vertical projection of every unit square has length at least
+one, \(Q\) cannot lie in that component.  Its interior lies in the upper
+component, and closure gives
+\begin{equation}
+ y\geq T(x)\qquad\hbox{for every }(x,y)\in Q.
+ \label{eq:kite-tilted-row-above-envelope}
+\end{equation}
+
+The sawtooth formula in the preceding proof gives
+\begin{equation}
+ T(x)\geq c\quad(0\leq x\leq4d),
+ \qquad
+ \{x\in[0,4d]:T(x)=c\}=\{0,d,2d,3d,4d\}.
+ \label{eq:kite-tilted-row-envelope-valleys}
+\end{equation}
+On the last descending side, the height reaches \(c\) at
+\[
+ 3d+c+\frac scs=4d.
+\]
+The remaining right-hand tail is shorter than \(1/\sqrt2\), since
+\begin{equation}
+ L-4d=p-d=\frac{s(c-s)}c<s<\frac1{\sqrt2}.
+ \label{eq:kite-tilted-row-short-tail}
+\end{equation}
+
+Suppose first that \(Q\) is axis-parallel.  Its bottom edge is a horizontal
+unit interval \(I\subseteq[0,L]\).  The left endpoint of \(I\) is at most
+\(L-1<4d\), so
+\eqref{eq:kite-tilted-row-above-envelope} and
+\eqref{eq:kite-tilted-row-envelope-valleys} give \(b(Q)\geq c\).
+Equality would require \(T\leq c\) throughout \(I\).  But
+\[
+ \{x:T(x)\leq c\}
+ =\{0,d,2d,3d\}\cup[4d,L],
+\]
+and the interval on the right has length \(p-d<1\).  It contains no unit
+interval, so equality is impossible in the axis-parallel case.
+
+Now suppose that \(Q\) is not axis-parallel, and let
+\((\xi,b(Q))\) be its unique lowest vertex.  There is a unique
+\(\phi\in(0,\pi/4]\) for which the two bottom edges have one of the
+following two types:
+\[
+\begin{array}{c|cc}
+ &\hbox{left slope and horizontal extent}
+ &\hbox{right slope and horizontal extent}\\ \hline
+ {\rm A}&-\cot\phi,\ \sin\phi&\tan\phi,\ \cos\phi\\
+ {\rm B}&-\tan\phi,\ \cos\phi&\cot\phi,\ \sin\phi.
+\end{array}
+\]
+If \(\xi\leq4d\), then
+\eqref{eq:kite-tilted-row-above-envelope} immediately gives
+\(b(Q)\geq T(\xi)\geq c\).  Suppose instead that \(\xi>4d\).
+Type~A is impossible by containment, because its right horizontal extent
+is
+\[
+ \cos\phi\geq\frac1{\sqrt2}>L-4d>L-\xi.
+\]
+In type~B, put \(x_*=3d+c\), the top vertex of \(\mathcal B_3\).  Then
+\[
+ 0<\xi-x_*<L-x_*=s<\cos\phi,
+\]
+so \(x_*\) lies on the left bottom edge of \(Q\).  Hence
+\[
+ p=T(x_*)\leq b(Q)+\tan\phi\,(\xi-x_*)
+ \leq b(Q)+(\xi-x_*)<b(Q)+s.
+\]
+Since \(p=c+s\), this gives the strict inequality \(b(Q)>c\).
+
+It remains to classify equality.  The tail argument was strict, so
+\(\xi\leq4d\), and
+\eqref{eq:kite-tilted-row-envelope-valleys} forces
+\(\xi\in\{0,d,2d,3d,4d\}\).  Containment excludes \(\xi=0\).  At
+\(\xi=4d\), type~A is excluded by its right extent, while type~B is locally
+impossible: for small \(h>0\), its lower edge has height
+\[
+ c+\tan\phi\,h<c+\cot\theta\,h=T(4d-h).
+\]
+Thus \(\xi=jd\) for some \(1\leq j\leq3\).
+
+Near this valley,
+\[
+ T(jd+h)=
+ \begin{cases}
+ c-\cot\theta\,h,&h<0,\\
+ c+\tan\theta\,h,&h>0.
+ \end{cases}
+\]
+Type~B would require \(\tan\phi\geq\cot\theta\), which is impossible.
+For type~A, domination of the two sides requires
+\[
+ \cot\phi\geq\cot\theta,
+ \qquad
+ \tan\phi\geq\tan\theta.
+\]
+Therefore \(\phi=\theta\).  The center of \(Q\) is then
+\[
+ (jd,c)+\frac{u+v}{2}
+ =\left(jd+\frac{c-s}{2},c+r\right)
+ =(r+jd-s,r+c)=U_{j-1}.
+\]
+The two contact identities at the end of the preceding proof show that
+all three equality cases do occur.
+\end{proof}
+
+\begin{remark}[Why the tilted row must branch under physical torque]
+\label{rem:kite-tilted-row-torque-repair}
+The same family is not a self-supported minimum-side terminal.  On the
+\(B_0B_1\) contact, parametrize the physical application point on the
+positive \(u\)-face of \(B_0\) by
+\(u/2+bv\).  The transverse shift \(-\tan\theta\) in the preceding proof
+restricts the actual overlap to
+\[
+ -\frac12\leq b\leq\frac12-\tan\theta.
+\]
+If that contact has multiplier \(\lambda\), the left and bottom wall
+reactions which balance its force have magnitudes \(\lambda c\) and
+\(\lambda s\).  Their moment requires the contact application coordinate
+\[
+ b_*=\frac{\cos(2\theta)}2.
+\]
+But
+\[
+ b_*-\left(\frac12-\tan\theta\right)
+ =\tan\theta-s^2>0.
+\]
+Hence the physical torque theorem forces another positive contact at this
+endpoint.  More specifically, suppose every repair contact also uses the
+positive \(u\)-face of \(B_0\), so its force on \(B_0\) is a negative
+multiple of \(u\), and its added force is balanced by left and bottom wall
+reactions in the same \(c:s\) ratio.  Even placing every such contact at
+the extremal coordinate \(b=1/2\) then requires total repair multiplier
+\begin{equation}
+ \frac\mu\lambda\geq
+ \frac{\tan\theta-s^2}{s^2}
+ =\frac1{sc}-1
+ =1.7016641710\ldots.
+ \label{eq:kite-tilted-row-repair-ratio}
+\end{equation}
+Indeed the original torque deficit is
+\(\lambda(\tan\theta-s^2)\), whereas a unit of added contact multiplier,
+together with its balancing wall increments, supplies at most \(s^2\)
+units of moment.
+Among common-frame squares on the positive-\(u\) side of \(B_0\), the
+nearest repair in the upper direction which also avoids \(B_1\) has center
+\[
+ B_0+u+(1-\tan\theta)v=U_0
+\]
+and touches both \(B_0\) and \(B_1\): for a center \(B_0+u+qv\), separation
+from \(B_1=B_0+u-\tan\theta\,v\) forces
+\(q+\tan\theta\geq1\).  At the other endpoint, force balance
+already requires extra downward contact-force component \(\lambda s\);
+the natural common-frame repair is \(U_2=B_3+v\), with multiplier
+\(\lambda\tan\theta\).
+
+Equation~\eqref{eq:kite-tilted-row-repair-ratio} must use the actual overlap
+interval.  One aligned-face owner chart by itself permits a Clarke support
+point anywhere on the full face and can choose the nonphysical value
+\(b=b_*\).  Proposition~\ref{prop:kite-nonsmooth-physical-torque} repairs
+exactly this defect by intersecting all owner intervals.  Thus the rigid
+slots above are a legitimate candidate for recursive stress propagation,
+but only in a component to which that physical-torque theorem applies.
+\end{remark}
 
 \begin{proposition}[A robust four-square opposite-wall terminal patch]
 \label{prop:kite-four-chain-diagonal-terminal}
