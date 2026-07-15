@@ -33,6 +33,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import sympy as sp
+
 from s17_green_adjacent_threading import (
     SQRT2,
     Interval,
@@ -213,7 +215,47 @@ def validate_domain() -> dict[str, Any]:
 
 
 def exact_identities() -> dict[str, str]:
-    """Record the algebra whose interval implementation is replayed."""
+    """Symbolically audit the algebra implemented by the interval rows."""
+
+    r, p, kappa, eta, angular, tau, zeta, my = sp.symbols(
+        "r p kappa eta angular tau zeta my", real=True
+    )
+    y = eta - angular - tau
+    d = my + eta - tau - p / 2
+    d0 = my + angular - p / 2
+    assert sp.expand(d - d0 - y) == 0
+    qx = sp.Rational(1, 2) + zeta / 2 - r * (2 * d * p - 1) / (4 * kappa)
+    qx0 = sp.Rational(1, 2) - r * (2 * d0 * p - 1) / (4 * kappa)
+    assert sp.simplify(qx - qx0 + r * p * y / (2 * kappa) - zeta / 2) == 0
+
+    # Reflection in the horizontal gap sends the local channel axes
+    # (C,S),(-S,C) to the global unoriented pair (C,-S),(S,C).
+    c, s = sp.symbols("C S", real=True)
+    reflection = sp.diag(1, -1)
+    local_e = sp.Matrix([c, s])
+    local_f = sp.Matrix([-s, c])
+    assert reflection * local_e == sp.Matrix([c, -s])
+    assert -(reflection * local_f) == sp.Matrix([s, c])
+
+    # Audit the two neighbour vectors used in the T13 owner-face rows.
+    delta = sp.symbols("delta", real=True)
+    root_two = sp.sqrt(2)
+    t0 = (12 + 2 * root_two) / 17
+    u0 = (8 * root_two - 3) / 17
+    w = u0 - t0 + delta
+    total = sp.sqrt(2 - w**2)
+    u, t = (total + w) / 2, (total - w) / 2
+    p11 = sp.Matrix([u + 2, 2 * t])
+    p14 = sp.Matrix([2, 3 * t])
+    p15 = sp.Matrix([u + 2, 3 * t])
+    assert all(
+        sp.simplify(actual - expected) == 0
+        for actual, expected in zip(p11 - p14, (u, -t), strict=True)
+    )
+    assert all(
+        sp.simplify(actual - expected) == 0
+        for actual, expected in zip(p15 - p14, (u, 0), strict=True)
+    )
 
     return {
         "channel_depth": "d=d0+y with y=eta-A-tau",
