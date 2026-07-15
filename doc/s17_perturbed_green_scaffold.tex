@@ -29,8 +29,8 @@ Let
  \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots.
 \]
 The endpoint Green argument proves that seventeen interior-disjoint unit
-squares do not fit at side \(\Lambda\).  This note develops a quantitative
-perturbation aimed at the concrete target \(\Lambda+10^{-10}\).  The main
+squares do not fit at side \(\Lambda\).  This note makes that obstruction
+quantitative at the concrete target \(\Lambda+10^{-10}\).  The main
 new idea is to deform the sixteen-point Green scaffold along its unit-circle
 constraint so that it continues to fill the enlarged container horizontally.
 Only the top fence acquires slack; the three troublesome right-wall channels
@@ -45,10 +45,15 @@ channel--tube pairs with uniform projection-overlap margin greater than
 \(39/2500\), and exact Bernstein replay makes the retained upper-middle
 losses uniform.  An augmented boundary theorem classifies every empty
 square, including all equality cases, as an old tube, an old carrier, or
-one of the two channels.  The corrected finite ledger then closes
-conditionally on a short list of remaining stability lemmas.  Those lemmas
-are stated separately: the claimed \(10^{-10}\) improvement is not yet
-unconditional.
+one of the two channels.  Uniform certificates preserve the four outer
+losses, both closed-doubleton exclusions, and same- and adjacent-tube
+incompatibility; a target-specific tangent audit preserves the conservative
+carrier-sharing graph.  The corrected
+366,084-row finite ledger then closes unconditionally.  Consequently
+\[
+ s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
+      =4.445208382154341\ldots.
+\]
 \end{abstract}
 
 \section{The deformation}
@@ -691,7 +696,128 @@ strict ownership gives \(W<1/2\).  The production replay uses no optimizer
 or floating-point sign decision.
 \end{proof}
 
-\section{The conditional finite bridge}
+\section{Stable outer, tube, and carrier packages}
+
+It remains to check that the endpoint packages used away from the two new
+top channels survive the deformation.  This cannot be inferred merely from
+strictness at \(\delta=0\), because the endpoint proof contains closed
+boundary cases.  The first two results are uniform on the deformation
+interval, and the third audits the carrier graph at the target.
+
+\begin{theorem}[Uniform outer packages]
+\label{thm:deformed-outer-packages}
+For \(0\leq\delta\leq10^{-10}\), the four outer loss clauses remain valid:
+\[
+ L0\Rightarrow p_1\text{ lost},\quad
+ R0\Rightarrow p_2\text{ lost},\quad
+ L2\Rightarrow p_{13}\text{ lost},\quad
+ R2\Rightarrow p_{14}\text{ lost}.
+\]
+Moreover an \(L0\)-threaded empty square is incompatible with every
+interior-disjoint contained square whose closed set contains \(p_1,p_2\),
+and an \(R2\)-threaded empty square is incompatible with every such square
+whose closed set contains \(p_{13},p_{14}\).
+\end{theorem}
+
+\begin{proof}
+The lower clauses split into two kinds.  For \(L0\), the original analytic
+owner argument remains valid after replacing every deformation-sensitive
+quantity by its exact interval over \([0,10^{-10}]\); it proves the stronger
+local implication that a contained \(p_1\)-owner interior-disjoint from the
+threaded square contains \(p_0\) in its interior.  The same chart proves the closed
+\(\{p_1,p_2\}\) exclusion.  The \(R0\) argument has eight closed branches,
+according to owner face and separating axis.  Outward interval evaluation
+checks eight explicit scaled overlap slacks on adaptive subdivisions of both
+triangular angle domains.
+
+The upper clauses are transferred by central inversion of the scaffold,
+not by a symmetry of the deformed container.  Exactly,
+\(p_i\mapsto p_{15-i}\); the top wall becomes \(y=-\eta\), and its support
+is \(m_y+\eta\).  The lower proofs use only this wall-support inequality, so
+the common enclosure \(m_y\leq m_y+\eta\leq m_y+4\delta\) covers the image.
+This maps \(R2\) to \(L0\), \(L2\) to \(R0\), and also maps the relevant
+owner, neighbour, and closed-co-hit labels exactly.
+
+The two adaptive interval trees have 19,047 and 4,439 leaves.  Their weakest interval
+reserve is greater than \(6.22\times10^{-8}\); after separating the small
+deformation-domain inequalities, the weakest geometric margin is greater
+than \(0.00157\).  Every squaring and angle-monotonicity step has its sign
+checked before use.
+\end{proof}
+
+\begin{theorem}[Uniform same- and adjacent-tube exclusion]
+\label{thm:deformed-adjacent-tubes}
+For \(0\leq\delta\leq10^{-10}\), an empty square cannot occur twice in one
+of the six defect tubes.  Nor can two interior-disjoint empty squares occupy
+any of the adjacent pairs
+\[
+ (L0,L1),\ (L1,L2),\ (R0,R1),\ (R1,R2).
+\]
+Thus the possible old-tube label sets are contained in the same
+twenty-five independent-set cases used at the endpoint.
+\end{theorem}
+
+\begin{proof}
+Every properly threaded square cuts its defect segment in an open chord of
+length at least one.  The deformed defect length is less than
+\(1.010899\), so two disjoint such chords cannot lie on the same segment;
+the reserve in \(2-d\) exceeds \(0.9891\).
+
+For adjacent defects, put each square in the exact unit-rhombus threading
+chart.  Its reduced threading angle satisfies the rational cap
+\(\lvert\sin\beta\rvert\leq3/20\).  Four sign/isometry reductions cover the
+displayed pairs, while a strict gap proves that the far branch is
+inaccessible.  On an
+\(8\times8\) outward-rounded subdivision for each pair, a separating-axis
+overlap calculation checks all 256 boxes.  The largest possible axis gap is
+less than \(-0.024876\), so every candidate pair has overlapping interiors.
+No containment assumption or open-boundary shortcut enters the argument.
+\end{proof}
+
+\begin{theorem}[Stable conservative carrier graph]
+\label{thm:deformed-carriers}
+At \(\delta=10^{-10}\), every old carrier square has one of the same
+twenty-three endpoint-pair labels, and no label can occur twice.  If two
+carrier labels share an endpoint, their pair belongs to the old conservative
+six-pair sharing graph.  Consequently any nonempty family of \(K\) carrier
+squares has at least \(K+1\) distinct scaffold endpoints, and none of those
+endpoints lies in the interior of any packed square.
+\end{theorem}
+
+\begin{proof}
+The augmented classification supplies seventeen mesh tangent types and
+eight retained wall-diamond tangent types.  A mesh carrier may slide along
+its tangent direction, so only its two slide-independent inward normals are
+recorded.  The two missing top-wall diamonds are genuinely impossible: a
+top-tangent diamond cuts the displaced top row in a chord of length
+\(1-2\eta<1\), too short to carry either unit top gap.  Non-axis limiting
+contacts there are already assigned to \(T12\) or \(T13\).
+
+At a shared endpoint, disjoint interiors require the two inward open
+half-planes to be opposite.  Checking all 62 shared tangent-type pairs leaves
+only five possible label pairs: the four horizontal mesh pairs and the
+bottom-right wall pair.  They form a subset of the old six-pair graph; its
+extra edge \((8,12),(12,13)\) is harmless over-relaxation.  Exhaustive exact
+enumeration of the resulting 10,339 conservative carrier sets shows that
+each nonempty graph is a forest of paths, so its vertex set has size at least
+\(K+1\).
+
+Finally, all squares with a fixed carrier label contain the same open
+carrier segment in their interiors, proving label uniqueness independently
+of tangential slide.  At a carrier endpoint the square occupies an inward
+open half-ball.  If any other packed square contained that endpoint in its
+interior, a sufficiently small ball would meet this half-ball, contradicting
+interior disjointness.  Hence every counted endpoint is unused.
+\end{proof}
+
+The three solver-free replays are
+\begin{verbatim}
+python scripts/s17_green_deformed_outer_packages.py
+python scripts/s17_green_adjacent_threading_perturbation.py
+python scripts/s17_green_deformed_carrier_graph.py
+\end{verbatim}
+
+\section{The finite bridge}
 
 The endpoint proof combines tube-loss clauses, carrier endpoint losses, and
 a matching bound.  Replaying that finite calculation with both top channels
@@ -727,7 +853,7 @@ T13&p_{14}&(13,14)&R2.
 Finally assume the closed triple exclusion
 \[
  L1+T12\quad\Longrightarrow\quad
- \text{no third square contains both }p_9,p_{13}.
+ \text{no third square whose closed set contains both }p_9,p_{13}.
 \]
 Then seventeen interior-disjoint unit squares do not fit in side
 \(\Lambda+10^{-10}\).
@@ -736,7 +862,7 @@ Then seventeen interior-disjoint unit squares do not fit in side
 \begin{proof}
 Lemma~\ref{lem:channel-chord} justifies the zero-or-one multiplicity used
 for each top label.
-The exact replay permits every endpoint carrier set, every independent old
+The exact replay permits every conservative endpoint-carrier set, every independent old
 tube set, neither, either, or both top channels, and every choice in the two
 disjunctive retained clauses.  It deletes only the displayed co-hit edges
 and geometrically forbidden combinations.  With only the pairwise packages,
@@ -764,52 +890,93 @@ The two lower-middle clauses used by the endpoint proof,
 Conditional Theorem~\ref{cond:ledger}.  In particular, the large lower
 middle interval certificate need not be made parametric.
 
-\section{What is proved and what remains}
+\section{The explicit lower bound}
 
-The status of the \(10^{-10}\) route is as follows.
-\begingroup
-\small
-\[
-\begin{array}{>{\raggedright\arraybackslash}p{0.43\linewidth}|
->{\raggedright\arraybackslash}p{0.47\linewidth}}
-\toprule
-\textbf{Established} & \textbf{Still required for the unconditional bound}\\
-\midrule
-Exact deformation \eqref{eq:deformed-tu}, horizontal fit, and
-\(0\leq\eta<4\cdot10^{-10}\); one square per top channel.  The augmented
-boundary theorem classifies every empty square, including equality cases,
-as an old tube, old carrier, or \(T12/T13\) channel. &
-Uniform stability of adjacent-tube exclusion and of the carrier-sharing
-graph in the deformed geometry.\\
-The deformed unit triangulation has the same six defect labels. &
-Uniform versions of the four retained outer loss clauses
-\(L0,R0,L2,R2\).\\
-The certified losses \(T13\Rightarrow p_{14}\) and
-\(T12\Rightarrow p_{13}\). &
-Uniform versions of the two retained old closed-doubleton exclusions.\\
-The endpoint-pair closed co-hit exclusions and the certified conditional
-\(L1+T12\) exclusion of \((9,13)\). &
-No further channel co-hit deletion is used by the ledger.\\
-The incompatibilities \(T13\perp R2\) and \(T12\perp L2\). &
-No further channel--tube exclusion is used by the ledger.\\
-The two retained upper-middle losses are uniform; the corrected
-366,084-row matching ledger closes. &
-No further finite charge input is presently missing.\\
-\bottomrule
-\end{array}
-\]
-\endgroup
-
-Thus this note does not yet assert
-\(s(17)>\Lambda+10^{-10}\).  It does replace the earlier five-channel
-fixed-scaffold perturbation by a two-channel proof architecture and settles
-all of its new local channel packages.  Once the remaining global geometry
-in the right column is certified, monotonicity of packing
-in the container side and Conditional Theorem~\ref{cond:ledger} will give
-the concrete lower bound
+\begin{theorem}[Concrete improvement over the Green endpoint]
+\label{thm:deformed-bound}
+Seventeen interior-disjoint unit squares do not fit in the closed square of
+side \(\Lambda+10^{-10}\).  Consequently
 \[
  s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
- =4.445208382154\ldots.
+      =4.445208382154341\ldots.
 \]
+\end{theorem}
+
+\begin{proof}
+Suppose first that a packing exists at the displayed side.  Let \(E\) be the
+number of packed squares whose interiors contain no scaffold point, let
+\(U\) be the number of scaffold points unused by all square interiors, and
+let \(R\) be the total incidence excess among squares which contain at least
+one point.  Counting the sixteen used-or-unused points in the seventeen
+squares gives
+\begin{equation}
+ (17-E)+R=16-U,\qquad\text{hence}\qquad E=U+R+1.
+ \label{eq:incidence-identity}
+\end{equation}
+
+Theorem~\ref{thm:deformed-classification} assigns every one of the \(E\)
+empty squares to an old defect tube, an old carrier, or one of the two top
+channels, including all closed limiting cases.  Theorem
+\ref{thm:deformed-adjacent-tubes} puts the tube labels in one of the
+twenty-five old independent-set cases.  Lemma~\ref{lem:channel-chord} gives
+zero-or-one multiplicity for each top channel, and Theorem
+\ref{thm:deformed-carriers} puts every carrier family in one of the 10,339
+conservative cases while making all of its counted endpoints unused.
+
+The loss and collision inputs are exactly those in Conditional Theorem
+\ref{cond:ledger}.  Theorem~\ref{thm:deformed-outer-packages} supplies the
+four outer losses and two closed-doubleton exclusions.  Theorem
+\ref{thm:upper-middle-stability} supplies the two disjunctive middle losses.
+Theorems~\ref{thm:T12-loss} and \ref{thm:T13-loss} supply the channel losses;
+Lemma~\ref{lem:channel-chord} supplies their endpoint-pair co-hit deletions;
+Theorem~\ref{thm:channel-tube} supplies both channel--tube exclusions; and
+Proposition~\ref{prop:T12-L1-cohit} supplies the sole conditional triple
+deletion.
+
+No undeclared co-hit is introduced by the deformation.  At the endpoint,
+every old co-hit nonedge has squared distance greater than \(11/5\).  A
+pairwise horizontal difference changes by less than \(\delta\), a vertical
+difference by less than \(3\delta\), and the resulting squared-distance
+change is less than \(24\delta<1/5\).  Thus the old conservative co-hit graph
+still contains every possible double-hit pair.
+
+Conditional Theorem~\ref{cond:ledger} now applies without an unproved
+hypothesis.  Its matching calculation gives \(U+R\geq E\), contradicting
+\eqref{eq:incidence-identity}.  Hence no packing exists at the target side.
+
+Finally, the usual compact-attainment lemma for finitely many contained
+unit squares says that the infimum defining \(s(17)\) is attained: centres
+and orientations have a convergent subsequence, containment and nonoverlap
+are closed conditions, and open-interior disjointness is equivalently a
+finite disjunction of closed nonstrict separating-axis conditions.  If
+\(s(17)\leq\Lambda+10^{-10}\), an attaining packing could be embedded in the
+target square, contrary to what was just proved.  This gives the strict
+inequality.
+\end{proof}
+
+\section{Proof replay and scope}
+
+The theorem-level checker verifies the exact increment shared by every
+package, replays all committed certificate trees, checks their statement
+manifests against the finite ledger, audits the incidence identity, and
+then enumerates the complete ledger:
+\begin{verbatim}
+make verify-s17-green-deformed-bound
+\end{verbatim}
+The replay reports eighteen classification faces, six defect labels,
+twenty-five tube cases, twenty-five carrier tangent types with twenty-three
+labels, 10,339 conservative carrier sets, and four top-channel cases.  The
+pairwise ledger has 69 deficient rows before the certified conditional
+\(L1+T12\) deletion and none afterwards, across 366,084 rows.  The weakest
+of the three channel Farkas margins is
+\(2.55297543564\times10^{-6}\), the largest adjacent-tube axis gap is less
+than \(-0.024876\), and the weakest substantive outer-package geometric
+margin exceeds \(0.001572\).
+
+The proof is deliberately tied to the explicit increment \(10^{-10}\).
+The positive reserves suggest that a larger increment is possible, but no
+larger value is asserted here: every deformation-dependent classification,
+loss, co-hit, tube, and carrier package must be replayed together before
+such a promotion.
 
 \end{document}

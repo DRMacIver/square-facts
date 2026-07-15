@@ -4,78 +4,35 @@ Status date: 15 July 2026
 
 ## Outcome and recommended next work
 
-A concrete numerical improvement is now proved:
+A useful-scale concrete improvement is now proved:
 
 \[
- L_0:=\frac{40\sqrt2+19}{17},\qquad
- E_*:=2069535262282956258118913926535983,
-\]
-\[
- s(17)\ge L_{\mathrm{eff}}:=
- \frac{19+\sqrt{3200+2^{-E_*}}}{17}
- >L_0+2^{-K_*},
-\]
-where
-\[
- K_*:=E_*+11
- =2069535262282956258118913926535994.
+ L_0:=\frac{40\sqrt2+19}{17}=4.445208382054341\ldots,
+\qquad
+ \boxed{s(17)>L_0+10^{-10}=4.445208382154341\ldots}.
 \]
 
 [Friedman's 2009 survey](https://doi.org/10.37236/28) records the non-strict
 bound \(s(17)\ge L_0\) and attributes it to T. Green (2000, private
-communication).  The Green-defect theorem excludes a packing at the exact
-endpoint.  The parameter-specific
-[minimum-separation bound](https://doi.org/10.1137/110857751) of Jeronimo,
-Perrucci, and Tsigaridas then turns that strictness into the displayed named
-increment.  Supporting-wall, orientation-component, and rigid-rotation
-normalizations reduce the effective branch to 65 variables and 236 quadratic
-integer polynomials.  The increment is only of order
-\(10^{-6.23\times10^{32}}\), but it is an exact number and therefore a
-concrete improvement of the published numerical bound.
+communication).  The new theorem excludes a packing at the explicit larger
+side \(L_0+10^{-10}\), rather than merely excluding equality at \(L_0\).
 
-The effective extraction has a monotone, replayed improvement ladder.  The
-additive exponent \(K\) falls from
-\(3312\cdot2^{138}+11\) in the coarse 69-variable encoding, through exact
-Proposition 10 values at 69 and 66 variables, to
+The successful idea is a quantitative, orientation-sensitive
+*defect-charge* argument.  The sixteen-point Green scaffold is deformed along
+its unit-circle constraint so that it fills the enlarged container
+horizontally.  The bottom and side fences remain tight and only the top fence
+acquires slack.  This creates two top channels \(T12,T13\), rather than the
+five top-and-right channels produced by keeping the endpoint scaffold fixed.
+For a hypothetical seventeen-packing, let \(E\) be the number of squares
+whose interiors miss all sixteen points, \(U\) the number of unused points,
+and \(R\) the excess incidence in multi-point squares.  Incidence counting
+gives
 \[
- 6292208408982331820914161484136554
+ E=U+R+1,
 \]
-after connected-component chamber recovery, and finally to \(K_*\) after the
-rigid-rotation normalization.  Smaller \(K\) means a stronger increment.
-The full table and the exact coefficient formula are in the effective note.
+whereas the certified matching ledger forces \(U+R\ge E\).
 
-The successful idea is an orientation-sensitive *defect-charge* argument.
-The natural exact sixteen-point Green scaffold is not unavoidable: it has six
-narrow families of empty unit squares.  Those failures are highly structured,
-forming two three-edge chains.  A hypothetical seventeen-packing with \(E\)
-empty squares has exactly \(E-1\) unused-or-repeat charge slots, while the
-local geometry and an exact matching ledger demand at least \(E\).
-
-The proof is complete in four layers:
-
-1. an exact triangulation and boundary-carrier classification assign every
-   empty square either one of six oriented defect tubes or one of twenty-three
-   carrier pairs;
-2. same- and adjacent-tube exclusion and exact carrier compatibility reduce
-   the global possibilities to a finite matching ledger;
-3. analytic, Bernstein, and outward interval--Farkas certificates prove all
-   outer and middle wall-loss clauses, including boundary contacts;
-4. the ledger gives \(U+R\ge E\), contradicting the exact incidence identity
-   \(U+R=E-1\).
-
-The final lower-middle certificate covers 32 exact branches by eleven relaxed
-trees.  It has 178,365 nodes, 89,188 leaves, maximum depth 24, and weakest
-outward upper endpoint \(-6.8356\times10^{-8}\).  Its 8,402,208 committed
-bytes have SHA-256
-`12a464636539c6f9c7b181324a077c19aa64592d620e3c15320afc63ad780c14`.
-Normal replay imports no optimizer, and an independent second replay matched
-the bytes, hash, tree census, and every leaf conclusion.
-
-The next quantitative rung is now sharply defined.  Deform the Green
-scaffold so that it fills side \(L_0+10^{-10}\) horizontally and leaves
-slack only at the top wall.  This produces only the two top channels
-\(T12,T13\), rather than the five top-and-right channels of the fixed
-scaffold.  The following pieces are already established:
+The proof is complete in the following layers:
 
 1. two outward interval--Farkas certificates prove
    \(T13\Rightarrow p_{14}\) and \(T12\Rightarrow p_{13}\) lost, with
@@ -98,14 +55,50 @@ scaffold.  The following pieces are already established:
    \(T12,T13\) occur simultaneously;
 7. the augmented boundary theorem classifies every empty square, including
    boundary-contact equality cases, as an old defect tube, an old carrier,
-   or a closed \(T12/T13\) channel.
+   or a closed \(T12/T13\) channel;
+8. a uniform 256-box rhombus certificate preserves same- and adjacent-tube
+   exclusion, with largest possible separating-axis gap below
+   \(-0.024876\);
+9. uniform outer-package certificates prove all four retained outer losses
+   and both closed-doubleton exclusions.  Their weakest interval reserve is
+   above \(6.22\times10^{-8}\), and their weakest substantive geometric
+   margin is above \(0.001572\);
+10. a slide-independent tangent audit leaves five necessary carrier-sharing
+    pairs, all contained in the old conservative six-pair graph.  Every one
+    of its 10,339 carrier sets is a forest of paths and therefore a nonempty
+    family of \(K\) carriers supplies at least \(K+1\) unused endpoints;
+11. the theorem-level manifest audit checks that every geometric label,
+    loss clause, co-hit deletion, incompatibility, and deformation interval
+    agrees with the 366,084-row ledger.  Full normal replay closes every row.
 
 The standalone note doc/s17_perturbed_green_scaffold.tex gives the
-deformation, proofs, conditional ledger, and exact remaining obligations.
-The immediate priorities are therefore the four retained outer loss clauses
-and two doubletons, followed by stability of adjacent tubes and the
-carrier-sharing graph.  The two lower-middle clauses and their 8.4 MB
-certificate are not dependencies of this perturbative rung.
+deformation and unconditional proof.  The authoritative replay is
+`make verify-s17-green-deformed-bound`.  The two lower-middle clauses and
+their 8.4 MB certificate are not dependencies of this perturbative theorem.
+
+There is also an independent, fully explicit but microscopic separation
+obtained from the strict endpoint theorem.  Put
+\[
+ E_*:=2069535262282956258118913926535983.
+\]
+The normalized quadratic semialgebraic extraction proves
+\[
+ s(17)\ge
+ \frac{19+\sqrt{3200+2^{-E_*}}}{17}
+ >L_0+2^{-(E_*+11)}.
+\]
+This remains useful as an independent effectiveness argument, but the
+deformed-scaffold theorem is incomparably stronger.
+
+The immediate research priority is now to enlarge the certified deformation
+interval and produce a monotone sequence of decimal rungs.  Every package
+must be parameterized and replayed together; positive margin in one local
+certificate is not by itself a promoted bound.  The first structural ceiling
+of the present two-channel classification occurs when the top chord ceases
+to dominate the next horizontal gap, near increment
+\(0.0050480663\), corresponding to side about \(4.4502564484\).  Thus this
+architecture has substantial room beyond \(10^{-10}\), but it cannot by
+itself approach \(4.6\) without a new classification or scaffold.
 
 The orientation-free unavoidable-set search that plateaus near \(4.37\), and
 the generic placement branch-and-bound plateau near \(4.416\), are no longer
@@ -121,28 +114,27 @@ interior-disjointness is closed because the separating-axis theorem expresses
 it as a finite union of closed frame-axis inequalities.  A convergent
 subsequence therefore gives an optimum packing.
 
-The endpoint theorem proves that no seventeen-square packing exists at side
-exactly \(L_0\).  Consequently
+The deformed-scaffold theorem proves that no seventeen-square packing exists
+at side exactly \(L_0+10^{-10}\).  Consequently
 
 \[
- s(17)>L_0.
+ s(17)>L_0+10^{-10}.
 \]
 
-Compactness alone does not supply a named \(\varepsilon\).  The companion
-effective note does.  Start with an ordered separating-axis branch containing
-an optimum, normalize three supporting walls, recover the full
-first-quadrant angle chamber from two endpoint-product rows on the selected
-connected component, and use rigid rotational optimality for one final scalar
-normalization.  The worst resulting branch has 65 variables and 236 integer
-polynomials of degree at most two and coefficient height at most 150.
-Proposition 10 and Theorem 12 of Jeronimo--Perrucci--Tsigaridas then give
+Compactness alone would turn exclusion at \(L_0\) into the existence of some
+positive improvement without naming it.  The deformation argument instead
+excludes a chosen explicit larger side.  Independently, the companion
+effective note starts from the endpoint theorem, normalizes a quadratic
+semialgebraic optimum branch to 65 variables and 236 degree-two integer
+polynomials, and applies the separation bound of
+Jeronimo--Perrucci--Tsigaridas to give
 \[
  s(17)\ge
  \frac{19+\sqrt{3200+2^{-E_*}}}{17}
  >L_0+2^{-(E_*+11)}.
 \]
-A parameterized version of the finite Green cover may yield a vastly larger
-increment, but is no longer needed for a concrete strict numerical bound.
+That second route is much weaker numerically but provides independent
+effective provenance.
 
 For the fallback route argument, suppose for contradiction that seventeen
 squares pack at \(L_0\).  Freeze
@@ -182,7 +174,9 @@ inequality.  No torque qualification is used in this reduction.
 | Middle-domino replay | `make verify-s17-green-middle-domino` |
 | Perturbed-scaffold note | `doc/s17_perturbed_green_scaffold.tex` |
 | Rendered perturbed note | `make s17-perturbed-green-note` |
-| Full perturbed-progress replay | `make verify-s17-green-perturbed-progress` |
+| Full unconditional perturbed-bound replay | `make verify-s17-green-deformed-bound` |
+| Theorem-level dependency assembler | `scripts/s17_green_deformed_bound.py` |
+| Theorem assembly tests | `tests/test_s17_green_deformed_bound.py` |
 | Deformed boundary classification | `scripts/s17_green_deformed_classification.py` |
 | Classification replay | `make verify-s17-green-deformed-classification` |
 | Certified (T13) loss | `scripts/s17_green_t13_loss.py` |
@@ -195,6 +189,12 @@ inequality.  No torque qualification is used in this reduction.
 | Perturbed channel--tube audit | `scripts/s17_green_top_channel_tube_incompatibility.py` |
 | Perturbed upper-middle audit | `scripts/s17_green_upper_middle_perturbation.py` |
 | Corrected conditional ledger | `scripts/s17_green_deformed_top_conditional_ledger.py` |
+| Uniform deformed adjacent-tube replay | `make verify-s17-green-adjacent-threading-perturbation` |
+| Uniform adjacent-tube certificate | `doc/certificates/s17-green-adjacent-threading-perturbation.cert.json` |
+| Uniform outer-package replay | `make verify-s17-green-deformed-outer-packages` |
+| Uniform outer-package certificate | `doc/certificates/s17-green-deformed-outer-packages.cert.json` |
+| Deformed carrier-sharing replay | `make verify-s17-green-deformed-carrier-graph` |
+| Deformed carrier-sharing audit | `scripts/s17_green_deformed_carrier_graph.py` |
 | Proof-facing state map | `doc/s17_lower_bound_research_state.md` |
 | Exact Green geometry audit | `make verify-s17-green-near-triangulation` |
 | Adjacent-tube certificate replay | `make verify-s17-green-adjacent-threading` |
@@ -254,7 +254,11 @@ note, while the finite audits and ledgers are in the listed replay scripts.
 | Corrected conditional top co-hit | The unconditional deletion \(T12\Rightarrow\neg(9,13)\) is false; an exact tangent counterexample has strict \(p_9\)-interior reserve.  A 4,307-leaf outward-interval certificate proves the stronger relaxation actually needed: with both an \(L1\) square and a \(T12\) square present, no third disjoint square has closed set containing \(p_9,p_{13}\). |
 | Perturbed channel--tube exclusions | Uniform exact projection estimates prove \(T13\perp R2\) and \(T12\perp L2\), leaving overlap reserve greater than \(39/2500\).  The audit replays twelve projection identities and an exact centre-displacement bound. |
 | Perturbed upper-middle stability | A pinned 80-to-44 owner-axis ledger, exact \(\mathbb Q(\sqrt2)\)-interval Bernstein replay, and two analytic nonstrict identities prove uniformly that \(L1\Rightarrow(p_9\lor p_{12})\) lost and \(R1\Rightarrow(p_6\lor p_3)\) lost.  The right clause uses its own local reflection, not the broken perturbed half-turn. |
-| Corrected deformed ledger | With only valid pairwise top packages, 69 of 366,084 rows have reserve \(-1\); all use \(L1+T12\) and matching edge \((9,13)\).  The certified conditional triple exclusion removes exactly that edge in those cases and closes every row.  This is a finite conditional bridge, not yet the \(10^{-10}\) bound. |
+| Deformed same/adjacent tubes | A uniform unit-rhombus certificate covers all four adjacent pairs in 256 boxes and proves a largest axis gap below \(-0.024876\).  The same-segment chord argument has reserve above \(0.9891\).  Thus the old 25 tube cases remain exhaustive. |
+| Deformed outer packages | Uniform analytic and outward-interval proofs establish \(L0:p_1\), \(R0:p_2\), \(L2:p_{13}\), \(R2:p_{14}\), plus the two closed doubletons.  The top clauses use exact local scaffold inversion, not container symmetry. |
+| Deformed carrier graph | Seventeen mesh and eight wall tangent types yield five necessary shared-label pairs, a subset of the old six-pair over-relaxation.  Tangential slide does not affect inward normals or the common open carrier segment.  All 10,339 conservative sets are path forests with endpoint surplus at least one. |
+| Corrected deformed ledger | With only valid pairwise top packages, 69 of 366,084 rows have reserve \(-1\); all use \(L1+T12\) and matching edge \((9,13)\).  The certified conditional triple exclusion removes exactly that edge in those cases and closes every row. |
+| Concrete deformed bound | The theorem assembler checks every package against the ledger manifest and replays the complete chain.  The ledger forces \(U+R\ge E\), contradicting \(E=U+R+1\).  Compact attainment therefore gives \(s(17)>L_0+10^{-10}=4.445208382154341\ldots\). |
 | Minimum-side physical stress | After freezing frames and minimizing the side, a normalized LP stress is supported only on physical contacts, and some positive-stress component joins opposite walls. |
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
@@ -863,6 +867,23 @@ sections to the old mesh carriers and all non-axis cap contacts, including
 zero clearance, to the closed \(T12/T13\) families.  The bottom, side, and
 inner-face branches are unchanged.
 
+The formerly missing global packages are now complete.  A uniform
+unit-rhombus audit proves same- and adjacent-tube exclusion on the whole
+interval.  The four outer losses and both doubletons are certified uniformly;
+the upper transfer uses exact inversion of the scaffold and the enlarged
+wall-support inequality, not a false half-turn symmetry of the container.
+Finally, the carrier audit treats mesh carriers as tangent types with a free
+slide parameter.  Its slide-independent inward-normal test leaves five
+necessary sharing pairs, contained in the old six-pair graph, and the old
+10,339-case forest enumeration remains conservative.
+
+The theorem-level replay therefore has no residual assumption.  It checks
+the package manifests, closes all 366,084 rows, and combines
+\(U+R\ge E\) with \(E=U+R+1\).  Compact attainment gives the promoted bound
+\[
+ s(17)>L_0+10^{-10}=4.445208382154341\ldots.
+\]
+
 The fixed lower-left scaffold with five new top/right channels is retired as
 the primary route.  A corrected audit leaves 42 deficient rows even after
 the originally proposed five channel packages; all use the middle right
@@ -870,14 +891,8 @@ channel together with the carrier path \((9,10),(10,11)\).  Repairing that
 route would require an additional geometric incompatibility and still leave
 three more channel families than the deformation above.
 
-No \(10^{-10}\) bound is claimed yet.  The exact remaining obligations are:
-
-1. make the four retained outer losses \(L0,R0,L2,R2\) and the two old
-   doubletons uniform;
-2. make adjacent-tube and carrier-sharing compatibility uniform.
-
-The authoritative exposition and replay commands are in
-doc/s17_perturbed_green_scaffold.tex.
+The authoritative exposition is `doc/s17_perturbed_green_scaffold.tex`; the
+complete replay command is `make verify-s17-green-deformed-bound`.
 
 ## Exact Green-shaped scaffold diagnostics
 
@@ -1005,7 +1020,7 @@ Useful validation commands are
 ~~~bash
 make verify-s17-green-endpoint
 make verify-s17-effective-lower-bound
-make verify-s17-green-perturbed-progress
+make verify-s17-green-deformed-bound
 make verify-s17-green-middle-domino
 make s17-green-defect-note
 make s17-effective-note

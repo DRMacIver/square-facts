@@ -16,30 +16,26 @@ See `TODO.md` for current follow-up tasks and verification commands.
   Bernstein certificates.  The threshold chapter proves continuity through
   \(k=9\) and reduces every remaining jump to a positive integer width.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
-  the new concrete lower bound
+  the concrete lower bound
   \[
-  s(17)\ge
-  \frac{19+\sqrt{3200+2^{-E_*}}}{17}
-  >\frac{40\sqrt2+19}{17}+2^{-(E_*+11)},
-  \quad
-  E_*=2069535262282956258118913926535983.
+  s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
+       =4.445208382154341\ldots.
   \]
-  The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`, and
-  `doc/s17_effective_lower_bound.tex` makes its strictness effective using a
-  normalized quadratic semialgebraic encoding.  The increment is microscopic
-  but explicit; `make verify-s17-effective-lower-bound` replays both layers.
-- `doc/s17_perturbed_green_scaffold.tex` develops the next quantitative
-  route, targeting the much larger increment \(10^{-10}\).  It deforms the
+  The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`.
+  The independent semialgebraic extraction in
+  `doc/s17_effective_lower_bound.tex` remains a useful exact fallback, but its
+  explicit increment is astronomically smaller.
+- `doc/s17_perturbed_green_scaffold.tex` proves the displayed improvement by
+  deforming the
   Green scaffold so that only two top-wall channels remain.  Outward-interval
   certificates prove both channel losses and the corrected
   \(L1+T12\) closed-co-hit exclusion; exact audits prove the endpoint co-hit,
   channel--tube, retained upper-middle, and augmented boundary-classification
-  packages.  The pairwise-only 366,084-row ledger has exactly 69 deficits,
-  all removed by the certified triple exclusion.  The note clearly lists the
-  remaining outer-loss, doubleton, adjacent-tube, and carrier-sharing
-  stability lemmas needed before this becomes an unconditional bound.
-  Replay the established perturbed pieces with
-  `make verify-s17-green-perturbed-progress`.
+  packages.  Uniform certificates also prove the outer-loss, doubleton,
+  adjacent-tube, and carrier-sharing packages.  The pairwise-only
+  366,084-row ledger has exactly 69 deficits, all removed by the certified
+  triple exclusion.  Replay the complete unconditional theorem with
+  `make verify-s17-green-deformed-bound`.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.

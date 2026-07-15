@@ -887,6 +887,20 @@ A useful short-term target is to keep improving the `s-area-floor-targets`
 workflow until it suggests conjectural region descriptions, not just isolated
 open cells.
 
+### Historical diagnostics for the former (s(17)>4.6) target
+
+The active (s(17)) proof project is now documented separately in
+`doc/s17_lower_bound_research_state.md`.  It proves the concrete bound
+\[
+s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
+     =4.445208382154341\ldots
+\]
+by a deformed Green scaffold, and its next task is a quantitative deformation
+ladder.  The material below records older side-(4.6) local experiments and
+dead ends.  Files under `continuity-work/` are historical data sources for
+those experiments, not the home or authoritative state of the (s(17))
+project.
+
 The targeted wall/corner audit for s(17) > 4.6 is now resolved locally; the
 full derivations are in [s17-conjectures.tex](s17-conjectures.tex) and the
 main exact lemmas are in the computational-atlas chapter.  For centers at
