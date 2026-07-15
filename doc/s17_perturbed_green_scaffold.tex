@@ -28,7 +28,7 @@ Let
 \[
  \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots,
  \qquad
- \delta_*:=\frac1{2{,}500{,}000}=4\times10^{-7}.
+ \delta_*:=\frac1{625{,}000}=1.6\times10^{-6}.
 \]
 The endpoint Green argument proves that seventeen interior-disjoint unit
 squares do not fit at side \(\Lambda\).  This note makes that obstruction
@@ -44,7 +44,7 @@ needed only when an \(L1\) defect and the left top channel coexist; an exact
 counterexample explains why the corresponding unconditional assertion is
 false.  Direct separating-axis arguments exclude the two outer
 channel--tube pairs with uniform projection-overlap margin greater than
-\(1/10000\), and exact Bernstein replay makes the retained upper-middle
+\(1/50\), and exact Bernstein replay makes the retained upper-middle
 losses uniform.  An augmented boundary theorem classifies every empty
 square, including all equality cases, as an old tube, an old carrier, or
 one of the two channels.  Uniform certificates preserve the four outer
@@ -53,8 +53,8 @@ incompatibility; a target-specific tangent audit preserves the conservative
 carrier-sharing graph.  The corrected
 366,084-row finite ledger then closes unconditionally.  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac1{2{,}500{,}000}
-      =4.445208782054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac1{625{,}000}
+      =4.445209982054341\ldots.
 \]
 \end{abstract}
 
@@ -193,7 +193,7 @@ Since \(p\geq1\), the coefficient in \(A(r)\) is at least
 For \(\delta\leq\delta_*\), equations
 \eqref{eq:deformation-bounds} and \eqref{eq:channel-angle} imply
 \begin{equation}
- |r|<0.003113<R,\qquad R:=\frac2{625}=0.0032.
+ |r|<0.006226<R,\qquad R:=\frac1{160}=0.00625.
 \label{eq:channel-R}
 \end{equation}
 
@@ -210,7 +210,7 @@ square is incompatible with every closed unit square containing both
 Equations \eqref{eq:channel-clearance} and \eqref{eq:channel-R} give
 \[
  \kappa>\frac{49}{100},\qquad
- 0\leq\epsilon\leq\frac{\eta}{\kappa}<\frac1{500{,}000}.
+ 0\leq\epsilon\leq\frac{\eta}{\kappa}<\frac1{150{,}000}.
 \]
 The channel's chord on the unit gap has endpoint clearances
 \(\alpha,\beta\geq0\) with \(\alpha+\beta=\epsilon\).  Hence the gap
@@ -307,7 +307,7 @@ give
 If the square centre is at or above \(Y\), the parallel-section formula
 therefore gives a top-row chord of length at least
 \[
- \ell_0=1-2\eta=0.999998337811\ldots.
+ \ell_0=1-2\eta=0.999993351239\ldots.
 \]
 The row is not coincident with a square side because \(H<1\).  Its relative
 interior is consequently in the square interior.  The top gaps have
@@ -317,8 +317,8 @@ lengths
 \]
 and the exact reserves are
 \[
- \ell_0-m_x>0.0219166467,\qquad
- \ell_0-u>0.5109583231.
+ \ell_0-m_x>0.0219097,\qquad
+ \ell_0-u>0.5109506.
 \]
 An empty chord can therefore lie only in \(p_{12}p_{13}\) or
 \(p_{13}p_{14}\).
@@ -412,10 +412,10 @@ Because \(|\alpha|,|\beta|\leq1/2\), this is an exact Farkas
 contradiction.  The multipliers are stored as dyadic rationals, so no
 correctness property of the numerical optimizer is assumed.
 
-The committed certificate has 406 leaves, 684 visited nodes, maximum depth
-six, and weakest certified Farkas reserve
+The committed certificate has 411 leaves, 694 visited nodes, maximum depth
+seven, and weakest certified Farkas reserve
 \[
- 9.1644268233\times10^{-5}>0.
+ 5.84950357673\times10^{-4}>0.
 \]
 It covers all 128 branches.  Therefore the two assumed exclusions and
 separation cannot occur simultaneously.  If \(p_{14}\) were not lost, its
@@ -443,9 +443,9 @@ Translate the global channel enclosure by one unit and use
 \(p_{10}-p_{13}=(u,-t)\), \(p_{14}-p_{13}=(1,0)\).  The same closed
 point-face and separating-axis split as in Theorem~\ref{thm:T13-loss}
 again has 128 branches.  Its committed outward-interval Farkas certificate
-has 536 leaves, 944 visited nodes, maximum depth eight, and weakest reserve
+has 581 leaves, 1,034 visited nodes, maximum depth thirteen, and weakest reserve
 \[
- 9.1644268233\times10^{-5}>0.
+ 1.49738569083\times10^{-5}>0.
 \]
 It therefore excludes a singleton \(p_{13}\)-owner in every branch.
 Normal replay imports no optimizer.
@@ -468,10 +468,10 @@ The certificate proves a stronger relaxation: it drops containment of
 For an owner orientation and an \(L1\) threading angle, the two
 separating-axis choices give 64 branch pairs, each linear in four centre
 coordinates.  A complete two-parameter outward-interval Farkas tree has
-4,536 leaves, 9,008 visited nodes, maximum depth fourteen, and minimum
+5,104 leaves, 10,144 visited nodes, maximum depth fourteen, and minimum
 reserve
 \[
- 2.73274180949\times10^{-6}>0.
+ 3.27219115334\times10^{-6}>0.
 \]
 Thus \(D\) cannot avoid both prescribed empty squares.  Stored multipliers
 are dyadic and normal replay is solver-free.
@@ -481,25 +481,27 @@ are dyadic and normal replay is solver-free.
 The unconditional assertion \(T12\Rightarrow\neg(9,13)\) is false.  There
 is an exact tangential configuration in which a \(T12\) square is disjoint
 from a contained square having \(p_9\) strictly inside and \(p_{13}\) at a
-corner.  The audit finds a \(p_9\) face reserve greater than \(0.02189\).
+corner.  The audit finds a \(p_9\) face reserve greater than \(0.0203\).
 Proposition~\ref{prop:T12-L1-cohit} says precisely that an additional
 \(L1\) square blocks this configuration.
 \end{remark}
 
 \section{A robust channel--tube incompatibility}
 
-We next prove two components needed by the finite ledger without a large
-branch certificate.
+We next prove two components needed by the finite ledger.  A direct
+orientation-aware comparison is substantially stronger than replacing a
+channel square by its endpoint diamond: it remains valid throughout the
+whole interval on which the present two-channel classification is used.
 
 \begin{theorem}[Top channels exclude their outer tubes]
 \label{thm:channel-tube}
-For the deformed scaffold and \(0\leq\delta\leq\delta_*\),
+For the deformed scaffold and \(0\leq\delta\leq1/200\),
 \[
  T13\ \hbox{is incompatible with}\ R2,\qquad
  T12\ \hbox{is incompatible with}\ L2.
 \]
 More precisely, every candidate separating-axis projection for either pair
-overlaps with margin greater than \(1/10000\).
+overlaps with margin greater than \(1/50\).
 \end{theorem}
 
 \begin{proof}
@@ -510,139 +512,107 @@ We give the \(T13,R2\) proof.  Apply the isometry
  A=(-u,t),\quad B=(1-u,t).
 \]
 The \(R2\) square becomes the lower-left outer-defect chart.  Give it frame
-\(e=(c,s),n=(-s,c)\), where \(\pi/4<\theta<\pi/2\), and centre
-\(Ue+Vn\).  The exact necessary inequalities are
+\(e=(c,s),n=(-s,c)\), put
+\[
+ a=c-s\in[-1,0],\qquad q=c+s=\sqrt{2-a^2},
+\]
+and write its centre as \(Ue+Vn\).  Its exact closed chart is
 \begin{equation}
- B_e=(1-u)c+ts\geq1,\qquad
- \frac12\leq U\leq B_e-\frac12,\qquad
+ B=(1-u)c+ts\geq1,\qquad
+ \frac12\leq U\leq B-\frac12,\qquad
  \frac12-s\leq V\leq us+tc-\frac12.
  \label{eq:R2-chart}
 \end{equation}
 
-At \(\eta=0\), the channel chart consists of the single diamond \(D_0\)
-with
+Now eliminate the channel slack exactly.  In the notation of
+Section~2, put
 \[
- f_0=\frac{(1,1)}{\sqrt2},\qquad
- m_0=\frac{(-1,1)}{\sqrt2},\qquad
- c_{D_0}=\left(\frac12,\frac{1-\sqrt2}{2}\right).
+ h=\eta-A(r),\qquad y=h-\tau,\qquad
+ d_0=m_y+A(r)-\frac p2.
 \]
-Put
+Then \(0\leq y\leq h\), \(|\zeta|\leq y/\kappa\), and the channel
+centre \((x_Q,-d)\) satisfies
 \[
- \Delta_F=\sqrt{(1-u)^2+t^2}-1,\quad
- g=1-\frac{u+t}{\sqrt2},\quad
- q=\frac{c+s}{\sqrt2},\quad
- z=\frac{s-c}{\sqrt2}.
+ d=d_0+y,\qquad
+ x_Q=x_0-\frac{rp}{2\kappa}y+\frac\zeta2,\qquad
+ x_0=\frac12-\frac{r(2d_0p-1)}{4\kappa}.
 \]
-Uniformly over the deformation,
+Consequently the minimum, over the complete channel triangle, of any
+affine expression \(K+b_xx_Q+b_dd\) is
 \begin{equation}
- \Delta_F<\frac3{250},\qquad
- g>\frac7{200},\qquad q>\frac7{10},\qquad0<z<q.
-\label{eq:R2-rational-bounds}
+ \mathcal L(K;b_x,b_d)
+ =K+b_xx_0+b_dd_0
+  +h\min\left\{0,
+  b_d-\frac{b_xrp+|b_x|}{2\kappa}\right\}.
+ \label{eq:channel-affine-min}
 \end{equation}
-The constraint \(B_e\geq1\) also gives \(\tan\theta<5/2\).  Indeed, after
-squaring it becomes
-\[
- (1-u+t\tan\theta)^2\geq1+\tan^2\theta;
-\]
-the difference of the two sides is negative at \(5/2\) and decreases from
-there onward.  The exact endpoint comparison is preserved by the
-deformation.  Thus
-\[
- s<\frac5{\sqrt{29}}<\frac{19}{20},\qquad g<\frac1{20}.
-\]
+This is an identity, not an enclosure: first minimize in
+\(\zeta\in[-y/\kappa,y/\kappa]\), then in \(y\in[0,h]\).
 
-We compare the open projection intervals of \(F\) and \(D_0\).  On
-\(e\), the lower endpoint of \(F\) is at most \(\Delta_F\), while the
-upper endpoint of \(D_0\) is at least \(1/2\).  On \(n\), inequalities
-\eqref{eq:R2-chart} give
+The tube translations can also be removed exactly.  Put
 \[
- V-\frac12\leq us+tc-1\leq-g,\qquad
- V+\frac12\geq1-s>g.
+ \chi=cC+sS,\qquad \sigma=sC-cS,\qquad
+ \omega=\frac{|\chi|+|\sigma|}{2}.
 \]
-Here \(us+tc\leq(u+t)/\sqrt2\), as follows on writing the left side in
-the \(q,z\) coordinates.  Thus zero lies strictly in the
-\(F\)-projection with reserve at least \(g\), while the
-\(D_0\)-projection contains \([-s,0]\).
+For coefficients \(\alpha,\beta\), define
+\begin{align*}
+ P_-(\alpha,\beta)
+ &=\min\left\{\frac\alpha2,\alpha\left(B-\frac12\right)\right\}
+   +\min\left\{\beta\left(\frac12-s\right),
+                \beta\left(us+tc-\frac12\right)\right\},\\
+ P_+(\alpha,\beta)
+ &=\max\left\{\frac\alpha2,\alpha\left(B-\frac12\right)\right\}
+   +\max\left\{\beta\left(\frac12-s\right),
+                \beta\left(us+tc-\frac12\right)\right\}.
+\end{align*}
+These are the exact minimum and maximum of \(\alpha U+\beta V\) on
+\eqref{eq:R2-chart}.
 
-On \(f_0\), the centre coordinate and projection half-width of \(F\) are
-\(qU-zV\) and \((q+z)/2\).  Substituting the two appropriate endpoint
-bounds from \eqref{eq:R2-chart} shows
-\[
- \inf\operatorname{proj}_{f_0}F\leq q\Delta_F,\qquad
- \sup\operatorname{proj}_{f_0}F>q.
-\]
-Moreover,
-\[
- \operatorname{proj}_{f_0}(D_0)
- =\left[\frac{\sqrt2-2}{2},\frac{\sqrt2}{2}\right],
-\]
-and the resulting overlap has reserve much larger than \(1/100\).
-
-The tight axis is \(m_0\), on which
-\(\operatorname{proj}_{m_0}(D_0)=[-1,0]\).  The lower endpoint of the
-\(F\)-projection is, using centre coordinate \(zU+qV\), at most
-\[
- z(B_e-1)+q(us+tc-1)\leq z\Delta_F-qg,
-\]
-and its upper endpoint is nonnegative.  Therefore all four endpoint-axis
-overlaps have margin greater than
+There are four candidate separating axes, the two tube axes \(e,n\) and
+the two channel axes \(f,m\).  Projection intervals overlap in their
+relative interiors precisely when both directed endpoint gaps are positive.
+After the preceding eliminations, conservative lower bounds for the eight
+directed gaps are
 \begin{equation}
- \mu_0=q(g-\Delta_F)
- >\frac7{10}\left(\frac7{200}-\frac3{250}\right)
- =\frac{161}{10000}.
- \label{eq:endpoint-overlap}
+\begin{aligned}
+ E_+&=\mathcal L(1+\omega;-c,s),&
+ E_-&=\mathcal L(1+\omega-B;c,-s),\\
+ N_+&=\mathcal L(1-s+\omega;s,c),&
+ N_-&=\mathcal L(1+\omega-us-tc;-s,-c),\\
+ F_+&=\mathcal L(P_-(\chi,-\sigma)+\omega+\tfrac12;-C,S),&
+ F_-&=\mathcal L(\tfrac12-P_+(\chi,-\sigma)+\omega;C,-S),\\
+ M_+&=\mathcal L(P_-(\sigma,\chi)+\omega+\tfrac12;S,C),&
+ M_-&=\mathcal L(\tfrac12-P_+(\sigma,\chi)+\omega;-S,-C).
+\end{aligned}
+\label{eq:eight-directed-overlaps}
 \end{equation}
 
-It remains to spend this reserve on the actual channel perturbation.  From
-\eqref{eq:channel-centre}--\eqref{eq:channel-R}, elementary estimates give
+It remains only a three-variable sign proof.  The outward-interval replay
+covers
 \[
- \kappa>\frac{49}{100},\quad 0<p<\frac32,\quad 0<d<\frac12,
- \quad \frac{|\zeta|}{2}<\frac R{100}.
+ 0\leq\delta\leq\frac1{200},\qquad
+ -\frac7{20}\leq r\leq\frac7{20},\qquad -1\leq a\leq0.
 \]
-Since \(|2dp-1|<1\),
-\[
- \left|(c_Q)_x-\frac12\right|
- <\frac R{100}+\frac{R}{4\kappa}
- <\left(\frac1{100}+\frac{25}{49}\right)R.
-\]
-Also \(0\leq\tau\leq\eta\) and
-\(\sqrt2-p=r^2/(\sqrt2+p)\), so
-\[
- 0\leq d-\frac{\sqrt2-1}{2}
- <\eta+\frac{r^2}{4}<\frac R{100}.
-\]
-The sum of these coordinate bounds is less than \(R\).  Finally,
-\[
- \lVert f-f_0\rVert^2=\lVert m-m_0\rVert^2
- =\frac{r^2+(\sqrt2-p)^2}{2}<r^2.
-\]
-Consequently
-\[
- |c_Q-c_{D_0}|<R,\qquad
- |f-f_0|<R,\qquad |m-m_0|<R.
-\]
-Matching equal square coordinates therefore gives Hausdorff distance
-\(d_H(Q,D_0)<2R\).  Both the defect square and \(D_0\) lie in the ball of
-radius \(3/2\) about \(O\).  On the fixed \(e,n\) axes, replacing
-\(D_0\) by \(Q\) costs at most \(2R\).  On a channel frame axis, rotating
-the endpoint axis costs at most \(3R\), and the Hausdorff replacement costs
-another \(2R\).  Every candidate overlap is consequently greater than
-\[
- \mu_0-5R
- =\frac{161}{10000}-\frac2{125}
- =\frac1{10000}>0.
-\]
-No axis separates the two square interiors.
+The angle bound \eqref{eq:channel-angle}, together with monotonicity of
+\(\eta\), puts every feasible channel in this rational root box.  A box is
+discarded only if outward intervals prove \(A(r)>\eta\) or \(B<1\).
+Every retained terminal box proves all eight quantities in
+\eqref{eq:eight-directed-overlaps} greater than \(1/50\).  The deterministic
+tree has 11,437 accepted leaves, 4,745 infeasibility prunes, and 16,181
+binary splits; its smallest leaf lower bound is
+\(0.0200011262672\).  Square-root endpoints are checked by exact rational
+squaring, and normal replay regenerates and hashes every terminal box.  No
+optimizer occurs in either generation or replay.  The separating-axis
+theorem therefore rules out disjoint interiors.
 
 For \(T12,L2\), apply \(x\mapsto p_{13}-x\).  The points
-\(p_{13},p_{12},p_9\) become \(O,H,B\), respectively, so the same chart and
-every displayed estimate apply verbatim.
+\(p_{13},p_{12},p_{10},p_9\) give the same ordered quadruple
+\(O,H,A,B\), so the same chart and all eight inequalities apply verbatim.
 \end{proof}
 
-The exact radical identities and rational comparisons in this proof are
-replayed by
+The exact identities and interval certificate in this proof are replayed by
 \begin{verbatim}
-python scripts/s17_green_top_channel_tube_incompatibility.py
+python scripts/s17_green_top_channel_tube_direct.py
 \end{verbatim}
 
 \section{Stable retained upper-middle losses}
@@ -679,9 +649,9 @@ the only deformation-sensitive sign \(t^2-(1-u)u>0\) remains strict.  Exact
 charts negative.  Coefficients are folded in a constant-space stream.  The
 weakest outward upper coefficients are
 \begin{align*}
- -0.277949917236&\quad(38\text{ structural}),&
- -0.648749831845&\quad(6\text{ weak}),\\
- -0.0219160471783&\quad(42\text{ projection}).&&
+ -0.277934165066&\quad(38\text{ structural}),&
+ -0.648715789113&\quad(6\text{ weak}),\\
+ -0.0219142471783&\quad(42\text{ projection}).&&
 \end{align*}
 For the six endpoint-nonstrict \(h^+\) charts, put \(G\) for the relaxed
 gap.  If \(\phi\geq\psi\), exact simplification gives
@@ -740,10 +710,10 @@ the common enclosure \(m_y\leq m_y+\eta\leq m_y+4\delta\) covers the image.
 This maps \(R2\) to \(L0\), \(L2\) to \(R0\), and also maps the relevant
 owner, neighbour, and closed-co-hit labels exactly.
 
-The two adaptive interval trees have 19,056 and 4,442 leaves.  Their weakest interval
-reserve is greater than \(7.20\times10^{-8}\); after separating the small
+The two adaptive interval trees have 19,074 and 4,450 leaves.  Their weakest interval
+reserve is greater than \(1.21\times10^{-7}\); after separating the small
 deformation-domain inequalities, the weakest geometric margin is greater
-than \(0.0015723\).  Every squaring and angle-monotonicity step has its sign
+than \(0.0015720\).  Every squaring and angle-monotonicity step has its sign
 checked before use.
 \end{proof}
 
@@ -772,7 +742,7 @@ displayed pairs, while a strict gap proves that the far branch is
 inaccessible.  On an
 \(8\times8\) outward-rounded subdivision for each pair, a separating-axis
 overlap calculation checks all 256 boxes.  The largest possible axis gap is
-less than \(-0.0248753\), so every candidate pair has overlapping interiors.
+less than \(-0.0248731\), so every candidate pair has overlapping interiors.
 No containment assumption or open-boundary shortcut enters the argument.
 \end{proof}
 
@@ -899,8 +869,8 @@ middle interval certificate need not be made parametric.
 Seventeen interior-disjoint unit squares do not fit in the closed square of
 side \(\Lambda+\delta_*\).  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac1{2{,}500{,}000}
-      =4.445208782054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac1{625{,}000}
+      =4.445209982054341\ldots.
 \]
 \end{theorem}
 
@@ -971,9 +941,10 @@ labels, 10,339 conservative carrier sets, and four top-channel cases.  The
 pairwise ledger has 69 deficient rows before the certified conditional
 \(L1+T12\) deletion and none afterwards, across 366,084 rows.  The weakest
 of the three channel Farkas margins is
-\(2.73274180949\times10^{-6}\), the largest adjacent-tube axis gap is less
-than \(-0.0248753\), and the weakest substantive outer-package geometric
-margin exceeds \(0.0015723\).
+\(3.27219115334\times10^{-6}\), the direct channel--tube overlap lower
+bound is \(0.0200011262\), the largest adjacent-tube axis gap is less than
+\(-0.0248731\), and the weakest substantive outer-package geometric
+margin exceeds \(0.0015720\).
 
 The proof is deliberately tied to the explicit increment \(\delta_*\).
 The positive reserves suggest that a larger increment is possible, but no
