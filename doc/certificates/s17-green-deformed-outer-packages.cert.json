@@ -1,0 +1,216 @@
+{
+  "branches": {
+    "S<=s": {
+      "leaf_count": 19047,
+      "maximum_depth": 21,
+      "minimum_lower_bounds": {
+        "eA*C": 0.048211358674678045,
+        "eB*S": 1.2998989487363747e-06,
+        "fA": 0.05104936309979392,
+        "fB*S": 6.227936138851474e-08
+      },
+      "transcript_sha256": "9e6c7405f21790895d193c0fecff04fa026f58ab8d67642bb98596c89668ecc0",
+      "visited_node_count": 38093
+    },
+    "S>=s": {
+      "leaf_count": 4439,
+      "maximum_depth": 18,
+      "minimum_lower_bounds": {
+        "eA": 0.34489224787583306,
+        "eB*S": 5.097098499286277e-06,
+        "fA": 0.3456792089658584,
+        "fB*S": 3.169076263067824e-07
+      },
+      "transcript_sha256": "09997c165951a6ec17aedca114b8e9cdfb2c15c9bb1c6ea950e7b962185b5340",
+      "visited_node_count": 8877
+    }
+  },
+  "exact_scaffold_inversion": {
+    "centre": "(L/2,my+3*t/2)",
+    "closed_cohit_mapping": [
+      [
+        13,
+        14
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "label_mapping": {
+      "L2": "R0",
+      "R2": "L0"
+    },
+    "mapped_top_row_wall_distance": "my+eta",
+    "owner_neighbour_mapping": {
+      "L2": [
+        [
+          13,
+          14
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "R2": [
+        [
+          14,
+          15
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "point_mapping": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "top_wall_image": "y=-eta"
+  },
+  "exact_transfer": {
+    "decimal_margins": {
+      "deformation_eta_cap": "1.92226344604278403e-10",
+      "deformation_eta_positive": "2.07773655395721597e-10",
+      "deformation_t_floor": "6.40754482014261342e-11",
+      "deformation_u_cap": "3.59245517985738658e-11",
+      "deformed_defect_stays_long": "0.0108989301499252667",
+      "doubleton_angle_cap": "0.0219166471782634835",
+      "doubleton_angle_monotonicity": "0.361302095413585323",
+      "doubleton_concavity": "0.903314632124247925",
+      "doubleton_defect_below_wall_slack": "0.0748875069780578269",
+      "doubleton_k_exceeds_wall_slack": "0.319446288057867921",
+      "doubleton_negative_m": "0.696207850937700400",
+      "doubleton_positive_m_ratio": "0.0128258407664449768",
+      "l0_angle_cap": "0.00730554905942116116",
+      "l0_angle_derivative": "0.572947962668781514",
+      "l0_bottom_support": "0.339385448235321839",
+      "l0_e_axis_overlap": "0.0176965488267878594",
+      "l0_negative_m_overlap": "0.0462920281690895098",
+      "l0_positive_m_overlap": "0.00157242206721151788",
+      "r0_angle_polynomial_at_15_over_16": "0.00160223392141028080",
+      "r0_angle_polynomial_at_3_over_4": "0.00535907693868174969",
+      "r0_global_squaring_sign": "0.127739580897282935",
+      "r0_parameter_squaring_sign": "0.182255857091202752",
+      "r0_vertex_above_3_over_4": "0.423291734476077808",
+      "r0_vertex_below_15_over_16": "1.37258299788082299",
+      "row_step_exceeds_shear": "0.383218742491848806",
+      "threaded_angle_has_g_gap": "0.0374140569481759266",
+      "wall_distance_exceeds_shear": "0.425171885862226791",
+      "wall_distance_stays_below_one": "0.0857864372269049512"
+    },
+    "defect_excess_cap": "-1 + sqrt(40/17 - 16*sqrt(2)/17)",
+    "positive_margins": {
+      "deformation_eta_cap": "-15*sqrt(2)/17 - 269999999949/340000000000 + 3*sqrt(2 - (-149999999983/170000000000 + 6*sqrt(2)/17)**2)/2",
+      "deformation_eta_positive": "-3*sqrt(2 - (-149999999983/170000000000 + 6*sqrt(2)/17)**2)/2 + 54000000017/68000000000 + 15*sqrt(2)/17",
+      "deformation_t_floor": "-5*sqrt(2)/17 - 89999999983/340000000000 + sqrt(2 - (-149999999983/170000000000 + 6*sqrt(2)/17)**2)/2",
+      "deformation_u_cap": "-sqrt(2 - (-149999999983/170000000000 + 6*sqrt(2)/17)**2)/2 + 90000000017/340000000000 + 5*sqrt(2)/17",
+      "deformed_defect_stays_long": "-1 + sqrt(199999999983/85000000000 - 16*sqrt(2)/17)",
+      "doubleton_angle_cap": "-sqrt(2)*(32/17 - 6*sqrt(2)/17)/2 + 1",
+      "doubleton_angle_monotonicity": "-80000000017/170000000000 + 10*sqrt(2)/17",
+      "doubleton_concavity": "-sqrt(40/17 - 16*sqrt(2)/17) + 1/2 + sqrt(2)",
+      "doubleton_defect_below_wall_slack": "-sqrt(2) - sqrt(40/17 - 16*sqrt(2)/17) + 6249999999/2500000000",
+      "doubleton_k_exceeds_wall_slack": "-3749999999/2500000000 + sqrt(1 - (-1249999999/2500000000 + sqrt(2))**2) + sqrt(2)",
+      "doubleton_negative_m": "-sqrt(40/17 - 16*sqrt(2)/17) + sqrt(2)/2 + 1",
+      "doubleton_positive_m_ratio": "-sqrt(2)*(90000000017/170000000000 + 10*sqrt(2)/17)/2 - (-1 + sqrt(40/17 - 16*sqrt(2)/17))*(-1249999999/2500000000 + sqrt(2))/sqrt(1 - (-1249999999/2500000000 + sqrt(2))**2) + 1",
+      "l0_angle_cap": "-2*sqrt(2)*(2*sqrt(2)/17 + 12/17)/3 + 8*sqrt(2)/51 + 31/51",
+      "l0_angle_derivative": "-12/17 - 2*sqrt(2)/17 + 2*sqrt(2)*(199999999983/170000000000 - 8*sqrt(2)/17)",
+      "l0_bottom_support": "-8*sqrt(2)/17 + 29999999983/170000000000 + 2/(1 + sqrt(2))",
+      "l0_e_axis_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)/3 + 11249999999/7500000000",
+      "l0_negative_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - 2*sqrt(2)/3 + 2",
+      "l0_positive_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)*(90000000017/170000000000 + 10*sqrt(2)/17)/6 + 4/3",
+      "r0_angle_polynomial_at_15_over_16": "-763/9248 + 275*sqrt(2)/4624",
+      "r0_angle_polynomial_at_3_over_4": "-325/578 + 116*sqrt(2)/289",
+      "r0_global_squaring_sign": "5/17 - 2*sqrt(2)/17",
+      "r0_parameter_squaring_sign": "23/68 - 15*sqrt(2)/136",
+      "r0_vertex_above_3_over_4": "-3*(2*sqrt(2)/17 + 12/17)**2 - 3*(20/17 - 8*sqrt(2)/17)**2 + 8*sqrt(2)/17 + 119999999983/42500000000",
+      "r0_vertex_below_15_over_16": "-192/17 - 32*sqrt(2)/17 + 15*(199999999983/170000000000 - 8*sqrt(2)/17)**2 + 15*(2*sqrt(2)/17 + 119999999983/170000000000)**2",
+      "row_step_exceeds_shear": "74999999983/85000000000 - 6*sqrt(2)/17",
+      "threaded_angle_has_g_gap": "-sqrt(2)*(90000000017/170000000000 + 10*sqrt(2)/17)/2 + 1",
+      "wall_distance_exceeds_shear": "-55000000017/170000000000 + 9*sqrt(2)/17",
+      "wall_distance_stays_below_one": "3749999999/2500000000 - sqrt(2)"
+    },
+    "row_step_floor": "2*sqrt(2)/17 + 119999999983/170000000000",
+    "shear_cap": "-29999999983/170000000000 + 8*sqrt(2)/17",
+    "wall_distance_cap": "-1249999999/2500000000 + sqrt(2)"
+  },
+  "interval_geometry": {
+    "horizontal_step": [
+      "0x1.059c54520275dp-1",
+      "0x1.059c5452de5dfp-1"
+    ],
+    "row_step": [
+      "0x1.be98eaea6c814p-1",
+      "0x1.be98eaeb48691p-1"
+    ],
+    "shear": [
+      "0x1.f4c7575a43449p-2",
+      "0x1.f4c7575bfb141p-2"
+    ],
+    "wall_distance": [
+      "0x1.d413cccfe7795p-1",
+      "0x1.d413ccd35715fp-1"
+    ]
+  },
+  "kind": "s17_green_deformed_outer_packages_v1",
+  "parameterization": {
+    "lambda_interval": [
+      0.0,
+      1.0
+    ],
+    "lower_orientation": "S=lambda*s",
+    "maximum_depth_limit": 24,
+    "threaded_sine_interval": [
+      0.75,
+      0.9375
+    ],
+    "upper_orientation": "S=s+lambda*(1-s)"
+  },
+  "statement": {
+    "deformation_interval": [
+      "0",
+      "1/10000000000"
+    ],
+    "forbidden_closed_cohits": {
+      "L0": [
+        "p1",
+        "p2"
+      ],
+      "R2": [
+        "p13",
+        "p14"
+      ]
+    },
+    "hypotheses": "F is a contained unit square, its interior avoids all 16 scaffold points, and F properly threads the named defect; every comparison square D is contained and interior-disjoint from F",
+    "local_owner_implications": {
+      "L0": "p1 in int(D) => p0 in int(D)",
+      "L2": "p13 in int(D) => p14 in int(D)",
+      "R0": "p2 in int(D) => p1 in int(D)",
+      "R2": "p14 in int(D) => p15 in int(D)"
+    },
+    "outer_losses": {
+      "L0": "p1",
+      "L2": "p13",
+      "R0": "p2",
+      "R2": "p14"
+    },
+    "top_transfer": "central inversion of the scaffold; wall distance enlarged from y0 to the common interval [y0,y0+4e-10]"
+  },
+  "status": "certified"
+}
