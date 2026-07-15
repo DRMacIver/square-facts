@@ -16,9 +16,12 @@ See `TODO.md` for current follow-up tasks and verification commands.
   Bernstein certificates.  The threshold chapter proves continuity through
   \(k=9\) and reduces every remaining jump to a positive integer width.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
-  the separate project to improve the published lower bound on \(s(17)\).
-  It distinguishes established results, certified local patches, the primary
-  endpoint route-cover programme, and retired approaches.
+  the strict improvement
+  \(s(17)>(40\sqrt2+19)/17\).  The focused proof is
+  `doc/s17_green_defect_endpoint.tex`; `make verify-s17-green-endpoint`
+  replays its computer-assisted pieces.  The state document separates the
+  completed theorem, quantitative next steps, retained fallbacks, and dead
+  ends.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.
