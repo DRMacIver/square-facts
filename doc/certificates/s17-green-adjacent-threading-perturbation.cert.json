@@ -1,0 +1,251 @@
+{
+  "adjacent_pair_axis_gap_upper_bounds": {
+    "L0-L1": {
+      "n0": {
+        "box": [
+          "3/80",
+          "3/40",
+          "9/80",
+          "3/20"
+        ],
+        "upper": -0.024876028502584312
+      },
+      "n1": {
+        "box": [
+          "-3/20",
+          "-9/80",
+          "-3/40",
+          "-3/80"
+        ],
+        "upper": -0.02487602850258434
+      },
+      "s0": {
+        "box": [
+          "-3/20",
+          "-9/80",
+          "-3/20",
+          "-9/80"
+        ],
+        "upper": -0.06959829791157457
+      },
+      "s1": {
+        "box": [
+          "9/80",
+          "3/20",
+          "9/80",
+          "3/20"
+        ],
+        "upper": -0.06959829791157451
+      }
+    },
+    "L1-L2": {
+      "n0": {
+        "box": [
+          "-3/40",
+          "-3/80",
+          "-3/20",
+          "-9/80"
+        ],
+        "upper": -0.02487602850258434
+      },
+      "n1": {
+        "box": [
+          "9/80",
+          "3/20",
+          "3/80",
+          "3/40"
+        ],
+        "upper": -0.024876028502584312
+      },
+      "s0": {
+        "box": [
+          "9/80",
+          "3/20",
+          "9/80",
+          "3/20"
+        ],
+        "upper": -0.06959829791157451
+      },
+      "s1": {
+        "box": [
+          "-3/20",
+          "-9/80",
+          "-3/20",
+          "-9/80"
+        ],
+        "upper": -0.06959829791157457
+      }
+    },
+    "R0-R1": {
+      "n0": {
+        "box": [
+          "3/80",
+          "3/40",
+          "9/80",
+          "3/20"
+        ],
+        "upper": -0.024876028502584312
+      },
+      "n1": {
+        "box": [
+          "-3/20",
+          "-9/80",
+          "-3/40",
+          "-3/80"
+        ],
+        "upper": -0.02487602850258434
+      },
+      "s0": {
+        "box": [
+          "-3/20",
+          "-9/80",
+          "-3/20",
+          "-9/80"
+        ],
+        "upper": -0.06959829791157457
+      },
+      "s1": {
+        "box": [
+          "9/80",
+          "3/20",
+          "9/80",
+          "3/20"
+        ],
+        "upper": -0.06959829791157451
+      }
+    },
+    "R1-R2": {
+      "n0": {
+        "box": [
+          "-3/40",
+          "-3/80",
+          "-3/20",
+          "-9/80"
+        ],
+        "upper": -0.02487602850258434
+      },
+      "n1": {
+        "box": [
+          "9/80",
+          "3/20",
+          "3/80",
+          "3/40"
+        ],
+        "upper": -0.024876028502584312
+      },
+      "s0": {
+        "box": [
+          "9/80",
+          "3/20",
+          "9/80",
+          "3/20"
+        ],
+        "upper": -0.06959829791157451
+      },
+      "s1": {
+        "box": [
+          "-3/20",
+          "-9/80",
+          "-3/20",
+          "-9/80"
+        ],
+        "upper": -0.06959829791157457
+      }
+    }
+  },
+  "angle_parameter": {
+    "name": "sin_beta",
+    "proof": "d^2<400/391 implies (d^2-1)/d^2<(3/20)^2",
+    "uniform_cap": [
+      "-3/20",
+      "3/20"
+    ]
+  },
+  "boxes_per_adjacent_pair": 64,
+  "constant_enclosures": {
+    "defect_length": [
+      1.0108989301854603,
+      1.0108989302488494
+    ],
+    "defect_squared_length": [
+      1.0219166470501089,
+      1.0219166471782672
+    ],
+    "long_diagonal": [
+      1.7257124189220319,
+      1.7257124189591653
+    ],
+    "one_minus_u": [
+      0.5109583235250545,
+      0.5109583235891335
+    ],
+    "t": [
+      0.8722604190527155,
+      0.8722604191167942
+    ],
+    "u": [
+      0.4890416764108669,
+      0.4890416764749452
+    ]
+  },
+  "exact_identities": {
+    "adjacent_midpoint_displacement": "(0,t)",
+    "circle": "t^2+u^2=1",
+    "defect_square": "d^2=(1-u)^2+t^2=2(1-u)",
+    "right_pair_isometry": "(x,y)->(x+1,y)",
+    "upper_pair_isometry": "(x,y)->(u+1-x,y+t)"
+  },
+  "geometry_checks": {
+    "d_squared_below_400_over_391_reserve": 0.001101255635031987,
+    "far_branch_start_lower": 1.3535533905932704,
+    "normal_vertex_offset_upper": 0.13487789654636248,
+    "same_tube_two_minus_d_lower": 0.9891010697511506,
+    "threaded_far_offset_upper": 0.575817419768664
+  },
+  "kind": "s17_green_adjacent_threading_perturbation_v1",
+  "maximum_adjacent_axis_gap_upper_bound": -0.024876028502584312,
+  "same_tube_argument": {
+    "defect_segment_length_upper": 1.0108989302488494,
+    "dependency": "proper threading; no containment assumption is used",
+    "strict_reserve": 0.9891010697511506,
+    "threaded_open_chord_length_lower": 1,
+    "two_disjoint_open_chords_total_length_lower": 2
+  },
+  "splits_per_angle_axis": 8,
+  "statement": {
+    "boundary_scaffold_contacts_allowed": true,
+    "delta_interval": [
+      "0",
+      "1/10000000000"
+    ],
+    "hypotheses": "two empty unit squares with disjoint interiors, properly threaded by labelled deformed Green defect edges",
+    "incompatible_adjacent_pairs": [
+      [
+        "L0",
+        "L1"
+      ],
+      [
+        "L1",
+        "L2"
+      ],
+      [
+        "R0",
+        "R1"
+      ],
+      [
+        "R1",
+        "R2"
+      ]
+    ],
+    "same_tube_labels": [
+      "L0",
+      "L1",
+      "L2",
+      "R0",
+      "R1",
+      "R2"
+    ]
+  },
+  "status": "certified",
+  "total_pair_boxes": 256
+}
