@@ -15,13 +15,13 @@ def test_unconditional_t12_p9_p13_cohit_deletion_has_a_robust_counterexample() -
     summary = counterexample.run_audit()
 
     assert summary.root_reserve > 6.6e-7
-    assert summary.p9_minimum_face_reserve > 0.021
+    assert summary.p9_minimum_face_reserve > 0.020
     assert summary.containment_minimum_reserve > 0.91
 
 
 def test_every_top_channel_contains_its_gap_midpoint_with_large_reserve() -> None:
     summary = midpoint.run_audit()
 
-    assert summary.clearance_upper < 2.078e-6
-    assert summary.chord_length_lower > 0.9999979
-    assert summary.midpoint_longitudinal_reserve > 0.4999979
+    assert summary.clearance_upper < 6.650e-6
+    assert summary.chord_length_lower > 0.9999933
+    assert summary.midpoint_longitudinal_reserve > 0.4999933

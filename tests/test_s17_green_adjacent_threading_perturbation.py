@@ -12,7 +12,7 @@ import s17_green_adjacent_threading_perturbation as adjacent  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "4134370cd5fdeae9362e67a4c34ea9254d18cccba9e42b5e9bcbb199155b6940"
+    "3a92616791873d6e4698be91a417df8bd86cf96e2d29fc8a1496ffda27b7f4e0"
 )
 
 

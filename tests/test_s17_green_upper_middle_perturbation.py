@@ -11,7 +11,7 @@ import s17_green_upper_middle_perturbation as perturbation  # noqa: E402
 
 
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "73415f8948bd813cbbb3f0fa10960bbf1a9f435dc9457452513669262fd46513"
+    "f5048cd135bc2480406a8b7afbdfc6b1bfcdf20fe602f05cb907d717e0a74f32"
 )
 
 
@@ -130,7 +130,7 @@ def test_certificate_records_both_asymmetric_local_clauses_and_provenance() -> N
 
     assert certificate["kind"] == "s17_green_upper_middle_perturbation_v1"
     assert certificate["status"] == "certified"
-    assert certificate["delta_interval"] == ["0", "1/2000000"]
+    assert certificate["delta_interval"] == ["0", "1/625000"]
     assert certificate["claims"] == [
         "L1 hole implies p9 lost or p12 lost",
         "R1 hole implies p6 lost or p3 lost",

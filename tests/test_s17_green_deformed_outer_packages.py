@@ -13,11 +13,11 @@ import s17_green_deformed_outer_packages as outer  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "41c1c4efc56f7f3d8e22f48dd40f05b29b2052c5689457ac688a59e114d426a1"
+    "0382c86a2406e176bc6c7d692bf8c9d7b4540713c776359aafdac1b19ab2a39e"
 )
 EXPECTED_TRANSCRIPT_SHA256 = {
-    "S<=s": "a052e935055face3c50e94d92a7e5df79f274ead6c968efe38f48f9f0c1f55e9",
-    "S>=s": "6cefc921218bff3f5c3765c1a430376666f2994f27ee3c3288eb3aa1c2b5337c",
+    "S<=s": "3f6a853abf835be9352afdd26cbc7286073f4a137606313dcb01bb9853a36283",
+    "S>=s": "502062d3243b643476c190e9d3a7702471276cfb5a9b2de2dd317ddbeda82b4e",
 }
 
 
@@ -34,7 +34,7 @@ def test_exact_transfer_audit_covers_both_wall_supports_and_all_six_claims() -> 
     ) > 0.012
 
     statement = outer.generate_certificate()["statement"]
-    assert statement["deformation_interval"] == ["0", "1/2000000"]
+    assert statement["deformation_interval"] == ["0", "1/625000"]
     assert statement["outer_losses"] == {
         "L0": "p1",
         "R0": "p2",
@@ -97,23 +97,23 @@ def test_uniform_r0_l2_cover_has_pinned_positive_slacks() -> None:
     upper = certificate["branches"]["S>=s"]
 
     assert certificate["status"] == "certified"
-    assert lower["leaf_count"] == 19_057
-    assert lower["visited_node_count"] == 38_113
+    assert lower["leaf_count"] == 19_074
+    assert lower["visited_node_count"] == 38_147
     assert lower["maximum_depth"] == 21
     assert lower["minimum_lower_bounds"] == {
-        "eA*C": 0.04820973130911897,
-        "eB*S": 7.590579764573182e-07,
+        "eA*C": 0.04820615038870474,
+        "eB*S": 5.394837281902375e-07,
         "fA": 0.05104936309979392,
-        "fB*S": 6.143793820226686e-07,
+        "fB*S": 3.278725349475583e-07,
     }
-    assert upper["leaf_count"] == 4_444
-    assert upper["visited_node_count"] == 8_887
+    assert upper["leaf_count"] == 4_450
+    assert upper["visited_node_count"] == 8_899
     assert upper["maximum_depth"] == 18
     assert upper["minimum_lower_bounds"] == {
         "eA": 0.34489224787583306,
-        "eB*S": 3.101128525015401e-06,
-        "fA": 0.3456792085999511,
-        "fB*S": 7.533244743716717e-07,
+        "eB*S": 3.2007561459827107e-06,
+        "fA": 0.34567920779479394,
+        "fB*S": 1.215373895671525e-07,
     }
     assert lower["transcript_sha256"] == EXPECTED_TRANSCRIPT_SHA256["S<=s"]
     assert upper["transcript_sha256"] == EXPECTED_TRANSCRIPT_SHA256["S>=s"]
@@ -132,13 +132,13 @@ def test_committed_certificate_replays_byte_for_byte() -> None:
     assert recorded_text == regenerated_text
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
     summary = outer.replay_certificate(path)
-    assert summary.lower_leaves == 19_057
-    assert summary.upper_leaves == 4_444
+    assert summary.lower_leaves == 19_074
+    assert summary.upper_leaves == 4_450
     assert summary.lower_maximum_depth == 21
     assert summary.upper_maximum_depth == 18
-    assert summary.minimum_lower_bound == 6.143793820226686e-07
+    assert summary.minimum_lower_bound == 1.215373895671525e-07
     assert summary.minimum_geometric_margin > 0.0015
-    assert summary.minimum_exact_margin > 1.7e-7
+    assert summary.minimum_exact_margin > 5.7e-7
     assert summary.sha256 == EXPECTED_CERTIFICATE_SHA256
 
 
@@ -156,7 +156,7 @@ def test_command_line_replay_reports_pass(monkeypatch, capsys) -> None:
     output = capsys.readouterr().out
 
     assert output.startswith("deformed Green outer packages: PASS ")
-    assert "leaves=19057+4444" in output
+    assert "leaves=19074+4450" in output
     assert "depths=21,18" in output
-    assert "geometric_margin=0.00157230423965" in output
+    assert "geometric_margin=0.00157204496717" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
