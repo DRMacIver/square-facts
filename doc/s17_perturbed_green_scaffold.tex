@@ -26,11 +26,13 @@
 \begin{abstract}
 Let
 \[
- \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots.
+ \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots,
+ \qquad
+ \delta_*:=\frac1{2{,}500{,}000}=4\times10^{-7}.
 \]
 The endpoint Green argument proves that seventeen interior-disjoint unit
 squares do not fit at side \(\Lambda\).  This note makes that obstruction
-quantitative at the concrete target \(\Lambda+10^{-10}\).  The main
+quantitative at the concrete target \(\Lambda+\delta_*\).  The main
 new idea is to deform the sixteen-point Green scaffold along its unit-circle
 constraint so that it continues to fill the enlarged container horizontally.
 Only the top fence acquires slack; the three troublesome right-wall channels
@@ -42,7 +44,7 @@ needed only when an \(L1\) defect and the left top channel coexist; an exact
 counterexample explains why the corresponding unconditional assertion is
 false.  Direct separating-axis arguments exclude the two outer
 channel--tube pairs with uniform projection-overlap margin greater than
-\(39/2500\), and exact Bernstein replay makes the retained upper-middle
+\(1/10000\), and exact Bernstein replay makes the retained upper-middle
 losses uniform.  An augmented boundary theorem classifies every empty
 square, including all equality cases, as an old tube, an old carrier, or
 one of the two channels.  Uniform certificates preserve the four outer
@@ -51,8 +53,8 @@ incompatibility; a target-specific tangent audit preserves the conservative
 carrier-sharing graph.  The corrected
 366,084-row finite ledger then closes unconditionally.  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
-      =4.445208382154341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac1{2{,}500{,}000}
+      =4.445208782054341\ldots.
 \]
 \end{abstract}
 
@@ -65,7 +67,7 @@ At the endpoint put
  w_0=u_0-t_0=\frac{6\sqrt2-15}{17}.
 \]
 Thus \(t_0^2+u_0^2=1\).  For a proposed increment
-\(0\leq\delta\leq10^{-10}\), define
+\(0\leq\delta\leq\delta_*\), define
 \begin{equation}
  w=w_0+\delta,\qquad p=\sqrt{2-w^2},\qquad
  u=\frac{p+w}{2},\qquad t=\frac{p-w}{2}.
@@ -107,7 +109,7 @@ at the top wall is
       =\delta+3(t_0-t).
  \label{eq:top-excess}
 \end{equation}
-For \(0<\delta\leq10^{-10}\),
+For \(0<\delta\leq\delta_*\),
 \begin{equation}
  0<t_0-t<\delta,\qquad 0<u-u_0<\delta,\qquad
  2\delta<\eta<4\delta.
@@ -129,7 +131,7 @@ On this interval \(1<(t_0+t)/(u_0+u)<2\).  In particular
 \eqref{eq:deformation-bounds}.  Equation \eqref{eq:top-excess} then gives
 the asserted bounds on \(\eta\).  All endpoint comparisons are exact
 radical inequalities; the replay script checks them at
-\(\delta=10^{-10}\), where monotonicity gives the uniform result.
+\(\delta=\delta_*\), where monotonicity gives the uniform result.
 \end{proof}
 
 The importance of Lemma~\ref{lem:horizontal-fit} is structural.  The left,
@@ -188,10 +190,10 @@ Since \(p\geq1\), the coefficient in \(A(r)\) is at least
  r^2\leq(6+4\sqrt2)\eta.
  \label{eq:channel-angle}
 \end{equation}
-For \(\delta\leq10^{-10}\), equations
+For \(\delta\leq\delta_*\), equations
 \eqref{eq:deformation-bounds} and \eqref{eq:channel-angle} imply
 \begin{equation}
- |r|<R,\qquad R:=10^{-4}.
+ |r|<0.003113<R,\qquad R:=\frac2{625}=0.0032.
 \label{eq:channel-R}
 \end{equation}
 
@@ -208,7 +210,7 @@ square is incompatible with every closed unit square containing both
 Equations \eqref{eq:channel-clearance} and \eqref{eq:channel-R} give
 \[
  \kappa>\frac{49}{100},\qquad
- 0\leq\epsilon\leq\frac{\eta}{\kappa}<10^{-8}.
+ 0\leq\epsilon\leq\frac{\eta}{\kappa}<\frac1{500{,}000}.
 \]
 The channel's chord on the unit gap has endpoint clearances
 \(\alpha,\beta\geq0\) with \(\alpha+\beta=\epsilon\).  Hence the gap
@@ -232,7 +234,7 @@ closed sets.
 
 \begin{theorem}[Deformed Green classification at the target]
 \label{thm:deformed-classification}
-Let \(\delta=10^{-10}\).  Every contained unit square whose interior
+Let \(\delta=\delta_*\).  Every contained unit square whose interior
 contains none of \(p_0,\ldots,p_{15}\) is one of:
 \begin{enumerate}
 \item a proper square threaded by one of the six old defect edges;
@@ -305,7 +307,7 @@ give
 If the square centre is at or above \(Y\), the parallel-section formula
 therefore gives a top-row chord of length at least
 \[
- \ell_0=1-2\eta=0.999999999584\ldots.
+ \ell_0=1-2\eta=0.999998337811\ldots.
 \]
 The row is not coincident with a square side because \(H<1\).  Its relative
 interior is consequently in the square interior.  The top gaps have
@@ -363,7 +365,7 @@ The following result is quantitative at the perturbed target.
 
 \begin{theorem}[Certified T13 loss at the target increment]
 \label{thm:T13-loss}
-Let \(\delta=10^{-10}\), and use the deformed scaffold
+Let \(\delta=\delta_*\), and use the deformed scaffold
 \eqref{eq:deformed-tu}.  Let \(Q\) be a square in the closed \(T13\)
 channel family.  If a contained unit square \(D\) is interior-disjoint
 from \(Q\) and \(p_{14}\in\interior D\), then
@@ -410,10 +412,10 @@ Because \(|\alpha|,|\beta|\leq1/2\), this is an exact Farkas
 contradiction.  The multipliers are stored as dyadic rationals, so no
 correctness property of the numerical optimizer is assumed.
 
-The committed certificate has 404 leaves, 680 visited nodes, maximum depth
+The committed certificate has 406 leaves, 684 visited nodes, maximum depth
 six, and weakest certified Farkas reserve
 \[
- 0.00226280915674\ldots>0.
+ 9.1644268233\times10^{-5}>0.
 \]
 It covers all 128 branches.  Therefore the two assumed exclusions and
 separation cannot occur simultaneously.  If \(p_{14}\) were not lost, its
@@ -426,7 +428,7 @@ bottom-anchored perturbed scaffold.
 
 \begin{theorem}[Certified T12 loss at the target increment]
 \label{thm:T12-loss}
-Let \(\delta=10^{-10}\).  If \(Q\) belongs to the closed \(T12\) channel
+Let \(\delta=\delta_*\).  If \(Q\) belongs to the closed \(T12\) channel
 family, \(D\) is a contained unit square interior-disjoint from \(Q\), and
 \(p_{13}\in\interior D\), then
 \[
@@ -441,9 +443,9 @@ Translate the global channel enclosure by one unit and use
 \(p_{10}-p_{13}=(u,-t)\), \(p_{14}-p_{13}=(1,0)\).  The same closed
 point-face and separating-axis split as in Theorem~\ref{thm:T13-loss}
 again has 128 branches.  Its committed outward-interval Farkas certificate
-has 521 leaves, 914 visited nodes, maximum depth seven, and weakest reserve
+has 536 leaves, 944 visited nodes, maximum depth eight, and weakest reserve
 \[
- 0.000280049494767\ldots>0.
+ 9.1644268233\times10^{-5}>0.
 \]
 It therefore excludes a singleton \(p_{13}\)-owner in every branch.
 Normal replay imports no optimizer.
@@ -454,7 +456,7 @@ to the other tempting \(T12\) co-hit edge.
 
 \begin{proposition}[The exact conditional co-hit repair]
 \label{prop:T12-L1-cohit}
-At \(\delta=10^{-10}\), let \(Q\) be a \(T12\) channel square and let
+At \(\delta=\delta_*\), let \(Q\) be a \(T12\) channel square and let
 \(F\) be an \(L1\)-threaded empty square.  No unit square \(D\) whose
 closed set contains both \(p_9,p_{13}\) can be interior-disjoint from both
 \(Q\) and \(F\).
@@ -466,10 +468,10 @@ The certificate proves a stronger relaxation: it drops containment of
 For an owner orientation and an \(L1\) threading angle, the two
 separating-axis choices give 64 branch pairs, each linear in four centre
 coordinates.  A complete two-parameter outward-interval Farkas tree has
-4,307 leaves, 8,550 visited nodes, maximum depth fourteen, and minimum
+4,536 leaves, 9,008 visited nodes, maximum depth fourteen, and minimum
 reserve
 \[
- 2.55297543564\times10^{-6}>0.
+ 2.73274180949\times10^{-6}>0.
 \]
 Thus \(D\) cannot avoid both prescribed empty squares.  Stored multipliers
 are dyadic and normal replay is solver-free.
@@ -491,13 +493,13 @@ branch certificate.
 
 \begin{theorem}[Top channels exclude their outer tubes]
 \label{thm:channel-tube}
-For the deformed scaffold and \(0\leq\delta\leq10^{-10}\),
+For the deformed scaffold and \(0\leq\delta\leq\delta_*\),
 \[
  T13\ \hbox{is incompatible with}\ R2,\qquad
  T12\ \hbox{is incompatible with}\ L2.
 \]
 More precisely, every candidate separating-axis projection for either pair
-overlaps with margin greater than \(39/2500\).
+overlaps with margin greater than \(1/10000\).
 \end{theorem}
 
 \begin{proof}
@@ -627,8 +629,8 @@ the endpoint axis costs at most \(3R\), and the Hausdorff replacement costs
 another \(2R\).  Every candidate overlap is consequently greater than
 \[
  \mu_0-5R
- =\frac{161}{10000}-\frac5{10000}
- =\frac{39}{2500}>0.
+ =\frac{161}{10000}-\frac2{125}
+ =\frac1{10000}>0.
 \]
 No axis separates the two square interiors.
 
@@ -651,7 +653,7 @@ local vertical reflection rather than the endpoint half-turn.
 
 \begin{theorem}[Perturbed upper-middle clauses]
 \label{thm:upper-middle-stability}
-For \(0\leq\delta\leq10^{-10}\),
+For \(0\leq\delta\leq\delta_*\),
 \[
  L1\Rightarrow(p_9\text{ lost or }p_{12}\text{ lost}),\qquad
  R1\Rightarrow(p_6\text{ lost or }p_3\text{ lost}).
@@ -677,9 +679,9 @@ the only deformation-sensitive sign \(t^2-(1-u)u>0\) remains strict.  Exact
 charts negative.  Coefficients are folded in a constant-space stream.  The
 weakest outward upper coefficients are
 \begin{align*}
- -0.277955166647&\quad(38\text{ structural}),&
- -0.648761176586&\quad(6\text{ weak}),\\
- -0.0219166470283&\quad(42\text{ projection}).&&
+ -0.277949917236&\quad(38\text{ structural}),&
+ -0.648749831845&\quad(6\text{ weak}),\\
+ -0.0219160471783&\quad(42\text{ projection}).&&
 \end{align*}
 For the six endpoint-nonstrict \(h^+\) charts, put \(G\) for the relaxed
 gap.  If \(\phi\geq\psi\), exact simplification gives
@@ -706,7 +708,7 @@ interval, and the third audits the carrier graph at the target.
 
 \begin{theorem}[Uniform outer packages]
 \label{thm:deformed-outer-packages}
-For \(0\leq\delta\leq10^{-10}\), the four outer loss clauses remain valid:
+For \(0\leq\delta\leq\delta_*\), the four outer loss clauses remain valid:
 \[
  L0\Rightarrow p_1\text{ lost},\quad
  R0\Rightarrow p_2\text{ lost},\quad
@@ -722,7 +724,7 @@ whose closed set contains \(p_{13},p_{14}\).
 \begin{proof}
 The lower clauses split into two kinds.  For \(L0\), the original analytic
 owner argument remains valid after replacing every deformation-sensitive
-quantity by its exact interval over \([0,10^{-10}]\); it proves the stronger
+quantity by its exact interval over \([0,\delta_*]\); it proves the stronger
 local implication that a contained \(p_1\)-owner interior-disjoint from the
 threaded square contains \(p_0\) in its interior.  The same chart proves the closed
 \(\{p_1,p_2\}\) exclusion.  The \(R0\) argument has eight closed branches,
@@ -738,16 +740,16 @@ the common enclosure \(m_y\leq m_y+\eta\leq m_y+4\delta\) covers the image.
 This maps \(R2\) to \(L0\), \(L2\) to \(R0\), and also maps the relevant
 owner, neighbour, and closed-co-hit labels exactly.
 
-The two adaptive interval trees have 19,047 and 4,439 leaves.  Their weakest interval
-reserve is greater than \(6.22\times10^{-8}\); after separating the small
+The two adaptive interval trees have 19,056 and 4,442 leaves.  Their weakest interval
+reserve is greater than \(7.20\times10^{-8}\); after separating the small
 deformation-domain inequalities, the weakest geometric margin is greater
-than \(0.00157\).  Every squaring and angle-monotonicity step has its sign
+than \(0.0015723\).  Every squaring and angle-monotonicity step has its sign
 checked before use.
 \end{proof}
 
 \begin{theorem}[Uniform same- and adjacent-tube exclusion]
 \label{thm:deformed-adjacent-tubes}
-For \(0\leq\delta\leq10^{-10}\), an empty square cannot occur twice in one
+For \(0\leq\delta\leq\delta_*\), an empty square cannot occur twice in one
 of the six defect tubes.  Nor can two interior-disjoint empty squares occupy
 any of the adjacent pairs
 \[
@@ -770,13 +772,13 @@ displayed pairs, while a strict gap proves that the far branch is
 inaccessible.  On an
 \(8\times8\) outward-rounded subdivision for each pair, a separating-axis
 overlap calculation checks all 256 boxes.  The largest possible axis gap is
-less than \(-0.024876\), so every candidate pair has overlapping interiors.
+less than \(-0.0248753\), so every candidate pair has overlapping interiors.
 No containment assumption or open-boundary shortcut enters the argument.
 \end{proof}
 
 \begin{theorem}[Stable conservative carrier graph]
 \label{thm:deformed-carriers}
-At \(\delta=10^{-10}\), every old carrier square has one of the same
+At \(\delta=\delta_*\), every old carrier square has one of the same
 twenty-three endpoint-pair labels, and no label can occur twice.  If two
 carrier labels share an endpoint, their pair belongs to the old conservative
 six-pair sharing graph.  Consequently any nonempty family of \(K\) carrier
@@ -856,7 +858,7 @@ Finally assume the closed triple exclusion
  \text{no third square whose closed set contains both }p_9,p_{13}.
 \]
 Then seventeen interior-disjoint unit squares do not fit in side
-\(\Lambda+10^{-10}\).
+\(\Lambda+\delta_*\).
 \end{conditional}
 
 \begin{proof}
@@ -895,10 +897,10 @@ middle interval certificate need not be made parametric.
 \begin{theorem}[Concrete improvement over the Green endpoint]
 \label{thm:deformed-bound}
 Seventeen interior-disjoint unit squares do not fit in the closed square of
-side \(\Lambda+10^{-10}\).  Consequently
+side \(\Lambda+\delta_*\).  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
-      =4.445208382154341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac1{2{,}500{,}000}
+      =4.445208782054341\ldots.
 \]
 \end{theorem}
 
@@ -949,7 +951,7 @@ unit squares says that the infimum defining \(s(17)\) is attained: centres
 and orientations have a convergent subsequence, containment and nonoverlap
 are closed conditions, and open-interior disjointness is equivalently a
 finite disjunction of closed nonstrict separating-axis conditions.  If
-\(s(17)\leq\Lambda+10^{-10}\), an attaining packing could be embedded in the
+\(s(17)\leq\Lambda+\delta_*\), an attaining packing could be embedded in the
 target square, contrary to what was just proved.  This gives the strict
 inequality.
 \end{proof}
@@ -969,11 +971,11 @@ labels, 10,339 conservative carrier sets, and four top-channel cases.  The
 pairwise ledger has 69 deficient rows before the certified conditional
 \(L1+T12\) deletion and none afterwards, across 366,084 rows.  The weakest
 of the three channel Farkas margins is
-\(2.55297543564\times10^{-6}\), the largest adjacent-tube axis gap is less
-than \(-0.024876\), and the weakest substantive outer-package geometric
-margin exceeds \(0.001572\).
+\(2.73274180949\times10^{-6}\), the largest adjacent-tube axis gap is less
+than \(-0.0248753\), and the weakest substantive outer-package geometric
+margin exceeds \(0.0015723\).
 
-The proof is deliberately tied to the explicit increment \(10^{-10}\).
+The proof is deliberately tied to the explicit increment \(\delta_*\).
 The positive reserves suggest that a larger increment is possible, but no
 larger value is asserted here: every deformation-dependent classification,
 loss, co-hit, tube, and carrier package must be replayed together before

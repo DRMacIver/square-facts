@@ -892,8 +892,8 @@ open cells.
 The active (s(17)) proof project is now documented separately in
 `doc/s17_lower_bound_research_state.md`.  It proves the concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
-     =4.445208382154341\ldots
+s(17)>\frac{40\sqrt2+19}{17}+\frac1{2{,}500{,}000}
+     =4.445208782054341\ldots
 \]
 by a deformed Green scaffold, and its next task is a quantitative deformation
 ladder.  The material below records older side-(4.6) local experiments and
