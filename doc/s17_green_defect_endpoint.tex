@@ -23,8 +23,8 @@
 \newcommand{\interior}{\operatorname{int}}
 \newcommand{\lost}{\operatorname{lost}}
 
-\title{\textbf{The Green-Defect Endpoint Programme}\\
-\large Toward a strict improvement for \(s(17)\)}
+\title{\textbf{A Strict Lower Bound for Seventeen Unit Squares}\\
+\large The Green-defect endpoint proof}
 \author{Square Facts}
 \date{14 July 2026}
 
@@ -36,33 +36,38 @@ Put
 \[
  \Lambda=\frac{40\sqrt2+19}{17}=4.4452083820\ldots .
 \]
-It is enough to exclude a packing of seventeen unit squares at the exact
-side \(\Lambda\).  This note develops an almost-unavoidable sixteen-point
-scaffold for that endpoint.  Every contained unit square strictly avoiding
-the scaffold is threaded by one of six explicitly identified near-unit
-edges.  The proof is global in the square orientation: a boundary fence puts
+We prove
+\[
+ s(17)>\Lambda,
+\]
+strictly improving the lower bound attributed to Trevor Green in Friedman's
+survey.  The proof uses an almost-unavoidable sixteen-point scaffold at the
+exact endpoint.  Every contained unit square strictly avoiding the scaffold
+is threaded by one of six explicitly identified near-unit edges.  This
+classification is global in the square orientation: a boundary fence puts
 the square centre in an exact eighteen-face triangulation, and a short-leg
 triangle lemma forces the unique long edge of the centre-containing face to
 cross opposite square sides.
 
-The six failures can be charged rather than eliminated.  Boundary-contact
-holes have an exact second classification by twenty-three carrier pairs.
-Only six pairs of carriers can share a scaffold point, and an exact finite
-ledger incorporates every compatible carrier family.  A second theorem
-removes the only dangerous co-hit edge: a square threaded by the lower-left
-defect edge prevents every disjoint contained square whose closed set
-contains the two adjacent bottom-row points.  The proof uses the exact unit
-rhombus around that defect and checks all four separating axes.
-
-No improved lower bound is claimed yet.  The global classification and
-charge ledger are complete conditional on four symmetry types of
-wall-directed loss clauses.  Both outer symmetry types are proved here, one
-analytically and one by an outward-rounded two-parameter certificate.  The
-upper middle-domino clause is also proved by exact projection chains and
-Bernstein certificates.  The lower middle clause is reduced to eleven
-interval--Farkas rows.  The task is therefore wall-local, not a further
-orientation-free unavoidable-set search.
+The six failures are charged rather than eliminated.  Boundary-contact holes
+have an exact second classification by twenty-three carrier pairs, and an
+exact finite ledger incorporates every compatible carrier family.  A closed
+doubleton theorem controls the only dangerous co-hit edges.  The four
+wall-directed loss types are proved analytically or by replayable exact and
+outward-rounded certificates.  The final lower middle-domino calculation
+reduces thirty-two branches to eleven interval--Farkas trees, with every
+certificate leaf checked without an optimizer.  The resulting charge demand
+contradicts the exact defect budget.  Compact attainment of the packing
+optimum then turns exclusion at side \(\Lambda\) into the displayed strict
+inequality.  Thus the improvement comes from orientation-sensitive defect
+charging, not from an orientation-free unavoidable-set relaxation.
 \end{abstract}
+
+Friedman's 2009 survey records Green's bound
+\(s(17)\ge\Lambda\), with the underlying source listed as a 2000 private
+communication~\cite{friedman2009}.  The purpose of this note is to make the
+strict endpoint exclusion, including its computer-assisted local pieces,
+independently replayable.
 
 \section{The endpoint scaffold}
 
@@ -172,6 +177,7 @@ A square with \(h(S)=0\) is called \emph{empty}.  It is \emph{strictly
 empty} if every point of \(P\) lies outside the closed square.
 
 \section{The defect and matching budgets}
+\label{sec:green-defect-budgets}
 
 \begin{lemma}[Defect identity]
 \label{lem:green-defect-identity}
@@ -1338,7 +1344,7 @@ Half-turn sends \((R0,p_2,p_1)\) to \((L2,p_{13},p_{14})\).
 \section{The middle-domino chart}
 \label{sec:green-middle-domino}
 
-The remaining loss clauses concern three packed squares at once: an empty
+The middle loss clauses concern three packed squares at once: an empty
 square \(F\) threaded by \(L1=p_5p_9\), and the two singleton squares that
 would exist if both points in one of the asserted disjunctions were not
 lost.  The same coordinate chart serves both disjunctions.
@@ -1534,9 +1540,147 @@ The last 32 exact branches have the following overlap-free partition:
 \end{equation}
 Dropping the \(p_6\) and \(D\)-neighbour rows in the first line, and the
 \(D\)-neighbour row in the second, turns these into five multiplicity-four
-and six multiplicity-two relaxations.  These eleven interval--Farkas rows
-are the only lower-domino obligation not yet stated as a theorem in this
-note.
+and six multiplicity-two relaxations.
+
+\begin{lemma}[Lower residual interval--Farkas certificate]
+\label{lem:green-lower-residual-certificate}
+None of the thirty-two exact branches in
+\eqref{eq:green-lower-residual-ledger} is feasible.
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+ c_F=Ue+Vn,\qquad c_A=Xf+Ym,\qquad
+ \widehat c_D=Zg+Wh,
+\]
+so that the centre of \(D\) is \(q+\widehat c_D\).  For a square \(P\),
+let \(H_P(v)\) denote its projection halfwidth on the unit axis \(v\).
+Every residual relaxation uses the following necessary inequalities, with
+one common slack variable \(E\) added to the left side of each row:
+\begin{equation}
+\begin{array}{rcl}
+ (c_A-c_F)\cdot v_{FA}+E
+   &\le&-H_F(v_{FA})-H_A(v_{FA}),\\
+ \sigma(c_A-\widehat c_D)\cdot v_{AD}+E
+   &\le&\sigma q\cdot v_{AD}-H_A(v_{AD})-H_D(v_{AD}),\\
+ -\widehat c_D\cdot(0,1)+E
+   &\le&m_y-H_D((0,1)).
+\end{array}
+\label{eq:green-lower-residual-geometric-rows}
+\end{equation}
+Here \(v_{FA}=e\) or \(f\), while
+\(v_{AD}\in\{m,g,h\}\) and \(\sigma\) is its displayed sign.  The point
+exclusion rows are
+\begin{equation}
+ \begin{array}{c|c}
+ p_1\text{ branch }0&X+E\le p_1\cdot f-\tfrac12\\
+ p_1\text{ branch }3&-Y+E\le-p_1\cdot m-\tfrac12\\
+ p_6\text{ branch }2&Y+E\le p_6\cdot m-\tfrac12.
+ \end{array}
+ \label{eq:green-lower-residual-point-rows}
+\end{equation}
+The last row is kept only in the six multiplicity-two relaxations.  Thus
+the five multiplicity-four problems have four rows, and the other six have
+five.  A feasible original branch would make all of its relaxed rows
+feasible with \(E=0\).
+
+The angle domain is parameterized by the sine \(b\) of the angle between
+\(e\) and the defect segment, and by
+\(r=\sin\phi\), \(s=\sin\psi\).  The exact threaded-rhombus bound is
+\[
+ |b|\le\frac{2-\sqrt2}{4},\qquad 0\le r,s\le1.
+\]
+The strict owner rule permits the closed cuts
+\(r\le t\) for \(m-\), \(r\ge t\) for \(m+\), and the corresponding
+cuts \(s\le t\), \(s\ge t\) for \(h-\), \(h+\).  On every angle box the
+translation variables are enclosed by
+\[
+ \frac12\le U\le B\cdot e-\frac12,
+ \qquad
+ \frac12-e_y\le V\le us_\theta+tc_\theta-\frac12,
+ \qquad
+ |X|,|Y|,|Z|,|W|\le\frac12.
+\]
+These are deliberately independent interval supports; discarding their
+correlations only enlarges the relaxation.
+
+For one such box write its interval rows as
+\(a_i\cdot z+E\le b_i\), where
+\(z=(U,V,X,Y,Z,W)\).  A certificate leaf stores nonnegative reduced dyadic
+weights \(\lambda_i\).  With
+\[
+ \sigma=\sum_i\lambda_i>0,
+ \qquad a=\sum_i\lambda_i a_i,
+ \qquad B_0=\sum_i\lambda_i b_i,
+\]
+their weighted sum gives
+\[
+ E\le\frac{B_0-a\cdot z}{\sigma}.
+\]
+The checker rebuilds the rows by outward-rounded interval arithmetic and
+supports all six entries of \(a\) against the displayed translation box.
+A leaf is accepted only when the resulting outward upper endpoint is
+strictly negative.  Hence \(E=0\) is impossible throughout that leaf.
+Every internal node is a binary64 bisection reconstructed by the checker;
+the two closed children are verified to cover their parent and to change
+only the recorded coordinate.
+
+The complete certificate census is
+\begin{equation}
+\begin{array}{c|r|r|r|r}
+ (F\!A,p_1,A\!D)&\text{multiplicity}&\text{leaves}&
+ \text{depth}&\text{largest upper endpoint}\\ \hline
+ (e,0,m-)&4&2{,}299&16&-5.0424\mathbin{\times}10^{-6}\\
+ (e,0,m+)&4&1&0&-5.1095\mathbin{\times}10^{-1}\\
+ (e,0,g-)&4&5{,}230&18&-1.4125\mathbin{\times}10^{-5}\\
+ (e,0,h-)&4&2{,}481&14&-1.8371\mathbin{\times}10^{-5}\\
+ (e,0,h+)&4&327&12&-1.4915\mathbin{\times}10^{-4}\\
+ (e,3,m-)&2&6{,}070&23&-2.3558\mathbin{\times}10^{-6}\\
+ (e,3,h-)&2&20{,}777&21&-4.8851\mathbin{\times}10^{-7}\\
+ (e,3,h+)&2&4{,}468&24&-3.3358\mathbin{\times}10^{-7}\\
+ (f,3,m-)&2&5{,}817&21&-1.7355\mathbin{\times}10^{-6}\\
+ (f,3,h-)&2&34{,}948&23&-6.8356\mathbin{\times}10^{-8}\\
+ (f,3,h+)&2&6{,}770&24&-4.3419\mathbin{\times}10^{-6}
+\end{array}
+\label{eq:green-lower-residual-certificate-ledger}
+\end{equation}
+There are \(178{,}365\) nodes and \(89{,}188\) leaves, with no claimed
+empty leaves.  The canonical JSON has \(8{,}402{,}208\) bytes and SHA-256
+\begin{center}
+\texttt{12a464636539c6f9c7b181324a077c19aa64592d620e3c15320afc63ad780c14}.
+\end{center}
+Normal replay imports no optimizer.  Exact rational endpoint squaring
+guards every square root used by the outward binary64 interval arithmetic.
+The eleven rows cover the thirty-two residual exact branches with
+multiplicities \(5\cdot4+6\cdot2=32\), proving the claim.
+\end{proof}
+
+\begin{theorem}[Lower middle loss]
+\label{thm:green-L1-lower-loss}
+An \(L1\)-labelled empty square forces \(p_5\) or \(p_2\) to be lost.
+\end{theorem}
+
+\begin{proof}
+If neither point were lost, their unique singleton squares would be the
+squares \(A,D\) in the common chart.  The closed point-complement branches
+and separating-axis theorem give one of the 192 cases in
+\eqref{eq:green-lower-branch-data}.  The exact first-carrier certificate
+reduces these to the 64 cases in
+\eqref{eq:green-lower-fa-survivors}.  The disjoint theorem families in
+\eqref{eq:green-lower-elimination-ledger} remove 32, and
+Lemma~\ref{lem:green-lower-residual-certificate} removes the residual 32.
+Thus the assumed three squares cannot exist.
+\end{proof}
+
+\begin{corollary}[Half-turn lower middle loss]
+\label{cor:green-R1-lower-loss}
+An \(R1\)-labelled empty square forces \(p_{10}\) or \(p_{13}\) to be lost.
+\end{corollary}
+
+\begin{proof}
+Half-turn sends \((L1,p_5,p_2)\) to \((R1,p_{10},p_{13})\).
+\end{proof}
 
 \subsection{The upper domino}
 
@@ -1664,12 +1808,56 @@ negative-\(f\) gaps are
           -q_1\left(q_f+L_f+\frac12+h_2\right).
  \label{eq:green-upper-gap-ef}
 \end{align}
-For the negative-\(g\), negative-\(h\), and positive-\(h\) families, the
-same elimination gives the exact rational gaps implemented in
-\texttt{scripts/s17\_green\_l1\_upper\_projection.py}; they use only
-\eqref{eq:green-upper-wall-supports}, \eqref{eq:green-upper-first-supports},
-\(X_{13},Y_-,Y_+\), and the signs of \(r_2\) and
-\(\sin(\theta-\psi)\).  Their certificate ledger is
+For the other families put
+\[
+ q_{FD}=\cos(\theta-\psi),\qquad
+ r_{FD}=\sin(\theta-\psi),\qquad
+ R_g=q_g+L_g+h_2+\frac12,\qquad R_h=q_h+h_2.
+\]
+For the three negative-\(g\) families define
+\[
+ Y_2=\begin{cases}Y_-&r_2>0,\\Y_+&r_2<0,\end{cases}\quad
+ Y_{FD}=\begin{cases}Y_-&r_{FD}>0,\\Y_+&r_{FD}<0,\end{cases}\quad
+ Y_{(0)}=\begin{cases}-\tfrac12&r_2>0,\\Y_+&r_2<0.
+ \end{cases}
+\]
+Their exact gaps are respectively
+\begin{align}
+ G_{gf3}&=q_2P-r_2Y_2-R_g,\label{eq:green-upper-gap-gf3}\\
+ G_{ge3}&=q_2K-r_{FD}Y_{FD}-q_1R_g,
+   \label{eq:green-upper-gap-ge3}\\
+ G_{ge0}&=q_2X_{13}-r_2Y_{(0)}-R_g.
+   \label{eq:green-upper-gap-ge0}
+\end{align}
+For negative \(h\), put
+\[
+ X_2=\begin{cases}P&r_2>0,\\-\tfrac12&r_2<0.
+ \end{cases}
+\]
+The \(F\!A=f\) gap and the two order pieces of the \(F\!A=e\) gap are
+\begin{align}
+ G_{hf}&=r_2X_2+q_2Y_+-R_h,\label{eq:green-upper-gap-hf}\\
+ G_{he}&=
+ \begin{cases}
+  r_2K+q_{FD}Y_+-q_1R_h,&r_2>0,\\
+  -\tfrac12r_2+q_2Y_+-R_h,&r_2<0.
+ \end{cases}
+ \label{eq:green-upper-gap-he}
+\end{align}
+Finally let \(Y_\ell=Y_-\) for \(p_{13}\) branch 3 and
+\(Y_\ell=-1/2\) for branch 0.  The positive-\(h\), \(F\!A=e\) gap is
+\begin{equation}
+ G_{he}^{+}=
+ \begin{cases}
+  q_1(q_h-h_2)-r_2K-q_{FD}Y_\ell,&r_2<0,\\
+  q_h+\tfrac12r_2-q_2Y_\ell-h_2,&r_2>0.
+ \end{cases}
+ \label{eq:green-upper-gap-hplus-e}
+\end{equation}
+The adjacent closed order charts cover every equality face as well.  These
+are precisely the rational targets implemented in
+\texttt{scripts/s17\_green\_l1\_upper\_projection.py}.  Their certificate
+ledger is
 \begin{equation}
  \begin{array}{l|r|r|r}
  \text{gap family}&\text{exact branches}&\text{order charts}&
@@ -1739,7 +1927,7 @@ It checks 38 structural Bernstein squares, six weak-family cubes, the exact
 decides every sign \(r+s\sqrt2\); floating point is used only to print the
 decimal diagnostics in \eqref{eq:green-upper-projection-ledger}.
 
-\section{The exact finite ledger and the remaining lower gap}
+\section{The exact finite ledger and endpoint exclusion}
 
 Theorem~\ref{thm:green-adjacent-tubes}, together with one square per tube,
 leaves
@@ -1751,21 +1939,20 @@ loss clauses
 \[
 \begin{array}{c|c}
 L0&p_1\quad\text{(Theorem~\ref{thm:green-L0-loss})}\\
-L1&(p_5\text{ or }p_2)\text{ and }
+L1&(p_5\text{ or }p_2)
+    \text{ (Theorem~\ref{thm:green-L1-lower-loss}) and }
     (p_9\text{ or }p_{12})
     \text{(Theorem~\ref{thm:green-L1-upper-loss})}\\
 L2&p_{13}\quad\text{(Corollary~\ref{cor:green-L2-loss})}\\
 R0&p_2\quad\text{(Theorem~\ref{thm:green-R0-loss})}\\
 R1&(p_6\text{ or }p_3)
     \text{(Corollary~\ref{cor:green-R1-upper-loss}) and }
-    (p_{10}\text{ or }p_{13})\\
+    (p_{10}\text{ or }p_{13})
+    \text{(Corollary~\ref{cor:green-R1-lower-loss})}\\
 R2&p_{14}\quad\text{(Corollary~\ref{cor:green-R2-loss})}.
 \end{array}
 \]
-Only the lower \(L1\) disjunction \(p_5\) or \(p_2\), and its half-turn
-image in the \(R1\) row, remain.
-
-Here is the exact finite consequence, conditional on those clauses.  Let
+All of these clauses are now theorems.  Let
 \(T\) be the canonical tube-label set and \(C\) the carrier set supplied by
 Theorem~\ref{thm:green-boundary-carriers}.  Write \(A\) for the union of the
 carrier endpoints and \(K=|C|\).  Then the number of empty squares is
@@ -1784,6 +1971,17 @@ when \(R2\in T\).  The stronger, closed-set statements in
 Theorem~\ref{thm:green-left-defect-excludes-doubleton} and
 Corollary~\ref{cor:green-top-doubleton} make these deletions valid even in
 the presence of carrier endpoints or additional scaffold hits.
+
+For each disjunctive loss clause, the ledger tries every choice of one
+witness point.  Points already in \(A\) need no additional charge.  It is
+safe to discard all other lost points: if \(M\subseteq M'\), adding one
+vertex can raise matching number by at most one, and hence
+\[
+ |M|-\nu(\Gamma_T[M])
+ \le |M'|-\nu(\Gamma_T[M']).
+\]
+Thus the minimum over the witness choices is a lower bound for the actual
+lost set in every realization.
 
 The replay enumerates every pairwise-compatible subset of the twenty-three
 carrier labels.  This is deliberately over-permissive because it forgets
@@ -1805,16 +2003,99 @@ The deterministic replay is
 \begin{verbatim}
 make verify-s17-green-boundary-ledger
 \end{verbatim}
-Thus \eqref{eq:green-boundary-matching} contradicts the defect identity
-\(U+R=E-1\) as soon as the remaining lower middle-tube domino clause is
-proved; half-turn supplies its \(R1\) image.  There is no longer a global
-boundary-contact, outer-tube, or upper-middle obligation.
+Thus \eqref{eq:green-boundary-matching} demands \(U+R\ge E\), contradicting
+the defect identity \(U+R=E-1\).
 
-Once those local clauses are established, no seventeen-packing exists at
+\begin{theorem}[Endpoint exclusion]
+\label{thm:green-endpoint-exclusion}
+Seventeen interior-disjoint unit squares cannot be contained in a square of
 side \(\Lambda\).
-Attainment of the packing optimum then gives the strict conclusion
+\end{theorem}
+
+\begin{proof}
+Suppose such a packing exists and count its scaffold incidences as in
+Section~\ref{sec:green-defect-budgets}.  Every empty square is either
+assigned a defect-tube label by
+Theorem~\ref{thm:green-strict-six-defect}, or a boundary carrier by
+Theorem~\ref{thm:green-boundary-carriers}.  Same- and adjacent-tube
+exclusion gives one of the twenty-five tube rows used by the exact ledger,
+including the row with no tube.  Carrier compatibility gives one of its
+\(10{,}339\) conservative carrier sets.  The six loss theorems and their
+two middle disjunctions supply the lost set \(M\), while the closed
+doubleton theorem justifies both exceptional co-hit edge deletions.
+Consequently the replayed matching inequality gives \(U+R\ge E\).  But the
+exact incidence identity in Lemma~\ref{lem:green-defect-identity}
+gives \(U+R=E-1\), a contradiction.
+\end{proof}
+
+\begin{lemma}[Attainment]
+\label{lem:green-packing-attainment}
+The infimum container side for seventeen interior-disjoint unit squares is
+attained.
+\end{lemma}
+
+\begin{proof}
+Choose packings with sides \(L_k\downarrow s(17)\), label their squares, and
+represent each orientation by an angle in the compact interval
+\([0,\pi/2]\).  The centres lie in a common bounded square.  A subsequence of
+all centre and angle coordinates therefore converges.
+
+Containment is closed: if \(H_i(v)\) is the projection halfwidth of the
+\(i\)-th square on a coordinate axis \(v\), its centre coordinate lies
+between \(H_i(v)\) and \(L_k-H_i(v)\), and these inequalities persist in the
+limit.  Pairwise interior-disjointness is also closed.  By the
+separating-axis theorem it is the finite union, over
+\(v\in\{e_i,n_i,e_j,n_j\}\), of the closed conditions
 \[
- s(17)>\Lambda.
+ |(c_i-c_j)\cdot v|\ge H_i(v)+H_j(v).
 \]
+The limiting configuration is therefore a packing in a square of side
+\(s(17)\).
+\end{proof}
+
+\begin{theorem}[Strict improvement of Green's bound]
+\label{thm:green-strict-improvement}
+The optimal container side satisfies
+\[
+ s(17)>\frac{40\sqrt2+19}{17}=4.4452083820\ldots .
+\]
+\end{theorem}
+
+\begin{proof}
+If \(s(17)\le\Lambda\), Lemma~\ref{lem:green-packing-attainment} supplies a
+packing at side \(s(17)\).  The same configuration is contained in a square
+of side \(\Lambda\), contradicting
+Theorem~\ref{thm:green-endpoint-exclusion}.
+\end{proof}
+
+\begin{remark}
+The strict statement is a genuine, but non-effective, numerical
+improvement: density of the rationals implies
+\(s(17)\ge c>\Lambda\) for some rational \(c\).  The proof does not extract
+such a \(c\); retaining the certified margins while perturbing the endpoint
+is a separate quantitative problem.
+\end{remark}
+
+\section{Deterministic replay}
+
+The three relevant commands are
+\begin{verbatim}
+make verify-s17-green-endpoint       # full proof-critical replay
+make verify-s17-green-middle-domino  # middle-domino subproof
+make s17-green-defect-note           # render this document
+\end{verbatim}
+The replay targets perform no heuristic search and invoke no optimizer.  In
+particular, the lower residual checker reads the committed dyadic certificate
+and checks every leaf from scratch.
+
+\begin{thebibliography}{9}
+\bibitem{friedman2009}
+Erich Friedman,
+\emph{Packing Unit Squares in Squares: A Survey and New Results},
+The Electronic Journal of Combinatorics, Dynamic Survey 7 (2009),
+\href{https://doi.org/10.37236/28}{doi:10.37236/28}.
+The lower-bound table attributes the \(n=17\) value to Trevor Green,
+2000 private communication.
+\end{thebibliography}
 
 \end{document}
