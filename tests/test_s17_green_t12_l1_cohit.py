@@ -23,6 +23,14 @@ EXPECTED_TRANSCRIPT_SHA256 = (
 )
 
 
+def test_deformed_l1_central_chart_prerequisites_are_strict() -> None:
+    assert 1.0 < conditional.DEFECT_LENGTH.lo
+    assert conditional.DEFECT_LENGTH.hi < 2**0.5
+    assert conditional.LONG_DIAGONAL.lo > conditional.DEFECT_LENGTH.hi
+    assert conditional.NORMAL_VERTEX_OFFSET.hi < 0.5
+    assert conditional.THREADED_FAR_OFFSET.hi < conditional.FAR_BRANCH_START.lo
+
+
 def test_conditional_cohit_certificate_has_pinned_summary_and_replays() -> None:
     summary = conditional.replay_certificate()
 

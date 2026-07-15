@@ -47,6 +47,19 @@ Z_MAX = base.sqrt_interval(
 ) / DEFECT_LENGTH
 X_GLOBAL = (DEFECT_LENGTH - base.ONE) / base.TWO
 Y_GLOBAL = (LONG_DIAGONAL - base.ONE) / base.TWO
+NORMAL_VERTEX_OFFSET = (
+    LONG_DIAGONAL * Z_MAX + DEFECT_LENGTH - base.ONE
+) / base.TWO
+THREADED_FAR_OFFSET = base.HALF + DEFECT_LENGTH * Z_MAX / base.TWO
+FAR_BRANCH_START = base.HALF + LONG_DIAGONAL / DEFECT_LENGTH / base.TWO
+if DEFECT_LENGTH.lo <= 1.0 or DEFECT_LENGTH.hi >= math.sqrt(2.0):
+    raise ArithmeticError("deformed L1 defect diagonal left (1,sqrt(2))")
+if LONG_DIAGONAL.lo <= DEFECT_LENGTH.hi:
+    raise ArithmeticError("deformed L1 long diagonal is not longer than defect")
+if NORMAL_VERTEX_OFFSET.hi >= 0.5:
+    raise ArithmeticError("non-threaded rhombus vertices can leave normal faces")
+if THREADED_FAR_OFFSET.hi >= FAR_BRANCH_START.lo:
+    raise ArithmeticError("L1 threaded centre can enter the far branch")
 VARIABLE_BOUNDS = (
     base.HALF,
     base.HALF,
