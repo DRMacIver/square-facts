@@ -2,7 +2,7 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit replays every certificate used at ``delta=1/625000``, verifies that its
+audit replays every certificate used at ``delta=9/1000000``, verifies that its
 statement agrees exactly with the labels and clauses consumed by the finite
 charge ledger, and checks that the repaired ledger has no deficient row.
 
@@ -34,7 +34,8 @@ import s17_green_deformed_outer_packages as outer
 import s17_green_deformed_top_conditional_ledger as ledger
 import s17_green_t12_l1_cohit as t12_l1
 import s17_green_t12_loss as t12
-import s17_green_t13_loss as t13
+import s17_green_t13_loss as t13_box
+import s17_green_t13_loss_correlated as t13
 import s17_green_top_channel_midpoint as midpoint
 import s17_green_top_channel_tube_direct as channel_tube
 import s17_green_upper_middle_perturbation as upper_middle
@@ -95,9 +96,13 @@ def audit_increment_alignment() -> None:
 
     # The Farkas packages use outward binary64 intervals.  The exact decimal
     # target, rather than just the nearest float, must lie inside them.
-    assert t13.exact_float(t13.DELTA_I.lo) <= TARGET_INCREMENT
-    assert TARGET_INCREMENT <= t13.exact_float(t13.DELTA_I.hi)
-    assert CHANNEL_RADIUS <= t13.exact_float(t13.R_Q)
+    assert t13_box.exact_float(t13_box.DELTA_I.lo) <= TARGET_INCREMENT
+    assert TARGET_INCREMENT <= t13_box.exact_float(t13_box.DELTA_I.hi)
+    assert CHANNEL_RADIUS <= t13_box.exact_float(t13_box.R_Q)
+    assert t13.DELTA_EXACT == TARGET_INCREMENT
+    assert t13.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
+    assert t12.DELTA_EXACT == TARGET_INCREMENT
+    assert t12.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
 
     assert sp.simplify(classification.L - TARGET_SIDE) == 0
     assert sp.simplify(ledger.L0 - LAMBDA) == 0
