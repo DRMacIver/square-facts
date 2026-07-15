@@ -87,6 +87,18 @@ def test_infeasible_channel_boxes_are_pruned_and_split_cover_is_exact() -> None:
     assert lower.a == upper.a == root.a
 
 
+def test_boundary_straddling_box_samples_the_channel_feasible_side() -> None:
+    boundary_box = correlated.Interval(-0.0120, -0.0119)
+    assert correlated.channel_terms(
+        correlated.exact(correlated.midpoint(boundary_box))
+    ).remaining.hi < 0.0
+
+    sample = correlated.feasible_channel_sample(boundary_box)
+
+    assert sample == boundary_box.hi
+    assert correlated.channel_terms(correlated.exact(sample)).remaining.hi >= 0.0
+
+
 def test_correlated_certificate_replays_and_regenerates_byte_for_byte() -> None:
     path = correlated.DEFAULT_CERTIFICATE
     recorded_text = path.read_text(encoding="utf-8")

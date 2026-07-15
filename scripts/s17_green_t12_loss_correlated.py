@@ -116,6 +116,26 @@ def midpoint(value: Interval) -> float:
     return value.lo / 2.0 + value.hi / 2.0
 
 
+def feasible_channel_sample(reduced: Interval) -> float:
+    """Choose a generation sample on the channel-feasible side of a box.
+
+    A box can straddle the exact boundary ``A(r)=eta`` while its midpoint
+    already lies on the infeasible side.  Sampling that midpoint gives no LP
+    from which to discover a Farkas vector and used to force arbitrarily deep
+    bisection along the curved boundary.  Since ``A`` is even and increasing
+    in ``|r|`` on this domain, the point of the interval closest to zero is
+    the canonical feasible-side sample.  Replay remains unchanged: the
+    proposed multiplier is still checked on the whole outward interval box.
+    """
+
+    middle = midpoint(reduced)
+    if channel_terms(exact(middle)).remaining.hi >= 0.0:
+        return middle
+    if reduced.lo <= 0.0 <= reduced.hi:
+        return 0.0
+    return reduced.hi if reduced.hi < 0.0 else reduced.lo
+
+
 def orientation(reduced: Interval) -> tuple[Interval, Interval]:
     """Return ``C,S`` with ``C-S=reduced`` and ``C^2+S^2=1``."""
 
@@ -487,7 +507,9 @@ def replay_weights(
 def certify_box(
     box: Box, branch: tuple[str, str, str, int]
 ) -> tuple[float, list[list[Any]]] | None:
-    weights = discover_weights(midpoint(box.r), midpoint(box.a), branch)
+    weights = discover_weights(
+        feasible_channel_sample(box.r), midpoint(box.a), branch
+    )
     if weights is None:
         return None
     sparse = [[index, value.hex()] for index, value in enumerate(weights) if value]

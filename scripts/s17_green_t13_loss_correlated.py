@@ -90,6 +90,25 @@ def midpoint(value: Interval) -> float:
     return value.lo / 2.0 + value.hi / 2.0
 
 
+def feasible_channel_sample(reduced: Interval) -> float:
+    """Choose a generation sample on the feasible side of ``A(r)=eta``.
+
+    The midpoint of a boundary-straddling interval can already be channel
+    infeasible, in which case no proposal LP exists even though part of the
+    box must still be certified.  The angular cost is even and increases with
+    ``|r|`` here, so the point closest to zero lies on the feasible side.
+    The resulting multiplier is only a proposal; normal replay still checks
+    it outwardly on the complete interval box.
+    """
+
+    middle = midpoint(reduced)
+    if channel_terms(exact(middle)).remaining.hi >= 0.0:
+        return middle
+    if reduced.lo <= 0.0 <= reduced.hi:
+        return 0.0
+    return reduced.hi if reduced.hi < 0.0 else reduced.lo
+
+
 def orientation(reduced: Interval) -> tuple[Interval, Interval]:
     """Return ``C,S`` with ``C-S=reduced`` and ``C^2+S^2=1``."""
 
@@ -462,7 +481,9 @@ def certify_box(
 ) -> tuple[float, list[list[Any]]] | None:
     """Discover and outwardly verify one candidate leaf."""
 
-    weights = discover_weights(midpoint(box.r), midpoint(box.a), branch)
+    weights = discover_weights(
+        feasible_channel_sample(box.r), midpoint(box.a), branch
+    )
     if weights is None:
         return None
     sparse = [[index, value.hex()] for index, value in enumerate(weights) if value]

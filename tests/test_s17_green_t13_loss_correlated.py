@@ -64,6 +64,18 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
     assert recorded["domain_audit"]["angle_bound_reserve"] > 0.0
 
 
+def test_t13_boundary_straddling_box_samples_the_feasible_side() -> None:
+    boundary_box = correlated.Interval(-0.0120, -0.0119)
+    assert correlated.channel_terms(
+        correlated.exact(correlated.midpoint(boundary_box))
+    ).remaining.hi < 0.0
+
+    sample = correlated.feasible_channel_sample(boundary_box)
+
+    assert sample == boundary_box.hi
+    assert correlated.channel_terms(correlated.exact(sample)).remaining.hi >= 0.0
+
+
 def test_correlated_t13_normal_replay_never_imports_an_optimizer(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
