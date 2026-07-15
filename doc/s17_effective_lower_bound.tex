@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+
+\title{\textbf{An Effective Lower Bound for Seventeen Unit Squares}\\
+\large Extracting a number from strict endpoint exclusion}
+\author{Square Facts}
+\date{15 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Put
+\[
+ \Lambda=\frac{40\sqrt2+19}{17}=4.4452083820\ldots ,
+ \qquad E=69\cdot2^{138},
+\]
+and define the positive rational number
+\[
+ \eta=\frac{1}{682^E\,2^{77E/2}}.
+\]
+The Green-defect endpoint theorem proves \(s(17)>\Lambda\), but compactness
+alone does not name a positive increment.  We make that step effective by
+encoding one separating-axis branch of the packing problem as a compact
+basic closed semialgebraic set and applying the explicit polynomial-minimum
+bound of Jeronimo, Perrucci, and Tsigaridas.  The result is
+\[
+ \boxed{\displaystyle
+ s(17)\ge\frac{19+\sqrt{3200+\eta}}{17}>\Lambda.}
+\]
+Thus the displayed right-hand side is a concrete numerical lower bound
+strictly larger than the value recorded in the published lower-bound table.
+\end{abstract}
+
+\section{The two inputs}
+
+Write \(s(17)\) for the least side of a square containing seventeen
+pairwise interior-disjoint unit squares.  The first input is the established
+endpoint theorem~\cite{greenendpoint}:
+\begin{equation}
+ s(17)>\Lambda.
+ \label{eq:strict-input}
+\end{equation}
+Its proof, including every computer-assisted local lemma, is replayed by
+\begin{verbatim}
+make verify-s17-green-endpoint
+\end{verbatim}
+
+The second input is the following effective separation theorem.
+
+\begin{theorem}[Jeronimo--Perrucci--Tsigaridas]
+\label{thm:jpt}
+Let \(T\subset\R^n\) be defined by \(m\) polynomial equalities and weak
+inequalities with integer coefficients, degrees at most an even integer
+\(d\), and coefficients of absolute value at most \(H\).  Let \(C\) be a
+compact connected component of \(T\).  If an integer polynomial \(g\), also
+of degree at most \(d\) and coefficient bound \(H\), has nonzero minimum
+\(g_{\min,C}\) on \(C\), then
+\begin{equation}
+ |g_{\min,C}|\ge
+ \left(2^{\,4-n/2}\widetilde H d^n\right)^{-n2^nd^n},
+ \qquad
+ \widetilde H=\max\{H,2n+2m\}.
+ \label{eq:jpt-bound}
+\end{equation}
+\end{theorem}
+
+This is Theorem~1.1 of the published version of~\cite{jpt2013}.  Its
+hypotheses allow arbitrary degeneracy and positive-dimensional minimizing
+sets; this is why it can be used here without a rigidity or genericity
+assumption on an optimal packing.
+
+\section{An ordered quadratic packing branch}
+
+Take one attained optimal packing and label its squares in nondecreasing
+frame angle,
+\[
+ 0\le\theta_0\le\theta_1\le\cdots\le\theta_{16}\le\frac{\pi}{2}.
+\]
+The attainment argument is included in~\cite{greenendpoint}.  Represent the
+frame of square \(i\) by
+\[
+ e_i=(a_i,b_i),\qquad f_i=(-b_i,a_i),\qquad
+ a_i^2+b_i^2=1,\qquad a_i,b_i\ge0.
+\]
+A square is unchanged by a quarter-turn, so the first-quadrant convention
+loses nothing.
+
+Use scaled variables
+\[
+ R=17L-75,\qquad X_i=17x_i,\qquad Y_i=17y_i,
+\]
+where \(L\) is the container side and \((x_i,y_i)\) is the centre of square
+\(i\).  Containment is expressed by
+\begin{equation}
+\begin{alignedat}{2}
+ 2X_i-17a_i-17b_i&\ge0,&
+ \qquad 2R+150-2X_i-17a_i-17b_i&\ge0,\\
+ 2Y_i-17a_i-17b_i&\ge0,&
+ \qquad 2R+150-2Y_i-17a_i-17b_i&\ge0.
+\end{alignedat}
+\label{eq:containment}
+\end{equation}
+
+For \(i<j\), put
+\[
+ C_{ij}=a_i a_j+b_i b_j,\qquad
+ S_{ij}=b_i a_j-a_i b_j=\sin(\theta_i-\theta_j).
+\]
+It is enough to impose the sixteen adjacent order inequalities
+\begin{equation}
+ -S_{i,i+1}\ge0\qquad(0\le i<16).
+ \label{eq:angle-order}
+\end{equation}
+Indeed, on the angle interval \([0,\pi/2]\) they imply
+\(\theta_i\le\theta_{i+1}\), hence \(S_{ij}\le0\) for every \(i<j\).
+Also \(C_{ij}\ge0\), and the projection half-width of square \(j\) on
+either frame axis of square \(i\) is
+\(\tfrac12(C_{ij}-S_{ij})\).
+
+The separating-axis theorem says that two square interiors are disjoint
+precisely when one axis
+\[
+ w_{ij}\in\{e_i,f_i,e_j,f_j\}
+\]
+separates them.  For the chosen optimal packing, fix one such axis and a
+sign \(\sigma_{ij}\in\{-1,1\}\) for its centre projection.  After multiplying
+the usual separating inequality by \(17\), its branch row is
+\begin{equation}
+ 2\sigma_{ij}
+ \bigl((X_j-X_i),(Y_j-Y_i)\bigr)\mathbin{\cdot}w_{ij}
+ -17\bigl(1+C_{ij}-S_{ij}\bigr)\ge0.
+ \label{eq:pair-branch}
+\end{equation}
+This has degree two and integer coefficients of magnitude at most \(17\).
+Conversely, every configuration satisfying the selected rows is pairwise
+interior-disjoint.  Only the one branch containing the chosen optimum is
+needed; the union of all axis and sign choices is not encoded.
+
+Finally add \(10-R\ge0\), which is \(L\le5\).  This does not remove the
+chosen optimum because seventeen unit squares fit among the cells of a
+\(5\)-by-\(5\) integer grid.  Let \(T\) be the basic closed semialgebraic set
+defined by the frame equations, nonnegativity, \eqref{eq:containment},
+\eqref{eq:angle-order}, \eqref{eq:pair-branch}, and \(10-R\ge0\).
+
+\begin{lemma}[Size audit]
+\label{lem:size-audit}
+The set \(T\) has \(n=69\) variables and is defined by \(m=272\) integer
+polynomials of degree at most \(d=2\).  Together with the objective used
+below, all coefficient magnitudes are at most \(H=150\).
+\end{lemma}
+
+\begin{proof}
+There are \(R\) and four variables \(X_i,Y_i,a_i,b_i\) for each square,
+giving \(1+4\cdot17=69\).  The constraint count is
+\[
+\begin{array}{lrr}
+\toprule
+\text{constraint family}&\text{equalities}&\text{inequalities}\\
+\midrule
+17\text{ unit-frame equations}&17&0\\
+a_i,b_i\ge0&0&34\\
+\text{container inequalities}&0&68\\
+\text{adjacent angle-order inequalities}&0&16\\
+\binom{17}{2}\text{ branch inequalities}&0&136\\
+10-R\ge0&0&1\\
+\midrule
+\text{total}&17&255\\
+\bottomrule
+\end{array}
+\]
+Thus \(m=17+255=272\).  Direct inspection gives degree at most two.
+The largest constraint coefficient is the \(150\) in
+\eqref{eq:containment}; the objective below has coefficient bound \(112\).
+\end{proof}
+
+\begin{lemma}[Compact optimum component]
+\label{lem:compact-component}
+The set \(T\) is compact.  Its connected component \(K\) containing the
+chosen optimal packing is compact, and the minimum of \(R\) on \(K\) is
+\[
+ R_*=17s(17)-75.
+\]
+\end{lemma}
+
+\begin{proof}
+The frame equations and nonnegativity put every \(a_i,b_i\) in \([0,1]\).
+Adding the left and right containment inequalities gives
+\[
+ R\ge17(a_i+b_i)-75\ge-58,
+\]
+while the final bound gives \(R\le10\).  The individual containment rows
+then put all \(X_i,Y_i\) in \([0,85]\).  Hence \(T\) is closed and bounded.
+
+Dividing the containment and separation rows by \(17\) reconstructs a valid
+seventeen-square packing of side \(L=(R+75)/17\).  Therefore every point of
+\(T\) has \(R\ge17s(17)-75\).  The selected optimal point belongs to \(K\)
+and attains equality.
+\end{proof}
+
+\section{The explicit increment}
+
+On the sixty-nine variables define the integer polynomial
+\[
+ G(R)=R^2+112R-64=(17L-19)^2-3200.
+\]
+At the Green endpoint put
+\[
+ R_0=17\Lambda-75=40\sqrt2-56.
+\]
+Then
+\[
+ G(R)=(R-R_0)(R+56+40\sqrt2).
+\]
+Every point of \(T\) represents a packing, so
+\eqref{eq:strict-input} gives \(R\ge R_*>R_0>0\).  Thus \(G\) is positive
+and strictly increasing throughout the feasible part of \(K\), and
+\begin{equation}
+ G_{\min,K}
+ =G(R_*)=(17s(17)-19)^2-3200>0.
+ \label{eq:objective-minimum}
+\end{equation}
+
+For the parameters in Lemma~\ref{lem:size-audit},
+\[
+ \widetilde H=\max\{150,2\cdot69+2\cdot272\}=682.
+\]
+The base and exponent in \eqref{eq:jpt-bound} simplify to
+\begin{align*}
+ 2^{4-69/2}\widetilde H\,2^{69}
+ &=682\cdot2^{77/2},\\
+ 69\cdot2^{69}\cdot2^{69}
+ &=E=69\cdot2^{138}.
+\end{align*}
+Since \(E\) is even, Theorem~\ref{thm:jpt} gives the rational lower bound
+\begin{equation}
+ G_{\min,K}\ge
+ (682\cdot2^{77/2})^{-E}
+ =\frac{1}{682^E\,2^{77E/2}}
+ =\eta.
+ \label{eq:eta-bound}
+\end{equation}
+The positive-root choice in \eqref{eq:objective-minimum} now proves the
+announced number.
+
+\begin{theorem}[Concrete improvement]
+\label{thm:effective-s17}
+Let
+\[
+ E=69\cdot2^{138},\qquad
+ \eta=\frac{1}{682^E\,2^{77E/2}}.
+\]
+Then
+\begin{equation}
+ \boxed{\displaystyle
+ s(17)\ge\frac{19+\sqrt{3200+\eta}}{17}
+ >\frac{40\sqrt2+19}{17}.}
+ \label{eq:effective-bound}
+\end{equation}
+\end{theorem}
+
+There is also a simpler additive form.  Since
+\[
+ 2\cdot682^2<2^{20},
+\]
+the JPT base \(682\cdot2^{77/2}\) is less than \(2^{48}\).  Hence
+\(\eta>q:=2^{-48E}\), and the first inequality in
+\eqref{eq:effective-bound} implies
+\[
+ s(17)>\frac{19+\sqrt{3200+q}}{17}.
+\]
+Rationalizing the difference from \(\Lambda\) gives
+\[
+ \frac{\sqrt{3200+q}-\sqrt{3200}}{17}
+ =\frac{q}{17\bigl(\sqrt{3200+q}+\sqrt{3200}\bigr)}.
+\]
+Here \(0<q<1\), both radicals are less than \(57\), and
+\(17\cdot114=1938<2^{11}\).  Consequently
+\begin{equation}
+ s(17)>\Lambda+2^{-K},
+ \qquad
+ K=3312\cdot2^{138}+11.
+ \label{eq:dyadic-bound}
+\end{equation}
+In full,
+\[
+ K=1154063564023959747574473420609552707934486539.
+\]
+The dyadic increment is on the order of
+\(10^{-3.474\times10^{44}}\).  This scale is a cost of using a universal
+effective separation theorem; it is not evidence that the true gap above
+\(\Lambda\) is comparably small.
+
+\begin{remark}
+The argument does not claim that the existing Green scaffold and carrier
+classification persist unchanged in a larger container.  Instead, it uses
+the already-established endpoint exclusion only to prove that the polynomial
+minimum in \eqref{eq:objective-minimum} is nonzero, after which the general
+semialgebraic theorem supplies a uniform numerical separation.
+\end{remark}
+
+\section{Deterministic replay}
+
+The encoding count, degree and coefficient bounds, and all arithmetic in the
+application of Theorem~\ref{thm:jpt} are replayed by
+\begin{verbatim}
+make verify-s17-effective-lower-bound
+\end{verbatim}
+This aggregate first replays the complete Green endpoint proof.  Its
+effective-extraction step constructs the quadratic constraints symbolically
+and checks every axis-owner and displacement-sign variant of
+\eqref{eq:pair-branch}.  It performs no optimization or heuristic search.
+
+\begin{thebibliography}{9}
+
+\bibitem{greenendpoint}
+Square Facts,
+\emph{A Strict Lower Bound for Seventeen Unit Squares: The Green-defect
+endpoint proof}, 2026.
+Companion manuscript \texttt{doc/s17\_green\_defect\_endpoint.tex}.
+
+\bibitem{jpt2013}
+Gabriela Jeronimo, Daniel Perrucci, and Elias Tsigaridas,
+\emph{On the Minimum of a Polynomial Function on a Basic Closed
+Semialgebraic Set and Applications},
+SIAM Journal on Optimization \textbf{23} (2013), 241--255,
+\href{https://doi.org/10.1137/110857751}{doi:10.1137/110857751}.
+
+\end{thebibliography}
+
+\end{document}
