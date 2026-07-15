@@ -1,0 +1,100 @@
+{
+  "channel_elimination": {
+    "affine_minimum": "K+bx*qx0+bd*d0+(eta-A)*min(0,bd-(bx*r*p+abs(bx))/(2*kappa))",
+    "imbalance": "abs(zeta)<=y/kappa",
+    "range": "0<=y<=eta-A(r)",
+    "remaining_variable": "y=eta-A(r)-tau"
+  },
+  "domain": {
+    "channel_angle_cap_reserve_lower": 0.0012275372027382714,
+    "channel_frame_component_lower": 0.5101094803022354,
+    "channel_r_interval": [
+      "-7/20",
+      "7/20"
+    ],
+    "delta_interval": [
+      "0",
+      "1/200"
+    ],
+    "eta_at_delta_max": [
+      "0x1.54e72810e79ffp-7",
+      "0x1.54e72810ec001p-7"
+    ],
+    "eta_monotonicity": "w<0,w^2<1 imply t'<0 and eta'=1-3t'>0",
+    "kappa_lower": 0.43874999999999964,
+    "p_lower": 1.3702189606044717,
+    "tube_a_interval": [
+      "-1",
+      "0"
+    ]
+  },
+  "exact_identities": {
+    "channel_affine_minimum": "base+(eta-A)*min(0,bd-(bx*r*p+abs(bx))/(2*kappa))",
+    "channel_centre": "qx=qx0-r*p*y/(2*kappa)+zeta/2",
+    "channel_depth": "d=d0+y with y=eta-A-tau",
+    "deformation": "t^2+u^2=1 and u-t=w",
+    "label_isometry": "T13/R2 and T12/L2 both map to O,H,A,B",
+    "relative_frame": "e.f=chi,n.f=-sigma,e.m=sigma,n.m=chi",
+    "tube_frame": "c-s=a and c^2+s^2=1"
+  },
+  "kind": "s17_green_top_channel_tube_direct_v1",
+  "separating_axis_replay": {
+    "accepted_leaves": 11437,
+    "arithmetic": "outward-rounded binary64 intervals; square-root endpoints checked by exact rational squaring",
+    "binary_splits": 16181,
+    "certificate_semantics": "normal replay regenerates every terminal leaf, hashes its exact binary64 box and bounds, and compares this manifest byte for byte",
+    "channel_infeasibility_prunes": 589,
+    "directed_overlaps": [
+      "E+",
+      "E-",
+      "N+",
+      "N-",
+      "F+",
+      "F-",
+      "M+",
+      "M-"
+    ],
+    "global_leaf_lower_bound_hex": "0x1.47b2cdccd64afp-6",
+    "maximum_depth": 18,
+    "per_axis_leaf_lower_bounds_hex": {
+      "E+": "0x1.522bde831865dp+0",
+      "E-": "0x1.4da9e1a5d2624p-2",
+      "F+": "0x1.c06a2231f3403p-1",
+      "F-": "0x1.07506ddabf916p-2",
+      "M+": "0x1.10a1905ff324fp+0",
+      "M-": "0x1.47b2cdccd64afp-6",
+      "N+": "0x1.ded1ea9640634p-1",
+      "N-": "0x1.4f4114230abd6p-6"
+    },
+    "pruning": [
+      "A(r)>eta",
+      "B=(1-u)c+t*s<1"
+    ],
+    "split_policy": "bisect longest root-normalized coordinate; tie order delta,r,a; visit lower child before upper child breadth-first",
+    "target_margin": "1/50",
+    "transcript_sha256": "301b8b8f71d2b8a6a371a8a83beb926208c2b606eb6c3904d288d7d75b1b2fc6",
+    "tube_infeasibility_prunes": 4156,
+    "visited_boxes": 32363
+  },
+  "statement": {
+    "boundary_scaffold_contacts_allowed": true,
+    "channel_hypothesis": "closed top-channel family, including zero clearance",
+    "conclusion": "the two square interiors intersect",
+    "delta_interval": [
+      "0",
+      "1/200"
+    ],
+    "equivalent_sat_claim": "all eight directed overlaps on axes e,n,f,m exceed 1/50",
+    "isometric_image": "T12 versus L2",
+    "local_chart": "T13 versus R2",
+    "tube_hypothesis": "proper outer-defect tube square"
+  },
+  "status": "certified",
+  "tube_elimination": {
+    "coordinates": [
+      "1/2<=U<=B-1/2",
+      "1/2-s<=V<=u*s+t*c-1/2"
+    ],
+    "method": "pointwise endpoint minima/maxima of affine projections"
+  }
+}
