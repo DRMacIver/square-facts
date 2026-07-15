@@ -18,13 +18,16 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
   the new concrete lower bound
   \[
-  s(17)>\frac{40\sqrt2+19}{17}
-  +2^{-(3312\cdot2^{138}+11)}.
+  s(17)\ge
+  \frac{19+\sqrt{3200+2^{-E_*}}}{17}
+  >\frac{40\sqrt2+19}{17}+2^{-(E_*+11)},
+  \quad
+  E_*=2069535262282956258118913926535983.
   \]
   The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`, and
   `doc/s17_effective_lower_bound.tex` makes its strictness effective using a
-  quadratic semialgebraic encoding.  `make verify-s17-effective-lower-bound`
-  replays both layers.
+  normalized quadratic semialgebraic encoding.  The increment is microscopic
+  but explicit; `make verify-s17-effective-lower-bound` replays both layers.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.

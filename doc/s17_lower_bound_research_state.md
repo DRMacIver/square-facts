@@ -7,28 +7,42 @@ Status date: 15 July 2026
 A concrete numerical improvement is now proved:
 
 \[
+ L_0:=\frac{40\sqrt2+19}{17},\qquad
+ E_*:=2069535262282956258118913926535983,
+\]
+\[
  s(17)\ge L_{\mathrm{eff}}:=
- \frac{19+\sqrt{3200+\eta}}{17},
- \qquad
- \eta:=\frac{1}{682^E2^{77E/2}},
- \quad E:=69\cdot2^{138},
- \quad L_0:=\frac{40\sqrt2+19}{17}.
+ \frac{19+\sqrt{3200+2^{-E_*}}}{17}
+ >L_0+2^{-K_*},
+\]
+where
+\[
+ K_*:=E_*+11
+ =2069535262282956258118913926535994.
 \]
 
 [Friedman's 2009 survey](https://doi.org/10.37236/28) records the non-strict
-bound and attributes it to T. Green (2000, private communication).  The new
-theorem excludes a packing at the exact endpoint; compact attainment then
-makes the inequality strict.  The explicit
-[minimum-separation theorem](https://doi.org/10.1137/110857751) of Jeronimo,
-Perrucci, and Tsigaridas then turns that strictness into the named increment
-above.  A simpler consequence is
+bound \(s(17)\ge L_0\) and attributes it to T. Green (2000, private
+communication).  The Green-defect theorem excludes a packing at the exact
+endpoint.  The parameter-specific
+[minimum-separation bound](https://doi.org/10.1137/110857751) of Jeronimo,
+Perrucci, and Tsigaridas then turns that strictness into the displayed named
+increment.  Supporting-wall, orientation-component, and rigid-rotation
+normalizations reduce the effective branch to 65 variables and 236 quadratic
+integer polynomials.  The increment is only of order
+\(10^{-6.23\times10^{32}}\), but it is an exact number and therefore a
+concrete improvement of the published numerical bound.
+
+The effective extraction has a monotone, replayed improvement ladder.  The
+additive exponent \(K\) falls from
+\(3312\cdot2^{138}+11\) in the coarse 69-variable encoding, through exact
+Proposition 10 values at 69 and 66 variables, to
 \[
- s(17)>L_0+2^{-K},\qquad
- K=3312\cdot2^{138}+11
- =1154063564023959747574473420609552707934486539.
+ 6292208408982331820914161484136554
 \]
-The dyadic increment is only of order \(10^{-3.474\times10^{44}}\), but it is an
-exact number and therefore strictly improves the published numerical bound.
+after connected-component chamber recovery, and finally to \(K_*\) after the
+rigid-rotation normalization.  Smaller \(K\) means a stronger increment.
+The full table and the exact coefficient formula are in the effective note.
 
 The successful idea is an orientation-sensitive *defect-charge* argument.
 The natural exact sixteen-point Green scaffold is not unavoidable: it has six
@@ -89,15 +103,17 @@ exactly \(L_0\).  Consequently
 \]
 
 Compactness alone does not supply a named \(\varepsilon\).  The companion
-effective note does: one ordered separating-axis branch containing an optimum
-is a compact basic closed semialgebraic set with 69 variables and 272
-integer constraints of degree at most two.  Applying the explicit
-Jeronimo--Perrucci--Tsigaridas minimum bound gives
+effective note does.  Start with an ordered separating-axis branch containing
+an optimum, normalize three supporting walls, recover the full
+first-quadrant angle chamber from two endpoint-product rows on the selected
+connected component, and use rigid rotational optimality for one final scalar
+normalization.  The worst resulting branch has 65 variables and 236 integer
+polynomials of degree at most two and coefficient height at most 150.
+Proposition 10 and Theorem 12 of Jeronimo--Perrucci--Tsigaridas then give
 \[
  s(17)\ge
- \frac{19+\sqrt{3200+\eta}}{17}>L_0,
- \qquad
- \eta=\frac{1}{682^{69\cdot2^{138}}2^{5313\cdot2^{137}}}.
+ \frac{19+\sqrt{3200+2^{-E_*}}}{17}
+ >L_0+2^{-(E_*+11)}.
 \]
 A parameterized version of the finite Green cover may yield a vastly larger
 increment, but is no longer needed for a concrete strict numerical bound.
@@ -190,7 +206,7 @@ note, while the finite audits and ledgers are in the listed replay scripts.
 | Lower middle-domino clause | Exact first-carrier pruning reduces 192 branches to 64.  Five disjoint analytic/Bernstein families remove 32; eleven outward interval--Farkas trees exclude the residual 32, proving \(L1\Rightarrow(p_5\lor p_2)\).  Half-turn gives \(R1\Rightarrow(p_{10}\lor p_{13})\). |
 | Upper middle-domino clause | Structural Bernstein pruning, strict owner-axis rules, and exact projection chains reduce 384 branches to zero, proving \(L1\Rightarrow(p_9\lor p_{12})\).  Half-turn gives \(R1\Rightarrow(p_6\lor p_3)\). |
 | Endpoint exclusion and strict bound | The unconditional carrier/tube matching ledger demands \(U+R\ge E\), contradicting \(U+R=E-1\).  Thus no packing exists at side \(L_0\); compact attainment proves \(s(17)>L_0\). |
-| Effective numerical separation | One ordered optimum branch has 69 variables and 272 integer constraints of degree at most two.  The Jeronimo--Perrucci--Tsigaridas minimum bound gives \(s(17)\ge(19+\sqrt{3200+\eta})/17>L_0\), and hence the explicit dyadic increment stated above. |
+| Effective numerical separation | Supporting-wall normalization, connected-component chamber recovery, and rigid rotational stationarity reduce an optimum branch to at most 65 variables and 236 quadratic integer polynomials of height 150.  The exact Proposition 10 coefficient envelope gives \(s(17)\ge(19+\sqrt{3200+2^{-E_*}})/17>L_0+2^{-(E_*+11)}\). |
 | Minimum-side physical stress | After freezing frames and minimizing the side, a normalized LP stress is supported only on physical contacts, and some positive-stress component joins opposite walls. |
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
@@ -702,6 +718,60 @@ existing carrier forest and 10,339-case ledger therefore fail immediately.
 The local interval certificates retain roughly \(10^{-7}\) of container-side
 slack; the first real problem is charging these ten new wall charts, not
 improving the numerical leaf margins.
+
+The new channels now have an exact low-dimensional chart.  For a top gap,
+write
+\[
+ r=\cos\theta-\sin\theta,\qquad
+ p=\sqrt{2-r^2},\qquad
+ \kappa=\frac{1-r^2}{2},
+\]
+and let \(\tau\ge0\) be the top-wall slack.  Its feasibility implies
+\[
+ 0\le \tau+
+ r^2\left(\frac12-\frac1{\sqrt2+p}\right)\le\delta,
+ \qquad
+ r^2\le(6+4\sqrt2)\delta.
+\]
+If \(\ell\) is the wall-chord length, its deficit is
+\[
+ 1-\ell=
+ \frac{\delta-\tau-
+ r^2\left(\frac12-\frac1{\sqrt2+p}\right)}{\kappa}.
+\]
+The two nonnegative endpoint clearances sum to this deficit, so the channel
+has only three scalar degrees of freedom.  The right-wall channels satisfy
+the analogous exact relations
+\[
+ 0\le \tau+
+ r^2\left(\frac t2-\frac1{\sqrt2+p}\right)\le\delta,
+ \qquad
+ r^2\le\frac{17\delta}{23-16\sqrt2},
+ \quad t=\frac{12+2\sqrt2}{17}.
+\]
+These formulas, including zero slack and both chiralities, are rigorous.
+
+An exploratory exact-integer ledger replay, not yet promoted to a tracked
+checker, closes conditionally on the following geometric packages:
+
+| new channel | forced lost point | additional cohit deletions | old-tube exclusion |
+| --- | ---: | --- | --- |
+| \(T_{12}=(12,13)\) | \(p_{13}\) | \((12,13),(9,13)\) | \(L_2\) |
+| \(T_{13}=(13,14)\) | \(p_{14}\) | \((13,14)\) | \(R_2\) |
+| \(V_0=(3,7)\) | \(p_7\) | \((3,7),(6,7)\) | \(R_0\) |
+| \(V_1=(7,11)\) | \(p_{11}\) | \((7,11),(11,14)\) | \(R_1\) |
+| \(V_2=(11,15)\) | \(p_{15}\) | none | \(R_2\) |
+
+Every compatible multi-channel subset then has nonnegative reserve except
+\(T_{13}+V_2\); excluding that top-right pair closes the conditional ledger.
+The gap-endpoint cohit deletions follow from convexity, but the fixed losses,
+the non-obvious cohit deletions, the old-tube exclusions, stability of the old
+carrier graph, and the \(T_{13}\)--\(V_2\) corner conflict still need rigorous
+certificates.  No positive perturbative \(\delta\) is therefore claimed.
+The clean first target is \(\delta=10^{-10}\), beginning with
+\(T_{13}\Rightarrow p_{14}\) lost and \(T_{13}\perp R_2\); this is vastly
+larger than the universal semialgebraic increment while keeping
+\(|r|\) below \(7\times10^{-5}\) in every new channel.
 
 ## Exact Green-shaped scaffold diagnostics
 
