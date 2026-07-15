@@ -534,8 +534,9 @@ def main() -> None:
     )
     print(f"necessary_component_witnesses={len(sensitivity)}")
     print(
-        "CONDITIONAL ONLY: the separately certified L1+T12 cohit theorem is "
-        "an input; global perturbative geometry remains to be proved"
+        "FINITE BRIDGE ONLY: the separately certified L1+T12 cohit theorem "
+        "and the global geometric packages are inputs; run "
+        "s17_green_deformed_bound.py for their unconditional assembly"
     )
 
 
