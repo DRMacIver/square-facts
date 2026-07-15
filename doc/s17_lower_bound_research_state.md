@@ -71,15 +71,41 @@ bytes have SHA-256
 Normal replay imports no optimizer, and an independent second replay matched
 the bytes, hash, tree census, and every leaf conclusion.
 
-The next priorities are proof audit and a substantially larger effective
-increment, not further blind search:
+The next quantitative rung is now sharply defined.  Deform the Green
+scaffold so that it fills side \(L_0+10^{-10}\) horizontally and leaves
+slack only at the top wall.  This produces only the two top channels
+\(T12,T13\), rather than the five top-and-right channels of the fixed
+scaffold.  The following pieces are already established:
 
-1. compress the computer-assisted middle-domino proof into a publication-
-   quality lemma while retaining the replayable certificate;
-2. perturb the exact construction and certified inequalities to replace the
-   universal microscopic increment by a geometrically meaningful one;
-3. formalize the compact geometric and charge-ledger layers, leaving only the
-   interval certificates as checked external artifacts.
+1. two outward interval--Farkas certificates prove
+   \(T13\Rightarrow p_{14}\) and \(T12\Rightarrow p_{13}\) lost, with
+   minimum reserves \(0.00226280915674\) and
+   \(0.000280049494767\);
+2. a third certificate proves the exact closed triple exclusion needed when
+   \(L1\) and \(T12\) coexist; its minimum reserve is
+   \(2.55297543564\times10^{-6}\).  An exact counterexample disproves the
+   stronger unconditional \(T12\Rightarrow\neg(9,13)\) claim;
+3. common-midpoint geometry proves same-channel uniqueness and the two
+   endpoint-pair closed co-hit exclusions;
+4. a direct separating-axis argument proves
+   \(T13\perp R2\) and \(T12\perp L2\), with overlap reserve
+   \(>39/2500\);
+5. exact interval--Bernstein replay makes the retained \(L1,R1\)
+   upper-middle losses uniform;
+6. the pairwise-only ledger has exactly 69 deficient rows, all using
+   \(L1+T12\) and the \((9,13)\) matching edge.  The certified triple
+   exclusion removes them, closing all 366,084 conservative rows even when
+   \(T12,T13\) occur simultaneously;
+7. the augmented boundary theorem classifies every empty square, including
+   boundary-contact equality cases, as an old defect tube, an old carrier,
+   or a closed \(T12/T13\) channel.
+
+The standalone note doc/s17_perturbed_green_scaffold.tex gives the
+deformation, proofs, conditional ledger, and exact remaining obligations.
+The immediate priorities are therefore the four retained outer loss clauses
+and two doubletons, followed by stability of adjacent tubes and the
+carrier-sharing graph.  The two lower-middle clauses and their 8.4 MB
+certificate are not dependencies of this perturbative rung.
 
 The orientation-free unavoidable-set search that plateaus near \(4.37\), and
 the generic placement branch-and-bound plateau near \(4.416\), are no longer
@@ -154,6 +180,21 @@ inequality.  No torque qualification is used in this reduction.
 | Effective extraction tests | `tests/test_s17_effective_lower_bound.py` |
 | Full proof-critical replay | `make verify-s17-green-endpoint` |
 | Middle-domino replay | `make verify-s17-green-middle-domino` |
+| Perturbed-scaffold note | `doc/s17_perturbed_green_scaffold.tex` |
+| Rendered perturbed note | `make s17-perturbed-green-note` |
+| Full perturbed-progress replay | `make verify-s17-green-perturbed-progress` |
+| Deformed boundary classification | `scripts/s17_green_deformed_classification.py` |
+| Classification replay | `make verify-s17-green-deformed-classification` |
+| Certified (T13) loss | `scripts/s17_green_t13_loss.py` |
+| (T13) loss certificate | `doc/certificates/s17-green-t13-loss.cert.json` |
+| Certified (T12) loss | `scripts/s17_green_t12_loss.py` |
+| (T12) loss certificate | `doc/certificates/s17-green-t12-loss.cert.json` |
+| Certified (L1+T12) closed co-hit exclusion | `scripts/s17_green_t12_l1_cohit.py` |
+| (L1+T12) certificate | `doc/certificates/s17-green-t12-l1-cohit.cert.json` |
+| Top-channel midpoint and counterexample audits | `make verify-s17-green-top-channel-cohits` |
+| Perturbed channel--tube audit | `scripts/s17_green_top_channel_tube_incompatibility.py` |
+| Perturbed upper-middle audit | `scripts/s17_green_upper_middle_perturbation.py` |
+| Corrected conditional ledger | `scripts/s17_green_deformed_top_conditional_ledger.py` |
 | Proof-facing state map | `doc/s17_lower_bound_research_state.md` |
 | Exact Green geometry audit | `make verify-s17-green-near-triangulation` |
 | Adjacent-tube certificate replay | `make verify-s17-green-adjacent-threading` |
@@ -207,6 +248,13 @@ note, while the finite audits and ledgers are in the listed replay scripts.
 | Upper middle-domino clause | Structural Bernstein pruning, strict owner-axis rules, and exact projection chains reduce 384 branches to zero, proving \(L1\Rightarrow(p_9\lor p_{12})\).  Half-turn gives \(R1\Rightarrow(p_6\lor p_3)\). |
 | Endpoint exclusion and strict bound | The unconditional carrier/tube matching ledger demands \(U+R\ge E\), contradicting \(U+R=E-1\).  Thus no packing exists at side \(L_0\); compact attainment proves \(s(17)>L_0\). |
 | Effective numerical separation | Supporting-wall normalization, connected-component chamber recovery, and rigid rotational stationarity reduce an optimum branch to at most 65 variables and 236 quadratic integer polynomials of height 150.  The exact Proposition 10 coefficient envelope gives \(s(17)\ge(19+\sqrt{3200+2^{-E_*}})/17>L_0+2^{-(E_*+11)}\). |
+| Deformed Green scaffold | For \(0\le\delta\le10^{-10}\), the exact unit-circle deformation fills side \(L_0+\delta\) horizontally and leaves only top slack \(2\delta<\eta<4\delta\).  Only the two unit top gaps create new channel labels.  Their common chord midpoint proves one-square-per-label and the two endpoint-pair closed co-hit exclusions. |
+| Deformed boundary classification | At \(\delta=10^{-10}\), every contained Green-empty square, allowing scaffold contacts on its boundary, is an old defect tube, an old carrier, or a closed \(T12/T13\) channel.  The exact audit preserves the 18-face triangulation, 17 unit edges, and six defects; the new top-chord bound \(1-2\eta>m_x>u\) leaves only the two unit top gaps and explicitly separates axis-aligned mesh carriers from non-axis channel limits. |
+| Certified perturbed top losses | At \(\delta=10^{-10}\), complete outward-interval Farkas trees prove \(T13\Rightarrow p_{14}\) lost and \(T12\Rightarrow p_{13}\) lost.  The certificates cover 128 branches each, with 404 and 521 leaves and positive minimum reserves. |
+| Corrected conditional top co-hit | The unconditional deletion \(T12\Rightarrow\neg(9,13)\) is false; an exact tangent counterexample has strict \(p_9\)-interior reserve.  A 4,307-leaf outward-interval certificate proves the stronger relaxation actually needed: with both an \(L1\) square and a \(T12\) square present, no third disjoint square has closed set containing \(p_9,p_{13}\). |
+| Perturbed channel--tube exclusions | Uniform exact projection estimates prove \(T13\perp R2\) and \(T12\perp L2\), leaving overlap reserve greater than \(39/2500\).  The audit replays twelve projection identities and an exact centre-displacement bound. |
+| Perturbed upper-middle stability | A pinned 80-to-44 owner-axis ledger, exact \(\mathbb Q(\sqrt2)\)-interval Bernstein replay, and two analytic nonstrict identities prove uniformly that \(L1\Rightarrow(p_9\lor p_{12})\) lost and \(R1\Rightarrow(p_6\lor p_3)\) lost.  The right clause uses its own local reflection, not the broken perturbed half-turn. |
+| Corrected deformed ledger | With only valid pairwise top packages, 69 of 366,084 rows have reserve \(-1\); all use \(L1+T12\) and matching edge \((9,13)\).  The certified conditional triple exclusion removes exactly that edge in those cases and closes every row.  This is a finite conditional bridge, not yet the \(10^{-10}\) bound. |
 | Minimum-side physical stress | After freezing frames and minimizing the side, a normalized LP stress is supported only on physical contacts, and some positive-stress component joins opposite walls. |
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
@@ -691,87 +739,145 @@ all interval margins and rerun the finite Green cover over
 certificates will not determine the first \(\delta\); chart coverage or a
 new route type is more likely to do so.
 
-A direct perturbation audit makes that obstruction precise.  For the same
-four-row staggered scaffold, with row step \(t\), shear \(u\ge0\), and
-short-mesh condition \(t^2+u^2\le1\), the orientation-uniform fence spans are
+A direct perturbation audit gives a better use of the same scaffold family.
+With row step \(t\), shear \(u\ge0\), and \(t^2+u^2=1\), the fenced spans are
 \[
- H(t)=2\sqrt2-1+3t,
- \qquad
- W(t,u)=2\sqrt2+2+u-t.
+ V(t)=2\sqrt2-1+3t,\qquad
+ H(t,u)=2\sqrt2+2+u-t.
 \]
-At the endpoint \(t_0=(12+2\sqrt2)/17\), both equal \(L_0\).  If
-\(t\le t_0\), then \(H(t)\le L_0\); if \(t\ge t_0\), then
+They agree at \(t_0=(12+2\sqrt2)/17\).  Their opposite monotonicities mean
+that the endpoint minimizes their maximum; they do not prevent using a
+nearby parameter in a slightly larger square.  For
+\(0\le\delta\le10^{-10}\), put
 \[
- W(t,u)\le2\sqrt2+2+\sqrt{1-t^2}-t\le L_0.
+ w_0=\frac{6\sqrt2-15}{17},\qquad w=w_0+\delta,\qquad
+ p=\sqrt{2-w^2},\qquad
+ u=\frac{p+w}{2},\quad t=\frac{p-w}{2}.
 \]
-Thus no retuning inside this scaffold/fence family reaches any side above
-\(L_0\).
+Then \(t^2+u^2=1\) and
+\[
+ H(t,u)=L_0+\delta.
+\]
+Keep the bottom fence fixed.  The left, right, and bottom fences remain
+exact, while the sole top excess is
+\[
+ \eta=L_0+\delta-V(t)=\delta+3(t_0-t),\qquad
+ 2\delta<\eta<4\delta.
+\]
+The old triangulation retains exactly the same six defect labels.  Only the
+two top unit gaps can host new wall channels.
 
-If the endpoint scaffold is instead anchored at the bottom and left in a
-container of side \(L_0+\delta\), exactly five new near-wall gap channels
-appear for sufficiently small \(\delta>0\): top labels
-\((12,13),(13,14)\) and right labels
-\((3,7),(7,11),(11,15)\), each with two chiralities.  They are genuine strict
-holes but are not endpoint carriers: their shortened wall sections need not
-touch either scaffold endpoint, so they do not force unused points.  The
-existing carrier forest and 10,339-case ledger therefore fail immediately.
-The local interval certificates retain roughly \(10^{-7}\) of container-side
-slack; the first real problem is charging these ten new wall charts, not
-improving the numerical leaf margins.
-
-The new channels now have an exact low-dimensional chart.  For a top gap,
-write
+For a top channel, write
 \[
  r=\cos\theta-\sin\theta,\qquad
- p=\sqrt{2-r^2},\qquad
- \kappa=\frac{1-r^2}{2},
+ p_Q=\sqrt{2-r^2},\qquad
+ \kappa=\frac{1-r^2}{2}.
 \]
-and let \(\tau\ge0\) be the top-wall slack.  Its feasibility implies
+If \(\tau\ge0\) is its wall slack, exact chord geometry gives
 \[
  0\le \tau+
- r^2\left(\frac12-\frac1{\sqrt2+p}\right)\le\delta,
+ r^2\left(\frac12-\frac1{\sqrt2+p_Q}\right)\le\eta,
  \qquad
- r^2\le(6+4\sqrt2)\delta.
+ r^2\le(6+4\sqrt2)\eta.
 \]
-If \(\ell\) is the wall-chord length, its deficit is
+The chord deficit is
 \[
  1-\ell=
- \frac{\delta-\tau-
- r^2\left(\frac12-\frac1{\sqrt2+p}\right)}{\kappa}.
+ \frac{\eta-\tau-
+ r^2\left(\frac12-\frac1{\sqrt2+p_Q}\right)}{\kappa}.
 \]
-The two nonnegative endpoint clearances sum to this deficit, so the channel
-has only three scalar degrees of freedom.  The right-wall channels satisfy
-the analogous exact relations
+Thus the two endpoint clearances and the angle still form a three-scalar
+chart.  At \(\delta=10^{-10}\), \(|r|<7\times10^{-5}\).
+
+The promoted Farkas certificate proves that every contained \(p_{14}\)-owner
+disjoint from a \(T13\) channel contains \(p_{11}\) or \(p_{15}\).
+Therefore \(T13\) forces \(p_{14}\) lost.  It covers 128 closed
+point-face/separating-axis branches with 404 leaves, maximum depth six, and
+minimum certified reserve \(0.00226280915674\).  Normal replay imports no
+optimizer.
+
+A translated but independently certified tree proves that every contained
+\(p_{13}\)-owner disjoint from a \(T12\) channel contains \(p_{10}\) or
+\(p_{14}\).  It covers the corresponding 128 branches with 521 leaves,
+maximum depth seven, and minimum reserve \(0.000280049494767\).  Thus
+\(T12\) forces \(p_{13}\) lost.
+
+Every channel chord contains its unit-gap midpoint strictly.  Consequently
+each top label occurs at most once, \(T12\) excludes a closed
+\((12,13)\)-co-hit, and \(T13\) excludes a closed \((13,14)\)-co-hit.  The
+analogous unconditional \((9,13)\) deletion is false: an exact tangential
+counterexample keeps \(p_9\) interior with reserve greater than \(0.02189\).
+The correct replacement is conditional.  A 4,307-leaf outward-interval
+Farkas certificate proves that, in the simultaneous presence of an \(L1\)
+empty square and a \(T12\) channel, no third disjoint square has closed set
+containing \(p_9,p_{13}\).  Its minimum reserve is
+\(2.55297543564\times10^{-6}\).
+
+The exact analytic comparison with the endpoint wall diamond proves
 \[
- 0\le \tau+
- r^2\left(\frac t2-\frac1{\sqrt2+p}\right)\le\delta,
- \qquad
- r^2\le\frac{17\delta}{23-16\sqrt2},
- \quad t=\frac{12+2\sqrt2}{17}.
+ T13\perp R2,\qquad T12\perp L2
 \]
-These formulas, including zero slack and both chiralities, are rigorous.
+uniformly on the whole increment interval.  Its endpoint overlap reserve is
+\(161/10000\); the channel Hausdorff and axis perturbations spend at most
+\(5/10000\), leaving \(39/2500\).
 
-An exploratory exact-integer ledger replay, not yet promoted to a tracked
-checker, closes conditionally on the following geometric packages:
+The conditional finite ledger now needs only
+\[
+\begin{array}{c|c|c|c}
+\text{channel}&\text{lost point}&\text{cohit deletions}&\text{excluded tube}\\
+\hline
+T12&p_{13}&(12,13)&L2\\
+T13&p_{14}&(13,14)&R2.
+\end{array}
+\]
+It also uses the certified \(L1+T12\) conditional deletion of \((9,13)\).
+It allows both channels simultaneously and retains only the old losses
+\[
+ L0:p_1,\ R0:p_2,\ L1:(p_9\lor p_{12}),\
+ R1:(p_6\lor p_3),\ L2:p_{13},\ R2:p_{14},
+\]
+plus the two old doubleton exclusions.  All 366,084 conservative rows have
+nonnegative reserve after the conditional deletion.  Before that deletion,
+exactly 69 rows have reserve \(-1\), and every one contains \(L1+T12\) and
+uses \((9,13)\) as a matching edge.  Fifteen explicit deficient witnesses
+show that each listed component is individually necessary in this
+relaxation.
 
-| new channel | forced lost point | additional cohit deletions | old-tube exclusion |
-| --- | ---: | --- | --- |
-| \(T_{12}=(12,13)\) | \(p_{13}\) | \((12,13),(9,13)\) | \(L_2\) |
-| \(T_{13}=(13,14)\) | \(p_{14}\) | \((13,14)\) | \(R_2\) |
-| \(V_0=(3,7)\) | \(p_7\) | \((3,7),(6,7)\) | \(R_0\) |
-| \(V_1=(7,11)\) | \(p_{11}\) | \((7,11),(11,14)\) | \(R_1\) |
-| \(V_2=(11,15)\) | \(p_{15}\) | none | \(R_2\) |
+The retained upper-middle clauses
+\[
+ L1\Rightarrow(p_9\lor p_{12}),\qquad
+ R1\Rightarrow(p_6\lor p_3)
+\]
+are uniform on the full deformation interval.  The exact replay first pins
+the 80-to-44 owner-axis case map and then uses 38 structural, six weak, and
+42 projection Bernstein charts; the weakest strict upper coefficient is
+less than \(-0.0219\).  Six endpoint-nonstrict charts are closed by exact
+analytic identities and strict ownership.
 
-Every compatible multi-channel subset then has nonnegative reserve except
-\(T_{13}+V_2\); excluding that top-right pair closes the conditional ledger.
-The gap-endpoint cohit deletions follow from convexity, but the fixed losses,
-the non-obvious cohit deletions, the old-tube exclusions, stability of the old
-carrier graph, and the \(T_{13}\)--\(V_2\) corner conflict still need rigorous
-certificates.  No positive perturbative \(\delta\) is therefore claimed.
-The clean first target is \(\delta=10^{-10}\), beginning with
-\(T_{13}\Rightarrow p_{14}\) lost and \(T_{13}\perp R_2\); this is vastly
-larger than the universal semialgebraic increment while keeping
-\(|r|\) below \(7\times10^{-5}\) in every new channel.
+The augmented boundary classification is also complete at the target.
+The deformed 18-face triangulation keeps its 17 unit edges and six defect
+edges, while every top-row chord has length at least
+\(1-2\eta=0.999999999584\ldots>m_x>u\).  Hence a top-cap square can use
+only the two unit gaps.  The equality audit routes axis-aligned length-one
+sections to the old mesh carriers and all non-axis cap contacts, including
+zero clearance, to the closed \(T12/T13\) families.  The bottom, side, and
+inner-face branches are unchanged.
+
+The fixed lower-left scaffold with five new top/right channels is retired as
+the primary route.  A corrected audit leaves 42 deficient rows even after
+the originally proposed five channel packages; all use the middle right
+channel together with the carrier path \((9,10),(10,11)\).  Repairing that
+route would require an additional geometric incompatibility and still leave
+three more channel families than the deformation above.
+
+No \(10^{-10}\) bound is claimed yet.  The exact remaining obligations are:
+
+1. make the four retained outer losses \(L0,R0,L2,R2\) and the two old
+   doubletons uniform;
+2. make adjacent-tube and carrier-sharing compatibility uniform.
+
+The authoritative exposition and replay commands are in
+doc/s17_perturbed_green_scaffold.tex.
 
 ## Exact Green-shaped scaffold diagnostics
 
@@ -863,6 +969,7 @@ explicit improvement or an independent argument.
 | Orientation-free unavoidable points | Computation plateaus near side \(4.37\); the supplied 17-point sheared four-column pattern is already unavoidable there.  Removing orientation cannot bridge the endpoint gap. |
 | Generic placement branch-and-bound | The parallel solver stalls near \(4.416\).  More subdivision of the same relaxation is not the planned route. |
 | Treating the natural Green-shaped scaffold as unavoidable | It has six robust empty-square tubes.  The retained approach is to classify and charge these defects, not to deny them. |
+| Unconditional \(T12\Rightarrow\neg(9,13)\) co-hit deletion | False by an exact tangential channel/co-hit configuration.  The valid replacement is the certified closed triple exclusion conditional on an \(L1\) square also being present. |
 | Scalar stress, route length, or obliquity alone | Abstract assignments satisfy all current scalar budgets.  Signed geometry or actual incidence is essential. |
 | Frozen-frame force without actual torque | Alternating-frame paths can satisfy force and work while failing moment balance. |
 | Ruling out every isolated five-path by equilibrium | False: genuine torque-balanced thrust arches exist above the endpoint.  They must be used as barriers or capacity obstacles. |
@@ -898,9 +1005,11 @@ Useful validation commands are
 ~~~bash
 make verify-s17-green-endpoint
 make verify-s17-effective-lower-bound
+make verify-s17-green-perturbed-progress
 make verify-s17-green-middle-domino
 make s17-green-defect-note
 make s17-effective-note
+make s17-perturbed-green-note
 make verify-s17-endpoint-four-chain-diagonal
 make verify-s17-endpoint-shallow-v-companion
 make verify-s17-diagonal-wall-elbow
@@ -909,6 +1018,8 @@ rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_green_defect_endpoint.log
 rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_effective_lower_bound.log
+rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
+  build/s17_perturbed_green_scaffold.log
 rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_four_center_kite_obstruction.log
 ~~~

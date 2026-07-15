@@ -28,6 +28,18 @@ See `TODO.md` for current follow-up tasks and verification commands.
   `doc/s17_effective_lower_bound.tex` makes its strictness effective using a
   normalized quadratic semialgebraic encoding.  The increment is microscopic
   but explicit; `make verify-s17-effective-lower-bound` replays both layers.
+- `doc/s17_perturbed_green_scaffold.tex` develops the next quantitative
+  route, targeting the much larger increment \(10^{-10}\).  It deforms the
+  Green scaffold so that only two top-wall channels remain.  Outward-interval
+  certificates prove both channel losses and the corrected
+  \(L1+T12\) closed-co-hit exclusion; exact audits prove the endpoint co-hit,
+  channel--tube, retained upper-middle, and augmented boundary-classification
+  packages.  The pairwise-only 366,084-row ledger has exactly 69 deficits,
+  all removed by the certified triple exclusion.  The note clearly lists the
+  remaining outer-loss, doubleton, adjacent-tube, and carrier-sharing
+  stability lemmas needed before this becomes an unconditional bound.
+  Replay the established perturbed pieces with
+  `make verify-s17-green-perturbed-progress`.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.

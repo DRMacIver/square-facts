@@ -1,0 +1,815 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conditional}[theorem]{Conditional theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\interior}{\operatorname{int}}
+\newcommand{\R}{\mathbb R}
+
+\title{A deformed Green scaffold for seventeen unit squares}
+\author{}
+\date{15 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let
+\[
+ \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots.
+\]
+The endpoint Green argument proves that seventeen interior-disjoint unit
+squares do not fit at side \(\Lambda\).  This note develops a quantitative
+perturbation aimed at the concrete target \(\Lambda+10^{-10}\).  The main
+new idea is to deform the sixteen-point Green scaffold along its unit-circle
+constraint so that it continues to fill the enlarged container horizontally.
+Only the top fence acquires slack; the three troublesome right-wall channels
+never arise.
+
+Outward-interval Farkas certificates prove the losses forced by both top
+channels.  A third certificate proves the subtler closed co-hit exclusion
+needed only when an \(L1\) defect and the left top channel coexist; an exact
+counterexample explains why the corresponding unconditional assertion is
+false.  Direct separating-axis arguments exclude the two outer
+channel--tube pairs with uniform projection-overlap margin greater than
+\(39/2500\), and exact Bernstein replay makes the retained upper-middle
+losses uniform.  An augmented boundary theorem classifies every empty
+square, including all equality cases, as an old tube, an old carrier, or
+one of the two channels.  The corrected finite ledger then closes
+conditionally on a short list of remaining stability lemmas.  Those lemmas
+are stated separately: the claimed \(10^{-10}\) improvement is not yet
+unconditional.
+\end{abstract}
+
+\section{The deformation}
+
+At the endpoint put
+\[
+ t_0=\frac{12+2\sqrt2}{17},\qquad
+ u_0=\frac{8\sqrt2-3}{17},\qquad
+ w_0=u_0-t_0=\frac{6\sqrt2-15}{17}.
+\]
+Thus \(t_0^2+u_0^2=1\).  For a proposed increment
+\(0\leq\delta\leq10^{-10}\), define
+\begin{equation}
+ w=w_0+\delta,\qquad p=\sqrt{2-w^2},\qquad
+ u=\frac{p+w}{2},\qquad t=\frac{p-w}{2}.
+ \label{eq:deformed-tu}
+\end{equation}
+Then
+\begin{equation}
+ t^2+u^2=1,\qquad u-t=w.
+ \label{eq:deformed-circle}
+\end{equation}
+
+Set
+\[
+ m_x=\sqrt2-\frac t2,\qquad m_y=\sqrt2-\frac12.
+\]
+The four rows of scaffold points have ordinates \(m_y+jt\),
+\(0\leq j\leq3\).  Relative to \(m_x\), their abscissa offsets are
+\[
+ (0,u,u+1,u+2)\quad\hbox{on even rows},\qquad
+ (0,1,2,u+2)\quad\hbox{on odd rows}.
+\]
+We retain the endpoint labels \(p_0,\ldots,p_{15}\), in row-major order.
+
+\begin{lemma}[Exact horizontal fit]
+\label{lem:horizontal-fit}
+The deformed scaffold, with its two horizontal fence margins, has width
+exactly \(\Lambda+\delta\):
+\[
+ 2m_x+u+2=\Lambda+\delta.
+\]
+Its natural vertically fenced height is
+\[
+ V(t)=2\sqrt2-1+3t.
+\]
+If the bottom fence is kept at the endpoint position, the excess distance
+at the top wall is
+\begin{equation}
+ \eta=(\Lambda+\delta)-V(t)
+      =\delta+3(t_0-t).
+ \label{eq:top-excess}
+\end{equation}
+For \(0<\delta\leq10^{-10}\),
+\begin{equation}
+ 0<t_0-t<\delta,\qquad 0<u-u_0<\delta,\qquad
+ 2\delta<\eta<4\delta.
+ \label{eq:deformation-bounds}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The width identity follows at once from \(u-t=w_0+\delta\) and
+\(2\sqrt2+2+w_0=\Lambda\).  For the inequalities, write
+\(\varepsilon=t_0-t\).  The circle identity gives
+\[
+ u-u_0
+ =\varepsilon\frac{t_0+t}{u_0+u},\qquad
+ \delta=\varepsilon+(u-u_0).
+\]
+On this interval \(1<(t_0+t)/(u_0+u)<2\).  In particular
+\(\delta/3<\varepsilon<\delta\), which is more than is needed for
+\eqref{eq:deformation-bounds}.  Equation \eqref{eq:top-excess} then gives
+the asserted bounds on \(\eta\).  All endpoint comparisons are exact
+radical inequalities; the replay script checks them at
+\(\delta=10^{-10}\), where monotonicity gives the uniform result.
+\end{proof}
+
+The importance of Lemma~\ref{lem:horizontal-fit} is structural.  The left,
+right, and bottom section fences keep their endpoint equalities.  The
+triangulation also keeps the same unit edges because
+\(t^2+u^2=1\).  Its six defect edges have squared length
+\[
+ (1-u)^2+t^2=2-2u>1.
+\]
+Only the top row is farther from its wall.  Thus a perturbed boundary
+classification needs two new top-gap families rather than the five top and
+right families produced by a fixed lower-left-anchored scaffold.
+
+\section{The two top channels}
+
+Call the gap over \(p_{12}p_{13}\) \(T12\), and the gap over
+\(p_{13}p_{14}\) \(T13\).  A convenient closed channel family includes
+the limiting carrier contacts as well as strictly empty gap squares.  We
+record the exact chart for \(T13\); translation gives the \(T12\) chart.
+
+Translate and rotate so that the gap endpoints are
+\(O=(0,0)\), \(H=(1,0)\), and the wall is
+\(y=-(m_y+\eta)\).  Give a channel square the frame
+\begin{small}
+\[
+ f=(C,S),\qquad m=(-S,C),\qquad
+ r=C-S,\qquad p=C+S=\sqrt{2-r^2},\qquad
+ \kappa=CS=\frac{1-r^2}{2}.
+\]
+\end{small}
+Let \(\tau\geq0\) be its wall slack and put
+\[
+ A(r)=r^2\left(\frac12-\frac1{\sqrt2+p}\right),\qquad
+ d=m_y+\eta-\tau-\frac p2.
+\]
+If \(\alpha,\beta\geq0\) are the two endpoint clearances, put
+\(\epsilon=\alpha+\beta\) and \(\zeta=\alpha-\beta\).  Directly solving
+for the horizontal chord gives
+\begin{align}
+ 0&\leq\tau+A(r)\leq\eta,\label{eq:channel-cost}\\
+ \epsilon&=\frac{\eta-\tau-A(r)}{\kappa},\qquad
+ |\zeta|\leq\epsilon,\label{eq:channel-clearance}\\
+ c_Q&=\left(
+ \frac{1+\zeta}{2}-\frac{r(2dp-1)}{4\kappa},-d
+ \right).
+ \label{eq:channel-centre}
+\end{align}
+The algebraic identity behind this chart is
+\[
+ \kappa-p+m_y=-A(r).
+\]
+
+Since \(p\geq1\), the coefficient in \(A(r)\) is at least
+\(3/2-\sqrt2\).  Hence
+\begin{equation}
+ r^2\leq(6+4\sqrt2)\eta.
+ \label{eq:channel-angle}
+\end{equation}
+For \(\delta\leq10^{-10}\), equations
+\eqref{eq:deformation-bounds} and \eqref{eq:channel-angle} imply
+\begin{equation}
+ |r|<R,\qquad R:=10^{-4}.
+\label{eq:channel-R}
+\end{equation}
+
+\begin{lemma}[One square per channel and the endpoint co-hits]
+\label{lem:channel-chord}
+In an interior-disjoint family there is at most one \(T12\) square and at
+most one \(T13\) square.  Moreover, a \(T12\) square is incompatible with
+every closed unit square containing both \(p_{12},p_{13}\), and a \(T13\)
+square is incompatible with every closed unit square containing both
+\(p_{13},p_{14}\).
+\end{lemma}
+
+\begin{proof}
+Equations \eqref{eq:channel-clearance} and \eqref{eq:channel-R} give
+\[
+ \kappa>\frac{49}{100},\qquad
+ 0\leq\epsilon\leq\frac{\eta}{\kappa}<10^{-8}.
+\]
+The channel's chord on the unit gap has endpoint clearances
+\(\alpha,\beta\geq0\) with \(\alpha+\beta=\epsilon\).  Hence the gap
+midpoint lies strictly inside every channel square.  Two squares with the
+same channel label therefore have intersecting interiors.
+
+If a closed square contains both gap endpoints, convexity makes it contain
+the whole gap segment.  If the midpoint lies on its boundary, its interior
+still accumulates at the midpoint.  Since the channel square contains a
+neighborhood of that point, the two interiors intersect.  This proves both
+closed co-hit exclusions, including all boundary cases.
+\end{proof}
+
+\section{The augmented boundary classification}
+
+The top channels are not merely examples of new empty squares: together
+with the endpoint tubes and carriers, they exhaust all possibilities.
+Boundary contacts must be retained here because the later incidence count
+uses empty squares, not only squares that avoid the scaffold in their
+closed sets.
+
+\begin{theorem}[Deformed Green classification at the target]
+\label{thm:deformed-classification}
+Let \(\delta=10^{-10}\).  Every contained unit square whose interior
+contains none of \(p_0,\ldots,p_{15}\) is one of:
+\begin{enumerate}
+\item a proper square threaded by one of the six old defect edges;
+\item a square carried by one of the old mesh or wall-diamond pairs;
+\item a square in the closed \(T12\) or \(T13\) channel family.
+\end{enumerate}
+This includes all scaffold-point boundary contacts.  In particular, an
+axis-aligned length-one section through the top row is an old mesh carrier,
+whereas a non-axis-aligned top-cap section is assigned to \(T12\) or
+\(T13\), including the zero-clearance limit.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ Y=m_y+3t,\qquad H=(\Lambda+\delta)-Y=m_y+\eta.
+\]
+The deformation preserves \(t^2+u^2=1\) and
+\(2m_x+u+2=\Lambda+\delta\).  Consequently the same eighteen triangles
+tile
+\[
+ [m_x,\Lambda+\delta-m_x]\times[m_y,Y].
+\]
+They have exactly the same seventeen unit edges and six defect edges as at
+the endpoint.  Every defect has squared length
+\[
+ d^2=(1-u)^2+t^2=2(1-u),\qquad 1<d^2<2,
+\]
+and each face has at most one defect edge, its other two edges having
+length at most one.  Thus the endpoint closed short-leg face lemma and its
+corner cases apply unchanged.  Each defect also remains the short diagonal
+of its surrounding unit rhombus.  Since \(1<d<\sqrt2\), the endpoint
+no-defect-side argument applies unchanged, so every weak defect thread of
+an empty square is proper.
+
+We next check the four fences.  Reduce the square orientation to
+\(0\leq S\leq C\), and put
+\[
+ q=C+S,\qquad \kappa=CS,\qquad r=C-S.
+\]
+The bottom and two side fences retain their endpoint inequalities.  The
+bottom gaps have lengths
+\[
+ m_x,\ u,\ 1,\ 1,\ m_x,
+\]
+so equality gives either an axis-aligned mesh carrier or an old
+\(45^\circ\) wall diamond.  Each vertical interior gap has length \(t\).
+The exact side-fence inequality
+\[
+ q-t\kappa\geq m_x
+\]
+has equality only at \(q=\sqrt2\), so again only the three old wall
+diamonds on each side occur.  Coincident-side cases are excluded by
+containment exactly as at the endpoint.
+
+Only the top fence changes.  The identity
+\[
+ q-\kappa-m_y
+ =A(r)
+ =r^2\left(\frac12-\frac1{\sqrt2+q}\right)
+\]
+and
+\[
+ \frac12-\frac1{\sqrt2+q}\geq\frac32-\sqrt2>\eta
+\]
+give
+\[
+ q-(1-2\eta)\kappa\geq m_y+\eta=H.
+\]
+If the square centre is at or above \(Y\), the parallel-section formula
+therefore gives a top-row chord of length at least
+\[
+ \ell_0=1-2\eta=0.999999999584\ldots.
+\]
+The row is not coincident with a square side because \(H<1\).  Its relative
+interior is consequently in the square interior.  The top gaps have
+lengths
+\[
+ m_x,\ 1,\ 1,\ u,\ m_x,
+\]
+and the exact reserves are
+\[
+ \ell_0-m_x>0.0219166467,\qquad
+ \ell_0-u>0.5109583231.
+\]
+An empty chord can therefore lie only in \(p_{12}p_{13}\) or
+\(p_{13}p_{14}\).
+
+If such a chord cuts the central strip of the square, its length is
+\(1/C\); fitting in a unit gap forces \(C=1,S=0\).  This is the old
+axis-aligned mesh carrier.  Otherwise it cuts a triangular cap.  Writing
+\(\tau\) for top-wall slack and \(\alpha,\beta\) for its two endpoint
+clearances gives exactly
+\[
+ 0\leq\tau+A(r)\leq\eta,\qquad
+ \alpha+\beta=\frac{\eta-\tau-A(r)}{\kappa},
+\]
+which is the closed channel chart
+\eqref{eq:channel-cost}--\eqref{eq:channel-centre}.  The equality
+\(\alpha+\beta=0\) is therefore a channel boundary, not an additional
+carrier.
+
+Apply the cases in the following priority: proper defect tube, bottom
+carrier, top channel or axis-aligned top carrier, side carrier, then inner
+face.  If no fence case applies, the centre lies in the tiled inner
+rectangle.  The closed short-leg face lemma applied to a containing
+triangle gives either its unique defect thread or a weakly threading unit
+mesh edge.  The first was selected already; the second is an old carrier.
+The lemma's corner branch restores the long-edge alternative, so there is
+no extra boundary-contact case.
+\end{proof}
+
+The exact radical comparisons, row and column gaps, eighteen-face
+triangulation, seventeen unit edges, and six defects are replayed by
+\begin{verbatim}
+python scripts/s17_green_deformed_classification.py
+\end{verbatim}
+
+\section{A certified loss forced by T13}
+
+The relevant neighboring vectors are
+\begin{equation}
+ p_{11}-p_{14}=(u,-t),\qquad
+ p_{15}-p_{14}=(u,0).
+ \label{eq:p14-neighbours}
+\end{equation}
+The following result is quantitative at the perturbed target.
+
+\begin{theorem}[Certified T13 loss at the target increment]
+\label{thm:T13-loss}
+Let \(\delta=10^{-10}\), and use the deformed scaffold
+\eqref{eq:deformed-tu}.  Let \(Q\) be a square in the closed \(T13\)
+channel family.  If a contained unit square \(D\) is interior-disjoint
+from \(Q\) and \(p_{14}\in\interior D\), then
+\[
+ p_{11}\in\interior D\quad\hbox{or}\quad
+ p_{15}\in\interior D.
+\]
+Consequently a \(T13\) empty square forces \(p_{14}\) to be lost in the
+Green incidence count.
+\end{theorem}
+
+\begin{proof}
+The replay deliberately proves a closed relaxation.  Give \(D\) a
+first-quadrant frame \(e,f\), and write
+\[
+ p_{14}-c_D=\alpha e+\beta f,\qquad
+ |\alpha|,|\beta|\leq\frac12.
+\]
+If \(p_{11}\) and \(p_{15}\) both avoid \(\interior D\), each leaves
+through one of four closed faces.  If \(D,Q\) are interior-disjoint, one
+of the four frame axes, with one of two signs, separates them.  This gives
+\[
+ 4\cdot4\cdot4\cdot2=128
+\]
+closed branches.  For a fixed owner orientation, each branch is a linear
+system in \(\alpha,\beta\), including all four container inequalities.
+
+The checker uses the reduced owner parameter \(c-s\in[-1,1]\).  It
+independently enlarges every \(T13\) square to the global enclosures from
+\eqref{eq:channel-clearance}--\eqref{eq:channel-R}; it also interval-encloses
+the exact deformed \(t,u,p_{14}\) and the container side.  On each
+orientation interval, midpoint linear programming merely finds
+nonnegative multipliers \(\lambda_i\).  The accepted leaf is proved by
+outward interval arithmetic: for rows
+\(a_i\cdot(\alpha,\beta)\leq b_i\), it checks
+\[
+ \left(\sum_i\lambda_i b_i\right)_{\!\rm hi}
+ +\frac12\left(
+ \left|\sum_i\lambda_i(a_i)_1\right|_{\!\rm hi}
+ +\left|\sum_i\lambda_i(a_i)_2\right|_{\!\rm hi}
+ \right)<0.
+\]
+Because \(|\alpha|,|\beta|\leq1/2\), this is an exact Farkas
+contradiction.  The multipliers are stored as dyadic rationals, so no
+correctness property of the numerical optimizer is assumed.
+
+The committed certificate has 404 leaves, 680 visited nodes, maximum depth
+six, and weakest certified Farkas reserve
+\[
+ 0.00226280915674\ldots>0.
+\]
+It covers all 128 branches.  Therefore the two assumed exclusions and
+separation cannot occur simultaneously.  If \(p_{14}\) were not lost, its
+unique owner would contain no second scaffold point, contradicting the
+proved disjunction.
+\end{proof}
+
+The left channel has an analogous loss, but not by a symmetry of the
+bottom-anchored perturbed scaffold.
+
+\begin{theorem}[Certified T12 loss at the target increment]
+\label{thm:T12-loss}
+Let \(\delta=10^{-10}\).  If \(Q\) belongs to the closed \(T12\) channel
+family, \(D\) is a contained unit square interior-disjoint from \(Q\), and
+\(p_{13}\in\interior D\), then
+\[
+ p_{10}\in\interior D\quad\hbox{or}\quad
+ p_{14}\in\interior D.
+\]
+Consequently a \(T12\) empty square forces \(p_{13}\) to be lost.
+\end{theorem}
+
+\begin{proof}
+Translate the global channel enclosure by one unit and use
+\(p_{10}-p_{13}=(u,-t)\), \(p_{14}-p_{13}=(1,0)\).  The same closed
+point-face and separating-axis split as in Theorem~\ref{thm:T13-loss}
+again has 128 branches.  Its committed outward-interval Farkas certificate
+has 521 leaves, 914 visited nodes, maximum depth seven, and weakest reserve
+\[
+ 0.000280049494767\ldots>0.
+\]
+It therefore excludes a singleton \(p_{13}\)-owner in every branch.
+Normal replay imports no optimizer.
+\end{proof}
+
+The endpoint-pair exclusions in Lemma~\ref{lem:channel-chord} do not extend
+to the other tempting \(T12\) co-hit edge.
+
+\begin{proposition}[The exact conditional co-hit repair]
+\label{prop:T12-L1-cohit}
+At \(\delta=10^{-10}\), let \(Q\) be a \(T12\) channel square and let
+\(F\) be an \(L1\)-threaded empty square.  No unit square \(D\) whose
+closed set contains both \(p_9,p_{13}\) can be interior-disjoint from both
+\(Q\) and \(F\).
+\end{proposition}
+
+\begin{proof}
+The certificate proves a stronger relaxation: it drops containment of
+\(D,F\), disjointness of \(Q,F\), and every extra scaffold-point exclusion.
+For an owner orientation and an \(L1\) threading angle, the two
+separating-axis choices give 64 branch pairs, each linear in four centre
+coordinates.  A complete two-parameter outward-interval Farkas tree has
+4,307 leaves, 8,550 visited nodes, maximum depth fourteen, and minimum
+reserve
+\[
+ 2.55297543564\times10^{-6}>0.
+\]
+Thus \(D\) cannot avoid both prescribed empty squares.  Stored multipliers
+are dyadic and normal replay is solver-free.
+\end{proof}
+
+\begin{remark}[Why the repair must be conditional]
+The unconditional assertion \(T12\Rightarrow\neg(9,13)\) is false.  There
+is an exact tangential configuration in which a \(T12\) square is disjoint
+from a contained square having \(p_9\) strictly inside and \(p_{13}\) at a
+corner.  The audit finds a \(p_9\) face reserve greater than \(0.02189\).
+Proposition~\ref{prop:T12-L1-cohit} says precisely that an additional
+\(L1\) square blocks this configuration.
+\end{remark}
+
+\section{A robust channel--tube incompatibility}
+
+We next prove two components needed by the finite ledger without a large
+branch certificate.
+
+\begin{theorem}[Top channels exclude their outer tubes]
+\label{thm:channel-tube}
+For the deformed scaffold and \(0\leq\delta\leq10^{-10}\),
+\[
+ T13\ \hbox{is incompatible with}\ R2,\qquad
+ T12\ \hbox{is incompatible with}\ L2.
+\]
+More precisely, every candidate separating-axis projection for either pair
+overlaps with margin greater than \(39/2500\).
+\end{theorem}
+
+\begin{proof}
+We give the \(T13,R2\) proof.  Apply the isometry
+\(x\mapsto p_{14}-x\), and put
+\[
+ O=(0,0),\quad H=(1,0),\quad
+ A=(-u,t),\quad B=(1-u,t).
+\]
+The \(R2\) square becomes the lower-left outer-defect chart.  Give it frame
+\(e=(c,s),n=(-s,c)\), where \(\pi/4<\theta<\pi/2\), and centre
+\(Ue+Vn\).  The exact necessary inequalities are
+\begin{equation}
+ B_e=(1-u)c+ts\geq1,\qquad
+ \frac12\leq U\leq B_e-\frac12,\qquad
+ \frac12-s\leq V\leq us+tc-\frac12.
+ \label{eq:R2-chart}
+\end{equation}
+
+At \(\eta=0\), the channel chart consists of the single diamond \(D_0\)
+with
+\[
+ f_0=\frac{(1,1)}{\sqrt2},\qquad
+ m_0=\frac{(-1,1)}{\sqrt2},\qquad
+ c_{D_0}=\left(\frac12,\frac{1-\sqrt2}{2}\right).
+\]
+Put
+\[
+ \Delta_F=\sqrt{(1-u)^2+t^2}-1,\quad
+ g=1-\frac{u+t}{\sqrt2},\quad
+ q=\frac{c+s}{\sqrt2},\quad
+ z=\frac{s-c}{\sqrt2}.
+\]
+Uniformly over the deformation,
+\begin{equation}
+ \Delta_F<\frac3{250},\qquad
+ g>\frac7{200},\qquad q>\frac7{10},\qquad0<z<q.
+\label{eq:R2-rational-bounds}
+\end{equation}
+The constraint \(B_e\geq1\) also gives \(\tan\theta<5/2\).  Indeed, after
+squaring it becomes
+\[
+ (1-u+t\tan\theta)^2\geq1+\tan^2\theta;
+\]
+the difference of the two sides is negative at \(5/2\) and decreases from
+there onward.  The exact endpoint comparison is preserved by the
+deformation.  Thus
+\[
+ s<\frac5{\sqrt{29}}<\frac{19}{20},\qquad g<\frac1{20}.
+\]
+
+We compare the open projection intervals of \(F\) and \(D_0\).  On
+\(e\), the lower endpoint of \(F\) is at most \(\Delta_F\), while the
+upper endpoint of \(D_0\) is at least \(1/2\).  On \(n\), inequalities
+\eqref{eq:R2-chart} give
+\[
+ V-\frac12\leq us+tc-1\leq-g,\qquad
+ V+\frac12\geq1-s>g.
+\]
+Here \(us+tc\leq(u+t)/\sqrt2\), as follows on writing the left side in
+the \(q,z\) coordinates.  Thus zero lies strictly in the
+\(F\)-projection with reserve at least \(g\), while the
+\(D_0\)-projection contains \([-s,0]\).
+
+On \(f_0\), the centre coordinate and projection half-width of \(F\) are
+\(qU-zV\) and \((q+z)/2\).  Substituting the two appropriate endpoint
+bounds from \eqref{eq:R2-chart} shows
+\[
+ \inf\operatorname{proj}_{f_0}F\leq q\Delta_F,\qquad
+ \sup\operatorname{proj}_{f_0}F>q.
+\]
+Moreover,
+\[
+ \operatorname{proj}_{f_0}(D_0)
+ =\left[\frac{\sqrt2-2}{2},\frac{\sqrt2}{2}\right],
+\]
+and the resulting overlap has reserve much larger than \(1/100\).
+
+The tight axis is \(m_0\), on which
+\(\operatorname{proj}_{m_0}(D_0)=[-1,0]\).  The lower endpoint of the
+\(F\)-projection is, using centre coordinate \(zU+qV\), at most
+\[
+ z(B_e-1)+q(us+tc-1)\leq z\Delta_F-qg,
+\]
+and its upper endpoint is nonnegative.  Therefore all four endpoint-axis
+overlaps have margin greater than
+\begin{equation}
+ \mu_0=q(g-\Delta_F)
+ >\frac7{10}\left(\frac7{200}-\frac3{250}\right)
+ =\frac{161}{10000}.
+ \label{eq:endpoint-overlap}
+\end{equation}
+
+It remains to spend this reserve on the actual channel perturbation.  From
+\eqref{eq:channel-centre}--\eqref{eq:channel-R}, elementary estimates give
+\[
+ \kappa>\frac{49}{100},\quad 0<p<\frac32,\quad 0<d<\frac12,
+ \quad \frac{|\zeta|}{2}<\frac R{100}.
+\]
+Since \(|2dp-1|<1\),
+\[
+ \left|(c_Q)_x-\frac12\right|
+ <\frac R{100}+\frac{R}{4\kappa}
+ <\left(\frac1{100}+\frac{25}{49}\right)R.
+\]
+Also \(0\leq\tau\leq\eta\) and
+\(\sqrt2-p=r^2/(\sqrt2+p)\), so
+\[
+ 0\leq d-\frac{\sqrt2-1}{2}
+ <\eta+\frac{r^2}{4}<\frac R{100}.
+\]
+The sum of these coordinate bounds is less than \(R\).  Finally,
+\[
+ \lVert f-f_0\rVert^2=\lVert m-m_0\rVert^2
+ =\frac{r^2+(\sqrt2-p)^2}{2}<r^2.
+\]
+Consequently
+\[
+ |c_Q-c_{D_0}|<R,\qquad
+ |f-f_0|<R,\qquad |m-m_0|<R.
+\]
+Matching equal square coordinates therefore gives Hausdorff distance
+\(d_H(Q,D_0)<2R\).  Both the defect square and \(D_0\) lie in the ball of
+radius \(3/2\) about \(O\).  On the fixed \(e,n\) axes, replacing
+\(D_0\) by \(Q\) costs at most \(2R\).  On a channel frame axis, rotating
+the endpoint axis costs at most \(3R\), and the Hausdorff replacement costs
+another \(2R\).  Every candidate overlap is consequently greater than
+\[
+ \mu_0-5R
+ =\frac{161}{10000}-\frac5{10000}
+ =\frac{39}{2500}>0.
+\]
+No axis separates the two square interiors.
+
+For \(T12,L2\), apply \(x\mapsto p_{13}-x\).  The points
+\(p_{13},p_{12},p_9\) become \(O,H,B\), respectively, so the same chart and
+every displayed estimate apply verbatim.
+\end{proof}
+
+The exact radical identities and rational comparisons in this proof are
+replayed by
+\begin{verbatim}
+python scripts/s17_green_top_channel_tube_incompatibility.py
+\end{verbatim}
+
+\section{Stable retained upper-middle losses}
+
+The finite bridge needs only the upper of the two endpoint middle-domino
+clauses.  These clauses survive uniformly, but the right-hand proof uses a
+local vertical reflection rather than the endpoint half-turn.
+
+\begin{theorem}[Perturbed upper-middle clauses]
+\label{thm:upper-middle-stability}
+For \(0\leq\delta\leq10^{-10}\),
+\[
+ L1\Rightarrow(p_9\text{ lost or }p_{12}\text{ lost}),\qquad
+ R1\Rightarrow(p_6\text{ lost or }p_3\text{ lost}).
+\]
+\end{theorem}
+
+\begin{proof}
+On the deformation interval,
+\[
+ t_0-\delta\leq t\leq t_0,\qquad
+ u_0\leq u\leq u_0+\delta,\qquad
+ m_{x,0}\leq m_x\leq m_{x,0}+\frac\delta2.
+\]
+The \(L1\) upper-wall chart has support \(m_y+\eta\), whereas reflecting
+the \(R1\) chart through the vertical line at \(p_6\) gives the exact
+bottom support \(m_y\).  The independent interval
+\(m_y\leq Y_0\leq m_y+4\delta\) therefore covers both local problems.
+
+The replay first pins the discrete owner-axis pruning: all 80 exact endpoint
+cases split into 36 eliminated cases and the same 44 residual families, and
+the only deformation-sensitive sign \(t^2-(1-u)u>0\) remains strict.  Exact
+\(\mathbb Q(\sqrt2)\)-interval Bernstein conversion then leaves all strict
+charts negative.  Coefficients are folded in a constant-space stream.  The
+weakest outward upper coefficients are
+\begin{align*}
+ -0.277955166647&\quad(38\text{ structural}),&
+ -0.648761176586&\quad(6\text{ weak}),\\
+ -0.0219166470283&\quad(42\text{ projection}).&&
+\end{align*}
+For the six endpoint-nonstrict \(h^+\) charts, put \(G\) for the relaxed
+gap.  If \(\phi\geq\psi\), exact simplification gives
+\[
+ G=-(1-\sin\phi)\cos(\phi-\psi)
+   -\sin(\phi-\psi)(u\cos\phi+t\sin\phi)\leq0.
+\]
+If \(\phi\leq\psi\), the \(u\)-coefficient cancels and
+\[
+ G(t)-G(t_0)=2(t-t_0)\sin(\psi-\phi)\sin\theta\leq0.
+\]
+Equality still requires the forbidden closed owner face \(W=1/2\), while
+strict ownership gives \(W<1/2\).  The production replay uses no optimizer
+or floating-point sign decision.
+\end{proof}
+
+\section{The conditional finite bridge}
+
+The endpoint proof combines tube-loss clauses, carrier endpoint losses, and
+a matching bound.  Replaying that finite calculation with both top channels
+allowed simultaneously gives the following precise target.  Allowing both
+is conservative; no \(T12\)--\(T13\) incompatibility is needed.
+
+\begin{conditional}[Top-only augmented ledger]
+\label{cond:ledger}
+Use the exhaustive classification of
+Theorem~\ref{thm:deformed-classification}, and assume its old carriers
+retain the endpoint collision rules.  Assume the following retained
+endpoint packages:
+\[
+\begin{array}{c|c}
+L0&p_1\\
+R0&p_2\\
+L1&p_9\text{ or }p_{12}\\
+R1&p_6\text{ or }p_3\\
+L2&p_{13}\\
+R2&p_{14}
+\end{array}
+\]
+together with the two closed-doubleton deletions for
+\(L0:\{p_1,p_2\}\) and \(R2:\{p_{13},p_{14}\}\).  Assume also
+\[
+\begin{array}{c|c|c|c}
+\text{channel}&\text{forced lost point}&\text{deleted co-hit edges}
+ &\text{excluded tube}\\ \hline
+T12&p_{13}&(12,13)&L2\\
+T13&p_{14}&(13,14)&R2.
+\end{array}
+\]
+Finally assume the closed triple exclusion
+\[
+ L1+T12\quad\Longrightarrow\quad
+ \text{no third square contains both }p_9,p_{13}.
+\]
+Then seventeen interior-disjoint unit squares do not fit in side
+\(\Lambda+10^{-10}\).
+\end{conditional}
+
+\begin{proof}
+Lemma~\ref{lem:channel-chord} justifies the zero-or-one multiplicity used
+for each top label.
+The exact replay permits every endpoint carrier set, every independent old
+tube set, neither, either, or both top channels, and every choice in the two
+disjunctive retained clauses.  It deletes only the displayed co-hit edges
+and geometrically forbidden combinations.  With only the pairwise packages,
+the 366,084-row enumeration has exactly 69 deficient rows, all of reserve
+\(-1\).  Every one contains \(L1+T12\) and uses \((9,13)\) as a matching
+edge.  Applying the displayed triple exclusion removes that edge only in
+those simultaneous cases.  All 366,084 conservative rows then satisfy
+\[
+ |A|+|M|-\nu(\Gamma[M])\geq E,
+\]
+where \(A\) is the forced-unused carrier-endpoint set, \(M\) is the chosen
+additional lost set, and \(E\) is the number of empty squares.  The Green
+incidence identity gives \(U+R=E-1\), a contradiction.
+\end{proof}
+
+The pairwise baseline, repaired enumeration, and fifteen one-component
+sensitivity witnesses are replayed by
+\begin{verbatim}
+python scripts/s17_green_deformed_top_conditional_ledger.py
+\end{verbatim}
+
+The two lower-middle clauses used by the endpoint proof,
+\(L1\Rightarrow(p_5\text{ or }p_2)\) and
+\(R1\Rightarrow(p_{10}\text{ or }p_{13})\), are not dependencies of
+Conditional Theorem~\ref{cond:ledger}.  In particular, the large lower
+middle interval certificate need not be made parametric.
+
+\section{What is proved and what remains}
+
+The status of the \(10^{-10}\) route is as follows.
+\begingroup
+\small
+\[
+\begin{array}{>{\raggedright\arraybackslash}p{0.43\linewidth}|
+>{\raggedright\arraybackslash}p{0.47\linewidth}}
+\toprule
+\textbf{Established} & \textbf{Still required for the unconditional bound}\\
+\midrule
+Exact deformation \eqref{eq:deformed-tu}, horizontal fit, and
+\(0\leq\eta<4\cdot10^{-10}\); one square per top channel.  The augmented
+boundary theorem classifies every empty square, including equality cases,
+as an old tube, old carrier, or \(T12/T13\) channel. &
+Uniform stability of adjacent-tube exclusion and of the carrier-sharing
+graph in the deformed geometry.\\
+The deformed unit triangulation has the same six defect labels. &
+Uniform versions of the four retained outer loss clauses
+\(L0,R0,L2,R2\).\\
+The certified losses \(T13\Rightarrow p_{14}\) and
+\(T12\Rightarrow p_{13}\). &
+Uniform versions of the two retained old closed-doubleton exclusions.\\
+The endpoint-pair closed co-hit exclusions and the certified conditional
+\(L1+T12\) exclusion of \((9,13)\). &
+No further channel co-hit deletion is used by the ledger.\\
+The incompatibilities \(T13\perp R2\) and \(T12\perp L2\). &
+No further channel--tube exclusion is used by the ledger.\\
+The two retained upper-middle losses are uniform; the corrected
+366,084-row matching ledger closes. &
+No further finite charge input is presently missing.\\
+\bottomrule
+\end{array}
+\]
+\endgroup
+
+Thus this note does not yet assert
+\(s(17)>\Lambda+10^{-10}\).  It does replace the earlier five-channel
+fixed-scaffold perturbation by a two-channel proof architecture and settles
+all of its new local channel packages.  Once the remaining global geometry
+in the right column is certified, monotonicity of packing
+in the container side and Conditional Theorem~\ref{cond:ledger} will give
+the concrete lower bound
+\[
+ s(17)>\frac{40\sqrt2+19}{17}+10^{-10}
+ =4.445208382154\ldots.
+\]
+
+\end{document}

@@ -20,6 +20,8 @@ S17_GREEN_DEFECT_NOTE_TEX := doc/s17_green_defect_endpoint.tex
 S17_GREEN_DEFECT_NOTE_PDF := $(BUILD_DIR)/s17_green_defect_endpoint.pdf
 S17_EFFECTIVE_NOTE_TEX := doc/s17_effective_lower_bound.tex
 S17_EFFECTIVE_NOTE_PDF := $(BUILD_DIR)/s17_effective_lower_bound.pdf
+S17_PERTURBED_GREEN_NOTE_TEX := doc/s17_perturbed_green_scaffold.tex
+S17_PERTURBED_GREEN_NOTE_PDF := $(BUILD_DIR)/s17_perturbed_green_scaffold.pdf
 LITERATURE_SOURCE_DIR := $(BUILD_DIR)/literature_sources
 ATLAS_DIR := $(BUILD_DIR)/atlas
 S_ATLAS_DIR := $(BUILD_DIR)/s_atlas
@@ -63,7 +65,7 @@ FOUR_CENTER_SHARD_COUNT ?= 4
 FOUR_CENTER_SHARD_INDEX ?= 0
 export PDFLATEX
 
-.PHONY: all pdf doc center-area-paper s17-defect-note s17-kite-note s17-green-defect-note s17-effective-note verify-s17-effective-extraction verify-s17-effective-lower-bound verify-s17-green-near-triangulation verify-s17-green-adjacent-threading verify-s17-green-boundary-ledger verify-s17-green-r0-outer-loss verify-s17-green-l1-branch-pruning verify-s17-green-l1-central verify-s17-green-l1-escape-a-fminus verify-s17-green-l1-escape-a-gminus verify-s17-green-l1-lower-residual verify-s17-diagonal-cap verify-s17-axis-boundary verify-s17-diagonal-wall-elbow verify-s17-diagonal-wall-arc verify-s17-four-chain-diagonal verify-s17-endpoint-four-chain-diagonal verify-s17-endpoint-shallow-v-companion literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
+.PHONY: all pdf doc center-area-paper s17-defect-note s17-kite-note s17-green-defect-note s17-effective-note s17-perturbed-green-note verify-s17-effective-extraction verify-s17-effective-lower-bound verify-s17-green-near-triangulation verify-s17-green-adjacent-threading verify-s17-green-boundary-ledger verify-s17-green-r0-outer-loss verify-s17-green-l1-branch-pruning verify-s17-green-l1-central verify-s17-green-l1-escape-a-fminus verify-s17-green-l1-escape-a-gminus verify-s17-green-l1-lower-residual verify-s17-green-deformed-classification verify-s17-green-t13-loss verify-s17-green-t12-loss verify-s17-green-t12-l1-cohit verify-s17-green-top-channel-cohits verify-s17-green-top-channel-tube verify-s17-green-upper-middle-perturbation verify-s17-green-deformed-top-ledger verify-s17-green-perturbed-progress verify-s17-diagonal-cap verify-s17-axis-boundary verify-s17-diagonal-wall-elbow verify-s17-diagonal-wall-arc verify-s17-four-chain-diagonal verify-s17-endpoint-four-chain-diagonal verify-s17-endpoint-shallow-v-companion literature-sources python-env configure-atlas-merge-driver figures atlas s-area-floor-targets atlas-sources atlas-lowers atlas-direct atlas-enrich atlas-rotated-witnesses atlas-n-boundary atlas-n-boundary-stack atlas-n-separated atlas-n-layered-rows atlas-n-axis-zigzag atlas-n-quadratic-axis-zigzag verify-four-center-transition-core verify-four-center-transition-shard verify-four-center-transition verify-width-two-roof-common-frame corner-three-search discontinuity-search atlas-discontinuity-lowers rust packing-search tighten-packing certify-packing certify-tightened-packing certify-contained-packing certify-unavoidable greedy-unavoidable random-search-campaign witness lean check clean
 .PHONY: verify-s17-green-l1-hard-global verify-s17-green-l1-upper-pruning verify-s17-green-l1-upper-weak verify-s17-green-l1-upper-owner-pruning verify-s17-green-l1-upper-projection verify-s17-green-middle-domino verify-s17-green-endpoint
 
 all: lean pdf rust
@@ -82,8 +84,48 @@ s17-green-defect-note: $(S17_GREEN_DEFECT_NOTE_PDF)
 
 s17-effective-note: $(S17_EFFECTIVE_NOTE_PDF)
 
+s17-perturbed-green-note: $(S17_PERTURBED_GREEN_NOTE_PDF)
+
 verify-s17-effective-extraction:
 	$(PYTHON) scripts/s17_effective_lower_bound.py
+
+verify-s17-green-deformed-classification:
+	$(PYTHON) scripts/s17_green_deformed_classification.py
+
+verify-s17-green-t13-loss:
+	$(PYTHON) scripts/s17_green_t13_loss.py --certificate \
+		doc/certificates/s17-green-t13-loss.cert.json
+
+verify-s17-green-t12-loss:
+	$(PYTHON) scripts/s17_green_t12_loss.py --certificate \
+		doc/certificates/s17-green-t12-loss.cert.json
+
+verify-s17-green-t12-l1-cohit:
+	$(PYTHON) scripts/s17_green_t12_l1_cohit.py --certificate \
+		doc/certificates/s17-green-t12-l1-cohit.cert.json
+
+verify-s17-green-top-channel-cohits:
+	$(PYTHON) scripts/s17_green_top_channel_midpoint.py
+	$(PYTHON) scripts/s17_green_t12_cohit_counterexample.py
+
+verify-s17-green-top-channel-tube:
+	$(PYTHON) scripts/s17_green_top_channel_tube_incompatibility.py
+
+verify-s17-green-upper-middle-perturbation:
+	$(PYTHON) scripts/s17_green_upper_middle_perturbation.py
+
+verify-s17-green-deformed-top-ledger:
+	$(PYTHON) scripts/s17_green_deformed_top_conditional_ledger.py
+
+verify-s17-green-perturbed-progress: \
+	verify-s17-green-deformed-classification \
+	verify-s17-green-t13-loss \
+	verify-s17-green-t12-loss \
+	verify-s17-green-t12-l1-cohit \
+	verify-s17-green-top-channel-cohits \
+	verify-s17-green-top-channel-tube \
+	verify-s17-green-upper-middle-perturbation \
+	verify-s17-green-deformed-top-ledger
 
 verify-s17-green-near-triangulation:
 	$(PYTHON) scripts/s17_green_near_triangulation.py
@@ -532,6 +574,15 @@ $(S17_EFFECTIVE_NOTE_PDF): $(S17_EFFECTIVE_NOTE_TEX) scripts/build-pdf.sh
 			-outdir=$(BUILD_DIR) $(S17_EFFECTIVE_NOTE_TEX); \
 	else \
 		scripts/build-pdf.sh $(S17_EFFECTIVE_NOTE_TEX) $(BUILD_DIR); \
+	fi
+
+$(S17_PERTURBED_GREEN_NOTE_PDF): $(S17_PERTURBED_GREEN_NOTE_TEX) scripts/build-pdf.sh
+	@mkdir -p $(BUILD_DIR)
+	@if command -v $(LATEXMK) >/dev/null 2>&1; then \
+		$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error -file-line-error \
+			-outdir=$(BUILD_DIR) $(S17_PERTURBED_GREEN_NOTE_TEX); \
+	else \
+		scripts/build-pdf.sh $(S17_PERTURBED_GREEN_NOTE_TEX) $(BUILD_DIR); \
 	fi
 
 lean:
