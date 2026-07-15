@@ -13,10 +13,10 @@ import s17_green_t13_loss as t13_loss  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "22430c0fae09b763a5009b34bd07e82e498958599a6dbf8ec5b7c3a3897de12b"
+    "212859ac8f00f37401e499bf69fe004d77d7e4cf61180c90aa35c9658a2c2c68"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "a84daf362ec298443c653623b785019349054ad5a0359320c15529c3ac10067b"
+    "edf4b8f084c2e37fca0bfc4e2a089a1b7e2d353e2a9de35ef40e21c6aa126bc2"
 )
 
 
@@ -26,8 +26,8 @@ def test_top_only_channel_domain_has_the_claimed_exact_slack_bounds() -> None:
     assert t13_loss.exact_float(t13_loss.R_Q) ** 2 > (
         6 + 4 * t13_loss.exact_float(t13_loss.SQRT2.hi)
     ) * t13_loss.exact_float(t13_loss.ETA.hi)
-    assert t13_loss.ETA.lo > 8.3109e-7
-    assert t13_loss.ETA.hi < 8.3110e-7
+    assert t13_loss.ETA.lo > 1.03886e-6
+    assert t13_loss.ETA.hi < 1.03888e-6
 
 
 def test_committed_certificate_has_pinned_summary_and_replays() -> None:
@@ -35,10 +35,10 @@ def test_committed_certificate_has_pinned_summary_and_replays() -> None:
     summary = t13_loss.replay_certificate(path)
 
     assert summary.branches == 128
-    assert summary.leaves == 406
-    assert summary.visited_nodes == 684
-    assert summary.maximum_depth == 6
-    assert summary.minimum_margin == float.fromhex("0x1.806248a2a247fp-14")
+    assert summary.leaves == 407
+    assert summary.visited_nodes == 686
+    assert summary.maximum_depth == 7
+    assert summary.minimum_margin == float.fromhex("0x1.57e9ff2a22b0fp-12")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
@@ -49,7 +49,7 @@ def test_certificate_records_the_local_loss_clause() -> None:
 
     assert recorded["statement"] == {
         "channel": "T13=(p13,p14)",
-        "container_increment": "1/2500000",
+        "container_increment": "1/2000000",
         "forced_lost_point": "p14",
         "local_conclusion": "p14-owner contains p11 or p15",
         "scaffold": "top-only deformation w=(u0-t0)+delta",

@@ -41,7 +41,7 @@ def test_top_wall_diamond_chord_is_strictly_shorter_than_unit_gap() -> None:
     assert sp.simplify(chord - (1 - 2 * carriers.deformed.ETA)) == 0
     assert sp.simplify(summary.top_wall_chord_deficit - 2 * carriers.deformed.ETA) == 0
     assert carriers.positive(summary.top_wall_chord_deficit)
-    assert 1.6e-6 < float(summary.top_wall_chord_deficit) < 1.7e-6
+    assert 2.0e-6 < float(summary.top_wall_chord_deficit) < 2.1e-6
 
 
 def test_all_carrier_types_have_slide_independent_unit_inward_normals() -> None:

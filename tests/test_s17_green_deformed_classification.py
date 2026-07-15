@@ -13,8 +13,8 @@ import s17_green_deformed_classification as classification  # noqa: E402
 def test_deformed_classification_exact_audit_has_pinned_reserves() -> None:
     summary = classification.run_audit()
 
-    assert 8.3109e-7 < float(summary.eta) < 8.3110e-7
-    assert float(summary.top_chord_lower) > 0.9999983
+    assert 1.03886e-6 < float(summary.eta) < 1.03888e-6
+    assert float(summary.top_chord_lower) > 0.9999979
     assert float(summary.top_chord_wall_gap_reserve) > 0.0219
     assert float(summary.top_chord_short_gap_reserve) > 0.5109
     assert 1.021 < float(summary.defect_squared_length) < 1.022

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify both upper-middle Green loss clauses after a tiny deformation.
 
-For ``0 <= delta <= 1/2500000`` put ``w=w0+delta``, where
+For ``0 <= delta <= 1/2000000`` put ``w=w0+delta``, where
 ``w0=(6*sqrt(2)-15)/17``, and
 
 ``t=(sqrt(2-w^2)-w)/2``, ``u=(sqrt(2-w^2)+w)/2``.

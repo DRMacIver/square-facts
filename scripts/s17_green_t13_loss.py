@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify that the new Green top channel ``T13`` forces ``p14`` lost.
 
-At ``delta = 1/2500000`` the Green scaffold is deformed only in its horizontal
+At ``delta = 1/2000000`` the Green scaffold is deformed only in its horizontal
 shear: if ``w0=u0-t0``, put ``w=w0+delta``,
 ``p=sqrt(2-w^2)``, ``u=(p+w)/2``, and ``t=(p-w)/2``.  This absorbs the
 container increment horizontally and leaves a small derived top slack

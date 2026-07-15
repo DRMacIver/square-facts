@@ -9,7 +9,9 @@ projection-overlap margin, and then spends a small Hausdorff/axis-rotation
 allowance.
 
 This script checks the radical identities and every rational margin used by
-that proof.  It is a document-proof replay, not an atlas bound source.
+that historical coarse proof.  The current theorem uses the stronger direct
+orientation-aware certificate instead.  This is a document-proof replay,
+not an atlas bound source.
 """
 
 from __future__ import annotations
@@ -18,12 +20,9 @@ from dataclasses import dataclass
 
 import sympy as sp
 
-from s17_green_deformed_target import CHANNEL_RADIUS_Q, TARGET_INCREMENT_Q
-
-
 SQRT2 = sp.sqrt(2)
-MAX_INCREMENT = TARGET_INCREMENT_Q
-ANGLE_RADIUS = CHANNEL_RADIUS_Q
+MAX_INCREMENT = sp.Rational(1, 2_500_000)
+ANGLE_RADIUS = sp.Rational(2, 625)
 ENDPOINT_SIDE = (40 * SQRT2 + 19) / 17
 ENDPOINT_T = (12 + 2 * SQRT2) / 17
 ENDPOINT_U = (8 * SQRT2 - 3) / 17

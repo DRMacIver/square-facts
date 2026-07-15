@@ -2,7 +2,7 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit replays every certificate used at ``delta=1/2500000``, verifies that its
+audit replays every certificate used at ``delta=1/2000000``, verifies that its
 statement agrees exactly with the labels and clauses consumed by the finite
 charge ledger, and checks that the repaired ledger has no deficient row.
 
@@ -36,7 +36,7 @@ import s17_green_t12_l1_cohit as t12_l1
 import s17_green_t12_loss as t12
 import s17_green_t13_loss as t13
 import s17_green_top_channel_midpoint as midpoint
-import s17_green_top_channel_tube_incompatibility as channel_tube
+import s17_green_top_channel_tube_direct as channel_tube
 import s17_green_upper_middle_perturbation as upper_middle
 from s17_green_deformed_target import (
     CHANNEL_RADIUS,
@@ -69,6 +69,7 @@ class BoundSummary:
     final_minimum_reserve: int
     sensitivity_witness_count: int
     minimum_farkas_margin: float
+    channel_tube_overlap_lower: float
     adjacent_axis_gap_upper: float
     outer_minimum_geometric_margin: float
     carrier_minimum_endpoint_surplus: int
@@ -86,8 +87,7 @@ def audit_increment_alignment() -> None:
 
     assert classification.DELTA == TARGET_INCREMENT_Q
     assert ledger.DELTA == TARGET_INCREMENT_Q
-    assert channel_tube.MAX_INCREMENT == TARGET_INCREMENT_Q
-    assert channel_tube.ANGLE_RADIUS == CHANNEL_RADIUS_Q
+    assert TARGET_INCREMENT <= channel_tube.DELTA_EXACT
     assert ledger.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
     assert adjacent.DELTA_EXACT == TARGET_INCREMENT
     assert outer.MAX_INCREMENT == TARGET_INCREMENT
@@ -114,6 +114,9 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         adjacent.DEFAULT_CERTIFICATE, adjacent.KIND
     )
     outer_certificate = _load_certificate(outer.DEFAULT_CERTIFICATE, outer.KIND)
+    channel_tube_certificate = _load_certificate(
+        channel_tube.DEFAULT_CERTIFICATE, channel_tube.KIND
+    )
 
     t13_statement = t13_certificate["statement"]
     assert t13_statement["container_increment"] == str(TARGET_INCREMENT)
@@ -164,6 +167,12 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         "R2": ["p13", "p14"],
     }
 
+    direct_statement = channel_tube_certificate["statement"]
+    assert direct_statement == channel_tube.expected_statement()
+    assert Fraction(direct_statement["delta_interval"][1]) >= TARGET_INCREMENT
+    assert direct_statement["local_chart"] == "T13 versus R2"
+    assert direct_statement["isometric_image"] == "T12 versus L2"
+
     assert ledger.OLD_CLAUSES == {
         "L0": ((1,),),
         "L1": ((9, 12),),
@@ -188,6 +197,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         t12_l1_certificate,
         adjacent_certificate,
         outer_certificate,
+        channel_tube_certificate,
     )
 
 
@@ -209,7 +219,8 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     classification_summary = classification.run_audit()
     deformation_summary = ledger.run_deformation_audit()
     midpoint_summary = midpoint.run_audit()
-    channel_tube_summary = channel_tube.run_audit()
+    channel_tube.validate_exact_identities()
+    channel_tube.validate_domain()
     upper_certificate = upper_middle.generate_certificate()
     carrier_summary = carriers.run_audit()
     baseline = ledger.run_conditional_ledger_audit(False)
@@ -221,7 +232,6 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     assert classification_summary.defect_edge_count == 6
     assert classification_summary.unit_edge_count == 17
     assert midpoint_summary.midpoint_longitudinal_reserve > 0.0
-    assert channel_tube_summary.final_margin == sp.Rational(1, 10_000)
     assert upper_certificate["kind"] == upper_middle.KIND
     assert upper_certificate["status"] == "certified"
     assert upper_certificate["delta_interval"] == ["0", str(TARGET_INCREMENT)]
@@ -242,12 +252,14 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     minimum_farkas_margin = float("nan")
     adjacent_axis_gap = float("nan")
     outer_geometric_margin = float("nan")
+    channel_tube_overlap_lower = float("nan")
     if replay_certificates:
         t13_summary = t13.replay_certificate()
         t12_summary = t12.replay_certificate()
         t12_l1_summary = t12_l1.replay_certificate()
         adjacent_summary = adjacent.replay_certificate()
         outer_summary = outer.replay_certificate()
+        channel_tube_summary = channel_tube.replay_certificate()
         minimum_farkas_margin = min(
             t13_summary.minimum_margin,
             t12_summary.minimum_margin,
@@ -255,10 +267,12 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
         )
         adjacent_axis_gap = adjacent_summary.maximum_axis_gap
         outer_geometric_margin = outer_summary.minimum_geometric_margin
+        channel_tube_overlap_lower = channel_tube_summary.global_lower_bound
         assert minimum_farkas_margin > 0.0
         assert adjacent_axis_gap < 0.0
         assert adjacent_summary.same_tube_length_reserve > 0.0
         assert outer_geometric_margin > 0.0
+        assert channel_tube_overlap_lower > float(channel_tube.TARGET_MARGIN_EXACT)
 
     return BoundSummary(
         increment=TARGET_INCREMENT,
@@ -277,6 +291,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
         final_minimum_reserve=final.minimum_reserve,
         sensitivity_witness_count=len(sensitivity),
         minimum_farkas_margin=minimum_farkas_margin,
+        channel_tube_overlap_lower=channel_tube_overlap_lower,
         adjacent_axis_gap_upper=adjacent_axis_gap,
         outer_minimum_geometric_margin=outer_geometric_margin,
         carrier_minimum_endpoint_surplus=(
@@ -290,7 +305,7 @@ def main() -> None:
     parser.add_argument(
         "--assembly-only",
         action="store_true",
-        help="check theorem wiring without replaying the five committed trees",
+        help="check theorem wiring without replaying the six committed trees",
     )
     args = parser.parse_args()
     summary = run_audit(replay_certificates=not args.assembly_only)
@@ -316,6 +331,7 @@ def main() -> None:
     if not args.assembly_only:
         print(
             f"minimum_farkas_margin={summary.minimum_farkas_margin:.12g} "
+            f"channel_tube_overlap_lower={summary.channel_tube_overlap_lower:.12g} "
             f"adjacent_axis_gap_upper={summary.adjacent_axis_gap_upper:.12g} "
             "outer_geometric_margin="
             f"{summary.outer_minimum_geometric_margin:.12g}"
