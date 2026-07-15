@@ -2,7 +2,7 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit replays every certificate used at ``delta=9/1000000``, verifies that its
+audit replays every certificate used at ``delta=1/100000``, verifies that its
 statement agrees exactly with the labels and clauses consumed by the finite
 charge ledger, and checks that the repaired ledger has no deficient row.
 

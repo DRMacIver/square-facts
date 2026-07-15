@@ -18,25 +18,25 @@ import s17_green_deformed_target as target  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "2d606e453bc6dccdcf9a55a4ec829c198f25dd86355ba347bb9741dada3ca967"
+    "d47f1c80e8cf2bc382ec9d140d41f25202ea799b7307378d789e509cd99a4fec"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "faa22b87e8892ea856cdf67c9515fb222f51d1587dc2820200a57ff0b9ca260d"
+    "99de8bdcdb7654fd3bac7af532a94e00c540ea5d5dc239454098cec4a28182a4"
 )
 
 
 def test_correlated_t13_certificate_has_pinned_summary_and_replays() -> None:
     summary = correlated.replay_certificate()
 
-    assert correlated.DELTA_EXACT == target.TARGET_INCREMENT == Fraction(9, 1_000_000)
-    assert correlated.CHANNEL_RADIUS_EXACT == target.CHANNEL_RADIUS == Fraction(3, 200)
+    assert correlated.DELTA_EXACT == target.TARGET_INCREMENT == Fraction(1, 100_000)
+    assert correlated.CHANNEL_RADIUS_EXACT == target.CHANNEL_RADIUS == Fraction(39, 2_500)
     assert summary.branches == 128
-    assert summary.accepted_leaves == 5_613
-    assert summary.pruned_leaves == 1_316
-    assert summary.binary_splits == 6_801
-    assert summary.visited_nodes == 13_730
+    assert summary.accepted_leaves == 7_094
+    assert summary.pruned_leaves == 940
+    assert summary.binary_splits == 7_906
+    assert summary.visited_nodes == 15_940
     assert summary.maximum_depth == 19
-    assert summary.minimum_margin == float.fromhex("0x1.baa6e05bf93ffp-15")
+    assert summary.minimum_margin == float.fromhex("0x1.3daa0f47ebfffp-17")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert (
@@ -50,7 +50,7 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
 
     assert recorded["statement"] == {
         "channel": "T13=(p13,p14)",
-        "container_increment": "9/1000000",
+        "container_increment": "1/100000",
         "forced_lost_point": "p14",
         "local_conclusion": "p14-owner contains p11 or p15",
         "method": "exact channel triangle eliminated before owner Farkas LP",

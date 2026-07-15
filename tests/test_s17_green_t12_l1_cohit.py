@@ -16,10 +16,10 @@ import s17_green_t12_l1_cohit as conditional  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "a8b7380f418f2f15789f5b672f62504379319851ce7be23e96ef4d22e585a7c8"
+    "f22bffc97bd6b9b07d3d49fcea9cb82c101da722d1e252e0d9a1b7f0a1526642"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "6bf24221b6cff4a9eb7cbb8b92a0ecbf4e8a67f00df6b699f86aa0e2ad5aedf7"
+    "f0b11c50a476354950c693cf6a047f49ffb7f7304e44bb40ad7771cfc4ce29aa"
 )
 
 
@@ -35,10 +35,10 @@ def test_conditional_cohit_certificate_has_pinned_summary_and_replays() -> None:
     summary = conditional.replay_certificate()
 
     assert summary.branches == 64
-    assert summary.leaves == 5271
-    assert summary.visited_nodes == 10478
-    assert summary.maximum_depth == 20
-    assert summary.minimum_margin == float.fromhex("0x1.badf318ea2effp-18")
+    assert summary.leaves == 6024
+    assert summary.visited_nodes == 11984
+    assert summary.maximum_depth == 22
+    assert summary.minimum_margin == float.fromhex("0x1.c9a8ea5c76b3fp-19")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert (
@@ -52,7 +52,7 @@ def test_conditional_cohit_certificate_records_its_strong_relaxation() -> None:
 
     assert recorded["statement"]["forbidden_closed_cohit"] == ["p9", "p13"]
     assert recorded["statement"]["conditional_on_tube"] == "L1=(p5,p9)"
-    assert recorded["statement"]["container_increment"] == "9/1000000"
+    assert recorded["statement"]["container_increment"] == "1/100000"
     assert recorded["domain"]["dropped_conditions"] == [
         "containment of D",
         "containment of F",

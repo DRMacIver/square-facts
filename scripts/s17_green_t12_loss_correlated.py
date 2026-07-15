@@ -3,7 +3,7 @@
 
 This experimental certificate proves the local implication at
 
-    delta = 9/1000000,    |r| <= 3/200,
+    delta = 1/100000,    |r| <= 39/2500,
 
 where ``r`` is the reduced orientation of the T12 channel square.  It is a
 strictly stronger replacement for the independent global Q-centre box used
@@ -53,6 +53,7 @@ from s17_green_adjacent_threading import (
     sqrt_interval,
     up,
 )
+from s17_green_deformed_target import CHANNEL_RADIUS, TARGET_INCREMENT
 
 
 KIND = "s17_green_t12_loss_correlated_farkas_v1"
@@ -60,8 +61,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-t12-loss.cert.json"
 )
-DELTA_EXACT = Fraction(9, 1_000_000)
-CHANNEL_RADIUS_EXACT = Fraction(3, 200)
+DELTA_EXACT = TARGET_INCREMENT
+CHANNEL_RADIUS_EXACT = CHANNEL_RADIUS
 DEFAULT_MAX_DEPTH = 22
 FACES = ("e+", "e-", "f+", "f-")
 AXES = ("owner_e", "owner_f", "q_e", "q_f")

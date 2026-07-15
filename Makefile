@@ -94,8 +94,8 @@ verify-s17-green-deformed-classification:
 	$(PYTHON) scripts/s17_green_deformed_classification.py
 
 verify-s17-green-t13-loss:
-	$(PYTHON) scripts/s17_green_t13_loss.py --certificate \
-		doc/certificates/s17-green-t13-loss.cert.json
+	$(PYTHON) scripts/s17_green_t13_loss_correlated.py --certificate \
+		doc/certificates/s17-green-t13-loss-correlated.cert.json
 
 verify-s17-green-t12-loss:
 	$(PYTHON) scripts/s17_green_t12_loss.py --certificate \

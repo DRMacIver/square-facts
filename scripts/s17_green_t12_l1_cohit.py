@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify the conditional ``L1 + T12`` closed co-hit exclusion.
 
-At ``delta=9/1000000``, no unit square D can contain both p9 and p13 in its
+At ``delta=1/100000``, no unit square D can contain both p9 and p13 in its
 closed set while remaining interior-disjoint from both an L1-threaded empty
 square F and a T12 top-channel square Q.  This is the conditional deletion
 needed by the deformed Green matching ledger; the unconditional deletion is

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify that the new Green top channel ``T13`` forces ``p14`` lost.
 
-At ``delta = 9/1000000`` the Green scaffold is deformed only in its horizontal
+At ``delta = 1/100000`` the Green scaffold is deformed only in its horizontal
 shear: if ``w0=u0-t0``, put ``w=w0+delta``,
 ``p=sqrt(2-w^2)``, ``u=(p+w)/2``, and ``t=(p-w)/2``.  This absorbs the
 container increment horizontally and leaves a small derived top slack
@@ -16,11 +16,16 @@ the separating-axis theorem chooses one of four axes and one of two signs.
 This gives 128 linear systems in ``alpha,beta`` whose coefficients depend
 only on the reduced owner orientation ``r=cos(phi)-sin(phi)``.
 
-The committed certificate covers ``r in [-1,1]`` by dyadic intervals.  Each
+The historical coarse certificate covers ``r in [-1,1]`` by dyadic intervals.  Each
 leaf stores sparse nonnegative dyadic Farkas weights.  Normal replay uses
 only outward-rounded interval arithmetic: SciPy is imported only by
 ``--generate`` to discover candidate weights, and solver output is never
 trusted without the interval Farkas check.
+
+This independent channel box remains an input to the conditional co-hit
+checker, but it is no longer the production proof of the T13 loss.  That
+role belongs to :mod:`s17_green_t13_loss_correlated`, which retains the exact
+channel triangle.  Running this module delegates to that checker.
 """
 
 from __future__ import annotations
@@ -585,8 +590,8 @@ def replay_certificate(path: Path = DEFAULT_CERTIFICATE) -> ReplaySummary:
     )
 
 
-def main() -> None:
-    """Generate a certificate or replay the committed one."""
+def legacy_main() -> None:
+    """Generate or replay the retired independent-box certificate."""
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--certificate", type=Path, default=DEFAULT_CERTIFICATE)
@@ -616,6 +621,14 @@ def main() -> None:
         f"transcript={summary.transcript_sha256} "
         f"sha256={summary.certificate_sha256}"
     )
+
+
+def main() -> None:
+    """Run the production exact-correlation T13 checker."""
+
+    from s17_green_t13_loss_correlated import main as correlated_main
+
+    correlated_main()
 
 
 if __name__ == "__main__":
