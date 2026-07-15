@@ -25,23 +25,26 @@
 Put
 \[
  \Lambda=\frac{40\sqrt2+19}{17}=4.4452083820\ldots ,
- \qquad E=69\cdot2^{138},
+ \qquad
+ E_*=2069535262282956258118913926535983,
 \]
-and define the positive rational number
-\[
- \eta=\frac{1}{682^E\,2^{77E/2}}.
-\]
-The Green-defect endpoint theorem proves \(s(17)>\Lambda\), but compactness
-alone does not name a positive increment.  We make that step effective by
-encoding one separating-axis branch of the packing problem as a compact
-basic closed semialgebraic set and applying the explicit polynomial-minimum
-bound of Jeronimo, Perrucci, and Tsigaridas.  The result is
+and set \(K_*=E_*+11\).  The Green-defect endpoint theorem proves
+\(s(17)>\Lambda\), but compactness alone does not name a positive increment.
+We make that step effective by encoding an attained optimum in a quadratic
+basic closed semialgebraic branch and applying the parameter-specific
+coefficient bound of Jeronimo, Perrucci, and Tsigaridas.  Supporting-wall,
+orientation-chamber, and rigid-rotation normalizations reduce the worst
+branch to \(65\) variables and \(236\) defining polynomials.  The result is
 \[
  \boxed{\displaystyle
- s(17)\ge\frac{19+\sqrt{3200+\eta}}{17}>\Lambda.}
+ s(17)\ge
+ \frac{19+\sqrt{3200+2^{-E_*}}}{17}
+ >\Lambda+2^{-K_*}.}
 \]
-Thus the displayed right-hand side is a concrete numerical lower bound
-strictly larger than the value recorded in the published lower-bound table.
+Thus the displayed radical is a concrete lower bound strictly larger than
+the value recorded in the published lower-bound table.  Its increment is
+far too small to change the usual decimal expansion: effectiveness here
+certifies a new number, not a geometrically substantial gap.
 \end{abstract}
 
 \section{The two inputs}
@@ -77,10 +80,18 @@ of degree at most \(d\) and coefficient bound \(H\), has nonzero minimum
 \end{equation}
 \end{theorem}
 
-This is Theorem~1.1 of the published version of~\cite{jpt2013}.  Its
-hypotheses allow arbitrary degeneracy and positive-dimensional minimizing
-sets; this is why it can be used here without a rigidity or genericity
-assumption on an optimal packing.
+This is Theorem~1 of~\cite{jpt2013}.  Theorem~12 of the same paper gives the
+identical conclusion when \(C\) need not be compact but the set on which
+\(g\) attains its minimum is compact.  Its proof adds a bounding ball, then
+shows that this new row is inactive in the coefficient construction.
+Consequently the original \(m\) and \(H\) still enter the bound.  Both
+versions allow arbitrary degeneracy and positive-dimensional minimizing
+sets; no rigidity or genericity assumption on an optimal packing is needed.
+
+We use the sharper parameter-specific envelope in Proposition~10 of
+\cite{jpt2013}, before the authors simplify it to
+\eqref{eq:jpt-bound}.  Its specialization is recorded in
+Section~\ref{sec:exact-extraction}.
 
 \section{An ordered quadratic packing branch}
 
@@ -210,98 +221,407 @@ seventeen-square packing of side \(L=(R+75)/17\).  Therefore every point of
 and attains equality.
 \end{proof}
 
-\section{The explicit increment}
+\section{Three-wall normalization}
 
-On the sixty-nine variables define the integer polynomial
+The two translation freedoms and one tight bounding span remove three
+variables without increasing the degree or coefficient height.
+
+\begin{lemma}[A supported optimum branch]
+\label{lem:supported-optimum-branch}
+There is an attained optimal packing which, after possibly exchanging the
+container axes, has a square touching the left wall, a square touching the
+bottom wall, and a square touching the top wall.
+\end{lemma}
+
+\begin{proof}
+Take any attained optimum and form the smallest axis-parallel bounding
+rectangle of the union of its squares.  Translate its left and bottom
+supports to zero, and call its horizontal and vertical spans \(W\) and
+\(H\).  The configuration fits in a square of side \(\max\{W,H\}\), so
+optimality gives
+\[
+ \max\{W,H\}=s(17).
+\]
+Exchange the two container axes if necessary so that \(H=s(17)\).  The
+translated packing then touches the left and bottom walls, and its vertical
+span makes it touch the top wall as well.
+\end{proof}
+
+Choose the supported optimum in Lemma~\ref{lem:supported-optimum-branch},
+then perform the angle ordering and separating-axis choices used above.  Let
+\(\ell,b,t\) be labels of squares touching the left, bottom, and top walls.
+The bottom and top labels are distinct, although \(\ell\) may equal either
+one.  Their contact equations are
+\begin{equation}
+\begin{aligned}
+ 2X_\ell&=17(a_\ell+b_\ell),\\
+ 2Y_b&=17(a_b+b_b),\\
+ 2Y_t&=2R+150-17(a_t+b_t).
+\end{aligned}
+\label{eq:three-wall-substitutions}
+\end{equation}
+Use these equations to eliminate \(X_\ell,Y_b,Y_t\) from the selected
+branch.  Denote the resulting basic closed set by \(T_{\rm w}\).  It is the
+same as the closed subset of \(T\) satisfying the three contact equations,
+written in coordinates with three entries deleted.  The substitution map
+retains every other coordinate and is a homeomorphism onto that closed
+subset, so \(T_{\rm w}\) is compact.  Its component \(K_{\rm w}\) containing
+the supported optimum still has minimum
+\[
+ R_*=17s(17)-75.
+\]
+
+\begin{lemma}[Normalized size audit]
+\label{lem:normalized-size-audit}
+The set \(T_{\rm w}\) has \(n=66\) variables and is defined by \(m=269\)
+integer polynomials of degree at most \(d=2\).  Together with the objective
+below, all coefficient magnitudes are at most \(H=150\).
+\end{lemma}
+
+\begin{proof}
+The three substitutions in \eqref{eq:three-wall-substitutions} reduce the
+variable count from \(69\) to \(66\).  They turn exactly the selected left,
+bottom, and top containment rows into zero, leaving the seventeen frame
+equalities and \(252\) inequalities.  Thus \(m=17+252=269\).
+
+Every occurrence of an eliminated centre coordinate in a containment or
+separation row already has a factor of two, so the halves in
+\eqref{eq:three-wall-substitutions} cancel.  The top substitution introduces
+the constant \(150\), but nothing larger.  Hence all remaining polynomials
+have integer coefficients, degree at most two, and coefficient height at
+most \(150\).  The symbolic replay checks the three possible contact
+coincidence types \(\ell\notin\{b,t\}\), \(\ell=b\), and \(\ell=t\), as
+well as every axis-owner and displacement-sign choice.
+\end{proof}
+
+\section{The orientation chamber}
+\label{sec:orientation-chamber}
+
+The compact encoding \(T_{\rm w}\) is convenient but unnecessarily records
+all thirty-four first-quadrant inequalities.  On the connected component
+containing the selected optimum, two endpoint rows and the adjacent order
+rows already force every frame into the ordered first-quadrant chamber.
+
+Starting from the three-wall-substituted branch, replace
+\[
+ a_i\ge0,\quad b_i\ge0\qquad(0\le i\le16)
+\]
+by only
+\begin{equation}
+ a_0b_0\ge0,\qquad a_{16}b_{16}\ge0,
+\label{eq:endpoint-quadrants}
+\end{equation}
+retain the sixteen inequalities \eqref{eq:angle-order}, and omit
+\(10-R\ge0\).  Call the resulting basic closed set \(T_{\rm c}\), and let
+\(C\) be its connected component containing the selected optimum.
+
+\begin{lemma}[Chamber recovery]
+\label{lem:chamber-recovery}
+Every point of \(C\) has continuous angle representatives satisfying
+\[
+ 0\le\theta_0\le\theta_1\le\cdots\le\theta_{16}\le\frac{\pi}{2}.
+\]
+In particular every point of \(C\) represents a genuine packing.
+\end{lemma}
+
+\begin{proof}
+Connected semialgebraic sets are path connected.  Follow a path in \(C\)
+from the selected optimum and lift each unit frame continuously to an angle
+\(\theta_i\in\R\).  On the unit circle the condition \(ab\ge0\) has two
+disjoint components, the closed first- and third-quadrant arcs.  Thus the
+endpoint lifts may be chosen throughout the path with
+\[
+ \theta_0,\theta_{16}\in[0,\pi/2].
+\]
+
+Put \(\delta_i=\theta_{i+1}-\theta_i\).  The adjacent row
+\(-S_{i,i+1}\ge0\) is exactly \(\sin\delta_i\ge0\).  Initially
+\(\delta_i\in[0,\pi/2]\), so continuity keeps it in the same component
+\([0,\pi]\) of \(\{\delta:\sin\delta\ge0\}\).  Hence every
+\(\delta_i\ge0\).  Telescoping gives
+\[
+ 0\le\sum_{i=0}^{15}\delta_i
+ =\theta_{16}-\theta_0\le\frac{\pi}{2}.
+\]
+Every partial sum lies between zero and the total, proving the displayed
+ordering.  In this chamber the containment rows have their intended
+half-widths, and \eqref{eq:pair-branch} is a valid separating-axis
+inequality for every pair.  Thus all configurations in \(C\) are physical.
+\end{proof}
+
+\begin{lemma}[Chamber size and compact minimizing set]
+\label{lem:chamber-size}
+The branch \(T_{\rm c}\) has \(n=66\) variables and \(m=236\) defining
+integer polynomials, all of degree at most two and coefficient height at
+most \(150\).  The minimum set of \(G(R)=R^2+112R-64\) on \(C\) is compact.
+\end{lemma}
+
+\begin{proof}
+After the three wall substitutions, the count is
+\[
+\begin{array}{lr}
+\toprule
+\text{constraint family}&\text{number}\\
+\midrule
+\text{unit-frame equations}&17\\
+\text{endpoint quadrant products}&2\\
+\text{adjacent order inequalities}&16\\
+\text{remaining containment inequalities}&65\\
+\text{selected pair-separation inequalities}&136\\
+\midrule
+\text{total}&236\\
+\bottomrule
+\end{array}
+\]
+and the previous degree and coefficient audit is unchanged.
+
+By Lemma~\ref{lem:chamber-recovery}, every point of \(C\) is a packing, so
+\(R\ge R_*=17s(17)-75>0\).  The polynomial \(G\) is strictly increasing on
+this range.  Its minimizing set on \(C\) is therefore precisely the
+nonempty slice \(C\cap\{R=R_*\}\).  At fixed \(R\), the frame equations and
+containment rows bound all remaining variables.  The slice is closed, hence
+compact.  The noncompact-component version of
+Theorem~\ref{thm:jpt} therefore applies.
+\end{proof}
+
+\section{One more normalization by rigid rotation}
+\label{sec:rotation-normalization}
+
+The bounding rectangle of an optimum supplies a fourth scalar relation.
+When the two spans tie, this is simply another wall contact.  When they do
+not, global rotational optimality supplies a stationarity equation.
+
+\begin{lemma}[A \(65\)-variable optimum branch]
+\label{lem:sixty-five-branch}
+The selected optimum lies in a basic closed branch whose connected component
+through that optimum consists of genuine packings, has a compact minimizing
+set for \(G\), and can be presented using
+\[
+ n=65,\qquad m\le236,\qquad d=2,\qquad H=150.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the supported optimum from
+Lemma~\ref{lem:supported-optimum-branch}, with vertical span
+\(H=s(17)\) and horizontal span \(W\le s(17)\).
+
+If \(W=s(17)\), the union also touches the right wall.  The right-support
+square is distinct from the left-support square because a unit square has
+width at most \(\sqrt2<s(17)\).  Its contact equation eliminates one further
+\(X\)-coordinate.  The corresponding containment row vanishes, so this
+case has \(65\) variables and at most \(236\) remaining polynomials.
+
+Suppose instead that \(W<s(17)\).  Rotate the finite union rigidly through
+an angle \(\phi\), and let \(W(\phi),H(\phi)\) be its axis-parallel spans.
+For all sufficiently small \(\phi\), the larger span is still \(H(\phi)\).
+The rotated union packs in a square of side
+\(\max\{W(\phi),H(\phi)\}\), so the global optimality of \(s(17)\) makes
+\(H(\phi)\) locally minimal at zero.
+
+If \(V\) is the set of the \(68\) square vertices, then
+\[
+ H(\phi)=\max_{v,w\in V}
+ \bigl((x_v-x_w)\sin\phi+(y_v-y_w)\cos\phi\bigr).
+\]
+First suppose there is a unique active top--bottom vertex pair at
+\(\phi=0\).  Its analytic branch must have derivative zero, so those two
+vertices have the same horizontal coordinate.  If their squares are
+labelled \(t\) and \(b\), the first-quadrant support vertices are
+\(c_t+(e_t+f_t)/2\) and \(c_b-(e_b+f_b)/2\).  In scaled coordinates the
+stationarity relation is
+\begin{equation}
+ 2(X_t-X_b)+17(a_t-b_t+a_b-b_b)=0.
+\label{eq:rotation-stationarity}
+\end{equation}
+It eliminates one of the remaining \(X\)-coordinates.  Every occurrence of
+that coordinate already carries a factor two, so substitution leaves
+integer polynomials of degree at most two and height at most \(150\).
+Adding \eqref{eq:rotation-stationarity} before eliminating its coordinate
+leaves at most \(236\) defining rows.
+
+If the active vertex pair is not unique, then either a second square touches
+the top or bottom support, or one support square contributes two extreme
+vertices.  In the first case the additional contact eliminates another
+\(Y\)-coordinate.  In the second case an edge of that square is horizontal,
+so \(a_i b_i=0\).  On the first-quadrant component its frame is one of
+\((1,0)\) and \((0,1)\); selecting the case containing the optimum and
+substituting that constant frame removes two variables and its unit-frame
+equation.
+
+There are only finitely many choices of support labels, vertices, and
+axis-aligned cases.  In each case take the component of the resulting slice
+through the optimum.  It lies inside \(C\), so
+Lemma~\ref{lem:chamber-recovery} keeps it physical and the compactness
+argument of Lemma~\ref{lem:chamber-size} still applies.  Smaller cases may be
+padded with zero dummy variables and duplicate rows to the displayed
+\((n,m)\).  A symbolic replay covers the support-label coincidence patterns
+and every axis-owner and displacement-sign branch, confirming
+\(d=2,H=150\).
+\end{proof}
+
+\section{The exact coefficient extraction}
+\label{sec:exact-extraction}
+
+On any of the physical optimum branches define
 \[
  G(R)=R^2+112R-64=(17L-19)^2-3200.
 \]
-At the Green endpoint put
+At the Green endpoint,
 \[
- R_0=17\Lambda-75=40\sqrt2-56.
-\]
-Then
-\[
+ R_0=17\Lambda-75=40\sqrt2-56,
+\qquad
  G(R)=(R-R_0)(R+56+40\sqrt2).
 \]
-Every point of \(T\) represents a packing, so
-\eqref{eq:strict-input} gives \(R\ge R_*>R_0>0\).  Thus \(G\) is positive
-and strictly increasing throughout the feasible part of \(K\), and
+Every point in the selected component is a packing, so
+\eqref{eq:strict-input} gives \(R\ge R_*>R_0>0\).  Hence \(G\) is positive
+and strictly increasing there, with
 \begin{equation}
- G_{\min,K}
- =G(R_*)=(17s(17)-19)^2-3200>0.
+ G_{\min}=G(R_*)=(17s(17)-19)^2-3200>0.
  \label{eq:objective-minimum}
 \end{equation}
 
-For the parameters in Lemma~\ref{lem:size-audit},
+We now state the part of Proposition~10 of~\cite{jpt2013} used in the
+integer audit.  For a quadratic branch with \(n\) variables, \(m\) defining
+polynomials, constraint height \(150\), and objective height \(112\), put
 \[
- \widetilde H=\max\{150,2\cdot69+2\cdot272\}=682.
+ \widetilde H=\max\{150,2n+2m\},\qquad
+ N=\binom{n+2}{n},
 \]
-The base and exponent in \eqref{eq:jpt-bound} simplify to
-\begin{align*}
- 2^{4-69/2}\widetilde H\,2^{69}
- &=682\cdot2^{77/2},\\
- 69\cdot2^{69}\cdot2^{69}
- &=E=69\cdot2^{138}.
-\end{align*}
-Since \(E\) is even, Theorem~\ref{thm:jpt} gives the rational lower bound
+and, for \(0\le r\le n\),
+\[
+ A_r=2^r\binom nr,\qquad
+ D_r=2^{r+1}\binom{n-1}{r},\qquad
+ P_r=(n+1)(r+1),
+\]
+where \(D_n=0\).  Define the positive integer
+\begin{align}
+ B_r(n,m)={}&
+ 224^{A_r}(2\widetilde H)^{rA_r+nD_r}2^{nD_r}
+ N^{(r+1)A_r}P_r^{nD_r}\notag\\
+ &{}\times
+ \binom{A_r+N-1}{N-1}^{r+1}
+ \binom{D_r+P_r-1}{P_r-1}^{n}.
+\label{eq:exact-jpt-envelope}
+\end{align}
+The proposition constructs a nonzero integer polynomial having \(G_{\min}\)
+as a root and with coefficient magnitudes below \(B_r(n,m)\) for some
+\(r\).  The standard integer root estimate used in the proof of
+Theorems~1 and~12 of~\cite{jpt2013} therefore gives
 \begin{equation}
- G_{\min,K}\ge
- (682\cdot2^{77/2})^{-E}
- =\frac{1}{682^E\,2^{77E/2}}
- =\eta.
- \label{eq:eta-bound}
+ G_{\min}\ge
+ \left(\max_{0\le r\le n}B_r(n,m)\right)^{-1}.
+\label{eq:parameter-specific-minimum}
 \end{equation}
-The positive-root choice in \eqref{eq:objective-minimum} now proves the
-announced number.
+
+For Lemma~\ref{lem:sixty-five-branch},
+\[
+ n=65,\quad m=236,\quad \widetilde H=602,\quad N=2211,
+\quad P_r=66(r+1).
+\]
+Thus \eqref{eq:exact-jpt-envelope} becomes
+\begin{align*}
+ B_r={}&224^{A_r}1204^{rA_r+65D_r}2^{65D_r}
+ 2211^{(r+1)A_r}\bigl(66(r+1)\bigr)^{65D_r}\\
+ &{}\times
+ \binom{A_r+2210}{2210}^{r+1}
+ \binom{D_r+66(r+1)-1}{66(r+1)-1}^{65}.
+\end{align*}
+The deterministic integer audit proves, simultaneously for all
+\(0\le r\le65\),
+\begin{equation}
+ B_r\le2^{E_*},
+\qquad
+ E_*=2069535262282956258118913926535983.
+\label{eq:audited-exponent}
+\end{equation}
+The largest audited dyadic envelope occurs at \(r=43\).  No floating-point
+logarithms enter this check: for each integer base \(c\), the audit computes
+\[
+ p_c=\operatorname{bitlength}(c^{100000}-1),
+\qquad c^{100000}\le2^{p_c},
+\]
+and uses
+\[
+ \binom{A+N-1}{N-1}
+ \le(A+1)^{N-1}
+ \le2^{(N-1)\operatorname{bitlength}(A)}.
+\]
+All remaining operations are exact integer additions, products, powers, and
+ceilings.
 
 \begin{theorem}[Concrete improvement]
 \label{thm:effective-s17}
 Let
 \[
- E=69\cdot2^{138},\qquad
- \eta=\frac{1}{682^E\,2^{77E/2}}.
+\begin{aligned}
+ E_*&=2069535262282956258118913926535983,\\
+ K_*&=E_*+11
+ =2069535262282956258118913926535994.
+\end{aligned}
 \]
 Then
 \begin{equation}
  \boxed{\displaystyle
- s(17)\ge\frac{19+\sqrt{3200+\eta}}{17}
- >\frac{40\sqrt2+19}{17}.}
- \label{eq:effective-bound}
+ s(17)\ge
+ \frac{19+\sqrt{3200+2^{-E_*}}}{17}
+ >\frac{40\sqrt2+19}{17}+2^{-K_*}.}
+\label{eq:effective-bound}
 \end{equation}
 \end{theorem}
 
-There is also a simpler additive form.  Since
-\[
- 2\cdot682^2<2^{20},
-\]
-the JPT base \(682\cdot2^{77/2}\) is less than \(2^{48}\).  Hence
-\(\eta>q:=2^{-48E}\), and the first inequality in
-\eqref{eq:effective-bound} implies
-\[
- s(17)>\frac{19+\sqrt{3200+q}}{17}.
-\]
-Rationalizing the difference from \(\Lambda\) gives
+\begin{proof}
+Equations \eqref{eq:parameter-specific-minimum} and
+\eqref{eq:audited-exponent} give \(G_{\min}\ge2^{-E_*}\).
+Equation~\eqref{eq:objective-minimum} and the positive root then give the
+first inequality.  For \(q=2^{-E_*}\), rationalization yields
 \[
  \frac{\sqrt{3200+q}-\sqrt{3200}}{17}
  =\frac{q}{17\bigl(\sqrt{3200+q}+\sqrt{3200}\bigr)}.
 \]
-Here \(0<q<1\), both radicals are less than \(57\), and
-\(17\cdot114=1938<2^{11}\).  Consequently
-\begin{equation}
- s(17)>\Lambda+2^{-K},
- \qquad
- K=3312\cdot2^{138}+11.
- \label{eq:dyadic-bound}
-\end{equation}
-In full,
+Both radicals are less than \(57\), and
+\(17\cdot114=1938<2^{11}\).  The difference is therefore greater than
+\(q/2^{11}=2^{-K_*}\).
+\end{proof}
+
+\subsection*{The improvement ladder}
+
+The replay retains every rung of the extraction.  In the table, a smaller
+additive exponent \(K\) means a stronger bound
+\(s(17)>\Lambda+2^{-K}\).
 \[
- K=1154063564023959747574473420609552707934486539.
+\begin{array}{lrrrr}
+\toprule
+\text{method}&n&m&\widetilde H&K\\
+\midrule
+\text{coarse theorem, generic branch}
+ &69&272&682&3312\cdot2^{138}+11\\
+\text{coarse theorem, three walls}
+ &66&269&670&3102\cdot2^{132}+11\\
+\text{Proposition 10, generic branch}
+ &69&272&682&K_{69}\\
+\text{Proposition 10, three walls}
+ &66&269&670&K_{\rm w}\\
+\text{orientation component}
+ &66&236&604&K_{\rm c}\\
+\text{rigid-rotation normalization}
+ &65&236&602&K_*\\
+\bottomrule
+\end{array}
 \]
-The dyadic increment is on the order of
-\(10^{-3.474\times10^{44}}\).  This scale is a cost of using a universal
-effective separation theorem; it is not evidence that the true gap above
-\(\Lambda\) is comparably small.
+The three intermediate exact exponents are
+\begin{align*}
+ K_{69}&=176022407908087450858865673245812475,\\
+ K_{\rm w}&=6334404415821882573827901770061160,\\
+ K_{\rm c}&=6292208408982331820914161484136554.
+\end{align*}
+The first coarse exponent is about \(5.58\times10^{11}\) times \(K_*\).
+Nevertheless the final increment is still only on the order of
+\[
+ 10^{-6.23\times10^{32}}.
+\]
+This scale is the cost of a universal effective separation theorem, not
+evidence that the true gap above \(\Lambda\) is comparably small.
 
 \begin{remark}
 The argument does not claim that the existing Green scaffold and carrier
@@ -320,8 +640,11 @@ make verify-s17-effective-lower-bound
 \end{verbatim}
 This aggregate first replays the complete Green endpoint proof.  Its
 effective-extraction step constructs the quadratic constraints symbolically
-and checks every axis-owner and displacement-sign variant of
-\eqref{eq:pair-branch}.  It performs no optimization or heuristic search.
+and checks the contact, chamber, stationarity, and axis-aligned reductions,
+including every axis-owner and displacement-sign variant of
+\eqref{eq:pair-branch}.  It then evaluates the safe dyadic envelope for all
+active-set sizes in every row of the improvement ladder using exact integer
+arithmetic.  It performs no optimization or heuristic search.
 
 \begin{thebibliography}{9}
 
