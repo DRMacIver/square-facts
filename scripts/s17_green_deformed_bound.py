@@ -2,7 +2,7 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit replays every certificate used at ``delta=10^-10``, verifies that its
+audit replays every certificate used at ``delta=1/2500000``, verifies that its
 statement agrees exactly with the labels and clauses consumed by the finite
 charge ledger, and checks that the repaired ledger has no deficient row.
 
@@ -38,12 +38,14 @@ import s17_green_t13_loss as t13
 import s17_green_top_channel_midpoint as midpoint
 import s17_green_top_channel_tube_incompatibility as channel_tube
 import s17_green_upper_middle_perturbation as upper_middle
-
-
-TARGET_INCREMENT = Fraction(1, 10**10)
-TARGET_INCREMENT_Q = sp.Rational(
-    TARGET_INCREMENT.numerator, TARGET_INCREMENT.denominator
+from s17_green_deformed_target import (
+    CHANNEL_RADIUS,
+    CHANNEL_RADIUS_Q,
+    TARGET_INCREMENT,
+    TARGET_INCREMENT_Q,
 )
+
+
 SQRT2 = sp.sqrt(2)
 LAMBDA = (40 * SQRT2 + 19) / 17
 TARGET_SIDE = LAMBDA + TARGET_INCREMENT_Q
@@ -85,6 +87,8 @@ def audit_increment_alignment() -> None:
     assert classification.DELTA == TARGET_INCREMENT_Q
     assert ledger.DELTA == TARGET_INCREMENT_Q
     assert channel_tube.MAX_INCREMENT == TARGET_INCREMENT_Q
+    assert channel_tube.ANGLE_RADIUS == CHANNEL_RADIUS_Q
+    assert ledger.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
     assert adjacent.DELTA_EXACT == TARGET_INCREMENT
     assert outer.MAX_INCREMENT == TARGET_INCREMENT
     assert upper_middle.DELTA == TARGET_INCREMENT
@@ -93,6 +97,7 @@ def audit_increment_alignment() -> None:
     # target, rather than just the nearest float, must lie inside them.
     assert t13.exact_float(t13.DELTA_I.lo) <= TARGET_INCREMENT
     assert TARGET_INCREMENT <= t13.exact_float(t13.DELTA_I.hi)
+    assert CHANNEL_RADIUS <= t13.exact_float(t13.R_Q)
 
     assert sp.simplify(classification.L - TARGET_SIDE) == 0
     assert sp.simplify(ledger.L0 - LAMBDA) == 0
@@ -216,7 +221,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     assert classification_summary.defect_edge_count == 6
     assert classification_summary.unit_edge_count == 17
     assert midpoint_summary.midpoint_longitudinal_reserve > 0.0
-    assert channel_tube_summary.final_margin == sp.Rational(39, 2500)
+    assert channel_tube_summary.final_margin == sp.Rational(1, 10_000)
     assert upper_certificate["kind"] == upper_middle.KIND
     assert upper_certificate["status"] == "certified"
     assert upper_certificate["delta_interval"] == ["0", str(TARGET_INCREMENT)]
@@ -323,7 +328,7 @@ def main() -> None:
     else:
         print(
             "conclusion: no packing at the target side; by compact attainment, "
-            "s(17) > (40*sqrt(2)+19)/17 + 1/10000000000"
+            f"s(17) > (40*sqrt(2)+19)/17 + {TARGET_INCREMENT}"
         )
 
 

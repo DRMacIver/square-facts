@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the augmented boundary classification for the deformed Green set.
 
-At ``delta=10^-10``, the endpoint boundary/fence proof remains valid after
+At ``delta=1/2500000``, the endpoint boundary/fence proof remains valid after
 one asymmetric change: the actual top-row ordinate replaces the reflected
 top fence, and the resulting top cap contains the two channel families T12
 and T13.  The proof applies to an *empty* square, so scaffold points may lie
@@ -25,8 +25,10 @@ from dataclasses import dataclass
 
 import sympy as sp
 
+from s17_green_deformed_target import TARGET_INCREMENT_Q
 
-DELTA = sp.Rational(1, 10**10)
+
+DELTA = TARGET_INCREMENT_Q
 ROOT_TWO = sp.sqrt(2)
 T0 = (12 + 2 * ROOT_TWO) / 17
 U0 = (8 * ROOT_TWO - 3) / 17

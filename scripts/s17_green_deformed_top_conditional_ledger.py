@@ -29,9 +29,11 @@ import sympy as sp
 
 import s17_green_boundary_charge_ledger as boundary
 import s17_green_defect_charge_ledger as tube
+from s17_green_deformed_target import CHANNEL_RADIUS_Q, TARGET_INCREMENT_Q
 
 
-DELTA = sp.Rational(1, 10**10)
+DELTA = TARGET_INCREMENT_Q
+CHANNEL_RADIUS = CHANNEL_RADIUS_Q
 SQRT_TWO = sp.sqrt(2)
 T0 = (12 + 2 * SQRT_TWO) / 17
 U0 = (8 * SQRT_TWO - 3) / 17
@@ -146,20 +148,20 @@ def run_deformation_audit() -> DeformationSummary:
     assert _strictly_positive(4 * DELTA - TOP_SLACK)
 
     # The long face edges stay genuinely long: d^2=2(1-u)>1.  The top
-    # channel chart gives r^2 <= (6+4 sqrt(2))*top_slack, safely below
-    # (7e-5)^2.  The shorter exterior top-row gaps remain below 49/50, while
-    # every channel chord has deficit below 1e-8; only the two unit gaps can
-    # therefore host a new top channel.
+    # channel chart gives r^2 <= (6+4 sqrt(2))*top_slack, safely below the
+    # common channel radius.  Its direct chord lower bound remains longer
+    # than every shorter exterior top-row gap, so only the two unit gaps can
+    # host a new top channel.
     assert _strictly_positive(sp.Rational(1, 2) - U_DELTA)
     assert _strictly_positive(2 * (1 - U_DELTA) - 1)
     channel_r_squared = (6 + 4 * SQRT_TWO) * TOP_SLACK
-    assert _strictly_positive(sp.Rational(49, 10**10) - channel_r_squared)
+    assert _strictly_positive(CHANNEL_RADIUS**2 - channel_r_squared)
     channel_kappa_lower = (1 - channel_r_squared) / 2
     assert _strictly_positive(channel_kappa_lower - sp.Rational(49, 100))
-    assert _strictly_positive(
-        sp.Rational(1, 10**8) - TOP_SLACK / channel_kappa_lower
-    )
     mx = SQRT_TWO - T_DELTA / 2
+    assert _strictly_positive(
+        1 - mx - TOP_SLACK / channel_kappa_lower
+    )
     assert _strictly_positive(1 - mx - sp.Rational(1, 50))
 
     # The old exact co-hit graph has every nonedge at squared distance >11/5.

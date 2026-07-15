@@ -16,10 +16,10 @@ import s17_green_t12_loss as t12_loss  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "00682e6a112430620d1d9e1be33c5f2ddcc44b2c70a270c86e516a7d57ae2c3c"
+    "34bb83f1ecdb398c1d010d101007e553589a0dfa51c64e20e5b5dd0b9921808c"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "129e98fea7425714abcbe0dcd10d78dd5cdba43b2fb63448a24977516027febd"
+    "b23deaa1ab9c0846502b6557565a0c985f4ce562a1bf391b65639a8215771fca"
 )
 
 
@@ -27,10 +27,10 @@ def test_t12_loss_certificate_has_pinned_summary_and_replays() -> None:
     summary = t12_loss.replay_certificate()
 
     assert summary.branches == 128
-    assert summary.leaves == 521
-    assert summary.visited_nodes == 914
-    assert summary.maximum_depth == 7
-    assert summary.minimum_margin == float.fromhex("0x1.25a736bd9635fp-12")
+    assert summary.leaves == 536
+    assert summary.visited_nodes == 944
+    assert summary.maximum_depth == 8
+    assert summary.minimum_margin == float.fromhex("0x1.806248a2a247fp-14")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert (
@@ -44,7 +44,7 @@ def test_t12_loss_certificate_records_the_geometric_alternative() -> None:
 
     assert recorded["statement"] == {
         "channel": "T12=(p12,p13)",
-        "container_increment": "1/10000000000",
+        "container_increment": "1/2500000",
         "forced_lost_point": "p13",
         "local_conclusion": "p13-owner contains p10 or p14",
         "scaffold": "top-only deformation w=(u0-t0)+delta",

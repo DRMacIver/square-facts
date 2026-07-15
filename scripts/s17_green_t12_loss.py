@@ -111,7 +111,7 @@ def build_rows(
 def expected_statement() -> dict[str, Any]:
     return {
         "channel": "T12=(p12,p13)",
-        "container_increment": "1/10000000000",
+        "container_increment": str(base.DELTA_EXACT),
         "forced_lost_point": "p13",
         "local_conclusion": "p13-owner contains p10 or p14",
         "scaffold": "top-only deformation w=(u0-t0)+delta",

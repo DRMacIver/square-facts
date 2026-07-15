@@ -2,7 +2,7 @@
 """Replay the exact algebra behind the perturbed top-channel/tube exclusion.
 
 For the deformed Green scaffold at container increment ``0 <= delta <=
-10^-10``, the top channels T13 and T12 are incompatible with the outer
+1/2500000``, the top channels T13 and T12 are incompatible with the outer
 defect tubes R2 and L2 respectively.  The written proof compares a channel
 square with the endpoint 45-degree diamond, establishes a uniform endpoint
 projection-overlap margin, and then spends a small Hausdorff/axis-rotation
@@ -18,10 +18,12 @@ from dataclasses import dataclass
 
 import sympy as sp
 
+from s17_green_deformed_target import CHANNEL_RADIUS_Q, TARGET_INCREMENT_Q
+
 
 SQRT2 = sp.sqrt(2)
-MAX_INCREMENT = sp.Rational(1, 10**10)
-ANGLE_RADIUS = sp.Rational(1, 10_000)
+MAX_INCREMENT = TARGET_INCREMENT_Q
+ANGLE_RADIUS = CHANNEL_RADIUS_Q
 ENDPOINT_SIDE = (40 * SQRT2 + 19) / 17
 ENDPOINT_T = (12 + 2 * SQRT2) / 17
 ENDPOINT_U = (8 * SQRT2 - 3) / 17
@@ -91,7 +93,6 @@ def audit_channel_neighborhood() -> None:
     # The endpoint clearances sum to at most eta/kappa.  These deliberately
     # loose rational comparisons imply the coordinate estimates in the note.
     clearance_bound = 4 * MAX_INCREMENT / kappa_lower
-    assert clearance_bound < sp.Rational(1, 10**8)
     assert clearance_bound / 2 < ANGLE_RADIUS / 100
     assert 4 * MAX_INCREMENT + ANGLE_RADIUS**2 / 4 < ANGLE_RADIUS / 100
     assert sp.Rational(25, 49) + sp.Rational(2, 100) < 1
@@ -317,7 +318,7 @@ def audit_projection_margins() -> tuple[sp.Rational, sp.Rational, sp.Rational]:
 
     perturbation_cost = 5 * ANGLE_RADIUS
     final_margin = endpoint_margin - perturbation_cost
-    assert final_margin == sp.Rational(39, 2500)
+    assert final_margin == sp.Rational(1, 10_000)
     assert final_margin > 0
     return endpoint_margin, perturbation_cost, final_margin
 
@@ -345,7 +346,7 @@ def main() -> None:
     summary = run_audit()
     print("perturbed Green top-channel/tube audit: PASS")
     print(
-        "increment<=1e-10 "
+        f"increment<={MAX_INCREMENT} "
         f"top_slack={sp.N(summary.top_slack, 14)} "
         f"endpoint_margin={summary.endpoint_margin} "
         f"centre_l1_upper={summary.centre_l1_upper} "

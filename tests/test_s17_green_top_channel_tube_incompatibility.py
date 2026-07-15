@@ -29,12 +29,10 @@ def test_top_channel_tube_audit_has_pinned_positive_margin() -> None:
     summary = incompatibility.run_audit()
 
     assert summary.endpoint_margin == sp.Rational(161, 10_000)
-    assert summary.perturbation_cost == sp.Rational(1, 2_000)
-    assert summary.final_margin == sp.Rational(39, 2_500)
+    assert summary.perturbation_cost == sp.Rational(2, 125)
+    assert summary.final_margin == sp.Rational(1, 10_000)
     assert summary.projection_identity_count == 12
-    assert summary.centre_l1_upper == sp.Rational(
-        12_501_423, 245_000_000_000
-    )
+    assert summary.centre_l1_upper == sp.Rational(35_897, 21_875_000)
     assert summary.centre_l1_upper < incompatibility.ANGLE_RADIUS
     assert 2 * incompatibility.MAX_INCREMENT < summary.top_slack
     assert summary.top_slack < 4 * incompatibility.MAX_INCREMENT

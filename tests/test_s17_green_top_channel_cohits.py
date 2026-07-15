@@ -14,14 +14,14 @@ import s17_green_top_channel_midpoint as midpoint  # noqa: E402
 def test_unconditional_t12_p9_p13_cohit_deletion_has_a_robust_counterexample() -> None:
     summary = counterexample.run_audit()
 
-    assert summary.root_reserve > 1.25e-9
-    assert summary.p9_minimum_face_reserve > 0.0218
+    assert summary.root_reserve > 6.6e-7
+    assert summary.p9_minimum_face_reserve > 0.021
     assert summary.containment_minimum_reserve > 0.91
 
 
 def test_every_top_channel_contains_its_gap_midpoint_with_large_reserve() -> None:
     summary = midpoint.run_audit()
 
-    assert summary.clearance_upper < 4.16e-10
-    assert summary.chord_length_lower > 0.9999999995
-    assert summary.midpoint_longitudinal_reserve > 0.4999999995
+    assert summary.clearance_upper < 1.663e-6
+    assert summary.chord_length_lower > 0.9999983
+    assert summary.midpoint_longitudinal_reserve > 0.4999983

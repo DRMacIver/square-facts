@@ -2,7 +2,7 @@
 """Certify the six deformed Green outer packages uniformly.
 
 For the bottom-anchored deformation with container increment
-``0 <= delta <= 10^-10``, this checker proves the four retained outer-loss
+``0 <= delta <= 1/2500000``, this checker proves the four retained outer-loss
 clauses
 
 ``L0 => p1 lost``, ``R0 => p2 lost``, ``L2 => p13 lost``, and
@@ -17,7 +17,7 @@ the *container*.  Central inversion of the scaffold turns their local charts
 into the bottom charts while replacing the wall distance ``y0`` by
 ``y0+eta``.  The exact audit below therefore uses the common wall domain
 
-``y0 <= y <= y0 + 4*10^-10``.
+``y0 <= y <= y0 + 4/2500000``.
 
 The L0 loss and closed-doubleton proofs are analytic: every scalar strict
 inequality used in the endpoint proof is replayed exactly on a conservative
@@ -56,6 +56,7 @@ from s17_green_r0_outer_loss import (
     sqrt_nonnegative,
     upper_orientation_sine,
 )
+from s17_green_deformed_target import TARGET_INCREMENT
 
 
 KIND = "s17_green_deformed_outer_packages_v1"
@@ -64,7 +65,7 @@ DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-deformed-outer-packages.cert.json"
 )
 DEFAULT_MAX_DEPTH = 24
-MAX_INCREMENT = Fraction(1, 10**10)
+MAX_INCREMENT = TARGET_INCREMENT
 SINE_MIN = 0.75
 SINE_MAX = 0.9375
 
@@ -572,7 +573,9 @@ def generate_certificate(max_depth: int = DEFAULT_MAX_DEPTH) -> dict[str, Any]:
             },
             "top_transfer": (
                 "central inversion of the scaffold; wall distance enlarged "
-                "from y0 to the common interval [y0,y0+4e-10]"
+                "from y0 to the common interval "
+                f"[y0,y0+{4 * MAX_INCREMENT.numerator}/"
+                f"{MAX_INCREMENT.denominator}]"
             ),
         },
         "exact_transfer": {

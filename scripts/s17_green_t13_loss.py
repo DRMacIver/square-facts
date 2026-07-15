@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify that the new Green top channel ``T13`` forces ``p14`` lost.
 
-At ``delta = 10^-10`` the Green scaffold is deformed only in its horizontal
+At ``delta = 1/2500000`` the Green scaffold is deformed only in its horizontal
 shear: if ``w0=u0-t0``, put ``w=w0+delta``,
 ``p=sqrt(2-w^2)``, ``u=(p+w)/2``, and ``t=(p-w)/2``.  This absorbs the
 container increment horizontally and leaves a small derived top slack
@@ -41,6 +41,12 @@ from s17_green_adjacent_threading import (
     square_interval,
     sqrt_interval,
 )
+from s17_green_deformed_target import (
+    CHANNEL_RADIUS,
+    TARGET_INCREMENT,
+    float_interval,
+    upper_float,
+)
 
 
 KIND = "s17_green_t13_loss_farkas_v1"
@@ -48,8 +54,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-t13-loss.cert.json"
 )
-DELTA = 1.0e-10
-R_Q = 1.0e-4
+DELTA_EXACT = TARGET_INCREMENT
+R_Q = upper_float(CHANNEL_RADIUS)
 DEFAULT_MAX_DEPTH = 18
 FACES = ("e+", "e-", "f+", "f-")
 AXES = ("owner_e", "owner_f", "q_e", "q_f")
@@ -66,7 +72,7 @@ ZERO = exact(0.0)
 HALF = exact(0.5)
 ONE = exact(1.0)
 TWO = exact(2.0)
-DELTA_I = Interval.point(DELTA)
+DELTA_I = Interval(*float_interval(DELTA_EXACT))
 R_Q_I = exact(R_Q)
 
 
@@ -126,7 +132,7 @@ CONTAINER_SIDE = LAMBDA + DELTA_I
 ETA = CONTAINER_SIDE - (2.0 * SQRT2 - 1.0 + 3.0 * T)
 if exact_float(ETA.lo) <= 0:
     raise ArithmeticError("top-only deformation did not leave positive eta")
-if exact_float(ETA.hi) >= Fraction(4, 10_000_000_000):
+if exact_float(ETA.hi) >= 4 * DELTA_EXACT:
     raise ArithmeticError("failed to prove eta < 4*delta")
 if exact_float(R_Q) ** 2 <= (
     6 + 4 * exact_float(SQRT2.hi)
@@ -162,7 +168,7 @@ def expected_statement() -> dict[str, Any]:
 
     return {
         "channel": "T13=(p13,p14)",
-        "container_increment": "1/10000000000",
+        "container_increment": str(DELTA_EXACT),
         "forced_lost_point": "p14",
         "local_conclusion": "p14-owner contains p11 or p15",
         "scaffold": "top-only deformation w=(u0-t0)+delta",
@@ -177,7 +183,9 @@ def expected_domain(max_depth: int) -> dict[str, Any]:
         "branch_count": len(FACES) * len(FACES) * len(AXES) * 2,
         "closed_relaxation": "p14 may lie on owner boundary",
         "eta_interval": interval_hex(ETA),
-        "eta_upper_bound": "4/10000000000",
+        "eta_upper_bound": (
+            f"{4 * DELTA_EXACT.numerator}/{DELTA_EXACT.denominator}"
+        ),
         "faces": list(FACES),
         "maximum_depth": max_depth,
         "owner_coordinate_box": ["-0x1.0000000000000p-1", "0x1.0000000000000p-1"],

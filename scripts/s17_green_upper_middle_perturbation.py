@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify both upper-middle Green loss clauses after a tiny deformation.
 
-For ``0 <= delta <= 10^-10`` put ``w=w0+delta``, where
+For ``0 <= delta <= 1/2500000`` put ``w=w0+delta``, where
 ``w0=(6*sqrt(2)-15)/17``, and
 
 ``t=(sqrt(2-w^2)-w)/2``, ``u=(sqrt(2-w^2)+w)/2``.
@@ -61,6 +61,7 @@ import s17_green_l1_upper_projection as endpoint_projection  # noqa: E402
 import s17_green_l1_upper_owner_pruning as endpoint_owner  # noqa: E402
 import s17_green_l1_upper_pruning as endpoint_structural  # noqa: E402
 import s17_green_l1_upper_weak as endpoint  # noqa: E402
+from s17_green_deformed_target import TARGET_INCREMENT  # noqa: E402
 
 
 Q = endpoint.Quadratic
@@ -68,10 +69,10 @@ ZERO_Q = Q()
 ONE_Q = Q(Fraction(1))
 SQRT2_Q = Q(Fraction(0), Fraction(1))
 HALF = Fraction(1, 2)
-DELTA = Fraction(1, 10**10)
+DELTA = TARGET_INCREMENT
 KIND = "s17_green_upper_middle_perturbation_v1"
 THEOREM_SCOPE = (
-    "bottom-anchored deformed Green scaffold for 0 <= delta <= 1e-10; "
+    f"bottom-anchored deformed Green scaffold for 0 <= delta <= {DELTA}; "
     "L1 upper loss and R1 upper loss"
 )
 

@@ -21,7 +21,7 @@ def test_exact_deformation_audit() -> None:
     assert summary.top_slack == conditional.TOP_SLACK
     assert summary.cohit_nonedge_margin == Fraction(1, 5)
     assert summary.squared_distance_perturbation_bound == 24 * conditional.DELTA
-    assert float(summary.channel_r_bound) < 7.0e-5
+    assert summary.channel_r_bound < conditional.CHANNEL_RADIUS
 
 
 def test_conditional_top_channel_ledger() -> None:

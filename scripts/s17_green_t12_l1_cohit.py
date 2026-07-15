@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify the conditional ``L1 + T12`` closed co-hit exclusion.
 
-At ``delta=10^-10``, no unit square D can contain both p9 and p13 in its
+At ``delta=1/2500000``, no unit square D can contain both p9 and p13 in its
 closed set while remaining interior-disjoint from both an L1-threaded empty
 square F and a T12 top-channel square Q.  This is the conditional deletion
 needed by the deformed Green matching ledger; the unconditional deletion is
@@ -212,7 +212,7 @@ def build_rows(
 def expected_statement() -> dict[str, Any]:
     return {
         "channel": "T12=(p12,p13)",
-        "container_increment": "1/10000000000",
+        "container_increment": str(base.DELTA_EXACT),
         "forbidden_closed_cohit": ["p9", "p13"],
         "conditional_on_tube": "L1=(p5,p9)",
         "conclusion": "no cohit square is interior-disjoint from both T12 and L1",
