@@ -892,12 +892,12 @@ open cells.
 The active (s(17)) proof project is now documented separately in
 `doc/s17_lower_bound_research_state.md`.  It proves the concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+\frac1{625{,}000}
-     =4.445209982054341\ldots
+s(17)>\frac{40\sqrt2+19}{17}+\frac1{100{,}000}
+     =4.445218382054341\ldots
 \]
-by a deformed Green scaffold, and its next task is an exact-chart proof of
-the limiting top-channel loss.  The material below records older side-(4.6)
-local experiments and
+by a deformed Green scaffold, and its next task is an exact-channel proof of
+the limiting conditional \(L1+T12\) co-hit exclusion.  The material below
+records older side-(4.6) local experiments and
 dead ends.  Files under `continuity-work/` are historical data sources for
 those experiments, not the home or authoritative state of the (s(17))
 project.
