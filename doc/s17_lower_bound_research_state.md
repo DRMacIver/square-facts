@@ -1,20 +1,34 @@
 # Improving the lower bound on \(s(17)\): research state
 
-Status date: 14 July 2026
+Status date: 15 July 2026
 
 ## Outcome and recommended next work
 
-A strict improvement is now proved:
+A concrete numerical improvement is now proved:
 
 \[
- s(17)>L_0:=\frac{40\sqrt2+19}{17}=4.4452083820\ldots .
+ s(17)\ge L_{\mathrm{eff}}:=
+ \frac{19+\sqrt{3200+\eta}}{17},
+ \qquad
+ \eta:=\frac{1}{682^E2^{77E/2}},
+ \quad E:=69\cdot2^{138},
+ \quad L_0:=\frac{40\sqrt2+19}{17}.
 \]
 
 [Friedman's 2009 survey](https://doi.org/10.37236/28) records the non-strict
 bound and attributes it to T. Green (2000, private communication).  The new
 theorem excludes a packing at the exact endpoint; compact attainment then
-makes the inequality strict.  It does not yet name a rational decimal
-improvement above \(L_0\).
+makes the inequality strict.  The explicit
+[minimum-separation theorem](https://doi.org/10.1137/110857751) of Jeronimo,
+Perrucci, and Tsigaridas then turns that strictness into the named increment
+above.  A simpler consequence is
+\[
+ s(17)>L_0+2^{-K},\qquad
+ K=3312\cdot2^{138}+11
+ =1154063564023959747574473420609552707934486539.
+\]
+The dyadic increment is only of order \(10^{-3.474\times10^{44}}\), but it is an
+exact number and therefore strictly improves the published numerical bound.
 
 The successful idea is an orientation-sensitive *defect-charge* argument.
 The natural exact sixteen-point Green scaffold is not unavoidable: it has six
@@ -43,13 +57,13 @@ bytes have SHA-256
 Normal replay imports no optimizer, and an independent second replay matched
 the bytes, hash, tree census, and every leaf conclusion.
 
-The next priorities are proof audit and presentation, not further blind
-search:
+The next priorities are proof audit and a substantially larger effective
+increment, not further blind search:
 
 1. compress the computer-assisted middle-domino proof into a publication-
    quality lemma while retaining the replayable certificate;
-2. perturb the exact construction and certified inequalities to extract an
-   explicit rational \(c>L_0\), if a quantitative bound is desired;
+2. perturb the exact construction and certified inequalities to replace the
+   universal microscopic increment by a geometrically meaningful one;
 3. formalize the compact geometric and charge-ledger layers, leaving only the
    interval certificates as checked external artifacts.
 
@@ -74,10 +88,19 @@ exactly \(L_0\).  Consequently
  s(17)>L_0.
 \]
 
-This does not supply a named decimal \(\varepsilon\).  A parameterized version
-of the finite endpoint cover whose inequalities retain positive margins may
-persist to \(L_0+\varepsilon\), and could then yield an explicit rational
-improvement.
+Compactness alone does not supply a named \(\varepsilon\).  The companion
+effective note does: one ordered separating-axis branch containing an optimum
+is a compact basic closed semialgebraic set with 69 variables and 272
+integer constraints of degree at most two.  Applying the explicit
+Jeronimo--Perrucci--Tsigaridas minimum bound gives
+\[
+ s(17)\ge
+ \frac{19+\sqrt{3200+\eta}}{17}>L_0,
+ \qquad
+ \eta=\frac{1}{682^{69\cdot2^{138}}2^{5313\cdot2^{137}}}.
+\]
+A parameterized version of the finite Green cover may yield a vastly larger
+increment, but is no longer needed for a concrete strict numerical bound.
 
 For the fallback route argument, suppose for contradiction that seventeen
 squares pack at \(L_0\).  Freeze
@@ -108,6 +131,11 @@ inequality.  No torque qualification is used in this reduction.
 | Rendered archive | `make s17-kite-note` |
 | Focused Green endpoint note | `doc/s17_green_defect_endpoint.tex` |
 | Rendered Green endpoint note | `make s17-green-defect-note` |
+| Effective numerical extraction note | `doc/s17_effective_lower_bound.tex` |
+| Rendered effective note | `make s17-effective-note` |
+| Full effective-bound replay | `make verify-s17-effective-lower-bound` |
+| Semialgebraic encoding audit | `scripts/s17_effective_lower_bound.py` |
+| Effective extraction tests | `tests/test_s17_effective_lower_bound.py` |
 | Full proof-critical replay | `make verify-s17-green-endpoint` |
 | Middle-domino replay | `make verify-s17-green-middle-domino` |
 | Proof-facing state map | `doc/s17_lower_bound_research_state.md` |
@@ -162,6 +190,7 @@ note, while the finite audits and ledgers are in the listed replay scripts.
 | Lower middle-domino clause | Exact first-carrier pruning reduces 192 branches to 64.  Five disjoint analytic/Bernstein families remove 32; eleven outward interval--Farkas trees exclude the residual 32, proving \(L1\Rightarrow(p_5\lor p_2)\).  Half-turn gives \(R1\Rightarrow(p_{10}\lor p_{13})\). |
 | Upper middle-domino clause | Structural Bernstein pruning, strict owner-axis rules, and exact projection chains reduce 384 branches to zero, proving \(L1\Rightarrow(p_9\lor p_{12})\).  Half-turn gives \(R1\Rightarrow(p_6\lor p_3)\). |
 | Endpoint exclusion and strict bound | The unconditional carrier/tube matching ledger demands \(U+R\ge E\), contradicting \(U+R=E-1\).  Thus no packing exists at side \(L_0\); compact attainment proves \(s(17)>L_0\). |
+| Effective numerical separation | One ordered optimum branch has 69 variables and 272 integer constraints of degree at most two.  The Jeronimo--Perrucci--Tsigaridas minimum bound gives \(s(17)\ge(19+\sqrt{3200+\eta})/17>L_0\), and hence the explicit dyadic increment stated above. |
 | Minimum-side physical stress | After freezing frames and minimizing the side, a normalized LP stress is supported only on physical contacts, and some positive-stress component joins opposite walls. |
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
@@ -488,7 +517,7 @@ The global orientation problem, boundary contacts, tube collisions,
 doubleton deletion, all wall-loss clauses, and the finite matching ledger are
 therefore established theory rather than future work.
 
-## Retained fallback for a quantitative improvement: stressed-route capacity
+## Retained fallback for a larger quantitative improvement: stressed-route capacity
 
 ### 1. Build the outer four-route verifier
 
@@ -637,13 +666,42 @@ five routes with eleven points.  A counterexample admitting twelve outsiders
 would be useful: it would prove that positive-stress or torque data must be
 retained instead of trying to certify all physical chains.
 
-### 3. Extract a quantitative improvement
+### 3. Extract a materially larger quantitative improvement
 
-An endpoint cover proves the strict theorem by attainment.  Preserve all
-interval margins and then rerun the finite cover over
+The universal semialgebraic separation theorem now supplies a fully explicit
+but microscopic increment.  To obtain a useful-scale improvement, preserve
+all interval margins and rerun the finite Green cover over
 \([L_0,L_0+\delta]\).  The local pilots suggest that the terminal
 certificates will not determine the first \(\delta\); chart coverage or a
 new route type is more likely to do so.
+
+A direct perturbation audit makes that obstruction precise.  For the same
+four-row staggered scaffold, with row step \(t\), shear \(u\ge0\), and
+short-mesh condition \(t^2+u^2\le1\), the orientation-uniform fence spans are
+\[
+ H(t)=2\sqrt2-1+3t,
+ \qquad
+ W(t,u)=2\sqrt2+2+u-t.
+\]
+At the endpoint \(t_0=(12+2\sqrt2)/17\), both equal \(L_0\).  If
+\(t\le t_0\), then \(H(t)\le L_0\); if \(t\ge t_0\), then
+\[
+ W(t,u)\le2\sqrt2+2+\sqrt{1-t^2}-t\le L_0.
+\]
+Thus no retuning inside this scaffold/fence family reaches any side above
+\(L_0\).
+
+If the endpoint scaffold is instead anchored at the bottom and left in a
+container of side \(L_0+\delta\), exactly five new near-wall gap channels
+appear for sufficiently small \(\delta>0\): top labels
+\((12,13),(13,14)\) and right labels
+\((3,7),(7,11),(11,15)\), each with two chiralities.  They are genuine strict
+holes but are not endpoint carriers: their shortened wall sections need not
+touch either scaffold endpoint, so they do not force unused points.  The
+existing carrier forest and 10,339-case ledger therefore fail immediately.
+The local interval certificates retain roughly \(10^{-7}\) of container-side
+slack; the first real problem is charging these ten new wall charts, not
+improving the numerical leaf margins.
 
 ## Exact Green-shaped scaffold diagnostics
 
@@ -769,14 +827,18 @@ Useful validation commands are
 
 ~~~bash
 make verify-s17-green-endpoint
+make verify-s17-effective-lower-bound
 make verify-s17-green-middle-domino
 make s17-green-defect-note
+make s17-effective-note
 make verify-s17-endpoint-four-chain-diagonal
 make verify-s17-endpoint-shallow-v-companion
 make verify-s17-diagonal-wall-elbow
 make s17-kite-note
 rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_green_defect_endpoint.log
+rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
+  build/s17_effective_lower_bound.log
 rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_four_center_kite_obstruction.log
 ~~~
