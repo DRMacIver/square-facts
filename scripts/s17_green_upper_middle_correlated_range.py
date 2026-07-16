@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the Green upper-middle clauses through ``delta=3/2000``.
+"""Certify the Green upper-middle clauses through ``delta=481/250000``.
 
 The legacy upper-middle checker deliberately forgets the correlations among
 the deformed scaffold quantities
@@ -7,12 +7,12 @@ the deformed scaffold quantities
 ``w=w0+delta, p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u``.
 
 One coarse independent box is still enough for the structural, weak, owner,
-and nonstrict families through ``delta=3/2000``.  It is not enough for all 42
-strict projection charts.  This checker covers those charts by nine exact
+and nonstrict families through ``delta=481/250000``.  It is not enough for all
+42 strict projection charts.  This checker covers those charts by eleven exact
 ``Q(sqrt(2))`` endpoint slabs: the previous eight through the outer scalar
-ceiling, followed by one minimal exact tail slab.  Square-root endpoints are
-enclosed by an exact integer bisection; no floating-point value participates
-even in locating the bracket.
+ceiling, followed by three exact tail slabs.  Square-root endpoints are enclosed
+by an exact integer bisection; no floating-point value participates even in
+locating the bracket.
 
 The upper ``L1`` wall has coordinate ``y0+eta``, where
 ``eta=delta+3*(t0-t)``.  Every projection target is nondecreasing in that
@@ -72,7 +72,7 @@ import s17_green_upper_middle_perturbation as base  # noqa: E402
 Q = base.Q
 Interval = base.Interval
 OUTER_CEILING_INCREMENT = Fraction(712_759_441, 500_000_000_000)
-MAX_INCREMENT = Fraction(3, 2_000)
+MAX_INCREMENT = Fraction(481, 250_000)
 SLAB_ENDPOINTS = (
     Fraction(0),
     Fraction(1, 5_000),
@@ -83,10 +83,12 @@ SLAB_ENDPOINTS = (
     Fraction(3, 2_500),
     Fraction(7, 5_000),
     OUTER_CEILING_INCREMENT,
+    Fraction(3, 2_000),
+    Fraction(17, 10_000),
     MAX_INCREMENT,
 )
 SQRT_DECIMAL_PLACES = 40
-KIND = "s17_green_upper_middle_correlated_range_v4"
+KIND = "s17_green_upper_middle_correlated_range_v5"
 THEOREM_SCOPE = (
     f"bottom-anchored deformed Green scaffold for 0 <= delta <= "
     f"{MAX_INCREMENT}; L1 upper loss and R1 upper loss"
@@ -641,7 +643,7 @@ def _transcript_sha256(
 
 @functools.lru_cache(maxsize=1)
 def generate_certificate() -> dict[str, object]:
-    """Regenerate the exact nine-slab upper-middle manifest."""
+    """Regenerate the exact eleven-slab upper-middle manifest."""
 
     # Each projection fold has a large temporary exact tensor.  Sequential
     # subprocesses guarantee that it is released before the next slab.
