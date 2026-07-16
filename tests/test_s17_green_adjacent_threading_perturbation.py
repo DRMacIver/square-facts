@@ -13,7 +13,7 @@ import s17_green_adjacent_threading_perturbation as adjacent  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "4b74016fb34f2c6db20e13d135a63b55cb64b6ec548ee9de84cd7f1bae2b1661"
+    "02d9790d823cb384437d6dcc83e7272dba57fbb2fdd8c424d35f94b4a62d5ddb"
 )
 
 
@@ -38,7 +38,7 @@ def test_exact_family_and_all_label_isometries_are_checked() -> None:
 def test_uniform_angle_chart_and_far_branch_have_strict_reserve() -> None:
     checks = adjacent.validate_geometry()
 
-    assert adjacent.MAX_INCREMENT == Fraction(3, 1000)
+    assert adjacent.MAX_INCREMENT == Fraction(31, 10000)
     assert adjacent.exact_float(adjacent.DEFECT_SQUARED_LENGTH.lo) > 1
     assert (
         adjacent.exact_float(adjacent.DEFECT_SQUARED_LENGTH.hi)
@@ -79,15 +79,15 @@ def test_eight_by_eight_cover_proves_every_axis_for_every_adjacent_pair() -> Non
     pair_bounds = certificate["adjacent_pair_axis_gap_upper_bounds"]
 
     assert certificate["status"] == "certified"
-    assert certificate["statement"]["delta_interval"] == ["0", "3/1000"]
+    assert certificate["statement"]["delta_interval"] == ["0", "31/10000"]
     assert certificate["boxes_per_adjacent_pair"] == 64
     assert certificate["total_pair_boxes"] == 256
     assert set(pair_bounds) == {"L0-L1", "L1-L2", "R0-R1", "R1-R2"}
     for bounds in pair_bounds.values():
         assert set(bounds) == set(adjacent.AXIS_NAMES)
-        assert max(bounds[name]["upper"] for name in ("n0", "n1")) < -0.0195
-        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.0642
-    assert certificate["maximum_adjacent_axis_gap_upper_bound"] < -0.0195
+        assert max(bounds[name]["upper"] for name in ("n0", "n1")) < -0.0193
+        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.0641
+    assert certificate["maximum_adjacent_axis_gap_upper_bound"] < -0.0193
     assert certificate["statement"]["boundary_scaffold_contacts_allowed"] is True
 
 
@@ -116,7 +116,7 @@ def test_committed_certificate_replays_byte_for_byte_with_pinned_hash() -> None:
     summary = adjacent.replay_certificate(path)
     assert summary.pairs == 4
     assert summary.boxes == 256
-    assert summary.maximum_axis_gap < -0.0195
+    assert summary.maximum_axis_gap < -0.0193
     assert summary.same_tube_length_reserve > 0.989
     assert summary.sha256 == EXPECTED_CERTIFICATE_SHA256
 
