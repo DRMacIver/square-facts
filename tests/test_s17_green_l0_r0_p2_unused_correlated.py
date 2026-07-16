@@ -17,10 +17,10 @@ import s17_green_l0_r0_p2_unused_correlated as two_tube  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "539a54de34548c4ca816a6f0ea3af0b0a019fb253d7078eb4c6244c83013caf0"
+    "a9bfbd3d9a1728bcb388bfd965886a37e7bdd3f9b0c8debdb9d38b524fb96e5a"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "afa5b5c7b50b80f0ba04236060c13506805bd22a124a7359a218417abd8ff1bc"
+    "601954584040ba2523145cbc10a9bb9d9bfb4489774fb238a531253736d6c2c4"
 )
 
 
@@ -28,7 +28,7 @@ def test_fixed_target_and_exact_tube_charts_are_pinned() -> None:
     audit = two_tube.validate_domain()
     identities = two_tube.exact_identities()
 
-    target = Fraction(3, 1_000)
+    target = Fraction(31, 10_000)
     assert two_tube.DELTA_EXACT == target
     assert two_tube.exact_float(two_tube.DELTA_I.lo) <= target
     assert target <= two_tube.exact_float(two_tube.DELTA_I.hi)
@@ -38,10 +38,10 @@ def test_fixed_target_and_exact_tube_charts_are_pinned() -> None:
     assert two_tube.ETA.lo > 0.0
     assert two_tube.REFERENCE_Y.lo > two_tube.MY.hi
     assert two_tube.BOTTOM_TRANSFER_TOP_CLEARANCE.lo > 2.0
-    assert audit["delta"] == "3/1000"
+    assert audit["delta"] == "31/10000"
     assert audit["tube_sine_interval"] == [
-        "-0x1.10e3ca3a3e3f4p-3",
-        "0x1.10e3ca3a3e3f4p-3",
+        "-0x1.0ff08ca7bf891p-3",
+        "0x1.0ff08ca7bf891p-3",
     ]
     assert identities["right_offset"] == (
         "p2-midpoint(R0)=(-(1-u)/2,-t/2)"
@@ -61,12 +61,12 @@ def test_fixed_target_and_exact_tube_charts_are_pinned() -> None:
         "top(D+eta)<=MY+eta+sqrt(2)<L"
     )
     assert audit["eta_interval"] == [
-        "0x1.98d9a1a9b33ffp-8",
-        "0x1.98d9a1a9bbc01p-8",
+        "0x1.a67d9311db7ffp-8",
+        "0x1.a67d9311e4001p-8",
     ]
     assert audit["reference_point_interval"][1] == [
-        "0x1.d74580133adfdp-1",
-        "0x1.d74580133af16p-1",
+        "0x1.d760c7f60b305p-1",
+        "0x1.d760c7f60b41ep-1",
     ]
 
 
@@ -110,7 +110,7 @@ def test_certificate_states_the_stronger_two_tube_relaxation() -> None:
     assert recorded["kind"] == two_tube.KIND
     assert recorded["status"] == "certified"
     assert recorded["statement"] == {
-        "container_increment": "3/1000",
+        "container_increment": "31/10000",
         "bottom_tubes": ["L0=(p1,p5)", "R0=(p2,p6)"],
         "top_tubes": ["L2=(p9,p13)", "R2=(p10,p14)"],
         "conclusions": [
@@ -152,11 +152,11 @@ def test_certificate_replays_and_regenerates_byte_for_byte() -> None:
     summary = two_tube.replay_certificate(path)
 
     assert summary.branches == 64
-    assert summary.accepted_leaves == 31_762
-    assert summary.binary_splits == 31_698
-    assert summary.visited_nodes == 63_460
+    assert summary.accepted_leaves == 40_259
+    assert summary.binary_splits == 40_195
+    assert summary.visited_nodes == 80_454
     assert summary.maximum_depth == 18
-    assert summary.minimum_margin == float.fromhex("0x1.8f1bc28b8dfffp-21")
+    assert summary.minimum_margin == float.fromhex("0x1.c132d09ffffffp-27")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
@@ -213,5 +213,5 @@ def test_command_line_replay_reports_the_new_lemma(
     assert output.startswith(
         "correlated Green outer two-tube unused certificate: PASS "
     )
-    assert "delta=3/1000 branches=64 leaves=31762" in output
+    assert "delta=31/10000 branches=64 leaves=40259" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
