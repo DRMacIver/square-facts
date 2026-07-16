@@ -18,8 +18,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
   the concrete lower bound
   \[
-  s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
-       =4.445308382054341\ldots.
+  s(17)>\frac{40\sqrt2+19}{17}+\frac3{2000}
+       =4.446708382054341\ldots.
   \]
   The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`.
   The independent semialgebraic extraction in
@@ -31,10 +31,13 @@ See `TODO.md` for current follow-up tasks and verification commands.
   certificates prove both channel losses and the corrected exact
   \(L1+T12\) closed-co-hit exclusion; exact audits prove the endpoint co-hit,
   channel--tube, correlated upper-middle, and augmented boundary-classification
-  packages.  Uniform certificates also prove the outer-loss, doubleton,
-  adjacent-tube, and carrier-sharing packages.  The pairwise-only
-  366,084-row ledger has exactly 69 deficits, all removed by the certified
-  triple exclusion.  Replay the complete unconditional theorem with
+  packages.  Past the old outer scalar ceiling, the proof replaces the failed
+  single-point \(R0,L2\) losses by disjunctive losses and three certified
+  repairs: two simultaneous-tube unused-point lemmas and an extra \(T13\)
+  endpoint loss.  The resulting 366,084-row ledger has failure counts
+  \(291\to123\to85\to0\).  The retained outer package proves only the valid
+  \(L0,R2\) losses and their two closed-doubleton exclusions.  Replay the
+  complete unconditional theorem with
   `make verify-s17-green-deformed-bound`.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid

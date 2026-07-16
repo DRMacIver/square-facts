@@ -887,22 +887,27 @@ A useful short-term target is to keep improving the `s-area-floor-targets`
 workflow until it suggests conjectural region descriptions, not just isolated
 open cells.
 
-### Historical diagnostics for the former (s(17)>4.6) target
+### Historical diagnostics for the former \(s(17)>4.6\) target
 
-The active (s(17)) proof project is now documented separately in
+The active \(s(17)\) proof project is now documented separately in
 `doc/s17_lower_bound_research_state.md`.  It proves the concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
-     =4.445308382054341\ldots
+s(17)>\frac{40\sqrt2+19}{17}+\frac3{2000}
+     =4.446708382054341\ldots
 \]
-by a deformed Green scaffold.  The former conditional \(L1+T12\) co-hit
-bottleneck now has an exact correlation-preserving certificate; the next
-promotion target is the shared increment \(1/1000\), using correlated outer
-and upper-middle range proofs.  The material below
-records older side-(4.6) local experiments and
-dead ends.  Files under `continuity-work/` are historical data sources for
-those experiments, not the home or authoritative state of the (s(17))
-project.
+by a deformed Green scaffold.  The old single-point \(R0\) and \(L2\) outer
+implications genuinely fail beyond their scalar ceiling near
+\(0.001425518882\); the promoted proof bypasses them with disjunctive losses
+and three separately certified repairs.  Its post-outer finite ledger closes
+in the sequence \(291\to123\to85\to0\) over 366,084 rows.  The next live
+certificate bottlenecks are the extra \(T13\) endpoint loss and the \(T12\)
+loss, both numerically near increment \(0.001924\); the present two-channel
+classification has its first structural ceiling at
+\(0.0050480663\ldots\).  These numerical ceilings are working evidence, not
+promoted bounds.  The material below records older side-\(4.6\) local
+experiments and dead ends.  Files under `continuity-work/` are historical data
+sources for those experiments, not the home or authoritative state of the
+\(s(17)\) project.
 
 The targeted wall/corner audit for s(17) > 4.6 is now resolved locally; the
 full derivations are in [s17-conjectures.tex](s17-conjectures.tex) and the
