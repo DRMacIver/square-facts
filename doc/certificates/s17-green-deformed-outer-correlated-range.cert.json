@@ -1,0 +1,279 @@
+{
+  "arithmetic": {
+    "normal_replay_solver_free": true,
+    "optimizer_used": false,
+    "projection": "outward-rounded binary64 intervals with exact rational square-root endpoint checks",
+    "reformulation": "exact symbolic polynomial identities"
+  },
+  "boundary_scalar": {
+    "box_count": 131072,
+    "delta_splits": 32,
+    "global_lower_bound": 0.0005002766388057608,
+    "sine_splits": 4096,
+    "tightest_box": {
+      "delta_hex": [
+        "0x1.fbe76c8b4395ap-11",
+        "0x1.0624dd2f1a9fdp-10"
+      ],
+      "interval_hex": [
+        "0x1.0649fe6bc5e4fp-11",
+        "0x1.c1f6e7bcebb49p-11"
+      ],
+      "sine_hex": [
+        "0x1.9d3a000000000p-1",
+        "0x1.9d40000000000p-1"
+      ]
+    },
+    "transcript_sha256": "5b4891ce5db9f21dde95f7c2a61feade4e5dbc29b29e456495196e0035184d54"
+  },
+  "branches": {
+    "S<=s": {
+      "evaluation_count": 81535,
+      "leaf_count": 13590,
+      "maximum_depth": 24,
+      "minimum_lower_bounds": {
+        "eA*C": 0.004968354384626487,
+        "eB*S": 9.746278789259245e-08,
+        "fA": 0.03598175194044572,
+        "fB*S": 3.3250914747290357e-09
+      },
+      "split_count": 13589,
+      "transcript_sha256": "7916c9610d10d41342c68d5dc04967ab43edd0ab583c127a54fc75532afdbba6",
+      "visited_node_count": 27179
+    },
+    "S>=s": {
+      "evaluation_count": 26959,
+      "leaf_count": 4494,
+      "maximum_depth": 23,
+      "minimum_lower_bounds": {
+        "eA": 0.3456372298199944,
+        "eB*S": 3.70492107884733e-07,
+        "fA": 0.3456549326489169,
+        "fB*S": 2.673300189972671e-07
+      },
+      "split_count": 4493,
+      "transcript_sha256": "9b5e10997cc7601207f7b0a84d263c6d1f060776521176f388c602330e8f16c3",
+      "visited_node_count": 8987
+    }
+  },
+  "correlated_geometry": {
+    "a": "1-u",
+    "eta": "delta+3*(t0-t)",
+    "p": "sqrt(2-w^2)",
+    "t": "(p-w)/2",
+    "u": "(p+w)/2",
+    "w": "w0+delta",
+    "wall_distance": "y0+eta"
+  },
+  "exact_centered_reformulation_identities": [
+    "lower_eA*C",
+    "lower_eB*S",
+    "lower_fA",
+    "lower_fB*S",
+    "upper_eA",
+    "upper_eB*S",
+    "upper_fA",
+    "upper_fB*S"
+  ],
+  "exact_gap_coordinate_audit": {
+    "lower": "r=z*s covers 0<=theta-phi<=theta; (C,S)=(c*q+s*r,s*q-c*r)",
+    "stable_h": "q^2+r^2=1 implies 1-q=r^2/(1+q)",
+    "upper": "r=z*c covers 0<=phi-theta<=pi/2-theta; (C,S)=(c*q-s*r,s*q+c*r)"
+  },
+  "exact_scaffold_inversion": {
+    "centre": "(L/2,my+3*t/2)",
+    "closed_cohit_mapping": [
+      [
+        13,
+        14
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "label_mapping": {
+      "L2": "R0",
+      "R2": "L0"
+    },
+    "mapped_top_row_wall_distance": "my+eta",
+    "owner_neighbour_mapping": {
+      "L2": [
+        [
+          13,
+          14
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "R2": [
+        [
+          14,
+          15
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "point_mapping": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "source": "s17_green_deformed_outer_packages.audit_scaffold_inversion",
+    "top_wall_image": "y=-eta"
+  },
+  "exact_transfer": {
+    "decimal_margins": {
+      "deformation_eta_cap": "0.00192166896509661338",
+      "deformation_eta_positive": "0.00207833103490338662",
+      "deformation_t_floor": "0.000640556321698871126",
+      "deformation_u_cap": "0.000359443678301128874",
+      "deformed_defect_stays_long": "0.00990922719730780935",
+      "doubleton_angle_cap": "0.0219166471782634835",
+      "doubleton_angle_monotonicity": "0.360302095513585323",
+      "doubleton_concavity": "0.903314632124247925",
+      "doubleton_defect_below_wall_slack": "0.0708875073780578269",
+      "doubleton_k_exceeds_wall_slack": "0.314299227190834052",
+      "doubleton_negative_m": "0.696207850937700400",
+      "doubleton_positive_m_ratio": "0.0114408362154851193",
+      "l0_angle_cap": "0.00730554905942116116",
+      "l0_angle_derivative": "0.570119535826878037",
+      "l0_bottom_support": "0.338385448335321839",
+      "l0_e_axis_overlap": "0.0163632156267878594",
+      "l0_negative_m_overlap": "0.0462920281690895098",
+      "l0_positive_m_overlap": "0.00133671983038622808",
+      "r0_angle_polynomial_at_15_over_16": "0.00160223392141028080",
+      "r0_angle_polynomial_at_3_over_4": "0.00535907693868174969",
+      "r0_global_squaring_sign": "0.127739580897282935",
+      "r0_parameter_squaring_sign": "0.182255857091202752",
+      "r0_vertex_above_3_over_4": "0.419291734876077808",
+      "r0_vertex_below_15_over_16": "1.33111643974972375",
+      "row_step_exceeds_shear": "0.381218742691848806",
+      "threaded_angle_has_g_gap": "0.0367069502377000572",
+      "wall_distance_exceeds_shear": "0.424171885962226791",
+      "wall_distance_stays_below_one": "0.0817864376269049512"
+    },
+    "defect_excess_cap": "-1 + sqrt(40/17 - 16*sqrt(2)/17)",
+    "positive_margins": {
+      "deformation_eta_cap": "-15*sqrt(2)/17 - 26949/34000 + 3*sqrt(2 - (-14983/17000 + 6*sqrt(2)/17)**2)/2",
+      "deformation_eta_positive": "-3*sqrt(2 - (-14983/17000 + 6*sqrt(2)/17)**2)/2 + 5417/6800 + 15*sqrt(2)/17",
+      "deformation_t_floor": "-5*sqrt(2)/17 - 8983/34000 + sqrt(2 - (-14983/17000 + 6*sqrt(2)/17)**2)/2",
+      "deformation_u_cap": "-sqrt(2 - (-14983/17000 + 6*sqrt(2)/17)**2)/2 + 9017/34000 + 5*sqrt(2)/17",
+      "deformed_defect_stays_long": "-1 + sqrt(19983/8500 - 16*sqrt(2)/17)",
+      "doubleton_angle_cap": "-sqrt(2)*(32/17 - 6*sqrt(2)/17)/2 + 1",
+      "doubleton_angle_monotonicity": "-8017/17000 + 10*sqrt(2)/17",
+      "doubleton_concavity": "-sqrt(40/17 - 16*sqrt(2)/17) + 1/2 + sqrt(2)",
+      "doubleton_defect_below_wall_slack": "-sqrt(2) - sqrt(40/17 - 16*sqrt(2)/17) + 312/125",
+      "doubleton_k_exceeds_wall_slack": "-187/125 + sqrt(1 - (-62/125 + sqrt(2))**2) + sqrt(2)",
+      "doubleton_negative_m": "-sqrt(40/17 - 16*sqrt(2)/17) + sqrt(2)/2 + 1",
+      "doubleton_positive_m_ratio": "-sqrt(2)*(9017/17000 + 10*sqrt(2)/17)/2 - (-1 + sqrt(40/17 - 16*sqrt(2)/17))*(-62/125 + sqrt(2))/sqrt(1 - (-62/125 + sqrt(2))**2) + 1",
+      "l0_angle_cap": "-2*sqrt(2)*(2*sqrt(2)/17 + 12/17)/3 + 8*sqrt(2)/51 + 31/51",
+      "l0_angle_derivative": "-12/17 - 2*sqrt(2)/17 + 2*sqrt(2)*(19983/17000 - 8*sqrt(2)/17)",
+      "l0_bottom_support": "-8*sqrt(2)/17 + 2983/17000 + 2/(1 + sqrt(2))",
+      "l0_e_axis_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)/3 + 562/375",
+      "l0_negative_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - 2*sqrt(2)/3 + 2",
+      "l0_positive_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)*(9017/17000 + 10*sqrt(2)/17)/6 + 4/3",
+      "r0_angle_polynomial_at_15_over_16": "-763/9248 + 275*sqrt(2)/4624",
+      "r0_angle_polynomial_at_3_over_4": "-325/578 + 116*sqrt(2)/289",
+      "r0_global_squaring_sign": "5/17 - 2*sqrt(2)/17",
+      "r0_parameter_squaring_sign": "23/68 - 15*sqrt(2)/136",
+      "r0_vertex_above_3_over_4": "-3*(2*sqrt(2)/17 + 12/17)**2 - 3*(20/17 - 8*sqrt(2)/17)**2 + 8*sqrt(2)/17 + 11983/4250",
+      "r0_vertex_below_15_over_16": "-192/17 - 32*sqrt(2)/17 + 15*(19983/17000 - 8*sqrt(2)/17)**2 + 15*(2*sqrt(2)/17 + 11983/17000)**2",
+      "row_step_exceeds_shear": "7483/8500 - 6*sqrt(2)/17",
+      "threaded_angle_has_g_gap": "-sqrt(2)*(9017/17000 + 10*sqrt(2)/17)/2 + 1",
+      "wall_distance_exceeds_shear": "-5517/17000 + 9*sqrt(2)/17",
+      "wall_distance_stays_below_one": "187/125 - sqrt(2)"
+    },
+    "range_installed_locally": "1/1000",
+    "row_step_floor": "2*sqrt(2)/17 + 11983/17000",
+    "shear_cap": "-2983/17000 + 8*sqrt(2)/17",
+    "source": "s17_green_deformed_outer_packages.audit_exact_transfer",
+    "wall_distance_cap": "-62/125 + sqrt(2)"
+  },
+  "kind": "s17_green_deformed_outer_correlated_range_v1",
+  "parameterization": {
+    "gap_ratio_interval": [
+      0.0,
+      1.0
+    ],
+    "lower_orientation": "r=z*sin(theta), phi=theta-asin(r)",
+    "maximum_depth_limit": 36,
+    "projection_evaluation": "intersection of direct and equal-orientation-centred forms",
+    "q": "sqrt(1-r^2)",
+    "split_rule": "three-coordinate deterministic lookahead",
+    "stable_h": "1-q=r^2/(1+q)",
+    "threaded_sine_interval": [
+      0.75,
+      0.9375
+    ],
+    "upper_orientation": "r=z*cos(theta), phi=theta+asin(r)"
+  },
+  "shared_target_changed": false,
+  "statement": {
+    "deformation_interval": [
+      "0",
+      "1/1000"
+    ],
+    "forbidden_closed_cohits": {
+      "L0": [
+        "p1",
+        "p2"
+      ],
+      "R2": [
+        "p13",
+        "p14"
+      ]
+    },
+    "hypotheses": "F is a contained unit square, its interior avoids all 16 scaffold points, and F properly threads the named defect; every comparison square D is contained and interior-disjoint from F",
+    "local_owner_implications": {
+      "L0": "p1 in int(D) => p0 in int(D)",
+      "L2": "p13 in int(D) => p14 in int(D)",
+      "R0": "p2 in int(D) => p1 in int(D)",
+      "R2": "p14 in int(D) => p15 in int(D)"
+    },
+    "outer_losses": {
+      "L0": "p1",
+      "L2": "p13",
+      "R0": "p2",
+      "R2": "p14"
+    }
+  },
+  "status": "certified",
+  "wall_monotonicity": {
+    "lower_orientation": {
+      "eA*C": "-r",
+      "eB*S": "-q",
+      "fA": "0",
+      "fB*S": "-1"
+    },
+    "signs": {
+      "conclusion": "top wall y0+eta is pointwise worst",
+      "q": "nonnegative orientation-gap cosine",
+      "r": "nonnegative orientation-gap sine"
+    },
+    "upper_orientation": {
+      "eA": "0",
+      "eB*S": "-q",
+      "fA": "0",
+      "fB*S": "-1"
+    }
+  }
+}
