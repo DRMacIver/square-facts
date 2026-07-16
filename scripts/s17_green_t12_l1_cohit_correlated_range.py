@@ -4,7 +4,7 @@
 This is the range version of :mod:`s17_green_t12_l1_cohit_correlated`.
 It proves the same deliberately strong relaxation uniformly for
 
-    0 <= delta <= 481/250000.
+    0 <= delta <= 3/1000.
 
 The exact channel triangle and L1 centre rectangle are eliminated before
 the two-variable owner Farkas LP.  The scaffold quantities are enclosed by
@@ -42,8 +42,8 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-t12-l1-cohit-correlated-range.cert.json"
 )
-DEFAULT_MAXIMUM_INCREMENT = Fraction(481, 250000)
-DEFAULT_CHANNEL_RADIUS = Fraction(27, 125)
+DEFAULT_MAXIMUM_INCREMENT = Fraction(3, 1000)
+DEFAULT_CHANNEL_RADIUS = Fraction(7, 25)
 DEFAULT_R_PARTITION_DEPTH = 3
 DEFAULT_MAXIMUM_DEPTH = 23
 SPLIT_COORDINATES = ("r", "a", "z")
