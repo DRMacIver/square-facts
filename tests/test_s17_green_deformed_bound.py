@@ -21,7 +21,7 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
 
     assert len(certificates) == 12
     assert all(certificate["status"] == "certified" for certificate in certificates)
-    assert bound.TARGET_INCREMENT == Fraction(3, 1000)
+    assert bound.TARGET_INCREMENT == Fraction(31, 10000)
     assert bound.CHANNEL_RADIUS == Fraction(7, 25)
     assert bound.t12_endpoint.RADIUS == Fraction(27, 125)
     assert bound.l2_t13.DELTA_EXACT == bound.TARGET_INCREMENT
@@ -29,7 +29,7 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
     assert (
         sp.simplify(
             bound.TARGET_SIDE
-            - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(3, 1000))
+            - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(31, 10000))
         )
         == 0
     )
@@ -41,15 +41,15 @@ def test_l2_t13_certificate_is_pinned_to_the_exact_theorem_target() -> None:
 
     assert bound.l2_t13.KIND == "s17_green_l2_t13_p13_unused_full_farkas_v3"
     assert certificate["kind"] == bound.l2_t13.KIND
-    assert certificate["statement"]["container_increment"] == "3/1000"
+    assert certificate["statement"]["container_increment"] == "31/10000"
     assert certificate["statement"]["channel_radius"] == "7/25"
-    assert certificate["domain_audit"]["channel"]["delta"] == "3/1000"
+    assert certificate["domain_audit"]["channel"]["delta"] == "31/10000"
     assert certificate["domain_audit"]["channel"][
         "channel_reduced_interval"
     ] == ["-7/25", "7/25"]
     assert certificate["domain"]["proof_parameters"] == {
         "channel_radius": "7/25",
-        "delta": "3/1000",
+        "delta": "31/10000",
         "reuse_policy": "exact equality required",
     }
     assert bound.l2_t13.require_exact_parameters(
@@ -62,6 +62,15 @@ def test_l2_t13_certificate_is_pinned_to_the_exact_theorem_target() -> None:
 def test_escape_handoffs_match_the_exact_finite_manifest() -> None:
     bound.audit_certificate_manifest_alignment()
 
+    assert bound.t12_p10.HANDOFF_A_EXACT == (
+        Fraction(-43, 200),
+        Fraction(-17, 100),
+    )
+    assert bound.t12_p10.OWNER_A_EXACT == (
+        Fraction(-43, 200),
+        Fraction(-867, 5000),
+    )
+    assert bound.t12_p10.R_UPPER == Fraction(27, 125)
     assert bound.escape_ledger.FINITE_INPUT_MANIFEST[
         "t12_endpoint_disjunction"
     ] == {
@@ -88,7 +97,7 @@ def test_incidence_identity_is_the_exact_final_contradiction() -> None:
 def test_unconditional_assembly_closes_every_escape_ledger_row() -> None:
     summary = bound.run_audit(replay_certificates=False)
 
-    assert summary.increment == Fraction(3, 1000)
+    assert summary.increment == Fraction(31, 10000)
     assert summary.classification_face_count == 18
     assert summary.classification_defect_count == 6
     assert summary.tube_case_count == 25
@@ -113,4 +122,4 @@ def test_unconditional_assembly_closes_every_escape_ledger_row() -> None:
     assert math.isnan(summary.retained_outer_minimum_uniform_margin)
     assert math.isnan(summary.retained_outer_minimum_l0_margin)
     assert math.isnan(summary.retained_outer_minimum_doubleton_margin)
-    assert float(sp.N(summary.target_side, 18)) > 4.44820838
+    assert float(sp.N(summary.target_side, 18)) > 4.44830838

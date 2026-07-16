@@ -2,7 +2,7 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit pins those statements to the exact target ``delta=3/1000`` and to the
+audit pins those statements to the exact target ``delta=31/10000`` and to the
 finite escape ledger.  In the exceptional T12 branch it retains the endpoint
 certificate's canonical singleton p13-owner, uses candidate B to lose p10 and
 confine the owner's orientation, and then deletes the p10--p14 closed co-hit
@@ -112,7 +112,7 @@ def _minimum_margin(summary: Any) -> float:
 def audit_increment_alignment() -> None:
     """Check that every exact and interval package covers the target."""
 
-    assert TARGET_INCREMENT == Fraction(3, 1000)
+    assert TARGET_INCREMENT == Fraction(31, 10000)
     assert CHANNEL_RADIUS == Fraction(7, 25)
     assert classification.DELTA == TARGET_INCREMENT_Q
     assert deformation.DELTA == TARGET_INCREMENT_Q
@@ -164,14 +164,14 @@ def audit_increment_alignment() -> None:
     assert t12_p10.CUT == t12_endpoint.CUT_LEFT
     assert escape_midpoint.CUT == t12_endpoint.CUT_LEFT == Fraction(3, 20)
     assert t12_p10.R_UPPER == escape_midpoint.R_UPPER
-    assert escape_midpoint.R_UPPER == Fraction(26, 125)
-    assert escape_midpoint.R_UPPER < t12_endpoint.RADIUS
+    assert escape_midpoint.R_UPPER == Fraction(27, 125)
+    assert escape_midpoint.R_UPPER == t12_endpoint.RADIUS
     assert t12_p10.HANDOFF_A_EXACT == escape_midpoint.OWNER_A_EXACT
     assert t12_p10.QD_CHOICES == tuple(
         (branch[2], branch[3])
         for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
     )
-    assert escape_midpoint.validate_domain()["r_upper"] == "26/125"
+    assert escape_midpoint.validate_domain()["r_upper"] == "27/125"
 
     assert sp.simplify(classification.L - TARGET_SIDE) == 0
     assert sp.simplify(deformation.L0 - LAMBDA) == 0
@@ -235,7 +235,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         t12_p10.expected_canonical_refinement_statement()
     )
     assert p10_statement["delta"] == str(TARGET_INCREMENT)
-    assert p10_statement["channel_reduced_interval"] == ["3/20", "26/125"]
+    assert p10_statement["channel_reduced_interval"] == ["3/20", "27/125"]
     assert p10_statement["inherited_channel_radius"] == "27/125"
     assert p10_statement["endpoint_residual_branches"] == handoff[
         "residual_qd_branches"
@@ -243,9 +243,17 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     assert p10_statement["guard_owner_reduced_interval"] == (
         p10_guard_statement["orientation_window"]
     )
+    assert p10_guard_statement["orientation_window"] == [
+        "-43/200",
+        "-17/100",
+    ]
     assert p10_statement["working_owner_reduced_interval"] == (
         p10_refinement_statement["working_orientation_window"]
     )
+    assert p10_refinement_statement["working_orientation_window"] == [
+        "-43/200",
+        "-867/5000",
+    ]
     residual_qd_choices = [
         list(branch[2:]) for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
     ]
@@ -282,7 +290,10 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     assert midpoint_statement["residual_qd_branches"] == handoff[
         "residual_qd_branches"
     ]
-    assert midpoint_statement["owner_reduced_interval"] == ["-21/100", "-17/100"]
+    assert midpoint_statement["owner_reduced_interval"] == [
+        "-43/200",
+        "-17/100",
+    ]
     assert midpoint_statement["owner_reduced_interval"] == p10_guard_statement[
         "orientation_window"
     ]
