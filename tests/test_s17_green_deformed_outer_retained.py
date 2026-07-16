@@ -18,7 +18,7 @@ import s17_green_deformed_outer_retained as retained  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "b1720535ab7c490d61e067145f82b0ff2fe3fb9c62e2ea2181be52f892e70819"
+    "d3aae78dbbd83edba947238578a0ffd1cf148ec05f5cd91c5e32aad89202fb07"
 )
 
 
@@ -27,7 +27,7 @@ def test_scoped_exact_transfer_restores_the_upstream_range() -> None:
     audit = retained.run_retained_audit()
 
     assert (production.MAX_INCREMENT, production.D) == original
-    assert retained.MAX_INCREMENT == Fraction(7, 2_000)
+    assert retained.MAX_INCREMENT == Fraction(19, 5_000)
     assert set(audit.retained_margins) == {
         "uniform_deformation",
         "l0_loss",
@@ -47,7 +47,7 @@ def test_manifest_claims_exactly_the_four_retained_inputs() -> None:
     certificate = retained.generate_certificate()
 
     assert certificate["statement"] == {
-        "deformation_interval": ["0", "7/2000"],
+        "deformation_interval": ["0", "19/5000"],
         "hypotheses": (
             "F is a contained unit square, its interior avoids all 16 "
             "scaffold points, and F properly threads the named defect; "
@@ -94,11 +94,11 @@ def test_solver_free_committed_replay_is_byte_exact(
 
     assert summary.retained_margin_count == 21
     assert summary.minimum_uniform_margin == pytest.approx(
-        0.0012597855269007483
+        0.0013679927535621553
     )
-    assert summary.minimum_l0_margin == pytest.approx(0.0007474641793974385)
+    assert summary.minimum_l0_margin == pytest.approx(0.0006767535012787838)
     assert summary.minimum_doubleton_margin == pytest.approx(
-        0.0077476927130247
+        0.0072784901396554386
     )
     assert summary.upstream_auxiliary_count == 7
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256

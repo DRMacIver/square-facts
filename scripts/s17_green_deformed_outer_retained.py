@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify only the retained analytic deformed-Green outer packages.
 
-Uniformly for ``0 <= delta <= 7/2000``, this checker certifies exactly four
+Uniformly for ``0 <= delta <= 19/5000``, this checker certifies exactly four
 geometric inputs:
 
 * an L0 hole loses p1;
@@ -47,7 +47,7 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-deformed-outer-retained.cert.json"
 )
-MAX_INCREMENT = Fraction(7, 2_000)
+MAX_INCREMENT = Fraction(19, 5_000)
 DELTA = sp.Rational(MAX_INCREMENT.numerator, MAX_INCREMENT.denominator)
 
 
