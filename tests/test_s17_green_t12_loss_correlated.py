@@ -17,10 +17,10 @@ import s17_green_t12_loss_correlated as correlated  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "1bbc347c752b6f051f5b25d2ca5c80522a59df7c6aa598b0341a0aca14fc4e26"
+    "1ea058f34a75486712ba80b55ab1d5eeca341ccfd6df8f9f8ec772f9a575e5d7"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "18bab0d663ea901ec36076102f6e40411b97a4545dffc4ec2679cb873ee4fb2f"
+    "4e7cd7c46939fddc8ed6078360d90d2c54cb4cc3403746c8e85c5c6087f5059c"
 )
 
 
@@ -28,15 +28,15 @@ def test_exact_chart_identities_and_target_domain_are_pinned() -> None:
     identities = correlated.validate_exact_identities()
     domain = correlated.validate_domain()
 
-    assert correlated.DELTA_EXACT == Fraction(1, 1_000)
-    assert correlated.CHANNEL_RADIUS_EXACT == Fraction(4, 25)
+    assert correlated.DELTA_EXACT == Fraction(712_759_441, 500_000_000_000)
+    assert correlated.CHANNEL_RADIUS_EXACT == Fraction(19, 100)
     assert identities["triangle_maximum"] == "h*max(0,cy+abs(cz)/kappa)"
     assert identities["global_channel_frame"] == "q_e=(C,-S), q_f=(S,C)"
-    assert domain["channel_reduced_interval"] == ["-4/25", "4/25"]
-    assert domain["angle_bound_reserve"] > 0.00137
-    assert domain["kappa_lower"] > 0.487
-    assert correlated.ETA.lo > 0.0020783
-    assert correlated.ETA.hi < 0.0020784
+    assert domain["channel_reduced_interval"] == ["-19/100", "19/100"]
+    assert domain["angle_bound_reserve"] > 0.00156
+    assert domain["kappa_lower"] > 0.481
+    assert correlated.ETA.lo > 0.0029630
+    assert correlated.ETA.hi < 0.0029631
 
 
 def test_channel_triangle_is_eliminated_by_its_three_vertices() -> None:
@@ -64,7 +64,7 @@ def test_channel_triangle_is_eliminated_by_its_three_vertices() -> None:
 
 def test_infeasible_channel_boxes_are_pruned_and_split_cover_is_exact() -> None:
     rows, remaining = correlated.build_rows(
-        correlated.exact(0.13),
+        correlated.exact(0.18),
         correlated.exact(0.0),
         "e+",
         "e+",
@@ -88,7 +88,7 @@ def test_infeasible_channel_boxes_are_pruned_and_split_cover_is_exact() -> None:
 
 
 def test_boundary_straddling_box_samples_the_channel_feasible_side() -> None:
-    boundary_box = correlated.Interval(-0.121, -0.118)
+    boundary_box = correlated.Interval(-0.15, -0.14)
     assert correlated.channel_terms(
         correlated.exact(correlated.midpoint(boundary_box))
     ).remaining.hi < 0.0
@@ -109,12 +109,12 @@ def test_correlated_certificate_replays_and_regenerates_byte_for_byte() -> None:
     assert recorded["status"] == "certified"
     assert recorded["statement"] == correlated.expected_statement()
     assert summary.branches == 128
-    assert summary.accepted_leaves == 14_892
-    assert summary.pruned_leaves == 800
-    assert summary.binary_splits == 15_564
-    assert summary.visited_nodes == 31_256
-    assert summary.maximum_depth == 21
-    assert summary.minimum_margin == float.fromhex("0x1.a02401eeebfffp-24")
+    assert summary.accepted_leaves == 13_805
+    assert summary.pruned_leaves == 1_600
+    assert summary.binary_splits == 15_277
+    assert summary.visited_nodes == 30_682
+    assert summary.maximum_depth == 22
+    assert summary.minimum_margin == float.fromhex("0x1.2d299bd559fffp-20")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
@@ -171,6 +171,6 @@ def test_command_line_replay_reports_the_correlated_cover(
     output = capsys.readouterr().out
 
     assert output.startswith("correlated Green T12 loss certificate: PASS ")
-    assert "delta=1/1000" in output
-    assert "leaves=14892" in output
+    assert "delta=712759441/500000000000" in output
+    assert "leaves=13805" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output

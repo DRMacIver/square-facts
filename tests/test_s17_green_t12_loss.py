@@ -23,6 +23,6 @@ def test_historical_module_replays_the_correlated_certificate() -> None:
     summary = compatibility.replay_certificate()
 
     assert summary.branches == 128
-    assert summary.leaves == summary.accepted_leaves == 14_892
-    assert summary.pruned_leaves == 800
+    assert summary.leaves == summary.accepted_leaves == 13_805
+    assert summary.pruned_leaves == 1_600
     assert summary.minimum_margin > 0.0

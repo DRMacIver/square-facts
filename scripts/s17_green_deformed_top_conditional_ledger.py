@@ -160,7 +160,7 @@ def run_deformation_audit() -> DeformationSummary:
     # The older 49/100 floor was only a convenient decimal reserve.  The
     # classification needs positive channel curvature and a positive chord
     # advantage over the shorter top gaps; the following exact reserves keep
-    # both facts quantitative through the next target delta=1/1000.
+    # both facts quantitative through the current deformation target.
     assert _strictly_positive(channel_kappa_lower - sp.Rational(12, 25))
     mx = SQRT_TWO - T_DELTA / 2
     assert _strictly_positive(
