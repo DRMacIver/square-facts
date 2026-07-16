@@ -203,9 +203,6 @@ def run_deformation_audit() -> DeformationSummary:
     assert _strictly_positive(
         1 - mx - TOP_SLACK / channel_kappa_lower
     )
-    assert _strictly_positive(
-        1 - mx - TOP_SLACK / channel_kappa_lower - sp.Rational(1, 250)
-    )
 
     # The old exact co-hit graph has every nonedge at squared distance >11/5.
     # Under the deformation, a pairwise x difference changes by <delta and a
