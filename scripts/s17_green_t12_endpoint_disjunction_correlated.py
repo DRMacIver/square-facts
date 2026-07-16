@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Certify the T12 endpoint disjunction at increment ``31/10000``.
+"""Certify the T12 endpoint disjunction at increment ``7/2000``.
 
 Claim: a closed T12 channel square forces p12 or p13 to be lost.  If both
 points had singleton owners, choose escape faces and a separating SAT axis
 for each owner.  All but two p13 branches and eight p12 branches are excluded
 over the full channel-angle interval.  The two p13 residual branches are
 excluded up to r=3/20; the eight p12 residual branches are grouped into two
-weaker LPs and excluded from r=17/100.  On the middle slab the four grouped
+weaker LPs and excluded from r=183/1000.  On the middle slab the four grouped
 branch pairs are excluded while retaining the shared channel translation
 variables y,zeta in one six-variable LP.
 
@@ -40,14 +40,14 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-endpoint-disjunction-correlated.cert.json"
 )
 KIND = "s17_green_t12_endpoint_disjunction_correlated_farkas_v1"
-DELTA = Fraction(31, 10000)
-RADIUS = Fraction(27, 125)
+DELTA = Fraction(7, 2000)
+RADIUS = Fraction(9, 40)
 CUT_LEFT = Fraction(3, 20)
-CUT_RIGHT = Fraction(17, 100)
+CUT_RIGHT = Fraction(183, 1000)
 MAX_DEPTH_TWO = 48
 MAX_DEPTH_SIX = 42
 A12_WINDOW_EXACT = (Fraction(-1, 5), Fraction(-1, 10))
-A13_WINDOW_EXACT = (Fraction(-19, 100), Fraction(-17, 100))
+A13_WINDOW_EXACT = (Fraction(-21, 100), Fraction(-17, 100))
 
 
 def load_module():
@@ -137,17 +137,29 @@ def validate_channel_domain() -> dict[str, Any]:
     """Prove that ``[-RADIUS,RADIUS]`` covers every feasible T12 angle.
 
     The production certificate's convenient quadratic estimate is too weak
-    at delta=31/10000.  Here we instead audit the exact angular cost
+    at delta=7/2000.  Here we instead audit the exact angular cost
 
         A(x) = x * (1/2 - 1/(sqrt(2) + sqrt(2-x))),  x=r^2.
 
-    Its displayed derivative is positive throughout ``0 <= x <= R^2``;
-    since the remaining channel height is already negative at ``R``, every
-    feasible channel has ``|r| < R``.
+    Symbolically,
+
+        A'(x) = (sqrt(2-x)-1)/(2*sqrt(2-x)) > 0
+
+    throughout the full reduced-orientation chart ``0 <= x < 1``.  Since
+    every reduced channel has ``r^2 <= 1`` and the remaining channel height
+    is already negative at ``R``, every feasible channel has ``|r| < R``.
     """
 
     if m.exact_float(m.ETA.lo) <= 0:
         raise ArithmeticError("target top slack is not positive")
+    sp = m.sp
+    symbolic_x = sp.symbols("x", real=True)
+    symbolic_p = sp.sqrt(2 - symbolic_x)
+    symbolic_cost = symbolic_p + symbolic_x / 2 - sp.sqrt(2)
+    symbolic_derivative = (symbolic_p - 1) / (2 * symbolic_p)
+    assert sp.simplify(
+        sp.diff(symbolic_cost, symbolic_x) - symbolic_derivative
+    ) == 0
     radius_square = RADIUS * RADIUS
     if radius_square >= 1:
         raise ArithmeticError("channel kappa can vanish")
@@ -163,12 +175,19 @@ def validate_channel_domain() -> dict[str, Any]:
     if boundary.hi >= 0.0:
         raise ArithmeticError(("radius does not cover feasible angles", boundary))
     return {
-        "argument": "A(r^2) is even and strictly increasing; eta-A(R)<0",
+        "argument": (
+            "A(r^2) is even and strictly increasing on the full reduced "
+            "chart; eta-A(R)<0"
+        ),
+        "angular_cost_identity": (
+            "A'(x)=(sqrt(2-x)-1)/(2*sqrt(2-x))>0 for 0<=x<1"
+        ),
         "angular_cost_derivative": interval_hex(derivative),
         "boundary_remaining": interval_hex(boundary),
         "eta": interval_hex(m.ETA),
         "radius": str(RADIUS),
         "radius_square": str(radius_square),
+        "reduced_channel_chart": "x=r^2 with 0<=x<=1",
         "kappa_exact_lower": str((1 - radius_square) / 2),
     }
 

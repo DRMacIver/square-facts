@@ -18,10 +18,10 @@ import s17_green_t12_endpoint_disjunction_correlated as disjunction  # noqa: E40
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "b04ed80be9e172e32a597ae0043b6ea3ce701d0f0acf9dd94b15e6fc161fe04b"
+    "cf1e6faaf7237f604b7afe0d71ccac430bc6f4a1573ee0603ddea46272062550"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "117019b148f326eb5413f6975782d7a13003df2614e5f928d6804081990812c0"
+    "55daac08d3b3ca3625af398097e562084887e9bdaf256d47bbae17d1ebfec2fe"
 )
 
 
@@ -30,29 +30,33 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
     domain = disjunction.validate_channel_domain()
     coverage = disjunction.validate_coverage_manifest()
 
-    assert disjunction.DELTA == Fraction(31, 10000)
-    assert disjunction.m.DELTA_EXACT == Fraction(31, 10000)
-    assert disjunction.RADIUS == Fraction(27, 125)
+    assert disjunction.DELTA == Fraction(7, 2000)
+    assert disjunction.m.DELTA_EXACT == Fraction(7, 2000)
+    assert disjunction.RADIUS == Fraction(9, 40)
     assert statement == {
-        "delta": "31/10000",
-        "channel_radius": "27/125",
+        "delta": "7/2000",
+        "channel_radius": "9/40",
         "trigger": "T12",
         "conclusion_any": ["p12_lost", "p13_lost"],
-        "cuts": ["3/20", "17/100"],
+        "cuts": ["3/20", "183/1000"],
         "p12_owner_window": ["-1/5", "-1/10"],
-        "p13_owner_window": ["-19/100", "-17/100"],
+        "p13_owner_window": ["-21/100", "-17/100"],
         "p13_singleton_handoff": {
-            "channel_reduced_interval": ["3/20", "27/125"],
+            "channel_reduced_interval": ["3/20", "9/40"],
             "residual_qd_branches": [
                 ["e-", "e+", "owner_f", -1],
                 ["e-", "e+", "q_e", 1],
             ],
         },
     }
-    assert domain["radius_square"] == "729/15625"
-    assert domain["kappa_exact_lower"] == "7448/15625"
+    assert domain["radius_square"] == "81/1600"
+    assert domain["kappa_exact_lower"] == "1519/3200"
+    assert domain["angular_cost_identity"] == (
+        "A'(x)=(sqrt(2-x)-1)/(2*sqrt(2-x))>0 for 0<=x<1"
+    )
+    assert domain["reduced_channel_chart"] == "x=r^2 with 0<=x<=1"
     assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.14
-    assert float.fromhex(domain["boundary_remaining"][1]) < -0.00028
+    assert float.fromhex(domain["boundary_remaining"][1]) < 0.0
     assert coverage["p13_noncritical_full"] == 126
     assert coverage["p13_critical_left"] == 2
     assert coverage["p12_noncritical_full"] == 120
@@ -148,12 +152,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
 
     assert summary == {
         "records": 262,
-        "leaves": 285_758,
-        "prunes": 1_574,
-        "splits": 287_070,
-        "nodes": 574_402,
-        "maximum_depth": 24,
-        "minimum_margin": float.fromhex("0x1.749cc5b8040bfp-29"),
+        "leaves": 604_103,
+        "prunes": 790,
+        "splits": 604_631,
+        "nodes": 1_209_524,
+        "maximum_depth": 29,
+        "minimum_margin": float.fromhex("0x1.fbb7ee337dfffp-36"),
     }
     certificate = json.loads(
         disjunction.DEFAULT_CERTIFICATE.read_text(encoding="utf-8")
