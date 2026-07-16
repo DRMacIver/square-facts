@@ -44,6 +44,7 @@ import hashlib
 import itertools
 import json
 import math
+import os
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
@@ -70,7 +71,7 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-r0-disjunctive-loss-correlated.cert.json"
 )
-DEFAULT_INCREMENT = Fraction(3, 1_000)
+DEFAULT_INCREMENT = Fraction(31, 10_000)
 DEFAULT_MAX_DEPTH = 28
 FD_AXES = ("d_e", "d_f", "f_n", "f_s")
 DE_AXES = ("d_e", "d_f", "e_e", "e_f")
@@ -816,6 +817,64 @@ def all_branches() -> tuple[Branch, ...]:
     )
 
 
+def generate_branch_batch(
+    geometry: Geometry,
+    root: Box,
+    selected: tuple[Branch, ...],
+    max_depth: int,
+) -> list[list[Any]]:
+    """Generate a small branch batch in a disposable optimizer process."""
+
+    if not selected:
+        return []
+    if not hasattr(os, "fork"):
+        return [
+            [*branch, generate_tree(geometry, root, branch, max_depth)]
+            for branch in selected
+        ]
+
+    read_fd, write_fd = os.pipe()
+    process_id = os.fork()
+    if process_id == 0:  # pragma: no cover - checked through parent generation
+        os.close(read_fd)
+        try:
+            payload: dict[str, Any] = {
+                "ok": [
+                    [*branch, generate_tree(geometry, root, branch, max_depth)]
+                    for branch in selected
+                ]
+            }
+        except BaseException as error:
+            payload = {"error": f"{type(error).__name__}: {error}"}
+        data = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode()
+        try:
+            while data:
+                written = os.write(write_fd, data)
+                data = data[written:]
+        finally:
+            os.close(write_fd)
+        os._exit(0)
+
+    os.close(write_fd)
+    chunks: list[bytes] = []
+    while True:
+        chunk = os.read(read_fd, 65_536)
+        if not chunk:
+            break
+        chunks.append(chunk)
+    os.close(read_fd)
+    _, status = os.waitpid(process_id, 0)
+    if status != 0:
+        raise RuntimeError(f"R0 generation worker exited with status {status}")
+    payload = json.loads(b"".join(chunks))
+    if "error" in payload:
+        raise RuntimeError(str(payload["error"]))
+    rows = payload["ok"]
+    if not isinstance(rows, list):
+        raise TypeError(type(rows))
+    return rows
+
+
 def generate_certificate(
     increment: Fraction = DEFAULT_INCREMENT,
     max_depth: int = DEFAULT_MAX_DEPTH,
@@ -831,8 +890,16 @@ def generate_certificate(
             raise ValueError("branch_limit must lie between 1 and 1024")
         selected = selected[:branch_limit]
     root = root_box(geometry)
-    for branch in selected:
-        branches.append([*branch, generate_tree(geometry, root, branch, max_depth)])
+    batch_size = 16
+    for start in range(0, len(selected), batch_size):
+        branches.extend(
+            generate_branch_batch(
+                geometry,
+                root,
+                selected[start : start + batch_size],
+                max_depth,
+            )
+        )
     stats = [tree_statistics(row[6]) for row in branches]
     complete = len(branches) == len(all_branches())
     summary = {
