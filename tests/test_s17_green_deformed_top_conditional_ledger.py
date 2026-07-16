@@ -14,8 +14,8 @@ import s17_green_deformed_top_conditional_ledger as conditional  # noqa: E402
 def test_exact_deformation_audit() -> None:
     summary = conditional.run_deformation_audit()
 
-    assert conditional.DELTA == Fraction(7, 2_000)
-    assert conditional.CHANNEL_RADIUS == Fraction(9, 40)
+    assert conditional.DELTA == Fraction(19, 5_000)
+    assert conditional.CHANNEL_RADIUS == Fraction(47, 200)
     assert summary.delta == conditional.DELTA
     assert summary.t == conditional.T_DELTA
     assert summary.u == conditional.U_DELTA
@@ -24,7 +24,7 @@ def test_exact_deformation_audit() -> None:
     assert summary.cohit_nonedge_margin == Fraction(1, 5)
     assert summary.squared_distance_perturbation_bound == 24 * conditional.DELTA
     assert summary.direct_deformed_nonedge_count == 81
-    assert 0.22468 < float(summary.channel_r_bound) < 0.22470
+    assert 0.23429 < float(summary.channel_r_bound) < 0.23430
     assert summary.channel_r_bound < conditional.CHANNEL_RADIUS
     assert summary.channel_angular_cost_reserve > 0
 
