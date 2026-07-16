@@ -12,9 +12,13 @@ The deformation is not centrally symmetric: after the half-turn, ``p13``
 lands at bottom-wall distance ``MY+eta``, rather than ``MY``.  The certified
 LP is therefore pinned to this larger, correct reference ordinate and uses
 the corresponding upper-wall distance ``L-MY-eta``.  The top assertion is
-direct.  For the bottom assertion, translate the owner and both (uncontained)
-tube squares upward by ``eta``.  Disjointness and threading are unchanged;
-the owner remains contained because its top is at most ``MY+eta+sqrt(2)<L``.
+direct.  For the bottom assertion, translate the entire auxiliary local
+configuration upward by ``eta``: the owner, both (uncontained) tube squares,
+the reference point, and both defect segments.  All relative offsets,
+disjointness, and threading are unchanged.  The translated endpoint pairs
+need not belong to the physical scaffold because the certified LP is purely
+local.  The owner remains contained because its top is at most
+``MY+eta+sqrt(2)<L``.
 
 Each threaded square has the exact central centre chart
 
@@ -59,7 +63,7 @@ from s17_green_adjacent_threading import (
 )
 
 
-KIND = "s17_green_l0_r0_p2_unused_correlated_farkas_v2"
+KIND = "s17_green_l0_r0_p2_unused_correlated_farkas_v3"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT
@@ -302,19 +306,25 @@ def exact_identities() -> dict[str, str]:
     mx = root_two - t / 2
     my = root_two - sp.Rational(1, 2)
     eta = sp.simplify(ell - (my + 3 * t) - my)
-    scaffold_p2 = sp.Matrix([mx + u + 1, my])
-    scaffold_p13 = sp.Matrix([mx + 1, my + 3 * t])
-    half_turn_p13 = sp.Matrix(
-        [ell - scaffold_p13[0], ell - scaffold_p13[1]]
+    row_offsets = ((0, u, u + 1, u + 2), (0, 1, 2, u + 2))
+    scaffold = tuple(
+        sp.Matrix([mx + offset, my + row * t])
+        for row in range(4)
+        for offset in row_offsets[row % 2]
     )
-    assert all(
-        sp.simplify(actual - expected) == 0
-        for actual, expected in zip(
-            half_turn_p13,
-            (scaffold_p2[0], my + eta),
-            strict=True,
+    vertical_shift = sp.Matrix([0, eta])
+    for source, target in ((9, 6), (13, 2), (10, 5), (14, 1)):
+        half_turn = sp.Matrix(
+            [ell - scaffold[source][0], ell - scaffold[source][1]]
         )
-    )
+        assert all(
+            sp.simplify(actual - expected) == 0
+            for actual, expected in zip(
+                half_turn,
+                scaffold[target] + vertical_shift,
+                strict=True,
+            )
+        )
 
     h = sp.symbols("h", real=True)
     denominator = 1 + h**2
@@ -380,9 +390,12 @@ def exact_identities() -> dict[str, str]:
         ),
         "right_offset": "p2-midpoint(R0)=(-(1-u)/2,-t/2)",
         "left_offset": "p2-midpoint(L0)=(1-(1-u)/2,-t/2)",
-        "half_turn_ordinate": "H(p13)=(p2_x,MY+eta)",
+        "half_turn_endpoints": (
+            "H(p9,p13,p10,p14)=(p6,p2,p5,p1)+(0,eta)"
+        ),
         "bottom_transfer": (
-            "translate D,F_R,F_L upward by eta; "
+            "translate the entire auxiliary local configuration, including "
+            "reference point and defect segments, upward by eta; "
             "top(D+eta)<=MY+eta+sqrt(2)<L"
         ),
         "rectangle_elimination": "abs(n.v)*X+abs(s.v)*Y",
@@ -740,7 +753,8 @@ def expected_statement() -> dict[str, Any]:
         "method": (
             "each exact tube translation rectangle eliminated in its own "
             "separation row before owner Farkas LP; top is direct and "
-            "bottom transfers upward by eta"
+            "bottom transfers the entire auxiliary local configuration "
+            "upward by eta"
         ),
     }
 
@@ -770,8 +784,9 @@ def expected_domain(max_depth: int) -> dict[str, Any]:
         "retained_condition": "containment of the reference-owner square",
         "reference_ordinate": "MY+eta with upper distance L-MY-eta",
         "bottom_transfer": (
-            "translate all three squares upward by eta; tube containment is "
-            "dropped and owner top stays below L"
+            "translate owner, both tube squares, reference point, and both "
+            "defect segments upward by eta; tube containment is dropped and "
+            "owner top stays below L"
         ),
         "split_coordinates": list(SPLIT_COORDINATES),
         "parameter_split_policy": (

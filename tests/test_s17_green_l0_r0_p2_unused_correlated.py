@@ -17,7 +17,7 @@ import s17_green_l0_r0_p2_unused_correlated as two_tube  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "82da239ab9be3d5763ff938c593ad081baad208009097c9d5a8333e13e94f4d9"
+    "6beca7f7fa0310812e97d42b1ceb9e55dfda06d571b0a38ae467f6a0042d7711"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
     "eb1ddeafbf6264ca2eb856bb2e10fe0731917b96a34f6b0bd6c70ad3753d25a7"
@@ -51,11 +51,12 @@ def test_fixed_target_and_exact_tube_charts_are_pinned() -> None:
     assert identities["rectangle_elimination"] == (
         "abs(n.v)*X+abs(s.v)*Y"
     )
-    assert identities["half_turn_ordinate"] == (
-        "H(p13)=(p2_x,MY+eta)"
+    assert identities["half_turn_endpoints"] == (
+        "H(p9,p13,p10,p14)=(p6,p2,p5,p1)+(0,eta)"
     )
     assert identities["bottom_transfer"] == (
-        "translate D,F_R,F_L upward by eta; "
+        "translate the entire auxiliary local configuration, including "
+        "reference point and defect segments, upward by eta; "
         "top(D+eta)<=MY+eta+sqrt(2)<L"
     )
     assert audit["eta_interval"] == [
@@ -119,7 +120,8 @@ def test_certificate_states_the_stronger_two_tube_relaxation() -> None:
         "method": (
             "each exact tube translation rectangle eliminated in its own "
             "separation row before owner Farkas LP; top is direct and "
-            "bottom transfers upward by eta"
+            "bottom transfers the entire auxiliary local configuration "
+            "upward by eta"
         ),
     }
     assert recorded["domain"]["branch_count"] == 64
@@ -129,6 +131,11 @@ def test_certificate_states_the_stronger_two_tube_relaxation() -> None:
     )
     assert recorded["domain"]["reference_ordinate"] == (
         "MY+eta with upper distance L-MY-eta"
+    )
+    assert recorded["domain"]["bottom_transfer"] == (
+        "translate owner, both tube squares, reference point, and both "
+        "defect segments upward by eta; tube containment is dropped and "
+        "owner top stays below L"
     )
     assert recorded["domain"]["dropped_conditions"] == [
         "containment of R0 tube square",
