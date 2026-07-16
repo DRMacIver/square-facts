@@ -214,3 +214,11 @@ def test_first_branch_regenerates_exactly() -> None:
     assert regenerated["status"] == "certified_partial"
     assert regenerated["summary"]["complete_branch_cover"] is False
     assert regenerated["branches"] == recorded["branches"][:1]
+
+
+def test_domain_audit_accepts_d003_probe_increment() -> None:
+    geometry = correlated.make_geometry(Fraction(3, 1000))
+    domain = correlated.validate_domain(geometry)
+
+    assert domain["delta"] == "3/1000"
+    assert geometry.increment == Fraction(3, 1000)
