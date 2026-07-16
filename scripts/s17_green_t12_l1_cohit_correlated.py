@@ -48,9 +48,6 @@ from s17_green_adjacent_threading import (
     sqrt_interval,
     up,
 )
-from s17_green_deformed_target import CHANNEL_RADIUS, TARGET_INCREMENT
-
-
 KIND = "s17_green_t12_l1_cohit_correlated_farkas_v1"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
@@ -59,8 +56,10 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-t12-l1-cohit-correlated.cert.json"
 )
-DEFAULT_INCREMENT = TARGET_INCREMENT
-DEFAULT_CHANNEL_RADIUS = CHANNEL_RADIUS
+# Preserve the exact 1e-4 checkpoint even when the shared theorem target is
+# promoted.  The uniform 1e-3 theorem has its own range certificate module.
+DEFAULT_INCREMENT = Fraction(1, 10_000)
+DEFAULT_CHANNEL_RADIUS = Fraction(1, 20)
 DEFAULT_MAX_DEPTH = 28
 QD_AXES = ("d_e", "d_f", "q_e", "q_f")
 FD_AXES = ("d_e", "d_f", "f_n", "f_s")

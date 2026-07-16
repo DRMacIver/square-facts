@@ -56,16 +56,16 @@ from s17_green_r0_outer_loss import (
     sqrt_nonnegative,
     upper_orientation_sine,
 )
-from s17_green_deformed_target import TARGET_INCREMENT
-
-
 KIND = "s17_green_deformed_outer_packages_v1"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-deformed-outer-packages.cert.json"
 )
 DEFAULT_MAX_DEPTH = 24
-MAX_INCREMENT = TARGET_INCREMENT
+# This certificate is the preserved 1e-4 checkpoint.  The shared theorem
+# target may move independently; the wider production theorem lives in
+# s17_green_deformed_outer_correlated_range.
+MAX_INCREMENT = Fraction(1, 10_000)
 SINE_MIN = 0.75
 SINE_MAX = 0.9375
 
