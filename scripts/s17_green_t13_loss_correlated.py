@@ -3,7 +3,7 @@
 
 At the pinned production target
 
-    delta = 31/10000,    |r| <= 7/25,
+    delta = 7/2000,    |r| <= 9/40,
 
 every face/separating-axis branch is linear in the two owner-centre
 coordinates once the channel reduced orientation ``r`` and owner reduced
@@ -49,7 +49,11 @@ from s17_green_adjacent_threading import (
     sqrt_interval,
     up,
 )
-from s17_green_t13_loss_parameters import CHANNEL_RADIUS, TARGET_INCREMENT
+from s17_green_t13_loss_parameters import (
+    CHANNEL_RADIUS,
+    TARGET_INCREMENT,
+    channel_radius_cover_reserve,
+)
 
 
 KIND = "s17_green_t13_loss_correlated_farkas_v1"
@@ -238,10 +242,11 @@ def validate_domain() -> dict[str, Any]:
         raise ArithmeticError("target top slack is not positive")
     if exact_float(ETA.hi) >= 4 * DELTA_EXACT:
         raise ArithmeticError("failed to prove eta<4*delta")
-    radius_square = CHANNEL_RADIUS_EXACT * CHANNEL_RADIUS_EXACT
-    angle_rhs = (6 + 4 * exact_float(SQRT2.hi)) * exact_float(ETA.hi)
-    if radius_square <= angle_rhs:
-        raise ArithmeticError("shared channel radius does not cover every T13 angle")
+    cover_reserve = channel_radius_cover_reserve(
+        DELTA_EXACT, CHANNEL_RADIUS_EXACT
+    )
+    if sp.simplify(cover_reserve > 0) is not sp.true:
+        raise ArithmeticError("exact angular cost does not cover every T13 angle")
     kappa_lower = (1 - CHANNEL_RADIUS_EXACT**2) / 2
     if kappa_lower <= 0:
         raise ArithmeticError("channel kappa can vanish")
@@ -253,7 +258,8 @@ def validate_domain() -> dict[str, Any]:
         ],
         "owner_reduced_interval": ["-1", "1"],
         "eta_interval": [ETA.lo.hex(), ETA.hi.hex()],
-        "angle_bound_reserve": float(radius_square - angle_rhs),
+        "channel_cover_method": "exact monotone angular cost A(r^2)",
+        "exact_channel_cover_reserve": float(sp.N(cover_reserve, 18)),
         "kappa_lower": float(kappa_lower),
     }
 

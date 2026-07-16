@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from fractions import Fraction
 
+from s17_green_deformed_target import channel_radius_cover_reserve
 
-TARGET_INCREMENT = Fraction(31, 10000)
-CHANNEL_RADIUS = Fraction(7, 25)
+
+TARGET_INCREMENT = Fraction(7, 2000)
+CHANNEL_RADIUS = Fraction(9, 40)

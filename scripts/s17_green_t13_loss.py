@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify that the new Green top channel ``T13`` forces ``p14`` lost.
 
-At ``delta = 31/10000`` the Green scaffold is deformed only in its horizontal
+At ``delta = 7/2000`` the Green scaffold is deformed only in its horizontal
 shear: if ``w0=u0-t0``, put ``w=w0+delta``,
 ``p=sqrt(2-w^2)``, ``u=(p+w)/2``, and ``t=(p-w)/2``.  This absorbs the
 container increment horizontally and leaves a small derived top slack
@@ -46,7 +46,11 @@ from s17_green_adjacent_threading import (
     square_interval,
     sqrt_interval,
 )
-from s17_green_t13_loss_parameters import CHANNEL_RADIUS, TARGET_INCREMENT
+from s17_green_t13_loss_parameters import (
+    CHANNEL_RADIUS,
+    TARGET_INCREMENT,
+    channel_radius_cover_reserve,
+)
 
 
 KIND = "s17_green_t13_loss_farkas_v1"
@@ -160,10 +164,8 @@ if exact_float(ETA.lo) <= 0:
     raise ArithmeticError("top-only deformation did not leave positive eta")
 if exact_float(ETA.hi) >= 4 * DELTA_EXACT:
     raise ArithmeticError("failed to prove eta < 4*delta")
-if exact_float(R_Q) ** 2 <= (
-    6 + 4 * exact_float(SQRT2.hi)
-) * exact_float(ETA.hi):
-    raise ArithmeticError("R_Q does not cover the T13 orientation bound")
+if not bool(channel_radius_cover_reserve(DELTA_EXACT, CHANNEL_RADIUS) > 0):
+    raise ArithmeticError("exact angular cost does not cover the T13 domain")
 
 Q_REDUCED = Interval(-R_Q, R_Q)
 Q_C, Q_S = orientation(Q_REDUCED)
