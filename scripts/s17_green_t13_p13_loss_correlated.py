@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify a new T13 loss clause at ``delta=3/2000``.
+"""Certify the extra T13 endpoint loss at ``delta=481/250000``.
 
 Let ``Q`` be a contained empty unit square through the open top channel
 ``T13=(p13,p14)``.  This checker proves that every contained unit square
@@ -43,9 +43,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-t13-p13-loss-correlated.cert.json"
 )
-DELTA_EXACT = Fraction(3, 2000)
-CHANNEL_RADIUS_EXACT = Fraction(1, 5)
-DEFAULT_MAX_DEPTH = 23
+DELTA_EXACT = Fraction(481, 250_000)
+CHANNEL_RADIUS_EXACT = Fraction(27, 125)
+DEFAULT_MAX_DEPTH = 50
 FACES = ("e+", "e-", "f+", "f-")
 AXES = ("owner_e", "owner_f", "q_e", "q_f")
 ROW_COUNT = 11

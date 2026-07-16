@@ -17,10 +17,10 @@ import s17_green_t13_p13_loss_correlated as p13_loss  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "c28204e27e9041fe718b13ce4954be51e60d9976c13ef320c9d94718a0f5a660"
+    "77bc22bacb270db78328622a25547f2d8656eb59577c762a5cc3cb3b8f76a25e"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "522335925cf4faf6cbc89d9fa23dbb6ec35f6fb3c7d6e0b07caf4b2153faa0d2"
+    "e049ff359ae0d01dfd8c3bbc890bc252de37436fc68a93aa8cf40c0e7e74d4f8"
 )
 
 
@@ -28,22 +28,22 @@ def test_fixed_target_radius_and_exact_chart_are_pinned() -> None:
     audit = p13_loss.validate_domain()
     identities = p13_loss.exact_identities()
 
-    assert p13_loss.DELTA_EXACT == Fraction(3, 2000)
-    assert p13_loss.CHANNEL_RADIUS_EXACT == Fraction(1, 5)
-    assert p13_loss.exact_float(p13_loss.DELTA_I.lo) <= Fraction(3, 2000)
-    assert Fraction(3, 2000) <= p13_loss.exact_float(p13_loss.DELTA_I.hi)
-    assert p13_loss.exact_float(p13_loss.R_RANGE.lo) <= Fraction(-1, 5)
-    assert Fraction(1, 5) <= p13_loss.exact_float(p13_loss.R_RANGE.hi)
+    assert p13_loss.DELTA_EXACT == Fraction(481, 250_000)
+    assert p13_loss.CHANNEL_RADIUS_EXACT == Fraction(27, 125)
+    assert p13_loss.exact_float(p13_loss.DELTA_I.lo) <= Fraction(481, 250_000)
+    assert Fraction(481, 250_000) <= p13_loss.exact_float(p13_loss.DELTA_I.hi)
+    assert p13_loss.exact_float(p13_loss.R_RANGE.lo) <= Fraction(-27, 125)
+    assert Fraction(27, 125) <= p13_loss.exact_float(p13_loss.R_RANGE.hi)
     assert audit == {
-        "delta": "3/2000",
-        "channel_reduced_interval": ["-1/5", "1/5"],
+        "delta": "481/250000",
+        "channel_reduced_interval": ["-27/125", "27/125"],
         "owner_reduced_interval": ["-1", "1"],
         "eta_interval": [
-            "0x1.98acc8345dfffp-9",
-            "0x1.98acc8346e801p-9",
+            "0x1.0620ed5a053ffp-8",
+            "0x1.0620ed5a0d801p-8",
         ],
-        "angle_bound_reserve": 0.0036546013407330455,
-        "kappa_lower": 0.48,
+        "angle_bound_reserve": 3.131833215545739e-05,
+        "kappa_lower": 0.476672,
     }
     assert identities["p13_neighbours"] == (
         "p9-p13=(-(1-u),-t), p12-p13=(-1,0)"
@@ -58,7 +58,7 @@ def test_certificate_states_the_new_local_loss_lemma() -> None:
     assert recorded["status"] == "certified"
     assert recorded["statement"] == {
         "channel": "T13=(p13,p14)",
-        "container_increment": "3/2000",
+        "container_increment": "481/250000",
         "forced_lost_point": "p13",
         "local_conclusion": "p13-owner contains p9 or p12",
         "method": "exact channel triangle eliminated before owner Farkas LP",
@@ -78,12 +78,12 @@ def test_certificate_replays_and_regenerates_byte_for_byte() -> None:
     summary = p13_loss.replay_certificate(path)
 
     assert summary.branches == 128
-    assert summary.accepted_leaves == 22_473
-    assert summary.pruned_leaves == 600
-    assert summary.binary_splits == 22_945
-    assert summary.visited_nodes == 46_018
-    assert summary.maximum_depth == 23
-    assert summary.minimum_margin == float.fromhex("0x1.87261e3887fffp-27")
+    assert summary.accepted_leaves == 110_048
+    assert summary.pruned_leaves == 1_367
+    assert summary.binary_splits == 111_287
+    assert summary.visited_nodes == 222_702
+    assert summary.maximum_depth == 48
+    assert summary.minimum_margin == float.fromhex("0x1.0cefe77c31fffp-38")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
@@ -137,6 +137,6 @@ def test_command_line_replay_reports_the_new_lemma(
     output = capsys.readouterr().out
 
     assert output.startswith("correlated Green T13 p13-loss certificate: PASS ")
-    assert "delta=3/2000 radius=1/5" in output
-    assert "leaves=22473" in output
+    assert "delta=481/250000 radius=27/125" in output
+    assert "leaves=110048" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
