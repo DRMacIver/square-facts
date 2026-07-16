@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Certify the T12 top-channel loss with the exact channel correlation.
 
-This experimental certificate proves the local implication at
+This certificate proves the local implication at
 
-    delta = 3/2000,    |r| <= 1/5,
+    delta = 481/250000,    |r| <= 27/125,
 
 where ``r`` is the reduced orientation of the T12 channel square.  It is a
 strictly stronger replacement for the independent global Q-centre box used
-by :mod:`s17_green_t12_loss`; it is not yet wired into the theorem assembler.
+by :mod:`s17_green_t12_loss`.
 
 For fixed scaffold increment, channel reduced orientation ``r`` and owner
 reduced orientation ``a``, the owner branch is linear in its two centre
@@ -63,7 +63,7 @@ DEFAULT_CERTIFICATE = (
 )
 DELTA_EXACT = TARGET_INCREMENT
 CHANNEL_RADIUS_EXACT = CHANNEL_RADIUS
-DEFAULT_MAX_DEPTH = 22
+DEFAULT_MAX_DEPTH = 56
 FACES = ("e+", "e-", "f+", "f-")
 AXES = ("owner_e", "owner_f", "q_e", "q_f")
 ROW_COUNT = 11

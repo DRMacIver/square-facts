@@ -321,7 +321,9 @@ def validate_exact_identities() -> dict[str, str]:
 
 def validate_domain(geometry: Geometry) -> dict[str, Any]:
     if geometry.increment != DEFAULT_INCREMENT:
-        raise ArithmeticError("this standalone certificate is pinned at delta=3/2000")
+        raise ArithmeticError(
+            f"this standalone certificate is pinned at delta={DEFAULT_INCREMENT}"
+        )
     if geometry.defect_length.lo <= 1.0:
         raise ArithmeticError("R0 defect length is not greater than one")
     if geometry.defect_length.hi >= math.sqrt(2.0):

@@ -38,6 +38,6 @@ def test_every_top_channel_contains_its_gap_midpoint_with_large_reserve() -> Non
     )
     summary = midpoint.run_audit()
 
-    assert summary.clearance_upper < 0.0065
-    assert summary.chord_length_lower > 0.9935
-    assert summary.midpoint_longitudinal_reserve > 0.4935
+    assert summary.clearance_upper < 0.0085
+    assert summary.chord_length_lower > 0.9915
+    assert summary.midpoint_longitudinal_reserve > 0.4915

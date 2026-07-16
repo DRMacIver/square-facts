@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify same- and adjacent-tube exclusion for the deformed Green set.
 
-For ``0 <= delta <= 3/2000`` the deformed scaffold has unit-circle
+For ``0 <= delta <= 481/250000`` the deformed scaffold has unit-circle
 parameters
 
     w = w0 + delta,  p = sqrt(2-w^2),

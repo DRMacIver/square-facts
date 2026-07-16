@@ -20,10 +20,14 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
 
     assert len(certificates) == 10
     assert all(certificate["status"] == "certified" for certificate in certificates)
-    assert bound.TARGET_INCREMENT == Fraction(3, 2_000)
+    assert bound.TARGET_INCREMENT == Fraction(481, 250_000)
     assert (
         sp.simplify(
-            bound.TARGET_SIDE - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(3, 2_000))
+            bound.TARGET_SIDE
+            - (
+                (40 * sp.sqrt(2) + 19) / 17
+                + sp.Rational(481, 250_000)
+            )
         )
         == 0
     )
@@ -36,7 +40,7 @@ def test_incidence_identity_is_the_exact_final_contradiction() -> None:
 def test_unconditional_assembly_closes_every_ledger_row() -> None:
     summary = bound.run_audit(replay_certificates=False)
 
-    assert summary.increment == Fraction(3, 2_000)
+    assert summary.increment == Fraction(481, 250_000)
     assert summary.classification_face_count == 18
     assert summary.classification_defect_count == 6
     assert summary.tube_case_count == 25
@@ -60,4 +64,4 @@ def test_unconditional_assembly_closes_every_ledger_row() -> None:
     assert math.isnan(summary.retained_outer_minimum_uniform_margin)
     assert math.isnan(summary.retained_outer_minimum_l0_margin)
     assert math.isnan(summary.retained_outer_minimum_doubleton_margin)
-    assert float(sp.N(summary.target_side, 18)) > 4.44670838
+    assert float(sp.N(summary.target_side, 18)) > 4.44713238

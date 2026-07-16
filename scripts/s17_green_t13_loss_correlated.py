@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Certify the T13 loss while preserving the exact channel correlation.
 
-For fixed channel reduced orientation ``r`` and owner reduced orientation
-``a``, every face/separating-axis branch is linear in the two owner-centre
-coordinates.  In the exact reflected top-channel chart,
+At the shared target
+
+    delta = 481/250000,    |r| <= 27/125,
+
+every face/separating-axis branch is linear in the two owner-centre
+coordinates once the channel reduced orientation ``r`` and owner reduced
+orientation ``a`` are fixed.  In the exact reflected top-channel chart,
 
     0 <= y <= h = eta-A(r),       |zeta| <= y/kappa,
 
