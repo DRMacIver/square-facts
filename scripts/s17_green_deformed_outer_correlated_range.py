@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the deformed Green outer packages through delta=1/1000.
+"""Certify the deformed Green outer packages through delta=1/702.
 
 The original outer-package replay independently encloses the deformed
 quantities t, u, a=1-u, and the inverted top-wall distance.  That product
@@ -49,7 +49,7 @@ from s17_green_r0_outer_loss import (
 )
 
 
-KIND = "s17_green_deformed_outer_correlated_range_v1"
+KIND = "s17_green_deformed_outer_correlated_range_v2"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT
@@ -57,10 +57,12 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-deformed-outer-correlated-range.cert.json"
 )
-MAX_INCREMENT = Fraction(1, 1000)
+MAX_INCREMENT = Fraction(1, 702)
 DEFAULT_MAX_DEPTH = 36
-DEFAULT_SCALAR_DELTA_SPLITS = 32
-DEFAULT_SCALAR_SINE_SPLITS = 4096
+# This binary64 number is within 4e-11 of the stationary sine throughout the
+# final scalar-ceiling bracket.  Convexity, rather than numerical root
+# finding, turns it into a rigorous global lower bound.
+SCALAR_TANGENT_SINE = 0.8070088325435664
 SINE_MIN = production.SINE_MIN
 SINE_MAX = production.SINE_MAX
 DELTA_MAX_I = production.interval_from_fraction(MAX_INCREMENT)
@@ -218,6 +220,32 @@ class BranchSummary:
     transcript_sha256: str
 
 
+@dataclass(frozen=True)
+class CorrelatedArc:
+    """One outward enclosure of the exact one-parameter scaffold arc."""
+
+    w: Interval
+    p: Interval
+    row_step: Interval
+    shear: Interval
+    horizontal_step: Interval
+    wall_distance: Interval
+
+
+@dataclass(frozen=True)
+class BoundaryScalarAudit:
+    """Convex-tangent proof for the equal-orientation boundary scalar."""
+
+    increment: Fraction
+    delta_derivative: Interval
+    sine_convexity: Interval
+    tangent_sine: float
+    tangent_value: Interval
+    tangent_derivative: Interval
+    tangent_correction: Interval
+    global_lower_bound: float
+
+
 def audit_centered_reformulation() -> tuple[str, ...]:
     """Verify the centred slack identities as exact polynomials."""
 
@@ -337,8 +365,63 @@ def audit_centered_reformulation() -> tuple[str, ...]:
     return tuple(sorted(centred))
 
 
-def correlated_geometry(delta: Interval) -> production.UniformGeometry:
-    """Enclose the true t(delta), u(delta), a(delta), and y0+eta(delta)."""
+def audit_boundary_scalar_identities() -> tuple[str, ...]:
+    """Check every differential identity used by the scalar proof exactly."""
+
+    sine, w = sp.symbols("s w", real=True)
+    cosine = sp.sqrt(1 - sine**2)
+    p = sp.sqrt(2 - w**2)
+    shear = (p + w) / 2
+    row_step = (p - w) / 2
+    # Additive constants disappear from both derivatives.  Writing the wall
+    # as w-3*t gives exactly d(y0+delta+3*(t0-t))/dw.
+    wall = w - 3 * row_step
+    scalar = (
+        cosine
+        + 2 * sine
+        - wall
+        - (2 - shear) * cosine * sine
+        - row_step * sine**2
+    )
+    sine_derivative = (
+        2
+        - 2 * row_step * sine
+        - (
+            sine + (2 - shear) * (1 - 2 * sine**2)
+        )
+        / cosine
+    )
+    sine_second_derivative = (
+        (-1 + (2 - shear) * sine * (3 - 2 * sine**2))
+        / cosine**3
+        - 2 * row_step
+    )
+    delta_derivative = (
+        -1
+        + (
+            row_step * cosine * sine
+            + shear * sine**2
+            - 3 * shear
+        )
+        / p
+    )
+    assert sp.simplify(sp.diff(scalar, sine) - sine_derivative) == 0
+    assert sp.simplify(
+        sp.diff(scalar, sine, 2) - sine_second_derivative
+    ) == 0
+    assert sp.simplify(sp.diff(scalar, w) - delta_derivative) == 0
+    assert sp.diff(sine * (3 - 2 * sine**2), sine) == 3 - 6 * sine**2
+    assert sp.Rational(3, 4) ** 2 > sp.Rational(1, 2)
+    return (
+        "delta_derivative",
+        "decreasing_convexity_factor",
+        "sine_derivative",
+        "sine_second_derivative",
+    )
+
+
+def correlated_arc(delta: Interval) -> CorrelatedArc:
+    """Enclose every nonlinear quantity on one deformation interval."""
 
     w = W0_I + delta
     p = sqrt_interval(2.0 - square_interval(w))
@@ -347,11 +430,140 @@ def correlated_geometry(delta: Interval) -> production.UniformGeometry:
     horizontal_step = 1.0 - shear
     eta = delta + 3.0 * (T0_I - row_step)
     wall_distance = Y0_I + eta
-    return production.UniformGeometry(
+    return CorrelatedArc(
+        w=w,
+        p=p,
         row_step=row_step,
         shear=shear,
         horizontal_step=horizontal_step,
         wall_distance=wall_distance,
+    )
+
+
+def correlated_geometry(delta: Interval) -> production.UniformGeometry:
+    """Enclose the true t(delta), u(delta), a(delta), and y0+eta(delta)."""
+
+    arc = correlated_arc(delta)
+    return production.UniformGeometry(
+        row_step=arc.row_step,
+        shear=arc.shear,
+        horizontal_step=arc.horizontal_step,
+        wall_distance=arc.wall_distance,
+    )
+
+
+def evaluate_boundary_scalar(
+    arc: CorrelatedArc, sine: Interval
+) -> Interval:
+    """Evaluate the equal-orientation slack ``F(delta,s)``."""
+
+    cosine = sqrt_interval(1.0 - square_interval(sine))
+    defect_overhang = (
+        arc.horizontal_step * cosine + arc.row_step * sine - 1.0
+    )
+    base_bottom = (
+        cosine
+        + sine
+        - arc.wall_distance
+        - cosine * sine
+    )
+    return base_bottom - defect_overhang * sine
+
+
+def evaluate_boundary_scalar_sine_derivative(
+    arc: CorrelatedArc, sine: Interval
+) -> Interval:
+    """Evaluate ``dF/ds`` in a cancellation-stable exact form."""
+
+    cosine = sqrt_interval(1.0 - square_interval(sine))
+    numerator = sine + (2.0 - arc.shear) * (
+        1.0 - 2.0 * square_interval(sine)
+    )
+    return 2.0 - 2.0 * arc.row_step * sine - numerator / cosine
+
+
+def evaluate_boundary_scalar_delta_derivative(
+    arc: CorrelatedArc, sine: Interval
+) -> Interval:
+    """Evaluate ``dF/ddelta`` along the exact scaffold arc."""
+
+    cosine = sqrt_interval(1.0 - square_interval(sine))
+    numerator = (
+        arc.row_step * cosine * sine
+        + arc.shear * square_interval(sine)
+        - 3.0 * arc.shear
+    )
+    return -1.0 + numerator / arc.p
+
+
+def boundary_scalar_convexity_lower(arc: CorrelatedArc) -> Interval:
+    """Bound ``d^2F/ds^2`` below on the full sine interval.
+
+    The factor ``g(s)=s*(3-2*s^2)`` is decreasing for
+    ``s>=3/4``.  Also ``cos(s)^3`` is decreasing there.  Keeping those
+    two monotonicities before interval evaluation avoids the dependency
+    loss in a direct second-derivative box.
+    """
+
+    sine_upper = parameter_box(SINE_MAX, SINE_MAX)
+    g_floor = sine_upper * (
+        3.0 - 2.0 * square_interval(sine_upper)
+    )
+    sine_lower = parameter_box(SINE_MIN, SINE_MIN)
+    cosine_cap = sqrt_interval(1.0 - square_interval(sine_lower))
+    cosine_cube_cap = square_interval(cosine_cap) * cosine_cap
+    numerator_floor = (2.0 - arc.shear) * g_floor - 1.0
+    return numerator_floor / cosine_cube_cap - 2.0 * arc.row_step
+
+
+@functools.lru_cache(maxsize=None)
+def boundary_scalar_audit(increment: Fraction) -> BoundaryScalarAudit:
+    """Prove the scalar positive globally by monotonicity and convexity."""
+
+    increment = Fraction(increment)
+    increment_interval = production.interval_from_fraction(increment)
+    whole_delta = parameter_box(0.0, increment_interval.hi)
+    whole_sine = parameter_box(SINE_MIN, SINE_MAX)
+    delta_derivative = evaluate_boundary_scalar_delta_derivative(
+        correlated_arc(whole_delta), whole_sine
+    )
+    if delta_derivative.hi >= 0.0:
+        raise AssertionError(
+            f"boundary scalar is not certified decreasing: {delta_derivative}"
+        )
+
+    endpoint_arc = correlated_arc(increment_interval)
+    sine_convexity = boundary_scalar_convexity_lower(endpoint_arc)
+    if sine_convexity.lo <= 0.0:
+        raise AssertionError(
+            f"boundary scalar is not certified convex: {sine_convexity}"
+        )
+
+    tangent_sine = parameter_box(
+        SCALAR_TANGENT_SINE, SCALAR_TANGENT_SINE
+    )
+    tangent_value = evaluate_boundary_scalar(endpoint_arc, tangent_sine)
+    tangent_derivative = evaluate_boundary_scalar_sine_derivative(
+        endpoint_arc, tangent_sine
+    )
+    sine_offset = whole_sine - tangent_sine
+    tangent_correction = tangent_derivative * sine_offset
+    global_lower_bound = (tangent_value + tangent_correction).lo
+    if global_lower_bound <= 0.0:
+        raise AssertionError(
+            "convex tangent does not prove a positive boundary scalar: "
+            f"value={tangent_value} derivative={tangent_derivative} "
+            f"correction={tangent_correction}"
+        )
+    return BoundaryScalarAudit(
+        increment=increment,
+        delta_derivative=delta_derivative,
+        sine_convexity=sine_convexity,
+        tangent_sine=SCALAR_TANGENT_SINE,
+        tangent_value=tangent_value,
+        tangent_derivative=tangent_derivative,
+        tangent_correction=tangent_correction,
+        global_lower_bound=global_lower_bound,
     )
 
 
@@ -408,7 +620,15 @@ def evaluate_centered(box: Box, lower_orientation: bool) -> dict[str, Interval]:
     )
     carrier_bottom = base_bottom + bottom_increment
 
-    base_f = base_bottom - defect_overhang * sine
+    raw_base_f = base_bottom - defect_overhang * sine
+    scalar_floor = boundary_scalar_audit(
+        MAX_INCREMENT
+    ).global_lower_bound
+    if raw_base_f.hi < scalar_floor:
+        raise ArithmeticError(
+            "local scalar enclosure misses the certified global floor"
+        )
+    base_f = Interval(max(raw_base_f.lo, scalar_floor), raw_base_f.hi)
     base_fa = 1.0 - cosine - defect_overhang
 
     if lower_orientation:
@@ -639,88 +859,83 @@ def update_leaf_transcript(
     digest.update(("|".join(fields) + "\n").encode("ascii"))
 
 
-def certify_boundary_scalar(
-    delta_splits: int, sine_splits: int
-) -> dict[str, object]:
-    """Give a quantitative interval lower bound for the tight scalar F."""
+def certify_boundary_scalar() -> dict[str, object]:
+    """Serialize the convex-tangent proof of the tight scalar ``F``."""
 
-    if delta_splits <= 0 or sine_splits <= 0:
-        raise ValueError((delta_splits, sine_splits))
-    delta_bounds = [
-        DELTA_MAX_I.hi * index / delta_splits
-        for index in range(delta_splits + 1)
-    ]
-    sine_bounds = [
-        SINE_MIN
-        + (SINE_MAX - SINE_MIN) * index / sine_splits
-        for index in range(sine_splits + 1)
-    ]
-    minimum = math.inf
-    tightest: dict[str, object] | None = None
-    transcript = hashlib.sha256()
-    for delta_index in range(delta_splits):
-        geometry = correlated_geometry(
-            parameter_box(
-                delta_bounds[delta_index],
-                delta_bounds[delta_index + 1],
-            )
-        )
-        for sine_index in range(sine_splits):
-            sine = parameter_box(
-                sine_bounds[sine_index],
-                sine_bounds[sine_index + 1],
-            )
-            cosine = sqrt_interval(1.0 - square_interval(sine))
-            defect_overhang = (
-                geometry.horizontal_step * cosine
-                + geometry.row_step * sine
-                - 1.0
-            )
-            base_bottom = (
-                cosine
-                + sine
-                - geometry.wall_distance
-                - cosine * sine
-            )
-            value = base_bottom - defect_overhang * sine
-            transcript.update(
-                (
-                    "|".join(
-                        (
-                            str(delta_index),
-                            str(sine_index),
-                            delta_bounds[delta_index].hex(),
-                            delta_bounds[delta_index + 1].hex(),
-                            sine_bounds[sine_index].hex(),
-                            sine_bounds[sine_index + 1].hex(),
-                            value.lo.hex(),
-                            value.hi.hex(),
-                        )
-                    )
-                    + "\n"
-                ).encode("ascii")
-            )
-            if value.lo < minimum:
-                minimum = value.lo
-                tightest = {
-                    "delta_hex": [
-                        delta_bounds[delta_index].hex(),
-                        delta_bounds[delta_index + 1].hex(),
-                    ],
-                    "sine_hex": [
-                        sine_bounds[sine_index].hex(),
-                        sine_bounds[sine_index + 1].hex(),
-                    ],
-                    "interval_hex": interval_record(value),
-                }
-    assert tightest is not None and minimum > 0.0
+    audit = boundary_scalar_audit(MAX_INCREMENT)
+    fields = (
+        str(audit.increment),
+        audit.delta_derivative.lo.hex(),
+        audit.delta_derivative.hi.hex(),
+        audit.sine_convexity.lo.hex(),
+        audit.sine_convexity.hi.hex(),
+        audit.tangent_sine.hex(),
+        audit.tangent_value.lo.hex(),
+        audit.tangent_value.hi.hex(),
+        audit.tangent_derivative.lo.hex(),
+        audit.tangent_derivative.hi.hex(),
+        audit.tangent_correction.lo.hex(),
+        audit.tangent_correction.hi.hex(),
+        audit.global_lower_bound.hex(),
+    )
+    transcript = hashlib.sha256(("|".join(fields) + "\n").encode("ascii"))
     return {
-        "delta_splits": delta_splits,
-        "sine_splits": sine_splits,
-        "box_count": delta_splits * sine_splits,
-        "global_lower_bound": minimum,
-        "tightest_box": tightest,
+        "method": (
+            "F decreases in delta; at the terminal delta it is strictly "
+            "convex in sine, so one certified tangent is a global lower "
+            "support"
+        ),
+        "delta_derivative_interval_hex": interval_record(
+            audit.delta_derivative
+        ),
+        "sine_convexity_interval_hex": interval_record(
+            audit.sine_convexity
+        ),
+        "tangent_sine_hex": audit.tangent_sine.hex(),
+        "tangent_value_interval_hex": interval_record(
+            audit.tangent_value
+        ),
+        "tangent_derivative_interval_hex": interval_record(
+            audit.tangent_derivative
+        ),
+        "tangent_correction_interval_hex": interval_record(
+            audit.tangent_correction
+        ),
+        "global_lower_bound": audit.global_lower_bound,
         "transcript_sha256": transcript.hexdigest(),
+    }
+
+
+SCALAR_CEILING_LOWER = Fraction(1_425_518_882, 10**12)
+SCALAR_CEILING_UPPER = Fraction(1_425_518_883, 10**12)
+
+
+def certify_scalar_ceiling() -> dict[str, object]:
+    """Bracket the genuine zero of the boundary scalar within ``1e-12``."""
+
+    lower_audit = boundary_scalar_audit(SCALAR_CEILING_LOWER)
+    upper_arc = correlated_arc(
+        production.interval_from_fraction(SCALAR_CEILING_UPPER)
+    )
+    witness_sine = parameter_box(
+        SCALAR_TANGENT_SINE, SCALAR_TANGENT_SINE
+    )
+    upper_witness = evaluate_boundary_scalar(upper_arc, witness_sine)
+    if upper_witness.hi >= 0.0:
+        raise AssertionError(
+            f"scalar ceiling upper witness is not negative: {upper_witness}"
+        )
+    return {
+        "lower": str(SCALAR_CEILING_LOWER),
+        "upper": str(SCALAR_CEILING_UPPER),
+        "width": str(SCALAR_CEILING_UPPER - SCALAR_CEILING_LOWER),
+        "lower_global_margin": lower_audit.global_lower_bound,
+        "upper_witness_sine_hex": SCALAR_TANGENT_SINE.hex(),
+        "upper_witness_interval_hex": interval_record(upper_witness),
+        "conclusion": (
+            "the uniform equal-orientation scalar ceiling lies in this "
+            "interval"
+        ),
     }
 
 
@@ -863,18 +1078,16 @@ def inversion_record(
 @functools.lru_cache(maxsize=None)
 def generate_certificate(
     max_depth: int = DEFAULT_MAX_DEPTH,
-    scalar_delta_splits: int = DEFAULT_SCALAR_DELTA_SPLITS,
-    scalar_sine_splits: int = DEFAULT_SCALAR_SINE_SPLITS,
 ) -> dict[str, object]:
     """Generate the deterministic correlated outer-range certificate."""
 
     centred_identities = audit_centered_reformulation()
+    scalar_identities = audit_boundary_scalar_identities()
     gap_coordinates = audit_gap_coordinates()
     exact = audit_exact_transfer()
     inversion = audit_scaffold_inversion()
-    scalar = certify_boundary_scalar(
-        scalar_delta_splits, scalar_sine_splits
-    )
+    scalar = certify_boundary_scalar()
+    scalar_ceiling = certify_scalar_ceiling()
     lower = certify_branch(True, max_depth)
     upper = certify_branch(False, max_depth)
     certified = (
@@ -945,7 +1158,9 @@ def generate_certificate(
             "q": "sqrt(1-r^2)",
             "stable_h": "1-q=r^2/(1+q)",
             "projection_evaluation": (
-                "intersection of direct and equal-orientation-centred forms"
+                "intersection of direct and equal-orientation-centred forms; "
+                "the centred base scalar is intersected with its global "
+                "convex-tangent lower bound"
             ),
             "split_rule": "three-coordinate deterministic lookahead",
             "maximum_depth_limit": max_depth,
@@ -954,7 +1169,9 @@ def generate_certificate(
         "exact_centered_reformulation_identities": list(
             centred_identities
         ),
+        "exact_boundary_scalar_identities": list(scalar_identities),
         "boundary_scalar": scalar,
+        "boundary_scalar_ceiling": scalar_ceiling,
         "branches": {
             "S<=s": asdict(lower),
             "S>=s": asdict(upper),
@@ -1002,11 +1219,7 @@ def replay_certificate(
     parameters = recorded["parameterization"]
     scalar = recorded["boundary_scalar"]
     regenerated_text = render_certificate(
-        generate_certificate(
-            int(parameters["maximum_depth_limit"]),
-            int(scalar["delta_splits"]),
-            int(scalar["sine_splits"]),
-        )
+        generate_certificate(int(parameters["maximum_depth_limit"]))
     )
     if recorded_text != regenerated_text:
         raise AssertionError(f"certificate replay differs from {path}")
@@ -1052,26 +1265,10 @@ def main() -> None:
         help="regenerate and write --certificate instead of replaying it",
     )
     parser.add_argument("--max-depth", type=int, default=DEFAULT_MAX_DEPTH)
-    parser.add_argument(
-        "--scalar-delta-splits",
-        type=int,
-        default=DEFAULT_SCALAR_DELTA_SPLITS,
-    )
-    parser.add_argument(
-        "--scalar-sine-splits",
-        type=int,
-        default=DEFAULT_SCALAR_SINE_SPLITS,
-    )
     args = parser.parse_args()
 
     if args.write_certificate:
-        text = render_certificate(
-            generate_certificate(
-                args.max_depth,
-                args.scalar_delta_splits,
-                args.scalar_sine_splits,
-            )
-        )
+        text = render_certificate(generate_certificate(args.max_depth))
         args.certificate.parent.mkdir(parents=True, exist_ok=True)
         args.certificate.write_text(text, encoding="utf-8", newline="\n")
         print(
