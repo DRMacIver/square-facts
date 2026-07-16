@@ -890,33 +890,47 @@ open cells.
 ### Historical diagnostics for the former \(s(17)>4.6\) target
 
 The active \(s(17)\) proof project is now documented separately in
-`doc/s17_lower_bound_research_state.md`.  It proves the concrete bound
+`doc/s17_lower_bound_research_state.md`.  Its promoted theorem is the
+concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+\frac{481}{250000}
-     =4.447132382054341\ldots
+s(17)>\frac{40\sqrt2+19}{17}+\frac3{1000}
+     =4.448208382054341291\ldots .
 \]
-by a deformed Green scaffold.  The old single-point \(R0\) and \(L2\) outer
-implications genuinely fail beyond their scalar ceiling near
-\(0.001425518882\); the promoted proof bypasses them with disjunctive losses
-and three separately certified repairs.  Its post-outer finite ledger closes
-in the sequence \(291\to123\to85\to0\) over 366,084 rows.  The inherited
-\(T12\Rightarrow p_{13}\) loss genuinely fails just above increment
-\(0.001924054\), so subdivision of the current lemma cannot produce the next
-rung.  A promoted solver-free certificate supplies one new correlation:
-\(L2+T13\Rightarrow p_{13}\) unused uniformly through increment \(1/200\),
-with all 512 SAT branches closed and minimum margin
-\(4.61593764933\times10^{-6}\).  The leading next-rung candidate targets
-increment \(3/1000\): replace the failing implication by
-\(T12\Rightarrow(p_{12}\text{ lost})\lor(p_{13}\text{ lost})\), and in the
-singleton-\(p_{13}\) branch prove that simultaneous \(L1+T12\) makes
-\(p_{10}\) unused.  The exact finite ledger closes under these assumptions,
-but their geometric certificates are still in progress.  The present
-two-channel classification has its first structural ceiling at
-\(0.0050480663\ldots\).  Values beyond \(481/250000\) remain working targets,
-not promoted bounds.  The material below records older side-\(4.6\) local
-experiments and dead ends.  Files under `continuity-work/` are historical data
-sources for those experiments, not the home or authoritative state of the
-\(s(17)\) project.
+This is an explicit numerical separation, not merely a proof that the
+published endpoint bound is strict.  The full aggregate replay passes: it
+checks all twelve certificate manifests, 18 classification faces and 6
+defects, 25 tube cases, 25 carrier types, 10,339 carrier sets, 4 top cases,
+and 468,685 finite rows with zero failures and minimum reserve zero.  Its
+minimum Farkas margin is \(1.06771235531\times10^{-9}\).  Compact attainment
+makes the displayed inequality strict.  This supersedes the previous
+\(481/250000\) deformation theorem.
+
+The new \(T12\) architecture replaces the false unconditional loss by
+\(T12\Rightarrow(p_{12}\text{ lost})\lor(p_{13}\text{ lost})\).  In the
+singleton-\(p_{13}\) escape, a second correlated certificate makes
+\(p_{10}\) lost using the \(p_5,p_9\) exclusions, without an \(L1\)
+hypothesis; an orientation guard then supports a midpoint certificate
+deleting the co-hit edge \((p_{10},p_{14})\).  Generic defect midpoints delete
+each selected tube's endpoint co-hit edge, with the \(R1\) edge
+\((p_6,p_{10})\) essential.  The separate certified statements
+\(L2+T13\Rightarrow p_{13}\) unused and
+\(L1+T12\Rightarrow\neg(9,13)\) supply the other new repairs.  The resulting
+exact ledger checks 468,685 rows---263,483 without \(T12\), 102,601 in the
+\(p_{13}\)-lost branch, and 102,601 in the singleton escape---with zero
+failures and minimum reserve zero.  The corrected v3 \(L2+T13\) certificate
+is pinned to increment \(3/1000\) and channel radius \(7/25\); it closes all
+512 branches in 86,122 nodes with minimum strict margin
+\(4.60611504579\times10^{-5}\).  A previous uniform-through-\(1/200\) claim
+was retired after aggregate validation caught an unjustified monotonic reuse
+of a target-specific parameter package.
+
+The present two-channel classification has its first structural ceiling at
+increment \(0.0050480663\ldots\).  The old 366,084-row post-outer ledger,
+unconditional extra \(T13\) loss, and the claim that \(L1\) is essential to
+the \(p_{10}\) escape are historical rather than live proof inputs.  The
+material below records still older side-\(4.6\) experiments and dead ends.
+Files under `continuity-work/` are historical data sources for those
+experiments, not the home or authoritative state of the \(s(17)\) project.
 
 The targeted wall/corner audit for s(17) > 4.6 is now resolved locally; the
 full derivations are in [s17-conjectures.tex](s17-conjectures.tex) and the
