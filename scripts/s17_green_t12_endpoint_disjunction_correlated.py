@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""Certify the T12 endpoint disjunction at increment ``19/5000``.
+"""Certify the nested T12 endpoint handoff at increment ``1/250``.
 
-Claim: a closed T12 channel square forces p12 or p13 to be lost.  If both
-points had singleton owners, choose escape faces and a separating SAT axis
-for each owner.  All but two p13 branches and eight p12 branches are excluded
-over the full channel-angle interval.  The two p13 residual branches are
-excluded up to r=3/20; the eight p12 residual branches are grouped into two
-weaker LPs and excluded from r=183/1000.  On the middle slab the four grouped
-branch pairs are excluded while retaining the shared channel translation
-variables y,zeta in one six-variable LP.
+For a closed T12 channel, every possible singleton p13 owner is excluded
+except two canonical branches with ``r>=3/20``.  Conditional on that handoff,
+every possible singleton p12 owner is excluded except two grouped branches
+on ``3/20<=r<=183/1000`` with its reduced orientation in the displayed
+window.  Thus the theorem exposes three alternatives: p13 is lost; p13 has
+its canonical owner while p12 is lost; or both canonical singleton owners
+survive in one precisely bounded double-singleton residual branch.
 
 Generation uses SciPy only to propose dyadic multipliers.  It deterministically
 tries a parent's proposed multiplier on each child before resolving the child
-LP, and the coupled trees also retain the two most recent proposals.  Replay
-verifies the stored tree with outward binary64 interval arithmetic and imports
-no optimizer.  This is a standalone local proof certificate, not an atlas
-bound source.
+LP.  Replay verifies the stored tree with outward binary64 interval arithmetic
+and imports no optimizer.  This is a standalone local proof certificate, not
+an atlas bound source.
 """
 
 from __future__ import annotations
@@ -41,9 +39,9 @@ DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates"
     / "s17-green-t12-endpoint-disjunction-correlated.cert.json"
 )
-KIND = "s17_green_t12_endpoint_disjunction_correlated_farkas_v1"
-DELTA = Fraction(19, 5000)
-RADIUS = Fraction(47, 200)
+KIND = "s17_green_t12_endpoint_residual_correlated_farkas_v2"
+DELTA = Fraction(1, 250)
+RADIUS = Fraction(241, 1000)
 CUT_LEFT = Fraction(3, 20)
 CUT_RIGHT = Fraction(183, 1000)
 MAX_DEPTH_TWO = 48
@@ -194,6 +192,10 @@ def validate_channel_domain() -> dict[str, Any]:
     }
 
 
+# Retired diagnostic for the old four coupled middle-box relaxations.  Those
+# relaxations become feasible at delta=1/250 and are intentionally absent from
+# generate(), replay(), and the theorem statement.  Keeping the exact row audit
+# here makes that dead end reproducible without allowing it into the certificate.
 def validate_row_signs() -> dict[str, Any]:
     """Audit the retained channel variables and their triangle constraints."""
 
@@ -455,6 +457,7 @@ def replay2(endpoint, tree, box, root_r, branch):
     return combine_stats(left, right)
 
 
+# Retired coupled-relaxation implementation; see validate_row_signs().
 @dataclass(frozen=True)
 class Box6:
     r: Interval
@@ -726,21 +729,17 @@ def owner_specs():
         for side, a_range in A12_GUARDS:
             specs.append((f"p12-grouped-middle-{side}", 12, branch,
                           MIDDLE_R, a_range))
-    for branch in P13_RESIDUAL_BRANCHES:
-        for side, a_range in A13_GUARDS:
-            specs.append((f"p13-critical-middle-{side}", 13, branch,
-                          MIDDLE_R, a_range))
     return tuple(specs)
 
 
 def validate_coverage_manifest() -> dict[str, Any]:
-    """Audit the finite/disjunctive cover used by Lemma A.
+    """Audit the finite cover and the exact residual branch interface.
 
     Exact noncritical branches are impossible on the full angle interval.
     Dropping p12's second escape-face row groups its eight critical exact
-    branches into two weaker LPs.  The remaining middle rectangle is the
-    product of the two displayed owner-angle windows and is covered by the
-    shared-translation LP.
+    branches into two weaker LPs.  What remains is deliberately handed to the
+    conditional double-singleton lemma rather than falsely closed by an
+    orientation-decoupled relaxation.
     """
 
     p13_noncritical = {
@@ -757,7 +756,7 @@ def validate_coverage_manifest() -> dict[str, Any]:
         for second in m.FACES
     }
     assert expanded_grouped == P12_CRITICAL_EXACT
-    assert len(owner_specs()) == 258
+    assert len(owner_specs()) == 254
     return {
         "all_exact_branches_per_endpoint": 128,
         "p13_noncritical_full": 126,
@@ -766,9 +765,12 @@ def validate_coverage_manifest() -> dict[str, Any]:
         "p12_critical_exact_grouped": 8,
         "p12_grouped_branches": len(P12_GROUPED),
         "owner_tree_records": len(owner_specs()),
-        "combined_tree_records": len(P12_GROUPED) * len(P13_RESIDUAL_BRANCHES),
+        "combined_tree_records": 0,
+        "double_singleton_residual_handed_off": True,
         "middle_r": interval_hex(MIDDLE_R),
         "p12_middle_window": interval_hex(A12_WINDOW),
+        # Recorded only so the retired coupled-relaxation diagnostic remains
+        # reproducible; it is not part of the residual theorem statement.
         "p13_middle_window": interval_hex(A13_WINDOW),
     }
 
@@ -780,14 +782,26 @@ def expected_statement() -> dict[str, Any]:
         "delta": str(DELTA),
         "channel_radius": str(RADIUS),
         "trigger": "T12",
-        "conclusion_any": ["p12_lost", "p13_lost"],
+        "conclusion_cases": ["p13_lost", "p13_singleton_handoff"],
         "cuts": [str(CUT_LEFT), str(CUT_RIGHT)],
-        "p12_owner_window": [str(value) for value in A12_WINDOW_EXACT],
-        "p13_owner_window": [str(value) for value in A13_WINDOW_EXACT],
         "p13_singleton_handoff": {
             "channel_reduced_interval": [str(CUT_LEFT), str(RADIUS)],
-            "residual_qd_branches": [
+            "residual_owner_branches": [
                 list(branch) for branch in P13_RESIDUAL_BRANCHES
+            ],
+            "conditional_p12_cases": [
+                "p12_lost",
+                "p12_singleton_handoff",
+            ],
+        },
+        "p12_singleton_handoff": {
+            "channel_reduced_interval": [str(CUT_LEFT), str(CUT_RIGHT)],
+            "owner_reduced_interval": [
+                str(value) for value in A12_WINDOW_EXACT
+            ],
+            "p8_escape_face": "f-",
+            "residual_qd_choices": [
+                [branch[2], branch[3]] for branch in P12_GROUPED
             ],
         },
     }
@@ -803,19 +817,12 @@ def generate():
         if index % 16 == 0 or index == len(specs):
             print(f"generated owner tree {index}/{len(specs)}",
                   file=sys.stderr, flush=True)
-    for p12_branch in P12_GROUPED:
-        for p13_branch in P13_RESIDUAL_BRANCHES:
-            tree = tree6(Box6(MIDDLE_R, A12_WINDOW, A13_WINDOW),
-                         p12_branch, p13_branch)
-            records.append(["combined", list(p12_branch), list(p13_branch), tree])
-            print(f"generated combined tree {list(p12_branch)} x {list(p13_branch)}",
-                  file=sys.stderr, flush=True)
     payload = {
         "kind": KIND,
         "status": "certified",
         "statement": expected_statement(),
         "channel_domain_audit": validate_channel_domain(),
-        "row_sign_audit": validate_row_signs(),
+        "identity_audit": m.validate_exact_identities(),
         "coverage_audit": validate_coverage_manifest(),
         "records": records,
     }
@@ -830,32 +837,18 @@ def replay(payload):
     assert payload["status"] == "certified"
     assert payload["statement"] == expected_statement()
     assert payload["channel_domain_audit"] == validate_channel_domain()
-    assert payload["row_sign_audit"] == validate_row_signs()
+    assert payload["identity_audit"] == m.validate_exact_identities()
     assert payload["coverage_audit"] == validate_coverage_manifest()
     stats_rows = []
     specs = owner_specs()
-    owner_records = payload["records"][:len(specs)]
-    combined_records = payload["records"][len(specs):]
-    assert len(owner_records) == len(specs)
-    for record, spec in zip(owner_records, specs, strict=True):
+    records = payload["records"]
+    assert len(records) == len(specs)
+    for record, spec in zip(records, specs, strict=True):
         label, endpoint, branch, root_r, root_a = spec
         assert record[:6] == ["owner", label, endpoint, list(branch),
                               interval_hex(root_r), interval_hex(root_a)]
         stats_rows.append(replay2(endpoint, record[6], Box2(root_r, root_a),
                                   root_r, branch))
-    combined_specs = tuple(itertools.product(
-        P12_GROUPED, P13_RESIDUAL_BRANCHES
-    ))
-    assert len(combined_records) == len(combined_specs)
-    for record, (p12_branch, p13_branch) in zip(
-        combined_records, combined_specs, strict=True
-    ):
-        assert record[:3] == ["combined", list(p12_branch), list(p13_branch)]
-        stats_rows.append(replay6(
-            record[3], Box6(MIDDLE_R, A12_WINDOW, A13_WINDOW),
-            p12_branch, p13_branch,
-        ))
-    records = payload["records"]
     assert payload["transcript_sha256"] == hashlib.sha256(
         json.dumps(records, separators=(",", ":"), sort_keys=True).encode("ascii")
     ).hexdigest()

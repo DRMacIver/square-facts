@@ -18,10 +18,10 @@ import s17_green_t12_endpoint_disjunction_correlated as disjunction  # noqa: E40
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "73cdb75a583123b0af4be28405418f0d0a9671fa5bd43570c5bb4573c3498b20"
+    "8c853c5e7c321e8d40c3194f269e86c460bd9071e3d6b29ff4bdc16e653cdcd4"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "d4b86c186a7e6c835ae8a81ce9d09c695fa4f5333c522370ccba9c39c70424db"
+    "6bbaa626ba0676c2ec1733464f5b861b03c5e889e761ddf5636de5e680829af8"
 )
 
 
@@ -30,27 +30,38 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
     domain = disjunction.validate_channel_domain()
     coverage = disjunction.validate_coverage_manifest()
 
-    assert disjunction.DELTA == Fraction(19, 5000)
-    assert disjunction.m.DELTA_EXACT == Fraction(19, 5000)
-    assert disjunction.RADIUS == Fraction(47, 200)
+    assert disjunction.DELTA == Fraction(1, 250)
+    assert disjunction.m.DELTA_EXACT == Fraction(1, 250)
+    assert disjunction.RADIUS == Fraction(241, 1000)
     assert statement == {
-        "delta": "19/5000",
-        "channel_radius": "47/200",
+        "delta": "1/250",
+        "channel_radius": "241/1000",
         "trigger": "T12",
-        "conclusion_any": ["p12_lost", "p13_lost"],
+        "conclusion_cases": ["p13_lost", "p13_singleton_handoff"],
         "cuts": ["3/20", "183/1000"],
-        "p12_owner_window": ["-19/100", "-3/25"],
-        "p13_owner_window": ["-41/200", "-7/40"],
         "p13_singleton_handoff": {
-            "channel_reduced_interval": ["3/20", "47/200"],
-            "residual_qd_branches": [
+            "channel_reduced_interval": ["3/20", "241/1000"],
+            "residual_owner_branches": [
                 ["e-", "e+", "owner_f", -1],
                 ["e-", "e+", "q_e", 1],
             ],
+            "conditional_p12_cases": [
+                "p12_lost",
+                "p12_singleton_handoff",
+            ],
+        },
+        "p12_singleton_handoff": {
+            "channel_reduced_interval": ["3/20", "183/1000"],
+            "owner_reduced_interval": ["-19/100", "-3/25"],
+            "p8_escape_face": "f-",
+            "residual_qd_choices": [
+                ["owner_e", -1],
+                ["q_f", -1],
+            ],
         },
     }
-    assert domain["radius_square"] == "2209/40000"
-    assert domain["kappa_exact_lower"] == "37791/80000"
+    assert domain["radius_square"] == "58081/1000000"
+    assert domain["kappa_exact_lower"] == "941919/2000000"
     assert domain["angular_cost_identity"] == (
         "A'(x)=(sqrt(2-x)-1)/(2*sqrt(2-x))>0 for 0<=x<1"
     )
@@ -61,12 +72,13 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
     assert coverage["p13_critical_left"] == 2
     assert coverage["p12_noncritical_full"] == 120
     assert coverage["p12_critical_exact_grouped"] == 8
-    assert coverage["owner_tree_records"] == 258
-    assert coverage["combined_tree_records"] == 4
-    assert len(disjunction.owner_specs()) == 258
+    assert coverage["owner_tree_records"] == 254
+    assert coverage["combined_tree_records"] == 0
+    assert coverage["double_singleton_residual_handed_off"] is True
+    assert len(disjunction.owner_specs()) == 254
 
 
-def test_grouping_and_shared_channel_row_signs_are_audited() -> None:
+def test_grouping_and_channel_elimination_identities_are_audited() -> None:
     expanded_grouped = {
         (first, second, axis, sign)
         for first, _, axis, sign in disjunction.P12_GROUPED
@@ -74,19 +86,9 @@ def test_grouping_and_shared_channel_row_signs_are_audited() -> None:
     }
     assert expanded_grouped == disjunction.P12_CRITICAL_EXACT
 
-    audit = disjunction.validate_row_signs()
-    assert audit["symbolic_identity"] == (
-        "rhs-lhs equals signed SAT separation slack"
-    )
-    assert audit["triangle"] == [
-        "y>=0",
-        "y<=h",
-        "zeta<=y/kappa",
-        "-zeta<=y/kappa",
-    ]
-    assert audit["checked_residual_branch_pairs"] == 4
-    assert audit["combined_rows_per_pair"] == 25
-    assert audit["separating_row_indices"] == [9, 20]
+    audit = disjunction.m.validate_exact_identities()
+    assert audit["channel_depth"] == "d=d0+y with y=eta-A-tau"
+    assert audit["triangle_maximum"] == "h*max(0,cy+abs(cz)/kappa)"
 
 
 def test_parameter_injection_does_not_poison_sys_modules(monkeypatch) -> None:
@@ -121,22 +123,13 @@ def test_replay_rejects_noncanonical_hex_and_sparse_duplicates() -> None:
     row = (
         disjunction.ZERO,
         disjunction.ZERO,
-        disjunction.ZERO,
-        disjunction.ZERO,
-        disjunction.ZERO,
-        disjunction.ZERO,
         -disjunction.ONE,
     )
     weight = (0.5).hex()
     with pytest.raises(AssertionError):
-        disjunction.replay_weights6(
-            [row], [[0, weight], [0, weight]],
-            disjunction.ZERO, disjunction.ONE,
-        )
+        disjunction.m.replay_weights([row], [[0, weight], [0, weight]])
     with pytest.raises(AssertionError):
-        disjunction.replay_weights6(
-            [row], [[1, weight]], disjunction.ZERO, disjunction.ONE,
-        )
+        disjunction.m.replay_weights([row], [[1, weight]])
 
 
 def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
@@ -151,13 +144,13 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
     summary = disjunction.replay_certificate()
 
     assert summary == {
-        "records": 262,
-        "leaves": 1_126_102,
-        "prunes": 796,
-        "splits": 1_126_636,
-        "nodes": 2_253_534,
-        "maximum_depth": 35,
-        "minimum_margin": float.fromhex("0x1.ac619c19bffffp-39"),
+        "records": 254,
+        "leaves": 189_011,
+        "prunes": 399,
+        "splits": 189_156,
+        "nodes": 378_566,
+        "maximum_depth": 34,
+        "minimum_margin": float.fromhex("0x1.a5103bffc7fffp-33"),
     }
     certificate = json.loads(
         disjunction.DEFAULT_CERTIFICATE.read_text(encoding="utf-8")
