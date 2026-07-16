@@ -13,7 +13,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "scripts"))
 
-import s17_green_deformed_target as target  # noqa: E402
 import s17_green_t12_l1_cohit_correlated as correlated  # noqa: E402
 
 
@@ -36,8 +35,8 @@ def test_exact_elimination_identities_and_domain_are_pinned() -> None:
     identities = correlated.validate_exact_identities()
     domain = correlated.validate_domain(geometry)
 
-    assert correlated.DEFAULT_INCREMENT == target.TARGET_INCREMENT
-    assert correlated.DEFAULT_CHANNEL_RADIUS == target.CHANNEL_RADIUS
+    assert correlated.DEFAULT_INCREMENT == Fraction(1, 10_000)
+    assert correlated.DEFAULT_CHANNEL_RADIUS == Fraction(1, 20)
     assert identities["channel_triangle"] == (
         "h*max(0,cy+abs(cz)/kappa)"
     )

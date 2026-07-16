@@ -12,7 +12,7 @@ import s17_green_adjacent_threading_perturbation as adjacent  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "3fef0f6b7b1e61bf4e521bfd3176b95e54ae1545d6ea7ce03eb43530ed3f67c3"
+    "0edacd1c0580be102eafdd9d141c8b3019106d4d8b0aa3951e791e84070daa21"
 )
 
 
@@ -82,9 +82,9 @@ def test_eight_by_eight_cover_proves_every_axis_for_every_adjacent_pair() -> Non
     assert set(pair_bounds) == {"L0-L1", "L1-L2", "R0-R1", "R1-R2"}
     for bounds in pair_bounds.values():
         assert set(bounds) == set(adjacent.AXIS_NAMES)
-        assert max(bounds[name]["upper"] for name in ("n0", "n1")) < -0.024
-        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.069
-    assert certificate["maximum_adjacent_axis_gap_upper_bound"] < -0.024
+        assert max(bounds[name]["upper"] for name in ("n0", "n1")) < -0.023
+        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.067
+    assert certificate["maximum_adjacent_axis_gap_upper_bound"] < -0.023
     assert certificate["statement"]["boundary_scaffold_contacts_allowed"] is True
 
 
@@ -113,7 +113,7 @@ def test_committed_certificate_replays_byte_for_byte_with_pinned_hash() -> None:
     summary = adjacent.replay_certificate(path)
     assert summary.pairs == 4
     assert summary.boxes == 256
-    assert summary.maximum_axis_gap < -0.024
+    assert summary.maximum_axis_gap < -0.023
     assert summary.same_tube_length_reserve > 0.989
     assert summary.sha256 == EXPECTED_CERTIFICATE_SHA256
 

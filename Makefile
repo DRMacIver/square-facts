@@ -103,7 +103,7 @@ verify-s17-green-t12-loss:
 
 verify-s17-green-t12-l1-cohit:
 	$(PYTHON) scripts/s17_green_t12_l1_cohit.py --certificate \
-		doc/certificates/s17-green-t12-l1-cohit-correlated.cert.json
+		doc/certificates/s17-green-t12-l1-cohit-correlated-range.cert.json
 
 verify-s17-green-top-channel-cohits:
 	$(PYTHON) scripts/s17_green_top_channel_midpoint.py
@@ -125,7 +125,7 @@ verify-s17-green-adjacent-threading-perturbation:
 	$(PYTHON) scripts/s17_green_adjacent_threading_perturbation.py
 
 verify-s17-green-deformed-outer-packages:
-	$(PYTHON) scripts/s17_green_deformed_outer_packages.py
+	$(PYTHON) scripts/s17_green_deformed_outer_correlated_range.py
 
 verify-s17-green-deformed-carrier-graph:
 	$(PYTHON) scripts/s17_green_deformed_carrier_graph.py

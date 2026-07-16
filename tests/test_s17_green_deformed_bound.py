@@ -18,12 +18,12 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
     bound.audit_increment_alignment()
     certificates = bound.audit_certificate_manifest_alignment()
 
-    assert len(certificates) == 6
+    assert len(certificates) == 7
     assert all(certificate["status"] == "certified" for certificate in certificates)
-    assert bound.TARGET_INCREMENT == Fraction(1, 10_000)
+    assert bound.TARGET_INCREMENT == Fraction(1, 1_000)
     assert sp.simplify(
         bound.TARGET_SIDE
-        - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(1, 10_000))
+        - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(1, 1_000))
     ) == 0
 
 
@@ -34,7 +34,7 @@ def test_incidence_identity_is_the_exact_final_contradiction() -> None:
 def test_unconditional_assembly_closes_every_ledger_row() -> None:
     summary = bound.run_audit(replay_certificates=False)
 
-    assert summary.increment == Fraction(1, 10_000)
+    assert summary.increment == Fraction(1, 1_000)
     assert summary.classification_face_count == 18
     assert summary.classification_defect_count == 6
     assert summary.tube_case_count == 25
@@ -49,4 +49,7 @@ def test_unconditional_assembly_closes_every_ledger_row() -> None:
     assert summary.carrier_minimum_endpoint_surplus == 1
     assert math.isnan(summary.minimum_farkas_margin)
     assert math.isnan(summary.channel_tube_overlap_lower)
-    assert float(sp.N(summary.target_side, 18)) > 4.44530838
+    assert math.isnan(summary.outer_minimum_projection_margin)
+    assert math.isnan(summary.outer_boundary_scalar_margin)
+    assert math.isnan(summary.outer_minimum_exact_margin)
+    assert float(sp.N(summary.target_side, 18)) > 4.44620838
