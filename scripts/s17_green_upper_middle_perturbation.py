@@ -13,7 +13,7 @@ one remains exact.  This checker proves the two local implications
 ``L1 -> (p9 lost or p12 lost)`` and
 ``R1 -> (p6 lost or p3 lost)``.
 
-At the current shared target ``TARGET_INCREMENT=3/1000`` this module supplies
+At the current shared target ``TARGET_INCREMENT=7/2000`` this module supplies
 the exact interval--Bernstein kernel, while the correlated range checker named
 below supplies the production theorem over the full deformation interval.
 
@@ -658,9 +658,12 @@ def audit_deformation_and_first_separator() -> dict[str, object]:
     assert (defect_cap - defect_square).sign() > 0
 
     # The deliberately weaker independent enclosure u+t<=u0+t0+delta
-    # suffices for gamma=1-(u+t)/sqrt(2)>7/200.
+    # gives the exact lower bound for gamma=1-(u+t)/sqrt(2).  The first
+    # separator needs only gamma>(3/250)*(5/2)=3/100: the first factor is
+    # the defect-length excess and the second is the tangent upper bound.
     gamma_lower = 1 - divide_by_sqrt2(U0 + T0 + DELTA)
-    assert (gamma_lower - Fraction(7, 200)).sign() > 0
+    required_gamma_lower = Fraction(3, 100)
+    assert (gamma_lower - required_gamma_lower).sign() > 0
 
     tangent_lower = endpoint.TANGENT_LOWER
     tangent_upper = endpoint.TANGENT_UPPER
@@ -673,7 +676,7 @@ def audit_deformation_and_first_separator() -> dict[str, object]:
     assert tan_upper_numerator > 0  # tan(theta)<5/2
     assert sine_upper_numerator > 0  # sin(theta)<19/20
 
-    positive_order_margin = gamma_lower - Fraction(3, 250) * Fraction(5, 2)
+    positive_order_margin = gamma_lower - required_gamma_lower
     negative_order_margin = Fraction(1, 20) - Fraction(5, 6) * Fraction(3, 250)
     assert positive_order_margin.sign() > 0
     assert negative_order_margin > 0
@@ -698,6 +701,7 @@ def audit_deformation_and_first_separator() -> dict[str, object]:
         },
         "gamma_lower": quadratic_record(gamma_lower),
         "first_separator": {
+            "required_gamma_lower": str(required_gamma_lower),
             "tan_theta_lower": "6/5",
             "tan_theta_upper": "5/2",
             "sin_theta_upper": "19/20",

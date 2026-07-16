@@ -21,7 +21,7 @@ def quadratic_from_record(record: dict[str, object]) -> perturbation.Q:
 
 
 def test_exact_deformation_and_first_separator_bridges() -> None:
-    assert perturbation.DELTA == Fraction(3, 1000)
+    assert perturbation.DELTA == Fraction(7, 2000)
     audit = perturbation.audit_deformation_and_first_separator()
     w_interval = audit["w_interval"]
     first_separator = audit["first_separator"]
@@ -40,10 +40,11 @@ def test_exact_deformation_and_first_separator_bridges() -> None:
         "derivative_facts": ["0<du/dw<1", "-1/2<dt/dw<0"],
     }
     assert quadratic_from_record(audit["gamma_lower"]).sign() > 0
+    assert first_separator["required_gamma_lower"] == "3/100"
     assert quadratic_from_record(first_separator["r1_nonnegative_margin"]).sign() > 0
     assert Fraction(first_separator["r1_negative_margin"]) == Fraction(1, 25)
 
-    # At the production increment 3/1000 the legacy independent parameter
+    # At the production increment 7/2000 the legacy independent parameter
     # box loses the threaded-boundary tangent correlation.  The correlated
     # range checker proves the actual inequality; pin this failure so the
     # legacy kernel cannot accidentally be mistaken for the theorem driver.
