@@ -3,12 +3,15 @@
 
 This script proves only a finite implication.  It assumes the geometric
 packages listed in ``FINITE_INPUT_MANIFEST`` and checks every compatible tube,
-top-channel, and conservative carrier case.  In the T12 case it checks both
+top-channel, and conservative carrier case.  In the T12 case it checks three
 alternatives separately:
 
 * p13 is lost; or
 * p13 has a singleton owner, while p12 and p10 are lost and that owner excludes
-  a closed co-hit square containing p10 and p14.
+  a closed co-hit square containing p10 and p14; or
+* p12 and p13 both have canonical singleton owners, while p10 is lost and the
+  p13 owner excludes a closed co-hit square containing p10 and p14.  If L1 is
+  also selected, the double-singleton geometry additionally loses p8.
 
 The generic defect-midpoint theorem deletes the endpoint co-hit edge of every
 selected tube.  Only the R1 deletion of (p6,p10) is essential for this ledger,
@@ -56,6 +59,7 @@ TOP_PACKAGES = {
 TOP_CHANNEL_CASES = ((), ("T12",), ("T13",), ("T12", "T13"))
 T12_STANDARD = "p13_lost"
 T12_ESCAPE = "p13_singleton_escape"
+T12_DOUBLE = "p12_p13_double_singleton_escape"
 
 TUBE_ENDPOINT_EDGES: dict[str, Carrier] = {
     "L0": (1, 5),
@@ -93,8 +97,10 @@ FINITE_INPUT_MANIFEST = {
     "t12_endpoint_disjunction": {
         T12_STANDARD: ((13,),),
         T12_ESCAPE: ((12,), (10,)),
+        T12_DOUBLE: ((10,),),
     },
     "t12_escape_closed_cohit_edge": (10, 14),
+    "conditional_l1_t12_double_lost_point": 8,
 }
 
 
@@ -129,7 +135,11 @@ def _matching_for_edges(edges: tuple[Carrier, ...]):
 
 
 def _t12_branches(channels: tuple[str, ...]) -> tuple[str, ...]:
-    return (T12_STANDARD, T12_ESCAPE) if "T12" in channels else ("none",)
+    return (
+        (T12_STANDARD, T12_ESCAPE, T12_DOUBLE)
+        if "T12" in channels
+        else ("none",)
+    )
 
 
 @functools.cache
@@ -141,6 +151,10 @@ def _choice_masks(
         required.append((TOP_PACKAGES["T13"].lost_point,))
     if "T12" in channels:
         required.extend(FINITE_INPUT_MANIFEST["t12_endpoint_disjunction"][t12_branch])
+    if "L1" in tubes and t12_branch == T12_DOUBLE:
+        required.append(
+            (FINITE_INPUT_MANIFEST["conditional_l1_t12_double_lost_point"],)
+        )
     if not required:
         return (0,)
     return tuple(
@@ -162,7 +176,7 @@ def _removed_edges(
     edges.extend(TOP_PACKAGES[name].closed_cohit_edge for name in channels)
     if "L1" in selected and "T12" in channels:
         edges.append(FINITE_INPUT_MANIFEST["conditional_l1_t12_edge"])
-    if t12_branch == T12_ESCAPE:
+    if t12_branch in (T12_ESCAPE, T12_DOUBLE):
         edges.append(FINITE_INPUT_MANIFEST["t12_escape_closed_cohit_edge"])
     return _normalized_edges(edges)
 
