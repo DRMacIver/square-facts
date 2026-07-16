@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""Certify the bottom two-tube exclusion at ``delta=3/2000``.
+"""Certify both outer two-tube exclusions at ``delta=3/2000``.
 
 Let ``F_R`` be an empty unit square threaded by ``R0=(p2,p6)`` and
 ``F_L`` an empty unit square threaded by ``L0=(p1,p5)``.  This checker proves
 that no contained unit square ``D`` whose interior contains ``p2`` can be
-interior-disjoint from both ``F_R`` and ``F_L``.
+interior-disjoint from both ``F_R`` and ``F_L``.  It simultaneously proves
+the half-turned assertion for ``L2=(p9,p13)``, ``R2=(p10,p14)``, and a
+``p13``-owner.
+
+The deformation is not centrally symmetric: after the half-turn, ``p13``
+lands at bottom-wall distance ``MY+eta``, rather than ``MY``.  The certified
+LP is therefore pinned to this larger, correct reference ordinate and uses
+the corresponding upper-wall distance ``L-MY-eta``.  The top assertion is
+direct.  For the bottom assertion, translate the owner and both (uncontained)
+tube squares upward by ``eta``.  Disjointness and threading are unchanged;
+the owner remains contained because its top is at most ``MY+eta+sqrt(2)<L``.
 
 Each threaded square has the exact central centre chart
 
@@ -49,7 +59,7 @@ from s17_green_adjacent_threading import (
 )
 
 
-KIND = "s17_green_l0_r0_p2_unused_correlated_farkas_v1"
+KIND = "s17_green_l0_r0_p2_unused_correlated_farkas_v2"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT
@@ -182,7 +192,11 @@ CONTAINER_SIDE = LAMBDA + DELTA_I
 MX = SQRT2 - T / TWO
 MY = SQRT2 - HALF
 P2_X = MX + U + ONE
-P2_Y = MY
+ETA = CONTAINER_SIDE - (2.0 * SQRT2 - ONE + 3.0 * T)
+REFERENCE_Y = MY + ETA
+BOTTOM_TRANSFER_TOP_CLEARANCE = CONTAINER_SIDE - (
+    REFERENCE_Y + SQRT2
+)
 RIGHT_OFFSET = (-DEFECT_A / TWO, -T / TWO)
 LEFT_OFFSET = (ONE - DEFECT_A / TWO, -T / TWO)
 
@@ -284,6 +298,24 @@ def exact_identities() -> dict[str, str]:
     ):
         assert sp.simplify(actual - expected) == 0
 
+    ell = (40 * root_two + 19) / 17 + delta
+    mx = root_two - t / 2
+    my = root_two - sp.Rational(1, 2)
+    eta = sp.simplify(ell - (my + 3 * t) - my)
+    scaffold_p2 = sp.Matrix([mx + u + 1, my])
+    scaffold_p13 = sp.Matrix([mx + 1, my + 3 * t])
+    half_turn_p13 = sp.Matrix(
+        [ell - scaffold_p13[0], ell - scaffold_p13[1]]
+    )
+    assert all(
+        sp.simplify(actual - expected) == 0
+        for actual, expected in zip(
+            half_turn_p13,
+            (scaffold_p2[0], my + eta),
+            strict=True,
+        )
+    )
+
     h = sp.symbols("h", real=True)
     denominator = 1 + h**2
     c_owner = (1 - h**2) / denominator
@@ -348,6 +380,11 @@ def exact_identities() -> dict[str, str]:
         ),
         "right_offset": "p2-midpoint(R0)=(-(1-u)/2,-t/2)",
         "left_offset": "p2-midpoint(L0)=(1-(1-u)/2,-t/2)",
+        "half_turn_ordinate": "H(p13)=(p2_x,MY+eta)",
+        "bottom_transfer": (
+            "translate D,F_R,F_L upward by eta; "
+            "top(D+eta)<=MY+eta+sqrt(2)<L"
+        ),
         "rectangle_elimination": "abs(n.v)*X+abs(s.v)*Y",
         "separator_row": (
             "sigma*(alpha*d_e.v+beta*d_f.v) <= "
@@ -374,10 +411,14 @@ def validate_domain() -> dict[str, Any]:
     _, _, root_x, root_y = tube_frame(Z_RANGE)
     if root_x.lo < 0.0 or root_y.lo < 0.0:
         raise ArithmeticError("tube rectangle bound became negative")
+    if ETA.lo <= 0.0:
+        raise ArithmeticError("top-row displacement is not positive")
     if P2_X.lo <= 0.0 or P2_X.hi >= CONTAINER_SIDE.lo:
-        raise ArithmeticError("p2 is not strictly inside the container")
-    if P2_Y.lo <= 0.0 or P2_Y.hi >= CONTAINER_SIDE.lo:
-        raise ArithmeticError("p2 is not strictly inside the container")
+        raise ArithmeticError("reference point is not horizontally inside")
+    if REFERENCE_Y.lo <= 0.0 or REFERENCE_Y.hi >= CONTAINER_SIDE.lo:
+        raise ArithmeticError("reference point is not vertically inside")
+    if BOTTOM_TRANSFER_TOP_CLEARANCE.lo <= 0.0:
+        raise ArithmeticError("bottom-to-reference translation can hit top wall")
     return {
         "delta": str(DELTA_EXACT),
         "container_side_interval": [
@@ -393,9 +434,14 @@ def validate_domain() -> dict[str, Any]:
             LONG_DIAGONAL.hi.hex(),
         ],
         "tube_sine_interval": [Z_RANGE.lo.hex(), Z_RANGE.hi.hex()],
-        "p2_interval": [
+        "eta_interval": [ETA.lo.hex(), ETA.hi.hex()],
+        "reference_point_interval": [
             [P2_X.lo.hex(), P2_X.hi.hex()],
-            [P2_Y.lo.hex(), P2_Y.hi.hex()],
+            [REFERENCE_Y.lo.hex(), REFERENCE_Y.hi.hex()],
+        ],
+        "bottom_transfer_top_clearance_interval": [
+            BOTTOM_TRANSFER_TOP_CLEARANCE.lo.hex(),
+            BOTTOM_TRANSFER_TOP_CLEARANCE.hi.hex(),
         ],
     }
 
@@ -473,8 +519,9 @@ def build_rows(
     c, s = owner_e
     rows: list[tuple[Interval, Interval, Interval]] = []
 
-    # Write centre(D)=p2-alpha*d_e-beta*d_f.  The closed owner box enlarges
-    # the desired hypothesis that p2 lies in the interior of D.
+    # Write centre(D)=p-alpha*d_e-beta*d_f at the common reference point
+    # p=(P2_X,MY+eta).  This is directly the half-turn image of p13.  The
+    # closed owner box enlarges the desired interior-containment hypothesis.
     add_row(rows, ONE, ZERO, HALF)
     add_row(rows, -ONE, ZERO, HALF)
     add_row(rows, ZERO, ONE, HALF)
@@ -483,8 +530,8 @@ def build_rows(
     # Containment of D.  Its axis-aligned halfwidth is (c+s)/2.
     add_row(rows, c, -s, P2_X - halfwidth)
     add_row(rows, -c, s, CONTAINER_SIDE - halfwidth - P2_X)
-    add_row(rows, s, c, P2_Y - halfwidth)
-    add_row(rows, -s, -c, CONTAINER_SIDE - halfwidth - P2_Y)
+    add_row(rows, s, c, REFERENCE_Y - halfwidth)
+    add_row(rows, -s, -c, CONTAINER_SIDE - halfwidth - REFERENCE_Y)
 
     separator_row(
         rows,
@@ -683,15 +730,17 @@ def transcript_sha256(branches: list[list[Any]]) -> str:
 def expected_statement() -> dict[str, Any]:
     return {
         "container_increment": str(DELTA_EXACT),
-        "right_tube": "R0=(p2,p6)",
-        "left_tube": "L0=(p1,p5)",
-        "owner_point": "p2",
-        "conclusion": (
-            "no contained p2-owner is interior-disjoint from both tubes"
-        ),
+        "bottom_tubes": ["L0=(p1,p5)", "R0=(p2,p6)"],
+        "top_tubes": ["L2=(p9,p13)", "R2=(p10,p14)"],
+        "conclusions": [
+            "L0 and R0 threaded implies p2 unused",
+            "L2 and R2 threaded implies p13 unused",
+        ],
+        "certified_reference_ordinate": "MY+eta",
         "method": (
             "each exact tube translation rectangle eliminated in its own "
-            "separation row before owner Farkas LP"
+            "separation row before owner Farkas LP; top is direct and "
+            "bottom transfers upward by eta"
         ),
     }
 
@@ -709,7 +758,7 @@ def expected_domain(max_depth: int) -> dict[str, Any]:
             H_RANGE.hi.hex(),
         ],
         "owner_coordinate_box": [(-0.5).hex(), (0.5).hex()],
-        "closed_relaxation": "p2 may lie on owner boundary",
+        "closed_relaxation": "reference point may lie on owner boundary",
         "tube_translation_elimination": "abs(n.v)*X(z)+abs(s.v)*Y(z)",
         "separation": "one of four SAT axes with either sign for each tube",
         "dropped_conditions": [
@@ -718,7 +767,12 @@ def expected_domain(max_depth: int) -> dict[str, Any]:
             "interior-disjointness of the two tube squares",
             "all extra scaffold-point exclusions",
         ],
-        "retained_condition": "containment of the p2-owner square",
+        "retained_condition": "containment of the reference-owner square",
+        "reference_ordinate": "MY+eta with upper distance L-MY-eta",
+        "bottom_transfer": (
+            "translate all three squares upward by eta; tube containment is "
+            "dropped and owner top stays below L"
+        ),
         "split_coordinates": list(SPLIT_COORDINATES),
         "parameter_split_policy": (
             "longest root-normalized width with ties h before r before z"
@@ -905,7 +959,7 @@ def main() -> None:
         parser.error("--output is only valid with --generate")
     summary = replay_certificate(args.certificate)
     print(
-        "correlated Green L0/R0 p2-unused certificate: PASS "
+        "correlated Green outer two-tube unused certificate: PASS "
         f"delta={DELTA_EXACT} branches={summary.branches} "
         f"leaves={summary.accepted_leaves} splits={summary.binary_splits} "
         f"depth={summary.maximum_depth} "

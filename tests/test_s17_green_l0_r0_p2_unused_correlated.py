@@ -17,10 +17,10 @@ import s17_green_l0_r0_p2_unused_correlated as two_tube  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "f5bdab072bc9a0da11e49536a87ef9a3006354ea52da5d06962e10ea6b90b5b8"
+    "82da239ab9be3d5763ff938c593ad081baad208009097c9d5a8333e13e94f4d9"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "813607c22d1fa4b5e84b2c6ffd1e165877444140c0a0de977889e6c9b13435ef"
+    "eb1ddeafbf6264ca2eb856bb2e10fe0731917b96a34f6b0bd6c70ad3753d25a7"
 )
 
 
@@ -34,6 +34,9 @@ def test_fixed_target_and_exact_tube_charts_are_pinned() -> None:
     assert two_tube.DEFECT_LENGTH.lo > 1.0
     assert two_tube.LONG_DIAGONAL.lo > two_tube.DEFECT_LENGTH.hi
     assert 0.0 < two_tube.ZMAX.lo <= two_tube.ZMAX.hi < 1.0
+    assert two_tube.ETA.lo > 0.0
+    assert two_tube.REFERENCE_Y.lo > two_tube.MY.hi
+    assert two_tube.BOTTOM_TRANSFER_TOP_CLEARANCE.lo > 2.0
     assert audit["delta"] == "3/2000"
     assert audit["tube_sine_interval"] == [
         "-0x1.1ebe80a2bebd0p-3",
@@ -48,6 +51,21 @@ def test_fixed_target_and_exact_tube_charts_are_pinned() -> None:
     assert identities["rectangle_elimination"] == (
         "abs(n.v)*X+abs(s.v)*Y"
     )
+    assert identities["half_turn_ordinate"] == (
+        "H(p13)=(p2_x,MY+eta)"
+    )
+    assert identities["bottom_transfer"] == (
+        "translate D,F_R,F_L upward by eta; "
+        "top(D+eta)<=MY+eta+sqrt(2)<L"
+    )
+    assert audit["eta_interval"] == [
+        "0x1.98acc8345dfffp-9",
+        "0x1.98acc8346e801p-9",
+    ]
+    assert audit["reference_point_interval"][1] == [
+        "0x1.d5ac79981bd75p-1",
+        "0x1.d5ac79981be86p-1",
+    ]
 
 
 def test_owner_half_angle_chart_covers_all_unoriented_square_axes() -> None:
@@ -65,6 +83,25 @@ def test_owner_half_angle_chart_covers_all_unoriented_square_axes() -> None:
     assert halfwidth.hi >= 2.0**-0.5
 
 
+def test_containment_rows_use_the_reflected_ordinate_and_upper_wall() -> None:
+    zero = two_tube.exact(0.0)
+    _, _, halfwidth = two_tube.owner_orientation(zero)
+    rows = two_tube.build_rows(
+        zero,
+        zero,
+        zero,
+        "d_e",
+        -1,
+        "d_e",
+        -1,
+    )
+
+    assert rows[6][2] == two_tube.REFERENCE_Y - halfwidth
+    assert rows[7][2] == (
+        two_tube.CONTAINER_SIDE - halfwidth - two_tube.REFERENCE_Y
+    )
+
+
 def test_certificate_states_the_stronger_two_tube_relaxation() -> None:
     recorded = json.loads(two_tube.DEFAULT_CERTIFICATE.read_text())
 
@@ -72,21 +109,26 @@ def test_certificate_states_the_stronger_two_tube_relaxation() -> None:
     assert recorded["status"] == "certified"
     assert recorded["statement"] == {
         "container_increment": "3/2000",
-        "right_tube": "R0=(p2,p6)",
-        "left_tube": "L0=(p1,p5)",
-        "owner_point": "p2",
-        "conclusion": (
-            "no contained p2-owner is interior-disjoint from both tubes"
-        ),
+        "bottom_tubes": ["L0=(p1,p5)", "R0=(p2,p6)"],
+        "top_tubes": ["L2=(p9,p13)", "R2=(p10,p14)"],
+        "conclusions": [
+            "L0 and R0 threaded implies p2 unused",
+            "L2 and R2 threaded implies p13 unused",
+        ],
+        "certified_reference_ordinate": "MY+eta",
         "method": (
             "each exact tube translation rectangle eliminated in its own "
-            "separation row before owner Farkas LP"
+            "separation row before owner Farkas LP; top is direct and "
+            "bottom transfers upward by eta"
         ),
     }
     assert recorded["domain"]["branch_count"] == 64
     assert recorded["domain"]["row_count"] == 10
     assert recorded["domain"]["retained_condition"] == (
-        "containment of the p2-owner square"
+        "containment of the reference-owner square"
+    )
+    assert recorded["domain"]["reference_ordinate"] == (
+        "MY+eta with upper distance L-MY-eta"
     )
     assert recorded["domain"]["dropped_conditions"] == [
         "containment of R0 tube square",
@@ -102,11 +144,11 @@ def test_certificate_replays_and_regenerates_byte_for_byte() -> None:
     summary = two_tube.replay_certificate(path)
 
     assert summary.branches == 64
-    assert summary.accepted_leaves == 26_669
-    assert summary.binary_splits == 26_605
-    assert summary.visited_nodes == 53_274
-    assert summary.maximum_depth == 17
-    assert summary.minimum_margin == float.fromhex("0x1.087b2d5c1ffffp-23")
+    assert summary.accepted_leaves == 28_231
+    assert summary.binary_splits == 28_167
+    assert summary.visited_nodes == 56_398
+    assert summary.maximum_depth == 18
+    assert summary.minimum_margin == float.fromhex("0x1.26a17c2867fffp-22")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
@@ -161,7 +203,7 @@ def test_command_line_replay_reports_the_new_lemma(
     output = capsys.readouterr().out
 
     assert output.startswith(
-        "correlated Green L0/R0 p2-unused certificate: PASS "
+        "correlated Green outer two-tube unused certificate: PASS "
     )
-    assert "delta=3/2000 branches=64 leaves=26669" in output
+    assert "delta=3/2000 branches=64 leaves=28231" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
