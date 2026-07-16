@@ -17,7 +17,7 @@ leaves slack only above the top row.  Consequently the conditional ledger has
 only the two new top channels ``T12`` and ``T13``.  It deliberately permits
 both channels at once; their mutual incompatibility is not an input.
 
-At the current shared target ``DELTA=481/250000``, this 69-row repair is retained
+At the current shared target ``DELTA=3/1000``, this 69-row repair is retained
 only as a historical finite diagnostic: its singleton ``R0`` and ``L2`` loss
 clauses cease to be geometrically valid beyond the old outer scalar ceiling.
 The current theorem imports :func:`run_deformation_audit` from this module but
@@ -54,7 +54,7 @@ TOP_SLACK = DELTA + 3 * EPSILON
 
 
 # These are the endpoint-style loss clauses used by the historical finite
-# diagnostic.  R0 and L2 are not current geometric inputs at DELTA=481/250000.
+# diagnostic.  R0 and L2 are not current geometric inputs at DELTA=3/1000.
 # The expensive L1 lower-middle clause (5 or 2) and its half-turn (10 or 13)
 # are not assumptions.
 OLD_CLAUSES: dict[str, tuple[tuple[int, ...], ...]] = {
@@ -166,17 +166,17 @@ def run_deformation_audit() -> DeformationSummary:
     channel_r_squared = (6 + 4 * SQRT_TWO) * TOP_SLACK
     assert _strictly_positive(CHANNEL_RADIUS**2 - channel_r_squared)
     channel_kappa_lower = (1 - channel_r_squared) / 2
-    # The older 49/100 floor was only a convenient decimal reserve.  The
+    # The older 19/40 floor was only a convenient decimal reserve.  The
     # classification needs positive channel curvature and a positive chord
     # advantage over the shorter top gaps; the following exact reserves keep
     # both facts quantitative through the current deformation target.
-    assert _strictly_positive(channel_kappa_lower - sp.Rational(19, 40))
+    assert _strictly_positive(channel_kappa_lower - sp.Rational(9, 20))
     mx = SQRT_TWO - T_DELTA / 2
     assert _strictly_positive(
         1 - mx - TOP_SLACK / channel_kappa_lower
     )
     assert _strictly_positive(
-        1 - mx - TOP_SLACK / channel_kappa_lower - sp.Rational(1, 100)
+        1 - mx - TOP_SLACK / channel_kappa_lower - sp.Rational(1, 200)
     )
 
     # The old exact co-hit graph has every nonedge at squared distance >11/5.

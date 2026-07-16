@@ -13,6 +13,10 @@ one remains exact.  This checker proves the two local implications
 ``L1 -> (p9 lost or p12 lost)`` and
 ``R1 -> (p6 lost or p3 lost)``.
 
+At the current shared target ``TARGET_INCREMENT=3/1000`` this module supplies
+the exact interval--Bernstein kernel, while the correlated range checker named
+below supplies the production theorem over the full deformation interval.
+
 It uses exact intervals with endpoints in ``Q(sqrt(2))``.  The intervals
 deliberately forget every correlation among ``t,u,mx`` and the wall slack,
 and one common wall interval covers both the upper ``L1`` and lower ``R1``
