@@ -1,43 +1,64 @@
 #!/usr/bin/env python3
-"""Certify the retained Green upper-middle clauses beyond the box plateau.
+"""Certify the Green upper-middle clauses through ``delta=1/1000``.
 
-The production upper-middle checker deliberately gives ``a=1-u`` and ``t``
-independent interval occurrences.  That is harmless at the currently promoted
-target, but its lower threaded-angle boundary becomes inconclusive near
-``delta=1.31146e-5``.  The failure is artificial: on the actual scaffold
+The legacy upper-middle checker deliberately forgets the correlations among
+the deformed scaffold quantities
 
 ``w=w0+delta, p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u``.
 
-For a half-angle tangent ``z`` the threaded boundary polynomial is
+One coarse independent box is still enough for the structural, weak, owner,
+and nonstrict families at ``delta=1/1000``.  It is not enough for all 42
+strict projection charts.  This checker covers those charts by five exact
+``Q(sqrt(2))`` endpoint slabs.  Square-root endpoints are enclosed by an
+exact integer bisection; no floating-point value participates even in
+locating the bracket.
 
-``F_z=(a+1)z^2-2tz+(1-a)``.
+The upper ``L1`` wall has coordinate ``y0+eta``, where
+``eta=delta+3*(t0-t)``.  Every projection target is nondecreasing in that
+wall coordinate, so these five upper-wall checks also cover the reflected
+lower ``R1`` wall, whose coordinate is only ``y0``.  The two outer tangent
+signs that defeated the old independent box are handled by the exact
+identity
 
-On ``-1<w<0`` and ``0<z<1`` its exact derivative is
+``dF_z/dw=(1-z^2)(1-w/p)/2+z(1+w/p)>0``.
 
-``F_z'=(1-z^2)(1-w/p)/2 + z(1+w/p) > 0``.
-
-Thus both fixed outer tangent endpoints become *more* exterior as the
-scaffold is deformed.  This checker retains that exact correlation for the
-two affected scalar signs, while reusing the original exact
-``Q(sqrt(2))`` interval--Bernstein replay for every other branch.  The latter
-still closes with comfortable margins through ``delta=1/10000``.
-
-The shared promoted target is not changed.  This is a local theorem checker,
-not an atlas source.
+Normal replay regenerates a compact manifest byte for byte using exact
+interval arithmetic and exact Bernstein conversion.  It invokes neither an
+optimizer nor a numerical solver.  This is a local theorem checker, not an
+atlas source.
 """
 
 from __future__ import annotations
 
 import argparse
+import builtins
 import contextlib
 import functools
 import hashlib
 import json
+import os
 import subprocess
 import sys
+from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import Iterator
+
+# Every exact fold spawned by this module runs with this guard enabled.  Put
+# it before importing either SymPy or the legacy kernel so an accidental
+# numerical-solver dependency is detected even during module import.
+if os.environ.get("S17_EXACT_REPLAY_IMPORT_GUARD") == "1":
+    _unguarded_import = builtins.__import__
+
+    def _exact_replay_import(
+        name: str, *args: object, **kwargs: object
+    ) -> object:
+        level = kwargs.get("level", args[3] if len(args) > 3 else 0)
+        if level == 0 and (name == "numpy" or name.startswith("scipy")):
+            raise AssertionError(f"numerical solver import during exact replay: {name}")
+        return _unguarded_import(name, *args, **kwargs)
+
+    builtins.__import__ = _exact_replay_import
 
 import sympy as sp
 
@@ -49,16 +70,170 @@ import s17_green_upper_middle_perturbation as base  # noqa: E402
 
 Q = base.Q
 Interval = base.Interval
-MAX_INCREMENT = Fraction(1, 10_000)
-KIND = "s17_green_upper_middle_correlated_range_v1"
+MAX_INCREMENT = Fraction(1, 1_000)
+SLAB_ENDPOINTS = (
+    Fraction(0),
+    Fraction(1, 5_000),
+    Fraction(1, 2_500),
+    Fraction(3, 5_000),
+    Fraction(1, 1_250),
+    MAX_INCREMENT,
+)
+SQRT_DECIMAL_PLACES = 40
+KIND = "s17_green_upper_middle_correlated_range_v2"
 THEOREM_SCOPE = (
     f"bottom-anchored deformed Green scaffold for 0 <= delta <= "
     f"{MAX_INCREMENT}; L1 upper loss and R1 upper loss"
 )
+DEFAULT_CERTIFICATE = (
+    ROOT
+    / "doc"
+    / "certificates"
+    / "s17-green-upper-middle-correlated-range.cert.json"
+)
+
+
+def _exact_q_record(value: Q) -> dict[str, str]:
+    return value.as_json()
+
+
+def _exact_interval_record(value: Interval) -> dict[str, dict[str, str]]:
+    return {
+        "lower": _exact_q_record(value.lo),
+        "upper": _exact_q_record(value.hi),
+    }
+
+
+def sqrt_q_interval(value: Q, places: int = SQRT_DECIMAL_PLACES) -> Interval:
+    """Return a certified rational bracket for ``sqrt(value)``.
+
+    The bracket has width ``10**(-places)``.  Integer bisection makes its
+    construction deterministic and keeps every comparison in
+    ``Q(sqrt(2))``.
+    """
+
+    if value.sign() <= 0:
+        raise ValueError("square-root radicand must be positive")
+    if places < 1:
+        raise ValueError("square-root precision must be positive")
+    scale = 10**places
+    lower_numerator = 0
+    upper_numerator = 2 * scale
+    while (
+        value
+        - Q(Fraction(upper_numerator, scale))
+        * Q(Fraction(upper_numerator, scale))
+    ).sign() >= 0:
+        upper_numerator *= 2
+    while upper_numerator - lower_numerator > 1:
+        middle = (lower_numerator + upper_numerator) // 2
+        candidate = Q(Fraction(middle, scale))
+        if (value - candidate * candidate).sign() >= 0:
+            lower_numerator = middle
+        else:
+            upper_numerator = middle
+    lower = Q(Fraction(lower_numerator, scale))
+    upper = Q(Fraction(upper_numerator, scale))
+    assert upper_numerator == lower_numerator + 1
+    assert (value - lower * lower).sign() >= 0
+    assert (upper * upper - value).sign() > 0
+    return Interval(lower, upper)
+
+
+@dataclass(frozen=True)
+class ScaffoldEndpoint:
+    delta: Fraction
+    w: Q
+    p_squared: Q
+    p: Interval
+    t: Interval
+    u: Interval
+    a: Interval
+    mx: Interval
+    eta: Interval
+
+    def record(self) -> dict[str, object]:
+        return {
+            "delta": str(self.delta),
+            "w": _exact_q_record(self.w),
+            "p_squared": _exact_q_record(self.p_squared),
+            "p": _exact_interval_record(self.p),
+            "t": _exact_interval_record(self.t),
+            "u": _exact_interval_record(self.u),
+            "a": _exact_interval_record(self.a),
+            "mx": _exact_interval_record(self.mx),
+            "eta": _exact_interval_record(self.eta),
+        }
+
+
+@functools.lru_cache(maxsize=None)
+def scaffold_at(delta: Fraction) -> ScaffoldEndpoint:
+    """Enclose every nonlinear scaffold quantity at one exact endpoint."""
+
+    delta = Fraction(delta)
+    if not 0 <= delta <= MAX_INCREMENT:
+        raise ValueError(delta)
+    w = base.U0 - base.T0 + delta
+    p_squared = Q(2) - w * w
+    p = sqrt_q_interval(p_squared)
+    t = (p - w) * Fraction(1, 2)
+    u = (p + w) * Fraction(1, 2)
+    a = 1 - u
+    mx = Interval.coerce(base.SQRT2_Q) - t * Fraction(1, 2)
+    eta = Interval.coerce(Q(delta)) + 3 * (Interval.coerce(base.T0) - t)
+    return ScaffoldEndpoint(delta, w, p_squared, p, t, u, a, mx, eta)
+
+
+@dataclass(frozen=True)
+class SlabConstants:
+    index: int
+    lower: Fraction
+    upper: Fraction
+    T: Interval
+    U: Interval
+    A: Interval
+    MX: Interval
+    Y0: Interval
+    eta: Interval
+
+    def record(self) -> dict[str, object]:
+        return {
+            "slab_index": self.index,
+            "delta_interval": [str(self.lower), str(self.upper)],
+            "installed_intervals": {
+                "T": _exact_interval_record(self.T),
+                "U": _exact_interval_record(self.U),
+                "A": _exact_interval_record(self.A),
+                "MX": _exact_interval_record(self.MX),
+                "Y0": _exact_interval_record(self.Y0),
+                "eta": _exact_interval_record(self.eta),
+            },
+        }
+
+
+@functools.lru_cache(maxsize=None)
+def slab_constants(index: int) -> SlabConstants:
+    """Return monotone exact endpoint hulls for one projection slab."""
+
+    if not 0 <= index < len(SLAB_ENDPOINTS) - 1:
+        raise IndexError(index)
+    lower = SLAB_ENDPOINTS[index]
+    upper = SLAB_ENDPOINTS[index + 1]
+    at_lower = scaffold_at(lower)
+    at_upper = scaffold_at(upper)
+
+    # On the certified domain t decreases, while u, mx, and eta increase.
+    t = Interval(at_upper.t.lo, at_lower.t.hi)
+    u = Interval(at_lower.u.lo, at_upper.u.hi)
+    a = Interval(1 - at_upper.u.hi, 1 - at_lower.u.lo)
+    mx = Interval(at_lower.mx.lo, at_upper.mx.hi)
+    eta = Interval(at_lower.eta.lo, at_upper.eta.hi)
+    y0 = eta + base.Y00
+    return SlabConstants(index, lower, upper, t, u, a, mx, y0, eta)
 
 
 def _range_constants(delta: Fraction) -> dict[str, object]:
-    """Return the original safe intervals at a separately chosen range."""
+    """Return the legacy safe independent hull at a chosen range."""
 
     return {
         "DELTA": delta,
@@ -71,16 +246,7 @@ def _range_constants(delta: Fraction) -> dict[str, object]:
 
 
 @contextlib.contextmanager
-def installed_range(delta: Fraction = MAX_INCREMENT) -> Iterator[None]:
-    """Temporarily install a range without changing the shared target.
-
-    The underlying checker predates a parameter object and reads six module
-    constants.  Keeping their replacement in one exception-safe context makes
-    the widened theorem replay isolated and leaves the production certificate
-    byte-for-byte unchanged.
-    """
-
-    replacements = _range_constants(delta)
+def _installed(replacements: dict[str, object]) -> Iterator[None]:
     previous = {name: getattr(base, name) for name in replacements}
     try:
         for name, value in replacements.items():
@@ -91,8 +257,107 @@ def installed_range(delta: Fraction = MAX_INCREMENT) -> Iterator[None]:
             setattr(base, name, value)
 
 
+@contextlib.contextmanager
+def installed_range(delta: Fraction = MAX_INCREMENT) -> Iterator[None]:
+    """Temporarily install the full independent range in the legacy kernel."""
+
+    with _installed(_range_constants(Fraction(delta))):
+        yield
+
+
+@contextlib.contextmanager
+def installed_projection_slab(index: int) -> Iterator[None]:
+    """Temporarily install one tight upper-wall projection slab."""
+
+    slab = slab_constants(index)
+    replacements: dict[str, object] = {
+        "DELTA": slab.upper,
+        "T": slab.T,
+        "U": slab.U,
+        "A": slab.A,
+        "MX": slab.MX,
+        "Y0": slab.Y0,
+    }
+    with _installed(replacements):
+        yield
+
+
+def audit_slab_monotonicity() -> dict[str, str]:
+    """Verify the calculus identities behind every slab endpoint hull."""
+
+    w = sp.symbols("w", real=True)
+    p = sp.sqrt(2 - w**2)
+    t = (p - w) / 2
+    u = (p + w) / 2
+    t0 = sp.symbols("t0", real=True)
+    eta = w + 3 * (t0 - t)
+    assert sp.simplify(sp.diff(p, w) + w / p) == 0
+    assert sp.simplify(sp.diff(t, w) + (1 + w / p) / 2) == 0
+    assert sp.simplify(sp.diff(u, w) - (1 - w / p) / 2) == 0
+    assert sp.simplify(sp.diff(eta, w) - (1 + sp.Rational(3, 2) * (1 + w / p))) == 0
+
+    w0 = base.U0 - base.T0
+    w1 = w0 + MAX_INCREMENT
+    p0 = base.U0 + base.T0
+    assert p0.sign() > 0
+    assert p0 * p0 == Q(2) - w0 * w0
+    assert (p0 - w0).scale(Fraction(1, 2)) == base.T0
+    assert (p0 + w0).scale(Fraction(1, 2)) == base.U0
+    assert (w0 + 1).sign() > 0
+    assert w1.sign() < 0
+    assert (1 - w0 * w0).sign() > 0
+    assert (1 - w1 * w1).sign() > 0
+    eta_at_zero = scaffold_at(Fraction(0)).eta
+    assert eta_at_zero.lo.sign() <= 0 <= eta_at_zero.hi.sign()
+    return {
+        "domain": "-1<w<0 and p=sqrt(2-w^2)>abs(w)",
+        "p": "dp/dw=-w/p>0",
+        "t": "dt/dw=-(1+w/p)/2<0",
+        "u": "du/dw=(1-w/p)/2>0",
+        "a": "a=1-u decreases",
+        "mx": "mx=sqrt(2)-t/2 increases",
+        "eta": "deta/dw=1+3*(1+w/p)/2>0 and eta(0)=0",
+    }
+
+
+def audit_exact_slab_partition() -> dict[str, object]:
+    """Return the deterministic exact endpoint and partition manifest."""
+
+    assert SLAB_ENDPOINTS[0] == 0
+    assert SLAB_ENDPOINTS[-1] == MAX_INCREMENT
+    assert all(
+        lower < upper
+        for lower, upper in zip(
+            SLAB_ENDPOINTS[:-1], SLAB_ENDPOINTS[1:], strict=True
+        )
+    )
+    endpoints = [scaffold_at(delta) for delta in SLAB_ENDPOINTS]
+    bracket_width = Q(Fraction(1, 10**SQRT_DECIMAL_PLACES))
+    for endpoint in endpoints:
+        assert endpoint.p.lo.sign() > 0
+        assert endpoint.p.hi - endpoint.p.lo == bracket_width
+        assert (
+            endpoint.p_squared - endpoint.p.lo * endpoint.p.lo
+        ).sign() >= 0
+        assert (
+            endpoint.p.hi * endpoint.p.hi - endpoint.p_squared
+        ).sign() > 0
+    return {
+        "sqrt_bracket": {
+            "construction": (
+                "exact integer bisection in Q(sqrt(2)); no floating-point seed"
+            ),
+            "decimal_places": SQRT_DECIMAL_PLACES,
+            "width": str(Fraction(1, 10**SQRT_DECIMAL_PLACES)),
+        },
+        "monotonicity": audit_slab_monotonicity(),
+        "slab_endpoints": [str(value) for value in SLAB_ENDPOINTS],
+        "endpoint_brackets": [endpoint.record() for endpoint in endpoints],
+    }
+
+
 def audit_symbolic_correlations() -> dict[str, str]:
-    """Verify the scaffold identities used to cross the old scalar ceiling."""
+    """Verify the scaffold identities used at the outer angle boundary."""
 
     w, z = sp.symbols("w z", real=True)
     p = sp.sqrt(2 - w**2)
@@ -107,9 +372,7 @@ def audit_symbolic_correlations() -> dict[str, str]:
     assert sp.simplify(t**2 - a * u - a) == 0
 
     return {
-        "scaffold": (
-            "p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u"
-        ),
+        "scaffold": "p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u",
         "boundary": "F_z=(a+1)z^2-2tz+(1-a)",
         "derivative": (
             "dF_z/dw=(1-z^2)(1-w/p)/2+z(1+w/p)>0 "
@@ -139,15 +402,12 @@ def audit_correlated_angle_domain() -> dict[str, object]:
     w1 = w0 + base.DELTA
     assert (w0 + 1).sign() > 0
     assert w1.sign() < 0
-    # Hence p^2-w^2=2(1-w^2)>0 and p>|w| throughout.  Both summands in
-    # the displayed derivative are strictly positive at either outer z.
     assert (1 - w0 * w0).sign() > 0
     assert (1 - w1 * w1).sign() > 0
 
     independent_lower = _boundary_value(lower_z)
     independent_upper = _boundary_value(upper_z)
-    # Pin that this is genuinely a correlation repair: the old independent
-    # coefficient box is already inconclusive at this range.
+    # Pin that this is genuinely a correlation repair at the promoted range.
     assert independent_lower.lo.sign() < 0
     assert independent_upper.lo.sign() < 0
 
@@ -156,14 +416,13 @@ def audit_correlated_angle_domain() -> dict[str, object]:
         base.A * (1 - base.P13_CAP * base.P13_CAP)
         - base.T * (2 * base.P13_CAP)
     )
-    one_minus_t = 1 - base.T
-    owner_identity_box = base.T * base.T - base.A * base.U
-    for name, check in (
-        ("threaded interior inside", interior),
-        ("p13 cap negative", p13),
-        ("1-t", one_minus_t),
-        ("t^2-a*u box", owner_identity_box),
-    ):
+    remaining = {
+        "threaded_interior_inside": interior,
+        "p13_cap_negative": p13,
+        "one_minus_t": 1 - base.T,
+        "owner_identity_box": base.T * base.T - base.A * base.U,
+    }
+    for name, check in remaining.items():
         if check.lo.sign() <= 0:
             raise AssertionError((name, check))
 
@@ -191,11 +450,65 @@ def audit_correlated_angle_domain() -> dict[str, object]:
             "purpose": "diagnostic only; lower endpoints are negative",
         },
         "remaining_interval_checks": {
-            "threaded_interior_inside": base.interval_record(interior),
-            "p13_cap_negative": base.interval_record(p13),
-            "one_minus_t": base.interval_record(one_minus_t),
-            "owner_identity_box": base.interval_record(owner_identity_box),
+            name: base.interval_record(value) for name, value in remaining.items()
         },
+    }
+
+
+def audit_wall_monotonicity() -> dict[str, object]:
+    """Verify exactly that the upper ``L1`` wall is the worst wall chart."""
+
+    y0, wall, x = sp.symbols("y0 wall x", real=True)
+    c_a, s_a, c_d, s_d, q_fa = sp.symbols(
+        "c_a s_a c_d s_d q_fa", nonnegative=True
+    )
+    d_lower = c_a * x + s_a * (wall - y0)
+    z_lower = c_d * x + s_d * (wall - y0)
+    targets = {
+        "f_f": -d_lower,
+        "f_e": -q_fa * d_lower,
+        "g_f_p13_3": -z_lower,
+        "g_e_p13_3": -q_fa * z_lower,
+        "g_e_p13_0": -z_lower,
+        "hminus_f": sp.Integer(0),
+        "hminus_e": sp.Integer(0),
+        "hplus_e_p13_0": sp.Integer(0),
+    }
+    derivatives = {
+        label: sp.simplify(sp.diff(expression, y0))
+        for label, expression in targets.items()
+    }
+    expected = {
+        "f_f": s_a,
+        "f_e": q_fa * s_a,
+        "g_f_p13_3": s_d,
+        "g_e_p13_3": q_fa * s_d,
+        "g_e_p13_0": s_d,
+        "hminus_f": sp.Integer(0),
+        "hminus_e": sp.Integer(0),
+        "hplus_e_p13_0": sp.Integer(0),
+    }
+    assert derivatives == expected
+    assert 0 < base.P13_CAP < base.endpoint.TANGENT_LOWER
+    assert 0 < base.endpoint.TANGENT_LOWER < base.endpoint.TANGENT_UPPER < 1
+    return {
+        "target_derivatives_with_respect_to_Y0": {
+            label: str(value) for label, value in derivatives.items()
+        },
+        "sign_domain": {
+            "s_a": "sin(phi)>=0 in the first-quadrant charts",
+            "s_d": "sin(psi)>=0 in the first-quadrant charts",
+            "q_fa": "cos(theta-phi)>0 in the first-quadrant charts",
+        },
+        "wall_coordinates": {
+            "L1": "Y0=my+eta(delta)",
+            "R1": "Y0=my",
+            "eta": "eta(0)=0 and eta is strictly increasing",
+        },
+        "conclusion": (
+            "every projection target at the R1 wall is at most its value "
+            "at the corresponding L1 wall"
+        ),
     }
 
 
@@ -209,9 +522,23 @@ def _audit_record(audit: base.UpperAudit) -> dict[str, object]:
     }
 
 
-def _worker_payload(family: str) -> dict[str, object]:
-    """Run one memory-intensive exact fold in the installed range."""
+def _worker_payload(
+    family: str, slab_index: int | None = None
+) -> dict[str, object]:
+    """Run one memory-intensive exact fold in an isolated process."""
 
+    if family == "projection":
+        if slab_index is None:
+            raise ValueError("projection worker requires a slab index")
+        slab = slab_constants(slab_index)
+        with installed_projection_slab(slab_index):
+            audit = base.audit_strict_projection()
+        record = slab.record()
+        record["wall"] = "L1 upper wall (pointwise worst for R1)"
+        record["audit"] = _audit_record(audit)
+        return {"projection_slab": record}
+    if slab_index is not None:
+        raise ValueError("slab index is valid only for projection workers")
     with installed_range():
         if family == "structural":
             return {"structural": _audit_record(base.audit_structural())}
@@ -221,18 +548,27 @@ def _worker_payload(family: str) -> dict[str, object]:
                 "weak_p_support": _audit_record(weak_p),
                 "weak_contradiction": _audit_record(weak_sum),
             }
-        if family == "projection":
-            return {"projection": _audit_record(base.audit_strict_projection())}
     raise ValueError(family)
 
 
-def _run_worker(family: str) -> dict[str, object]:
-    """Isolate exact polynomial folds so Python releases their peak memory."""
+def _run_worker(family: str, slab_index: int | None = None) -> dict[str, object]:
+    """Isolate exact polynomial folds so their peak tensors are released."""
 
+    command = [
+        sys.executable,
+        str(Path(__file__).resolve()),
+        "--worker",
+        family,
+    ]
+    if slab_index is not None:
+        command.extend(("--slab-index", str(slab_index)))
+    environment = os.environ.copy()
+    environment["S17_EXACT_REPLAY_IMPORT_GUARD"] = "1"
     completed = subprocess.run(
-        [sys.executable, str(Path(__file__).resolve()), "--worker", family],
+        command,
         check=True,
         capture_output=True,
+        env=environment,
         text=True,
     )
     payload = json.loads(completed.stdout)
@@ -248,43 +584,44 @@ def _q_from_record(record: dict[str, object]) -> Q:
     return Q(Fraction(exact["rational"]), Fraction(exact["sqrt2"]))
 
 
-@functools.lru_cache(maxsize=1)
-def generate_certificate() -> dict[str, object]:
-    """Generate the widened exact local upper-middle certificate."""
+def _strict_audit_records(
+    strict: dict[str, object],
+) -> list[tuple[str, dict[str, object]]]:
+    records: list[tuple[str, dict[str, object]]] = []
+    for name in ("structural", "weak_p_support", "weak_contradiction"):
+        record = strict[name]
+        if not isinstance(record, dict):
+            raise TypeError(type(record))
+        records.append((name, record))
+    slabs = strict["projection_slabs"]
+    if not isinstance(slabs, list):
+        raise TypeError(type(slabs))
+    for slab in slabs:
+        if not isinstance(slab, dict) or not isinstance(slab.get("audit"), dict):
+            raise TypeError(type(slab))
+        records.append((f"projection_slab_{slab['slab_index']}", slab["audit"]))
+    return records
 
-    # These exact rational polynomial folds have large, disjoint temporary
-    # tensors.  Run them before populating the endpoint-checker caches in this
-    # process, and isolate them so every tensor is released between families.
-    strict_records: dict[str, object] = {}
-    for family in ("projection", "structural", "weak"):
-        strict_records.update(_run_worker(family))
 
-    with installed_range():
-        deformation = base.audit_deformation_and_first_separator()
-        angle_domain = audit_correlated_angle_domain()
-        owner_pruning = base.audit_owner_pruning_ledger()
-        nonstrict = base.audit_nonstrict_endpoint()
-        hplus_identities = base.audit_hplus_identities()
-
+def _transcript_sha256(
+    range_partition: dict[str, object],
+    strict: dict[str, object],
+    nonstrict: dict[str, object],
+    angle_domain: dict[str, object],
+) -> str:
     transcript = hashlib.sha256()
     transcript.update(f"kind|{KIND}\ndelta|{MAX_INCREMENT}\n".encode())
     transcript.update(
-        (
-            "angle-monotonicity|"
-            + str(angle_domain["symbolic_identities"]["derivative"])
-            + "\n"
-        ).encode()
+        json.dumps(range_partition, separators=(",", ":"), sort_keys=True).encode()
     )
-    transcript_records = (
-        ("structural", strict_records["structural"]),
-        ("weak-p", strict_records["weak_p_support"]),
-        ("weak-sum", strict_records["weak_contradiction"]),
-        ("projection", strict_records["projection"]),
-        ("endpoint-hplus", _audit_record(nonstrict)),
-    )
-    for family, audit in transcript_records:
-        if not isinstance(audit, dict):
-            raise TypeError(type(audit))
+    transcript.update(b"\n")
+    derivative = angle_domain["symbolic_identities"]
+    if not isinstance(derivative, dict):
+        raise TypeError(type(derivative))
+    transcript.update(f"angle|{derivative['derivative']}\n".encode())
+    for family, audit in _strict_audit_records(strict) + [
+        ("endpoint_hplus", nonstrict)
+    ]:
         largest = _q_from_record(audit["largest_upper"])
         transcript.update(
             (
@@ -293,20 +630,58 @@ def generate_certificate() -> dict[str, object]:
                 f"{audit['transcript_sha256']}\n"
             ).encode()
         )
-    transcript.update(
-        (
-            "owner-pruning|"
-            + str(owner_pruning["input_exact_cases"])
-            + "|"
-            + str(owner_pruning["eliminated_exact_cases"])
-            + "|"
-            + str(owner_pruning["remaining_exact_cases"])
-            + "|"
-            + str(owner_pruning["endpoint_transcript_sha256"])
-            + "\n"
-        ).encode()
-    )
+    return transcript.hexdigest()
 
+
+@functools.lru_cache(maxsize=1)
+def generate_certificate() -> dict[str, object]:
+    """Regenerate the exact five-slab upper-middle manifest."""
+
+    # Each projection fold has a large temporary exact tensor.  Sequential
+    # subprocesses guarantee that it is released before the next slab.
+    projection_slabs: list[dict[str, object]] = []
+    for index in range(len(SLAB_ENDPOINTS) - 1):
+        payload = _run_worker("projection", index)
+        slab = payload["projection_slab"]
+        if not isinstance(slab, dict):
+            raise TypeError(type(slab))
+        projection_slabs.append(slab)
+
+    strict_records: dict[str, object] = {"projection_slabs": projection_slabs}
+    for family in ("structural", "weak"):
+        strict_records.update(_run_worker(family))
+
+    range_partition = audit_exact_slab_partition()
+    wall_monotonicity = audit_wall_monotonicity()
+    with installed_range():
+        deformation = base.audit_deformation_and_first_separator()
+        angle_domain = audit_correlated_angle_domain()
+        owner_pruning = base.audit_owner_pruning_ledger()
+        nonstrict = _audit_record(base.audit_nonstrict_endpoint())
+        hplus_identities = base.audit_hplus_identities()
+
+    strict_values = [
+        _q_from_record(record["largest_upper"])
+        for _, record in _strict_audit_records(strict_records)
+    ]
+    largest_strict_upper = base.qmax(strict_values)
+    assert largest_strict_upper.sign() < 0
+    projection_values = [
+        _q_from_record(slab["audit"]["largest_upper"])
+        for slab in projection_slabs
+    ]
+    largest_projection_upper = base.qmax(projection_values)
+    projection_summary = {
+        "slab_count": len(projection_slabs),
+        "charts_per_slab": 42,
+        "total_chart_replays": 42 * len(projection_slabs),
+        "largest_upper": base.quadratic_record(largest_projection_upper),
+        "all_strictly_negative": True,
+    }
+
+    transcript = _transcript_sha256(
+        range_partition, strict_records, nonstrict, angle_domain
+    )
     return {
         "kind": KIND,
         "status": "certified",
@@ -320,63 +695,147 @@ def generate_certificate() -> dict[str, object]:
             "branch_decisions": (
                 "exact Q(sqrt(2)) intervals and rational Bernstein conversion"
             ),
-            "correlated_scalar_decisions": "exact symbolic identities",
+            "square_root_endpoints": "exact integer bisection in Q(sqrt(2))",
+            "symbolic_identities": "exact SymPy polynomial simplification",
             "floating_point_used_for_decisions": False,
+            "normal_replay_solver_free": True,
             "optimizer_used": False,
+            "worker_import_guard": ["numpy", "scipy"],
         },
+        "exact_slab_partition": range_partition,
         "deformation_and_first_separator": deformation,
         "correlated_angle_domain": angle_domain,
+        "wall_monotonicity": wall_monotonicity,
         "owner_pruning_ledger": owner_pruning,
         "strict_certificates": strict_records,
+        "projection_summary": projection_summary,
+        "largest_strict_upper": base.quadratic_record(largest_strict_upper),
         "nonstrict_hplus": {
-            "endpoint": _audit_record(nonstrict),
+            "endpoint": nonstrict,
             "exact_symbolic_identities": hplus_identities,
             "strict_face": (
                 "closed equality requires W=1/2, but ownership gives W<1/2"
             ),
         },
-        "local_wall_charts": {
-            "L1": "upper support Y0=my+eta with 0<=eta<4*delta",
-            "R1": "bottom support Y0=my after reflection through p6",
-            "common_interval": "my<=Y0<=my+4*delta",
-        },
         "shared_target_changed": False,
-        "transcript_sha256": transcript.hexdigest(),
+        "transcript_sha256": transcript,
     }
+
+
+def render_certificate(certificate: dict[str, object]) -> str:
+    """Serialize a certificate canonically for byte-for-byte replay."""
+
+    return json.dumps(certificate, separators=(",", ":"), sort_keys=True) + "\n"
+
+
+def certificate_sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True)
+class ReplaySummary:
+    projection_slabs: int
+    projection_chart_replays: int
+    structural_charts: int
+    weak_charts: int
+    minimum_strict_margin: float
+    transcript_sha256: str
+    certificate_sha256: str
+
+
+def replay_certificate(path: Path = DEFAULT_CERTIFICATE) -> ReplaySummary:
+    """Regenerate and compare the exact manifest byte for byte."""
+
+    recorded_text = path.read_text(encoding="utf-8")
+    recorded = json.loads(recorded_text)
+    if recorded.get("kind") != KIND or recorded.get("status") != "certified":
+        raise AssertionError(f"unexpected upper-middle range certificate in {path}")
+    regenerated_text = render_certificate(generate_certificate())
+    if recorded_text != regenerated_text:
+        raise AssertionError(f"certificate replay differs from {path}")
+
+    if recorded.get("delta_interval") != ["0", str(MAX_INCREMENT)]:
+        raise AssertionError("upper-middle range statement mismatch")
+    strict = recorded.get("strict_certificates")
+    if not isinstance(strict, dict):
+        raise AssertionError("missing strict upper-middle records")
+    audits = _strict_audit_records(strict)
+    for family, audit in audits:
+        upper = _q_from_record(audit["largest_upper"])
+        if upper.sign() >= 0:
+            raise AssertionError(f"nonnegative strict record: {family}")
+        if audit["negative_charts"] != audit["charts"] or audit["zero_charts"] != 0:
+            raise AssertionError(f"incomplete strict record: {family}")
+    largest = _q_from_record(recorded["largest_strict_upper"])
+    if largest.sign() >= 0:
+        raise AssertionError("nonnegative global strict upper bound")
+    summary = recorded["projection_summary"]
+    if not isinstance(summary, dict):
+        raise AssertionError("missing projection summary")
+    return ReplaySummary(
+        projection_slabs=int(summary["slab_count"]),
+        projection_chart_replays=int(summary["total_chart_replays"]),
+        structural_charts=int(strict["structural"]["charts"]),
+        weak_charts=(
+            int(strict["weak_p_support"]["charts"])
+            + int(strict["weak_contradiction"]["charts"])
+        ),
+        minimum_strict_margin=(-largest).to_float(),
+        transcript_sha256=str(recorded["transcript_sha256"]),
+        certificate_sha256=certificate_sha256(recorded_text),
+    )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--certificate", type=Path, default=DEFAULT_CERTIFICATE)
+    parser.add_argument(
+        "--write-certificate",
+        action="store_true",
+        help="regenerate and write --certificate instead of replaying it",
+    )
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument(
         "--worker",
         choices=("structural", "weak", "projection"),
         help=argparse.SUPPRESS,
     )
+    parser.add_argument("--slab-index", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker is not None:
-        print(json.dumps(_worker_payload(args.worker), sort_keys=True))
+        print(
+            json.dumps(
+                _worker_payload(args.worker, args.slab_index),
+                separators=(",", ":"),
+                sort_keys=True,
+            )
+        )
         return
-    certificate = generate_certificate()
+    if args.slab_index is not None:
+        parser.error("--slab-index is internal to projection workers")
+    if args.write_certificate:
+        text = render_certificate(generate_certificate())
+        args.certificate.parent.mkdir(parents=True, exist_ok=True)
+        args.certificate.write_text(text, encoding="utf-8", newline="\n")
+        print(
+            f"wrote {args.certificate} sha256={certificate_sha256(text)}"
+        )
+        return
     if args.format == "json":
-        print(json.dumps(certificate, indent=2, sort_keys=True))
+        print(render_certificate(generate_certificate()), end="")
         return
 
-    strict = certificate["strict_certificates"]
-    print("Green correlated upper-middle range certificate: PASS")
-    print(f"scope={certificate['theorem_scope']}")
+    summary = replay_certificate(args.certificate)
     print(
-        "strict charts="
-        f"{strict['structural']['charts']}+"
-        f"{strict['weak_contradiction']['charts']}+"
-        f"{strict['projection']['charts']} "
-        "largest uppers="
-        f"{strict['structural']['largest_upper']['float']:.12g},"
-        f"{strict['weak_contradiction']['largest_upper']['float']:.12g},"
-        f"{strict['projection']['largest_upper']['float']:.12g}"
+        "Green correlated upper-middle range certificate: PASS "
+        f"delta=[0,{MAX_INCREMENT}] slabs={summary.projection_slabs} "
+        f"projection_charts={summary.projection_chart_replays} "
+        f"structural_charts={summary.structural_charts} "
+        f"weak_charts={summary.weak_charts} "
+        f"minimum_strict_margin={summary.minimum_strict_margin:.12g} "
+        f"transcript={summary.transcript_sha256} "
+        f"sha256={summary.certificate_sha256}"
     )
-    print("outer threaded tangents=exact monotonic correlated proof")
-    print(f"sha256={certificate['transcript_sha256']}")
 
 
 if __name__ == "__main__":

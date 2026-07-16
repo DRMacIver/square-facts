@@ -1,7 +1,13 @@
+from __future__ import annotations
+
 import functools
+import hashlib
+import json
 import sys
 from fractions import Fraction
 from pathlib import Path
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,14 +17,24 @@ import s17_green_upper_middle_correlated_range as correlated  # noqa: E402
 import s17_green_upper_middle_perturbation as base  # noqa: E402
 
 
+EXPECTED_CERTIFICATE_SHA256 = (
+    "a4e714ac94df48c26d6eef00cc17c7f302c4995666f5dbc106abb2a02a569034"
+)
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "516d190361d57d9f5d8774afc40203b301cd2361cfdad455337fcb6beca73cbd"
+    "ca84b0323c0459692b72ccd877a355b1bca8c261dfaa7db28070c166a4b3ba3c"
+)
+EXPECTED_PROJECTION_TRANSCRIPTS = (
+    "da19f4db8cd74769bab5f58903345438195adef84d683ab549c28c6ce5609a8e",
+    "9225b3d27bb1a0a439d51df98b5a00d09ef44744a8dd0865e261450b3598983c",
+    "1af4145f3e710ea78a1434486ffc5b463913ca21ce082bb5fdf56968269da449",
+    "9d0adb2a20fe345f8718ed9eb840d92a0c511252bb9ecfb2a6b14fa2b27a939a",
+    "f711976a7f21ac8d017b56f43b10fe690a6e4d9cc6bd25ecef1aca85ccd8050c",
 )
 
 
 @functools.lru_cache(maxsize=1)
-def generated_certificate() -> dict[str, object]:
-    return correlated.generate_certificate()
+def replayed_certificate() -> correlated.ReplaySummary:
+    return correlated.replay_certificate()
 
 
 def quadratic_from_record(record: dict[str, object]) -> correlated.Q:
@@ -30,84 +46,162 @@ def quadratic_from_record(record: dict[str, object]) -> correlated.Q:
     )
 
 
-def interval_lower(record: dict[str, object]) -> correlated.Q:
-    lower = record["lower"]
-    assert isinstance(lower, dict)
-    return quadratic_from_record(lower)
+def exact_q(record: dict[str, str]) -> correlated.Q:
+    return correlated.Q(Fraction(record["rational"]), Fraction(record["sqrt2"]))
 
 
-def test_symbolic_threaded_boundary_correlation_repairs_the_box_plateau() -> None:
-    identities = correlated.audit_symbolic_correlations()
-    assert identities == {
-        "scaffold": "p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u",
-        "boundary": "F_z=(a+1)z^2-2tz+(1-a)",
-        "derivative": (
-            "dF_z/dw=(1-z^2)(1-w/p)/2+z(1+w/p)>0 "
-            "for -1<w<0 and 0<z<1"
-        ),
-        "owner_identity": "t^2-a*u=a>0",
-    }
-
-    production_delta = base.DELTA
-    with correlated.installed_range():
-        audit = correlated.audit_correlated_angle_domain()
-        assert base.DELTA == Fraction(1, 10_000)
-    assert base.DELTA == production_delta
-
-    discarded = audit["discarded_independent_box"]
-    assert isinstance(discarded, dict)
-    # Both old independent interval signs fail at the widened range; the
-    # certificate must therefore be using the exact monotonic correlation.
-    assert interval_lower(discarded["lower_endpoint"]).sign() < 0
-    assert interval_lower(discarded["upper_endpoint"]).sign() < 0
-
-    endpoints = audit["outer_tangent_endpoints"]
-    assert isinstance(endpoints, dict)
-    assert endpoints["monotonicity"] == "strictly increasing in delta"
-    assert quadratic_from_record(endpoints["endpoint_lower_value"]).sign() > 0
-    assert quadratic_from_record(endpoints["endpoint_upper_value"]).sign() > 0
-
-
-def test_correlated_range_certificate_closes_all_upper_middle_families() -> None:
-    certificate = generated_certificate()
-    assert certificate["kind"] == "s17_green_upper_middle_correlated_range_v1"
-    assert certificate["status"] == "certified"
-    assert certificate["delta_interval"] == ["0", "1/10000"]
-    assert certificate["shared_target_changed"] is False
-    assert certificate["claims"] == [
-        "L1 hole implies p9 lost or p12 lost",
-        "R1 hole implies p6 lost or p3 lost",
+def test_five_exact_slabs_cover_the_full_range_and_restore_the_kernel() -> None:
+    assert correlated.MAX_INCREMENT == Fraction(1, 1000)
+    assert correlated.SLAB_ENDPOINTS == (
+        Fraction(0),
+        Fraction(1, 5000),
+        Fraction(1, 2500),
+        Fraction(3, 5000),
+        Fraction(1, 1250),
+        Fraction(1, 1000),
+    )
+    partition = correlated.audit_exact_slab_partition()
+    assert partition["slab_endpoints"] == [
+        "0",
+        "1/5000",
+        "1/2500",
+        "3/5000",
+        "1/1250",
+        "1/1000",
     ]
-
-    strict = certificate["strict_certificates"]
-    assert isinstance(strict, dict)
-    expected_counts = {
-        "structural": 38,
-        "weak_p_support": 6,
-        "weak_contradiction": 6,
-        "projection": 42,
+    assert partition["sqrt_bracket"] == {
+        "construction": (
+            "exact integer bisection in Q(sqrt(2)); no floating-point seed"
+        ),
+        "decimal_places": 40,
+        "width": "1/10000000000000000000000000000000000000000",
     }
-    for family, count in expected_counts.items():
-        record = strict[family]
-        assert isinstance(record, dict)
-        assert record["charts"] == count
-        assert record["negative_charts"] == count
-        assert record["zero_charts"] == 0
-        assert quadratic_from_record(record["largest_upper"]).sign() < 0
 
-    assert certificate["transcript_sha256"] == EXPECTED_TRANSCRIPT_SHA256
+    endpoints = partition["endpoint_brackets"]
+    assert isinstance(endpoints, list) and len(endpoints) == 6
+    width = correlated.Q(Fraction(1, 10**40))
+    for endpoint in endpoints:
+        p_squared = exact_q(endpoint["p_squared"])
+        p = endpoint["p"]
+        lower = exact_q(p["lower"])
+        upper = exact_q(p["upper"])
+        assert upper - lower == width
+        assert (p_squared - lower * lower).sign() >= 0
+        assert (upper * upper - p_squared).sign() > 0
+
+    original = (base.DELTA, base.T, base.U, base.A, base.MX, base.Y0)
+    for index in range(5):
+        slab = correlated.slab_constants(index)
+        assert slab.lower == correlated.SLAB_ENDPOINTS[index]
+        assert slab.upper == correlated.SLAB_ENDPOINTS[index + 1]
+        with correlated.installed_projection_slab(index):
+            assert (base.DELTA, base.T, base.U, base.A, base.MX, base.Y0) == (
+                slab.upper,
+                slab.T,
+                slab.U,
+                slab.A,
+                slab.MX,
+                slab.Y0,
+            )
+        assert (base.DELTA, base.T, base.U, base.A, base.MX, base.Y0) == original
 
 
-def test_correlated_range_keeps_exact_decision_provenance() -> None:
-    certificate = generated_certificate()
-    assert certificate["arithmetic"] == {
+def test_angle_and_wall_correlations_are_exactly_audited() -> None:
+    assert correlated.audit_symbolic_correlations()["derivative"] == (
+        "dF_z/dw=(1-z^2)(1-w/p)/2+z(1+w/p)>0 "
+        "for -1<w<0 and 0<z<1"
+    )
+    wall = correlated.audit_wall_monotonicity()
+    assert wall["target_derivatives_with_respect_to_Y0"] == {
+        "f_f": "s_a",
+        "f_e": "q_fa*s_a",
+        "g_f_p13_3": "s_d",
+        "g_e_p13_3": "q_fa*s_d",
+        "g_e_p13_0": "s_d",
+        "hminus_f": "0",
+        "hminus_e": "0",
+        "hplus_e_p13_0": "0",
+    }
+    assert wall["conclusion"] == (
+        "every projection target at the R1 wall is at most its value "
+        "at the corresponding L1 wall"
+    )
+
+    original_delta = base.DELTA
+    with correlated.installed_range():
+        angle = correlated.audit_correlated_angle_domain()
+        assert base.DELTA == Fraction(1, 1000)
+    assert base.DELTA == original_delta
+    discarded = angle["discarded_independent_box"]
+    for name in ("lower_endpoint", "upper_endpoint"):
+        lower = discarded[name]["lower"]
+        assert quadratic_from_record(lower).sign() < 0
+    for interval in angle["remaining_interval_checks"].values():
+        assert quadratic_from_record(interval["lower"]).sign() > 0
+
+
+def test_recorded_manifest_is_compact_exact_and_solver_free() -> None:
+    path = correlated.DEFAULT_CERTIFICATE
+    recorded = json.loads(path.read_text(encoding="utf-8"))
+    assert path.stat().st_size < 40_000
+    assert recorded["kind"] == correlated.KIND
+    assert recorded["status"] == "certified"
+    assert recorded["delta_interval"] == ["0", "1/1000"]
+    assert recorded["shared_target_changed"] is False
+    assert recorded["arithmetic"] == {
         "branch_decisions": (
             "exact Q(sqrt(2)) intervals and rational Bernstein conversion"
         ),
-        "correlated_scalar_decisions": "exact symbolic identities",
         "floating_point_used_for_decisions": False,
+        "normal_replay_solver_free": True,
         "optimizer_used": False,
+        "square_root_endpoints": "exact integer bisection in Q(sqrt(2))",
+        "symbolic_identities": "exact SymPy polynomial simplification",
+        "worker_import_guard": ["numpy", "scipy"],
     }
-    assert certificate["nonstrict_hplus"]["strict_face"] == (
-        "closed equality requires W=1/2, but ownership gives W<1/2"
+    strict = recorded["strict_certificates"]
+    assert strict["structural"]["charts"] == 38
+    assert strict["weak_p_support"]["charts"] == 6
+    assert strict["weak_contradiction"]["charts"] == 6
+    slabs = strict["projection_slabs"]
+    assert len(slabs) == 5
+    assert tuple(slab["audit"]["transcript_sha256"] for slab in slabs) == (
+        EXPECTED_PROJECTION_TRANSCRIPTS
     )
+    for index, slab in enumerate(slabs):
+        assert slab["slab_index"] == index
+        assert slab["delta_interval"] == [
+            str(correlated.SLAB_ENDPOINTS[index]),
+            str(correlated.SLAB_ENDPOINTS[index + 1]),
+        ]
+        audit = slab["audit"]
+        assert audit["charts"] == audit["negative_charts"] == 42
+        assert audit["zero_charts"] == 0
+        assert quadratic_from_record(audit["largest_upper"]).sign() < 0
+
+
+def test_solver_free_replay_is_byte_for_byte_deterministic() -> None:
+    correlated.generate_certificate.cache_clear()
+    original = (base.DELTA, base.T, base.U, base.A, base.MX, base.Y0)
+    summary = replayed_certificate()
+    assert (base.DELTA, base.T, base.U, base.A, base.MX, base.Y0) == original
+    assert summary.projection_slabs == 5
+    assert summary.projection_chart_replays == 210
+    assert summary.structural_charts == 38
+    assert summary.weak_charts == 12
+    assert summary.minimum_strict_margin > 0.021
+    assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
+    assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
+    assert (
+        hashlib.sha256(correlated.DEFAULT_CERTIFICATE.read_bytes()).hexdigest()
+        == EXPECTED_CERTIFICATE_SHA256
+    )
+
+
+def test_replay_rejects_a_tampered_manifest(tmp_path: Path) -> None:
+    recorded = json.loads(correlated.DEFAULT_CERTIFICATE.read_text())
+    recorded["projection_summary"]["all_strictly_negative"] = False
+    tampered = tmp_path / "tampered-upper-middle-range.cert.json"
+    tampered.write_text(correlated.render_certificate(recorded))
+    with pytest.raises(AssertionError, match="certificate replay differs"):
+        correlated.replay_certificate(tampered)
