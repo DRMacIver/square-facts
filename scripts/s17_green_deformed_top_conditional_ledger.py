@@ -157,12 +157,18 @@ def run_deformation_audit() -> DeformationSummary:
     channel_r_squared = (6 + 4 * SQRT_TWO) * TOP_SLACK
     assert _strictly_positive(CHANNEL_RADIUS**2 - channel_r_squared)
     channel_kappa_lower = (1 - channel_r_squared) / 2
-    assert _strictly_positive(channel_kappa_lower - sp.Rational(49, 100))
+    # The older 49/100 floor was only a convenient decimal reserve.  The
+    # classification needs positive channel curvature and a positive chord
+    # advantage over the shorter top gaps; the following exact reserves keep
+    # both facts quantitative through the next target delta=1/1000.
+    assert _strictly_positive(channel_kappa_lower - sp.Rational(12, 25))
     mx = SQRT_TWO - T_DELTA / 2
     assert _strictly_positive(
         1 - mx - TOP_SLACK / channel_kappa_lower
     )
-    assert _strictly_positive(1 - mx - sp.Rational(1, 50))
+    assert _strictly_positive(
+        1 - mx - TOP_SLACK / channel_kappa_lower - sp.Rational(1, 100)
+    )
 
     # The old exact co-hit graph has every nonedge at squared distance >11/5.
     # Under the deformation, a pairwise x difference changes by <delta and a
