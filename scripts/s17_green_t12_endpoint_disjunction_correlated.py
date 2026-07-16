@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the T12 endpoint disjunction at increment ``7/2000``.
+"""Certify the T12 endpoint disjunction at increment ``19/5000``.
 
 Claim: a closed T12 channel square forces p12 or p13 to be lost.  If both
 points had singleton owners, choose escape faces and a separating SAT axis
@@ -10,10 +10,12 @@ weaker LPs and excluded from r=183/1000.  On the middle slab the four grouped
 branch pairs are excluded while retaining the shared channel translation
 variables y,zeta in one six-variable LP.
 
-Generation uses SciPy only to propose dyadic multipliers.  Replay verifies
-the stored tree with outward binary64 interval arithmetic and imports no
-optimizer.  This is a standalone local proof certificate, not an atlas bound
-source.
+Generation uses SciPy only to propose dyadic multipliers.  It deterministically
+tries a parent's proposed multiplier on each child before resolving the child
+LP, and the coupled trees also retain the two most recent proposals.  Replay
+verifies the stored tree with outward binary64 interval arithmetic and imports
+no optimizer.  This is a standalone local proof certificate, not an atlas
+bound source.
 """
 
 from __future__ import annotations
@@ -40,14 +42,14 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-endpoint-disjunction-correlated.cert.json"
 )
 KIND = "s17_green_t12_endpoint_disjunction_correlated_farkas_v1"
-DELTA = Fraction(7, 2000)
-RADIUS = Fraction(9, 40)
+DELTA = Fraction(19, 5000)
+RADIUS = Fraction(47, 200)
 CUT_LEFT = Fraction(3, 20)
 CUT_RIGHT = Fraction(183, 1000)
 MAX_DEPTH_TWO = 48
 MAX_DEPTH_SIX = 42
-A12_WINDOW_EXACT = (Fraction(-1, 5), Fraction(-1, 10))
-A13_WINDOW_EXACT = (Fraction(-21, 100), Fraction(-17, 100))
+A12_WINDOW_EXACT = (Fraction(-19, 100), Fraction(-3, 25))
+A13_WINDOW_EXACT = (Fraction(-41, 200), Fraction(-7, 40))
 
 
 def load_module():
@@ -137,7 +139,7 @@ def validate_channel_domain() -> dict[str, Any]:
     """Prove that ``[-RADIUS,RADIUS]`` covers every feasible T12 angle.
 
     The production certificate's convenient quadratic estimate is too weak
-    at delta=7/2000.  Here we instead audit the exact angular cost
+    at delta=19/5000.  Here we instead audit the exact angular cost
 
         A(x) = x * (1/2 - 1/(sqrt(2) + sqrt(2-x))),  x=r^2.
 
@@ -364,7 +366,9 @@ def sample_r(box: Box2) -> float:
     return m.feasible_channel_sample(box.r)
 
 
-def certify2(endpoint, box, branch):
+def propose2(endpoint, box, branch):
+    """Return the deterministic midpoint multiplier proposed for ``box``."""
+
     sample_rows, _ = owner_rows(endpoint, m.exact(sample_r(box)),
                                 m.exact(midpoint(box.a)), branch)
     if sample_rows is None:
@@ -372,7 +376,16 @@ def certify2(endpoint, box, branch):
     weights = discover(sample_rows)
     if weights is None:
         return None
-    sparse = [[i, value.hex()] for i, value in enumerate(weights) if value]
+    return [[i, value.hex()] for i, value in enumerate(weights) if value]
+
+
+def certify2(endpoint, box, branch, sparse=None):
+    """Replay ``sparse`` on ``box``, proposing at its midpoint if needed."""
+
+    if sparse is None:
+        sparse = propose2(endpoint, box, branch)
+    if sparse is None:
+        return None
     rows, _ = owner_rows(endpoint, box.r, box.a, branch)
     if rows is None:
         return None
@@ -394,11 +407,18 @@ def split2(box: Box2, root_r: Interval, force_r=False):
     return coordinate, split, Box2(box.r, Interval(value.lo, split), box.depth + 1), Box2(box.r, Interval(split, value.hi), box.depth + 1)
 
 
-def tree2(endpoint, box, root_r, branch):
+def tree2(endpoint, box, root_r, branch, inherited=None):
     rows, remaining = owner_rows(endpoint, box.r, box.a, branch)
     if rows is None:
         return ["prune", remaining.hi.hex()]
-    certified = certify2(endpoint, box, branch)
+    sparse = inherited
+    certified = (
+        certify2(endpoint, box, branch, sparse)
+        if sparse is not None else None
+    )
+    if certified is None:
+        sparse = propose2(endpoint, box, branch)
+        certified = certify2(endpoint, box, branch, sparse)
     if certified:
         margin, sparse = certified
         return ["leaf", margin.hex(), sparse]
@@ -408,8 +428,8 @@ def tree2(endpoint, box, root_r, branch):
              and (box.r.hi - box.r.lo) / (root_r.hi - root_r.lo) > 2**-12)
     coordinate, split, lo, hi = split2(box, root_r, force)
     return ["split", coordinate, split.hex(),
-            tree2(endpoint, lo, root_r, branch),
-            tree2(endpoint, hi, root_r, branch)]
+            tree2(endpoint, lo, root_r, branch, sparse),
+            tree2(endpoint, hi, root_r, branch, sparse)]
 
 
 def replay2(endpoint, tree, box, root_r, branch):
@@ -564,16 +584,27 @@ def replay_weights6(rows, sparse, remaining, kappa):
     return -defect.hi
 
 
-def certify6(box, p12_branch, p13_branch):
+def propose6(box, p12_branch, p13_branch):
+    """Return the deterministic midpoint multiplier proposed for ``box``."""
+
     sample = Box6(m.exact(midpoint(box.r)), m.exact(midpoint(box.a12)),
                   m.exact(midpoint(box.a13)))
-    rows, remaining = combined_rows(sample, p12_branch, p13_branch)
+    rows, _ = combined_rows(sample, p12_branch, p13_branch)
     if rows is None:
         return None
     weights = discover6(rows)
     if weights is None:
         return None
-    sparse = [[i, value.hex()] for i, value in enumerate(weights) if value]
+    return [[i, value.hex()] for i, value in enumerate(weights) if value]
+
+
+def certify6(box, p12_branch, p13_branch, sparse=None):
+    """Replay ``sparse`` on ``box``, proposing at its midpoint if needed."""
+
+    if sparse is None:
+        sparse = propose6(box, p12_branch, p13_branch)
+    if sparse is None:
+        return None
     rows, remaining = combined_rows(box, p12_branch, p13_branch)
     if rows is None:
         return None
@@ -599,11 +630,40 @@ def split6(box):
     return name, split, Box6(**lo_fields, depth=box.depth + 1), Box6(**hi_fields, depth=box.depth + 1)
 
 
-def tree6(box, p12_branch, p13_branch):
+def tree6(box, p12_branch, p13_branch, inherited=None, recent=None):
+    """Generate one coupled tree with deterministic dual reuse.
+
+    ``inherited`` is the multiplier last proposed or accepted by the parent.
+    The shared two-entry ``recent`` list lets the depth-first traversal reuse
+    a multiplier from the immediately preceding neighbouring box.  Neither
+    optimization affects replay: every accepted leaf stores and outwardly
+    rechecks its complete sparse multiplier.
+    """
+
+    if recent is None:
+        recent = []
     rows, remaining = combined_rows(box, p12_branch, p13_branch)
     if rows is None:
         return ["prune", remaining.hi.hex()]
-    certified = certify6(box, p12_branch, p13_branch)
+    sparse = inherited
+    certified = (
+        certify6(box, p12_branch, p13_branch, sparse)
+        if sparse is not None else None
+    )
+    if certified is None:
+        for candidate in reversed(recent):
+            certified = certify6(
+                box, p12_branch, p13_branch, candidate
+            )
+            if certified is not None:
+                sparse = candidate
+                break
+    if certified is None:
+        sparse = propose6(box, p12_branch, p13_branch)
+        if sparse is not None:
+            recent.append(sparse)
+            del recent[:-2]
+            certified = certify6(box, p12_branch, p13_branch, sparse)
     if certified:
         margin, sparse = certified
         return ["leaf", margin.hex(), sparse]
@@ -611,8 +671,8 @@ def tree6(box, p12_branch, p13_branch):
         raise AssertionError(("depth6", p12_branch, p13_branch, box))
     coordinate, split, lo, hi = split6(box)
     return ["split", coordinate, split.hex(),
-            tree6(lo, p12_branch, p13_branch),
-            tree6(hi, p12_branch, p13_branch)]
+            tree6(lo, p12_branch, p13_branch, sparse, recent),
+            tree6(hi, p12_branch, p13_branch, sparse, recent)]
 
 
 def replay6(tree, box, p12_branch, p13_branch):

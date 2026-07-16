@@ -18,10 +18,10 @@ import s17_green_t12_endpoint_disjunction_correlated as disjunction  # noqa: E40
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "cf1e6faaf7237f604b7afe0d71ccac430bc6f4a1573ee0603ddea46272062550"
+    "73cdb75a583123b0af4be28405418f0d0a9671fa5bd43570c5bb4573c3498b20"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "55daac08d3b3ca3625af398097e562084887e9bdaf256d47bbae17d1ebfec2fe"
+    "d4b86c186a7e6c835ae8a81ce9d09c695fa4f5333c522370ccba9c39c70424db"
 )
 
 
@@ -30,27 +30,27 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
     domain = disjunction.validate_channel_domain()
     coverage = disjunction.validate_coverage_manifest()
 
-    assert disjunction.DELTA == Fraction(7, 2000)
-    assert disjunction.m.DELTA_EXACT == Fraction(7, 2000)
-    assert disjunction.RADIUS == Fraction(9, 40)
+    assert disjunction.DELTA == Fraction(19, 5000)
+    assert disjunction.m.DELTA_EXACT == Fraction(19, 5000)
+    assert disjunction.RADIUS == Fraction(47, 200)
     assert statement == {
-        "delta": "7/2000",
-        "channel_radius": "9/40",
+        "delta": "19/5000",
+        "channel_radius": "47/200",
         "trigger": "T12",
         "conclusion_any": ["p12_lost", "p13_lost"],
         "cuts": ["3/20", "183/1000"],
-        "p12_owner_window": ["-1/5", "-1/10"],
-        "p13_owner_window": ["-21/100", "-17/100"],
+        "p12_owner_window": ["-19/100", "-3/25"],
+        "p13_owner_window": ["-41/200", "-7/40"],
         "p13_singleton_handoff": {
-            "channel_reduced_interval": ["3/20", "9/40"],
+            "channel_reduced_interval": ["3/20", "47/200"],
             "residual_qd_branches": [
                 ["e-", "e+", "owner_f", -1],
                 ["e-", "e+", "q_e", 1],
             ],
         },
     }
-    assert domain["radius_square"] == "81/1600"
-    assert domain["kappa_exact_lower"] == "1519/3200"
+    assert domain["radius_square"] == "2209/40000"
+    assert domain["kappa_exact_lower"] == "37791/80000"
     assert domain["angular_cost_identity"] == (
         "A'(x)=(sqrt(2-x)-1)/(2*sqrt(2-x))>0 for 0<=x<1"
     )
@@ -152,12 +152,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
 
     assert summary == {
         "records": 262,
-        "leaves": 604_103,
-        "prunes": 790,
-        "splits": 604_631,
-        "nodes": 1_209_524,
-        "maximum_depth": 29,
-        "minimum_margin": float.fromhex("0x1.fbb7ee337dfffp-36"),
+        "leaves": 1_126_102,
+        "prunes": 796,
+        "splits": 1_126_636,
+        "nodes": 2_253_534,
+        "maximum_depth": 35,
+        "minimum_margin": float.fromhex("0x1.ac619c19bffffp-39"),
     }
     certificate = json.loads(
         disjunction.DEFAULT_CERTIFICATE.read_text(encoding="utf-8")
