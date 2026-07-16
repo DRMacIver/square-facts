@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the Green upper-middle clauses through ``delta=31/10000``.
+"""Certify the Green upper-middle clauses through ``delta=7/2000``.
 
 The legacy upper-middle checker deliberately forgets the correlations among
 the deformed scaffold quantities
@@ -7,9 +7,9 @@ the deformed scaffold quantities
 ``w=w0+delta, p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u``.
 
 One coarse independent box is still enough for the structural, owner, and
-nonstrict families through ``delta=31/10000``.  It is not enough for either all
+nonstrict families through ``delta=7/2000``.  It is not enough for either all
 42 strict projection charts or the twelve weak charts.  This checker covers
-both families by eighteen exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
+both families by twenty-two exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
 endpoints are enclosed by an exact integer bisection; no floating-point value
 participates even in locating the bracket.
 
@@ -71,7 +71,7 @@ import s17_green_upper_middle_perturbation as base  # noqa: E402
 Q = base.Q
 Interval = base.Interval
 OUTER_CEILING_INCREMENT = Fraction(712_759_441, 500_000_000_000)
-MAX_INCREMENT = Fraction(31, 10_000)
+MAX_INCREMENT = Fraction(7, 2_000)
 SLAB_ENDPOINTS = (
     Fraction(0),
     Fraction(1, 5_000),
@@ -91,6 +91,10 @@ SLAB_ENDPOINTS = (
     Fraction(27, 10_000),
     Fraction(29, 10_000),
     Fraction(3, 1_000),
+    Fraction(31, 10_000),
+    Fraction(2, 625),
+    Fraction(33, 10_000),
+    Fraction(17, 5_000),
     MAX_INCREMENT,
 )
 SQRT_DECIMAL_PLACES = 40
@@ -851,7 +855,18 @@ def _transcript_sha256(
 
 @functools.lru_cache(maxsize=1)
 def generate_certificate() -> dict[str, object]:
-    """Regenerate the exact eighteen-slab upper-middle manifest."""
+    """Regenerate the exact twenty-two-slab upper-middle manifest."""
+
+    # Replay the cheap global audits before starting the expensive chart
+    # workers, so a broken scalar precondition fails immediately.
+    range_partition = audit_exact_slab_partition()
+    wall_monotonicity = audit_wall_monotonicity()
+    with installed_range():
+        deformation = base.audit_deformation_and_first_separator()
+        angle_domain = audit_correlated_angle_domain()
+        owner_pruning = base.audit_owner_pruning_ledger()
+        nonstrict = _audit_record(base.audit_nonstrict_endpoint())
+        hplus_identities = base.audit_hplus_identities()
 
     # Each chart has a large temporary exact tensor.  Disposable workers
     # release it before the next chart; the parent retains only compact exact
@@ -862,15 +877,6 @@ def generate_certificate() -> dict[str, object]:
 
     strict_records: dict[str, object] = {"projection_slabs": projection_slabs}
     strict_records.update(_run_worker("structural"))
-
-    range_partition = audit_exact_slab_partition()
-    wall_monotonicity = audit_wall_monotonicity()
-    with installed_range():
-        deformation = base.audit_deformation_and_first_separator()
-        angle_domain = audit_correlated_angle_domain()
-        owner_pruning = base.audit_owner_pruning_ledger()
-        nonstrict = _audit_record(base.audit_nonstrict_endpoint())
-        hplus_identities = base.audit_hplus_identities()
 
     strict_values = [
         _q_from_record(record["largest_upper"])
