@@ -118,6 +118,9 @@ def audit_increment_alignment() -> None:
     assert deformation.DELTA == TARGET_INCREMENT_Q
     assert deformation.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
     assert adjacent.MAX_INCREMENT == TARGET_INCREMENT
+
+    # These modules explicitly certify all increments from zero through a
+    # recorded endpoint (and, for T12+L1, all radii through a recorded cap).
     assert TARGET_INCREMENT <= outer.MAX_INCREMENT
     assert TARGET_INCREMENT <= upper_middle.MAX_INCREMENT
     assert TARGET_INCREMENT <= t12_l1.DEFAULT_PARAMETERS.maximum_increment
@@ -125,17 +128,30 @@ def audit_increment_alignment() -> None:
     assert disjunctive.DEFAULT_INCREMENT == TARGET_INCREMENT
     assert two_tube.DELTA_EXACT == TARGET_INCREMENT
 
-    assert TARGET_INCREMENT <= channel_tube.DELTA_EXACT
-    assert CHANNEL_RADIUS <= channel_tube.CHANNEL_R_CAP_EXACT
-    assert TARGET_INCREMENT <= defect_midpoint.MAX_INCREMENT
-    assert l2_t13.DELTA_EXACT >= TARGET_INCREMENT
-    assert l2_t13.CHANNEL_RADIUS_EXACT >= CHANNEL_RADIUS
-
+    # These packages are target-specific: accepting a proof at a different
+    # increment or channel radius would silently change the theorem.
+    assert l2_t13.DELTA_EXACT == TARGET_INCREMENT
+    assert l2_t13.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
+    assert l2_t13.PROOF_PARAMETERS == l2_t13.ProofParameters(
+        delta=TARGET_INCREMENT,
+        channel_radius=CHANNEL_RADIUS,
+    )
+    assert l2_t13.require_exact_parameters(
+        TARGET_INCREMENT, CHANNEL_RADIUS
+    ) == l2_t13.PROOF_PARAMETERS
     assert t13.DELTA_EXACT == TARGET_INCREMENT
     assert t13.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
+    # These inequalities only verify outward binary64 enclosures of the exact
+    # T13 constants asserted immediately above; they are not theorem ranges.
     assert t13_box.exact_float(t13_box.DELTA_I.lo) <= TARGET_INCREMENT
     assert TARGET_INCREMENT <= t13_box.exact_float(t13_box.DELTA_I.hi)
     assert CHANNEL_RADIUS <= t13_box.exact_float(t13_box.R_Q)
+
+    # These three statements are deliberately uniform range theorems.  Their
+    # public manifests record an interval/cap rather than one exact target.
+    assert TARGET_INCREMENT <= channel_tube.DELTA_EXACT
+    assert CHANNEL_RADIUS <= channel_tube.CHANNEL_R_CAP_EXACT
+    assert TARGET_INCREMENT <= defect_midpoint.MAX_INCREMENT
 
     # The endpoint proof has its own sharper feasibility cutoff.  It proves
     # every feasible T12 angle lies strictly inside this smaller local radius.
@@ -361,11 +377,27 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
 
     l2_t13_statement = l2_t13_certificate["statement"]
     assert l2_t13_statement == l2_t13.expected_statement()
-    assert Fraction(l2_t13_statement["container_increment"]) >= TARGET_INCREMENT
+    assert Fraction(l2_t13_statement["container_increment"]) == TARGET_INCREMENT
+    assert Fraction(l2_t13_statement["channel_radius"]) == CHANNEL_RADIUS
     assert l2_t13_statement["channel"] == "closed T13=(p13,p14) channel"
     assert l2_t13_statement["conclusion"] == (
         "no contained packed unit square has p13 in its interior"
     )
+    l2_t13_channel_audit = l2_t13_certificate["domain_audit"]["channel"]
+    assert l2_t13_channel_audit["delta"] == str(TARGET_INCREMENT)
+    assert l2_t13_channel_audit["channel_reduced_interval"] == [
+        str(-CHANNEL_RADIUS),
+        str(CHANNEL_RADIUS),
+    ]
+    assert l2_t13_certificate["domain"]["channel_reduced_interval"] == [
+        l2_t13.R_RANGE.lo.hex(),
+        l2_t13.R_RANGE.hi.hex(),
+    ]
+    assert l2_t13_certificate["domain"]["proof_parameters"] == {
+        "channel_radius": str(CHANNEL_RADIUS),
+        "delta": str(TARGET_INCREMENT),
+        "reuse_policy": "exact equality required",
+    }
 
     # Pin the exact finite theorem interface.  Each entry is connected above
     # to the local geometric package that proves it.

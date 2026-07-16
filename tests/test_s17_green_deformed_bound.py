@@ -5,6 +5,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+import pytest
 import sympy as sp
 
 
@@ -23,6 +24,8 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
     assert bound.TARGET_INCREMENT == Fraction(3, 1000)
     assert bound.CHANNEL_RADIUS == Fraction(7, 25)
     assert bound.t12_endpoint.RADIUS == Fraction(27, 125)
+    assert bound.l2_t13.DELTA_EXACT == bound.TARGET_INCREMENT
+    assert bound.l2_t13.CHANNEL_RADIUS_EXACT == bound.CHANNEL_RADIUS
     assert (
         sp.simplify(
             bound.TARGET_SIDE
@@ -30,6 +33,30 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
         )
         == 0
     )
+
+
+def test_l2_t13_certificate_is_pinned_to_the_exact_theorem_target() -> None:
+    certificates = bound.audit_certificate_manifest_alignment()
+    certificate = certificates[-1]
+
+    assert bound.l2_t13.KIND == "s17_green_l2_t13_p13_unused_full_farkas_v3"
+    assert certificate["kind"] == bound.l2_t13.KIND
+    assert certificate["statement"]["container_increment"] == "3/1000"
+    assert certificate["statement"]["channel_radius"] == "7/25"
+    assert certificate["domain_audit"]["channel"]["delta"] == "3/1000"
+    assert certificate["domain_audit"]["channel"][
+        "channel_reduced_interval"
+    ] == ["-7/25", "7/25"]
+    assert certificate["domain"]["proof_parameters"] == {
+        "channel_radius": "7/25",
+        "delta": "3/1000",
+        "reuse_policy": "exact equality required",
+    }
+    assert bound.l2_t13.require_exact_parameters(
+        bound.TARGET_INCREMENT, bound.CHANNEL_RADIUS
+    ) == bound.l2_t13.PROOF_PARAMETERS
+    with pytest.raises(AssertionError, match="do not equal"):
+        bound.l2_t13.require_exact_parameters(Fraction(1, 200), Fraction(7, 20))
 
 
 def test_escape_handoffs_match_the_exact_finite_manifest() -> None:
