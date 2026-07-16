@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Replay the robust side-4.6 S17 core-stress orientation-tube theorem.
+"""Replay the robust side-4.6 S17 nine-square signed wall-route theorem.
 
 The inherited continuity-work certificate gives a normalized nonnegative
 stress for one *exact* structured frame chart.  This file independently
-replays that rational identity and adds a uniform angular perturbation
-argument.  No optimizer is imported or invoked during generation or replay.
+replays that rational identity and adds a joint weighted angular perturbation
+argument.  Only nine support vertices occur, and just seven of their actual
+orientations are controlled.  No optimizer is imported or invoked during
+generation or replay.
 """
 
 from __future__ import annotations
@@ -35,7 +37,7 @@ BASE_VERIFIER = (
     ROOT / "continuity-work/scripts/verify_s17_core_stress_certificate.py"
 )
 
-SCHEMA = "square-facts.s17-core-stress-orientation-tube.v1"
+SCHEMA = "square-facts.s17-core-stress-orientation-tube.v2"
 BASE_SCHEMA = "square-facts.s17-core-stress-candidate.v1"
 BASE_CERTIFICATE_SHA256 = (
     "8034a6b7657e164ba5a0a57e3b0e8083d027f5c76da5f34fd3ff64417900ac7f"
@@ -46,16 +48,84 @@ BASE_VERIFIER_SHA256 = (
 # Filled after canonical generation.  Replay rejects even mathematically
 # equivalent recodings, so the committed artifact is byte-for-byte pinned.
 EXPECTED_CERTIFICATE_SHA256 = (
-    "d6e5c31b4e1af6f744631ebd64f3790861e2cc226b243c863afea07316f1b217"
+    "fa61d7df8da15c437d0d93cbe05f6c64b3493b7fb92e3c38f82ce48f9f5f74a7"
 )
 
 SIDE = Fraction(23, 5)
-ANGLE_RADIUS = Fraction(1, 600)
-SQRT2_STRICT_UPPER = Fraction(10, 7)
-ROW_ERROR_CAP = Fraction(1, 75)
-BOUNDARY_ERROR_CAP = Fraction(1, 840)
-BASE_STRESS_RESERVE = Fraction(1, 72)
-ROBUST_STRESS_RESERVE = Fraction(1, 1800)
+ANGLE_RADIUS = Fraction(3, 800)
+SQRT2_STRICT_UPPER = Fraction(99, 70)
+ROBUST_STRESS_RESERVE = Fraction(4667, 430_080_000)
+
+ROUTE_VERTICES = {0, 1, 3, 4, 7, 8, 12, 13, 14}
+CONTROLLED_ROLES = {0, 1, 4, 7, 8, 12, 13}
+UNRESTRICTED_ROLES = ROUTE_VERTICES - CONTROLLED_ROLES
+
+# The six distinct stress-weight functions, all written over
+# R(t)=(t+1)^2*(t^2-t+3)=3+5t+2t^2+t^3+t^4.
+WEIGHT_DENOMINATOR = [
+    Fraction(3),
+    Fraction(5),
+    Fraction(2),
+    Fraction(1),
+    Fraction(1),
+]
+WEIGHT_NUMERATORS = {
+    "A": [
+        Fraction(1, 2),
+        Fraction(0),
+        Fraction(-1),
+        Fraction(0),
+        Fraction(1, 2),
+    ],
+    "B": [Fraction(0), Fraction(0), Fraction(2)],
+    "C": [Fraction(0), Fraction(1), Fraction(0), Fraction(1)],
+    "D": [
+        Fraction(1, 2),
+        Fraction(0),
+        Fraction(0),
+        Fraction(0),
+        Fraction(-1, 2),
+    ],
+    "F": [Fraction(0), Fraction(1), Fraction(0), Fraction(-1)],
+    "E": [Fraction(1, 2), Fraction(0), Fraction(1), Fraction(0), Fraction(1, 2)],
+}
+WEIGHT_ROWS = {
+    "A": (0, 1, 8),
+    "B": (2, 9),
+    "C": (3, 6, 7),
+    "D": (4, 5),
+    "F": (10, 11),
+    "E": (12,),
+}
+
+# W is the aggregate center-error weight after the two equal-C rows through
+# square 12 telescope.  S is the only support-error weight that can increase
+# the weighted actual margin.
+JOINT_CENTER_NUMERATOR = [Fraction(2), Fraction(2), Fraction(0), Fraction(2)]
+JOINT_CENTER_DENOMINATOR = WEIGHT_DENOMINATOR
+JOINT_SUPPORT_NUMERATOR = [
+    Fraction(3),
+    Fraction(4),
+    Fraction(2),
+    Fraction(4),
+    Fraction(-1),
+]
+JOINT_SUPPORT_DENOMINATOR = [
+    Fraction(12),
+    Fraction(20),
+    Fraction(8),
+    Fraction(4),
+    Fraction(4),
+]
+
+JOINT_GAP_NUMERATOR = [
+    Fraction(164_897),
+    Fraction(387_412),
+    Fraction(-4_034_970),
+    Fraction(6_211_412),
+    Fraction(-2_014_515),
+]
+JOINT_GAP_DENOMINATOR_SCALE = Fraction(1_120_000)
 
 OBJECTIVE_NUMERATOR = [
     Fraction(-7),
@@ -255,6 +325,22 @@ def sum_rational_terms(
                 factor = mul_poly(factor, denominator)
         total = add_poly(total, mul_poly(numerator, factor))
     return trim(total), trim(common)
+
+
+def equal_rational_functions(
+    left_numerator: list[Fraction],
+    left_denominator: list[Fraction],
+    right_numerator: list[Fraction],
+    right_denominator: list[Fraction],
+) -> bool:
+    """Check equality in Q(t) without depending on polynomial factorization."""
+
+    return is_zero(
+        sub_poly(
+            mul_poly(left_numerator, right_denominator),
+            mul_poly(right_numerator, left_denominator),
+        )
+    )
 
 
 def parse_triple(values: list[Any]) -> tuple[Fraction, Fraction, Fraction]:
@@ -503,6 +589,26 @@ def audit_base_certificate(
             f"derived signed-margin expression mismatch at row {index}",
         )
 
+    route_vertices = {
+        int(label[key])
+        for label in labels
+        for key in ("i", "j")
+        if key in label
+    }
+    expression_vertices = {
+        int(term["index"])
+        for expression in expressions
+        for term in expression["terms"]
+    }
+    _require(
+        route_vertices == ROUTE_VERTICES,
+        "signed support does not use exactly the nine route vertices",
+    )
+    _require(
+        expression_vertices == ROUTE_VERTICES,
+        "nonzero center terms do not use exactly the nine route vertices",
+    )
+
     weight_numerators = [parse_poly(row["numerator"]) for row in support]
     weight_denominators = [parse_poly(row["denominator"]) for row in support]
     sum_num, sum_den = sum_rational_terms(
@@ -570,6 +676,11 @@ def audit_base_certificate(
         "independent_checks": {
             "support_size": len(support),
             "support_labels": labels,
+            "route_vertex_count": len(route_vertices),
+            "route_vertices": sorted(route_vertices),
+            "unused_provenance_coordinates": sorted(
+                set(range(15)) - route_vertices
+            ),
             "weight_sign_checks": weight_sign_checks,
             "weights_nonnegative": True,
             "weight_denominators_positive": True,
@@ -649,27 +760,161 @@ def objective_gap_certificate() -> dict[str, Any]:
     }
 
 
-def perturbation_certificate() -> dict[str, Any]:
-    """Check the exact rational budget for the orientation tube."""
+def perturbation_certificate(
+    base_certificate: Path = BASE_CERTIFICATE,
+) -> dict[str, Any]:
+    """Certify the joint weighted perturbation budget on the nine-square route."""
 
     sqrt2_square_reserve = SQRT2_STRICT_UPPER**2 - 2
-    owner_center_upper = SQRT2_STRICT_UPPER * SIDE * ANGLE_RADIUS
-    other_support_upper = SQRT2_STRICT_UPPER * ANGLE_RADIUS
-    pair_upper = owner_center_upper + other_support_upper
-    boundary_upper = SQRT2_STRICT_UPPER * ANGLE_RADIUS / 2
-    reserve = BASE_STRESS_RESERVE - ROW_ERROR_CAP
     _require(
         sqrt2_square_reserve > 0, "the asserted strict sqrt(2) bound failed"
     )
-    _require(pair_upper == ROW_ERROR_CAP, "pair perturbation budget mismatch")
+
+    payload = json.loads(base_certificate.read_bytes())
+    support = payload.get("support")
+    _require(isinstance(support, list), "base support is not a list")
     _require(
-        boundary_upper == BOUNDARY_ERROR_CAP,
-        "boundary perturbation budget mismatch",
+        [row.get("label") for row in support] == EXPECTED_SUPPORT_LABELS,
+        "base signed support word mismatch in perturbation audit",
     )
+
+    weight_formulas: dict[str, Any] = {}
+    for name, rows in WEIGHT_ROWS.items():
+        expected_numerator = WEIGHT_NUMERATORS[name]
+        for row_index in rows:
+            row = support[row_index]
+            _require(
+                equal_rational_functions(
+                    parse_poly(row["numerator"]),
+                    parse_poly(row["denominator"]),
+                    expected_numerator,
+                    WEIGHT_DENOMINATOR,
+                ),
+                f"weight {name} formula mismatch at support row {row_index}",
+            )
+        weight_formulas[name] = {
+            "rows": list(rows),
+            "numerator": encode_poly(expected_numerator),
+            "denominator": encode_poly(WEIGHT_DENOMINATOR),
+        }
+
+    center_numerator, center_denominator = sum_rational_terms(
+        [
+            scale_poly(Fraction(2), WEIGHT_NUMERATORS["A"]),
+            WEIGHT_NUMERATORS["B"],
+            scale_poly(Fraction(2), WEIGHT_NUMERATORS["C"]),
+            scale_poly(Fraction(2), WEIGHT_NUMERATORS["D"]),
+        ],
+        [WEIGHT_DENOMINATOR] * 4,
+    )
+    _require(
+        equal_rational_functions(
+            center_numerator,
+            center_denominator,
+            JOINT_CENTER_NUMERATOR,
+            JOINT_CENTER_DENOMINATOR,
+        ),
+        "joint center weight W mismatch",
+    )
+
+    support_numerator, support_denominator = sum_rational_terms(
+        [
+            WEIGHT_NUMERATORS["C"],
+            WEIGHT_NUMERATORS["D"],
+            scale_poly(Fraction(1, 2), WEIGHT_NUMERATORS["E"]),
+        ],
+        [WEIGHT_DENOMINATOR] * 3,
+    )
+    _require(
+        equal_rational_functions(
+            support_numerator,
+            support_denominator,
+            JOINT_SUPPORT_NUMERATOR,
+            JOINT_SUPPORT_DENOMINATOR,
+        ),
+        "joint support weight S mismatch",
+    )
+
+    geometry_numerator, geometry_denominator = sum_rational_terms(
+        [
+            scale_poly(SIDE, JOINT_CENTER_NUMERATOR),
+            JOINT_SUPPORT_NUMERATOR,
+        ],
+        [JOINT_CENTER_DENOMINATOR, JOINT_SUPPORT_DENOMINATOR],
+    )
+    error_numerator = scale_poly(
+        SQRT2_STRICT_UPPER * ANGLE_RADIUS, geometry_numerator
+    )
+    gap_numerator, gap_denominator = sum_rational_terms(
+        [
+            scale_poly(Fraction(-1), OBJECTIVE_NUMERATOR),
+            scale_poly(Fraction(-1), error_numerator),
+        ],
+        [OBJECTIVE_DENOMINATOR, geometry_denominator],
+    )
+    target_gap_denominator = scale_poly(
+        JOINT_GAP_DENOMINATOR_SCALE, WEIGHT_DENOMINATOR
+    )
+    _require(
+        equal_rational_functions(
+            gap_numerator,
+            gap_denominator,
+            JOINT_GAP_NUMERATOR,
+            target_gap_denominator,
+        ),
+        "joint objective-minus-error identity mismatch",
+    )
+
+    gap_pieces = []
+    for index in range(4):
+        start = Fraction(index, 4)
+        end = Fraction(index + 1, 4)
+        coefficients = bernstein_on(JOINT_GAP_NUMERATOR, start, end)
+        _require(
+            all(value > 0 for value in coefficients),
+            f"joint gap is not positive on piece {index}",
+        )
+        gap_pieces.append(
+            {
+                "interval": [encode_fraction(start), encode_fraction(end)],
+                "coefficients": encode_values(coefficients),
+                "minimum_coefficient": encode_fraction(min(coefficients)),
+            }
+        )
+    minimum_gap_coefficient = min(
+        Fraction(value)
+        for piece in gap_pieces
+        for value in piece["coefficients"]
+    )
+    _require(
+        minimum_gap_coefficient == Fraction(4667, 32),
+        "unexpected joint-gap Bernstein minimum",
+    )
+
+    denominator_upper_residual = sub_poly(
+        [Fraction(12)], WEIGHT_DENOMINATOR
+    )
+    denominator_upper_bernstein = bernstein_on(
+        denominator_upper_residual, Fraction(0), Fraction(1)
+    )
+    _require(
+        all(value >= 0 for value in denominator_upper_bernstein),
+        "failed to prove R(t)<=12",
+    )
+    denominator_bernstein = bernstein_on(
+        WEIGHT_DENOMINATOR, Fraction(0), Fraction(1)
+    )
+    _require(
+        all(value > 0 for value in denominator_bernstein),
+        "joint-gap denominator factor is not positive",
+    )
+    denominator_upper = JOINT_GAP_DENOMINATOR_SCALE * 12
+    reserve = minimum_gap_coefficient / denominator_upper
     _require(
         reserve == ROBUST_STRESS_RESERVE,
         "robust stress reserve mismatch",
     )
+
     return {
         "constants": {
             "container_side_L": encode_fraction(SIDE),
@@ -678,45 +923,71 @@ def perturbation_certificate() -> dict[str, Any]:
             "sqrt2_upper_squared_minus_2": encode_fraction(
                 sqrt2_square_reserve
             ),
-            "uniform_row_error_cap": encode_fraction(ROW_ERROR_CAP),
-            "base_stress_reserve": encode_fraction(BASE_STRESS_RESERVE),
             "robust_stress_reserve": encode_fraction(ROBUST_STRESS_RESERVE),
         },
         "analytic_lemmas": [
-            "2*sin(delta/2)<=delta for 0<=delta<=1/600",
+            "2*sin(delta/2)<=delta for 0<=delta<=3/800",
             "the diameter of [0,L]^2 is sqrt(2)*L",
-            "h(phi)=(|cos(phi)|+|sin(phi)|)/2 is sqrt(2)/2-Lipschitz",
+            "h(phi)=(|cos(phi)|+|sin(phi)|)/2 has global minimum 1/2",
+            "h is sqrt(2)/2-Lipschitz",
             "the relative angle of two frames changes by at most the sum of their angular changes",
         ],
-        "pair_row": {
-            "formula": "m=sigma*(c_j-c_i).n-h_i(n)-h_j(n)",
-            "owner_axis_chord_change_upper": "epsilon",
-            "center_term_error_upper": "sqrt(2)*L*epsilon",
-            "owner_support_error": "0",
-            "other_relative_angle_change_upper": "2*epsilon",
-            "other_support_error_upper": "sqrt(2)*epsilon",
-            "total_error_strict_upper_formula": "sqrt(2)*(L+1)*epsilon",
-            "rational_owner_center_upper_using_sqrt2_lt_10_over_7": encode_fraction(
-                owner_center_upper
+        "weight_formulas": weight_formulas,
+        "joint_center_error": {
+            "telescoping_identity": (
+                "C*((c4-c12).u12+(c12-c14).u12)="
+                "C*(c4-c14).u12"
             ),
-            "rational_other_support_upper_using_sqrt2_lt_10_over_7": encode_fraction(
-                other_support_upper
-            ),
-            "rational_total_upper": encode_fraction(pair_upper),
-            "strict_conclusion": "|m_actual-m_frozen|<1/75",
+            "formula": "sqrt(2)*L*epsilon*W(t)",
+            "W_definition": "W=2*A+B+2*C+2*D",
+            "W_numerator": encode_poly(JOINT_CENTER_NUMERATOR),
+            "W_denominator": encode_poly(JOINT_CENTER_DENOMINATOR),
         },
-        "boundary_row": {
-            "wall_normal": "fixed",
-            "center_term_error": "0",
-            "support_error_strict_upper_formula": "sqrt(2)*epsilon/2",
-            "rational_upper_using_sqrt2_lt_10_over_7": encode_fraction(
-                boundary_upper
+        "one_sided_support_error": {
+            "zero_upper_error_pair_rows": [0, 1, 2, 5, 6, 7],
+            "cross_class_pair_rows": [3, 4],
+            "zero_upper_error_axis_boundary_rows": [8, 9, 10, 11],
+            "tilted_boundary_row": 12,
+            "formula": "sqrt(2)*epsilon*S(t)",
+            "S_definition": "S=C+D+E/2",
+            "S_numerator": encode_poly(JOINT_SUPPORT_NUMERATOR),
+            "S_denominator": encode_poly(JOINT_SUPPORT_DENOMINATOR),
+            "unrestricted_roles_justification": (
+                "roles 3 and 14 occur only as nonowners where frozen support "
+                "1/2 is the global minimum; role 3's wall support has the "
+                "same one-sided property"
             ),
-            "strict_conclusion": "|m_actual-m_frozen|<1/840<1/75",
         },
-        "stress_budget": {
-            "identity": "1/72-1/75=1/1800",
-            "weighted_actual_margin_upper": "q+1/75<-1/1800",
+        "joint_error": {
+            "strict_upper_formula": "sqrt(2)*epsilon*(L*W(t)+S(t))",
+            "rational_upper_formula": "(99/70)*(3/800)*((23/5)*W(t)+S(t))",
+            "objective_minus_rational_error_numerator": encode_poly(
+                JOINT_GAP_NUMERATOR
+            ),
+            "objective_minus_rational_error_denominator": encode_poly(
+                target_gap_denominator
+            ),
+            "pieces": gap_pieces,
+            "piece_count": len(gap_pieces),
+            "minimum_gap_bernstein_coefficient": encode_fraction(
+                minimum_gap_coefficient
+            ),
+        },
+        "uniform_reserve": {
+            "denominator_factor": "R(t)=(t+1)^2*(t^2-t+3)",
+            "denominator_factor_bernstein": encode_values(
+                denominator_bernstein
+            ),
+            "twelve_minus_denominator_factor_bernstein": encode_values(
+                denominator_upper_bernstein
+            ),
+            "joint_gap_denominator_upper": encode_fraction(
+                denominator_upper
+            ),
+            "identity": "(4667/32)/13440000=4667/430080000",
+            "weighted_actual_margin_upper": (
+                "q+sqrt(2)*epsilon*(L*W+S)<-4667/430080000"
+            ),
             "weighted_actual_margin_lower_if_rows_nonnegative": "0",
             "contradiction": True,
         },
@@ -725,10 +996,10 @@ def perturbation_certificate() -> dict[str, Any]:
 
 def theorem_statement() -> dict[str, Any]:
     return {
-        "name": "robust side-4.6 core-stress orientation-tube theorem",
+        "name": "robust side-4.6 nine-square signed wall-route theorem",
         "scope": (
-            "a labelled 15-square core selected from a putative packing of "
-            "17 interior-disjoint unit squares in [0,23/5]^2"
+            "nine labelled unit squares with labels "
+            "{0,1,3,4,7,8,12,13,14} in [0,23/5]^2"
         ),
         "local_not_global": (
             "this excludes the pinned signed chart and does not assert that "
@@ -736,37 +1007,44 @@ def theorem_statement() -> dict[str, Any]:
         ),
         "hypotheses": {
             "centers": (
-                "c_0,...,c_14 are arbitrary points of [0,23/5]^2; no "
+                "the nine route centers are arbitrary points of [0,23/5]^2; no "
                 "anchor-coordinate approximation is assumed"
             ),
-            "structured_frames": {
+            "frozen_reference_frames": {
                 "horizontal_angle_0": [0, 1, 3, 7],
-                "vertical_angle_pi_over_2": [2, 4, 5, 6],
-                "common_tilt_angle_theta": [8, 9, 10, 11, 12, 13, 14],
+                "vertical_angle_pi_over_2": [4],
+                "common_tilt_angle_theta": [8, 12, 13, 14],
                 "tilt_parameter": "t=tan(theta/2)",
                 "tilt_parameter_interval": ["0", "1"],
+            },
+            "orientation_control": {
+                "controlled_roles": sorted(CONTROLLED_ROLES),
+                "unrestricted_roles": sorted(UNRESTRICTED_ROLES),
+                "axis_reference_roles": [0, 1, 4, 7],
+                "common_tilt_reference_roles": [8, 12, 13],
             },
             "angular_distance": {
                 "definition": (
                     "d_square(alpha,beta)=min_{k in Z} "
                     "|alpha-beta-k*pi/2|"
                 ),
-                "maximum": "1/600",
+                "maximum": "3/800",
                 "ordinary_lift_bound": (
                     "after the role-compatible square-symmetry choice, each "
-                    "lifted actual angle alpha_i satisfies "
-                    "|alpha_i-alpha_i_structured|<=1/600; its labelled frame "
-                    "is u_i=(cos(alpha_i),sin(alpha_i)), "
-                    "v_i=(-sin(alpha_i),cos(alpha_i))"
+                    "controlled role i has a lifted actual angle satisfying "
+                    "|alpha_i-alpha_i_reference|<=3/800; its labelled frame is "
+                    "u_i=(cos(alpha_i),sin(alpha_i)), "
+                    "v_i=(-sin(alpha_i),cos(alpha_i)); roles 3 and 14 are "
+                    "unrestricted"
                 ),
                 "role_compatible_lift": (
-                    "for every square choose a minimizing square-symmetry "
-                    "representative whose labelled u/v roles are those in "
-                    "the signed support word"
+                    "for every controlled role choose a minimizing square-"
+                    "symmetry representative whose labelled u/v roles are "
+                    "those in the signed support word"
                 ),
                 "independence": (
-                    "the fifteen actual frame perturbations are independent; "
-                    "only the structured tilted frames share theta"
+                    "the seven controlled actual frame perturbations are "
+                    "independent; only their frozen tilted references share theta"
                 ),
             },
             "signed_support_word": EXPECTED_SUPPORT_LABELS,
@@ -782,7 +1060,7 @@ def theorem_statement() -> dict[str, Any]:
         "conclusion": (
             "the hypotheses are inconsistent: their normalized nonnegative "
             "stress would give a weighted actual-margin sum strictly below "
-            "-1/1800 although every summand is nonnegative"
+            "-4667/430080000 although every summand is nonnegative"
         ),
     }
 
@@ -799,7 +1077,9 @@ def generate_certificate(
             base_certificate, base_verifier
         ),
         "objective_gap": objective_gap_certificate(),
-        "orientation_perturbation": perturbation_certificate(),
+        "orientation_perturbation": perturbation_certificate(
+            base_certificate
+        ),
         "replay": {
             "arithmetic": "exact fractions and exact Bernstein coefficients",
             "optimizer_required": False,
@@ -817,9 +1097,13 @@ def canonical_bytes(data: Any) -> bytes:
 @dataclass(frozen=True)
 class ReplaySummary:
     support_size: int
+    route_vertex_count: int
+    controlled_role_count: int
     objective_pieces: int
     minimum_comparison_coefficient: Fraction
-    row_error_cap: Fraction
+    joint_gap_pieces: int
+    minimum_joint_gap_coefficient: Fraction
+    angle_radius: Fraction
     robust_reserve: Fraction
     certificate_sha256: str
 
@@ -841,15 +1125,25 @@ def replay_certificate(
     _require(data == expected, "certificate payload differs from exact replay")
     return ReplaySummary(
         support_size=len(data["statement"]["hypotheses"]["signed_support_word"]),
+        route_vertex_count=len(ROUTE_VERTICES),
+        controlled_role_count=len(CONTROLLED_ROLES),
         objective_pieces=int(data["objective_gap"]["piece_count"]),
         minimum_comparison_coefficient=Fraction(
             data["objective_gap"][
                 "minimum_comparison_bernstein_coefficient"
             ]
         ),
-        row_error_cap=Fraction(
+        joint_gap_pieces=int(
+            data["orientation_perturbation"]["joint_error"]["piece_count"]
+        ),
+        minimum_joint_gap_coefficient=Fraction(
+            data["orientation_perturbation"]["joint_error"][
+                "minimum_gap_bernstein_coefficient"
+            ]
+        ),
+        angle_radius=Fraction(
             data["orientation_perturbation"]["constants"][
-                "uniform_row_error_cap"
+                "angle_radius_epsilon"
             ]
         ),
         robust_reserve=Fraction(
@@ -880,9 +1174,11 @@ def main() -> None:
         return
     summary = replay_certificate(args.certificate)
     print(
-        "S17 side-4.6 robust core-stress tube: PASS "
-        f"support={summary.support_size} pieces={summary.objective_pieces} "
-        f"row_error<{summary.row_error_cap} "
+        "S17 side-4.6 robust nine-square stress route: PASS "
+        f"support={summary.support_size} vertices={summary.route_vertex_count} "
+        f"controlled={summary.controlled_role_count} "
+        f"angle_radius={summary.angle_radius} "
+        f"joint_pieces={summary.joint_gap_pieces} "
         f"reserve={summary.robust_reserve} "
         f"sha256={summary.certificate_sha256}",
         flush=True,

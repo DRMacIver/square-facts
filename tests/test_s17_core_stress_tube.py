@@ -17,13 +17,19 @@ import s17_core_stress_tube as tube  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "d6e5c31b4e1af6f744631ebd64f3790861e2cc226b243c863afea07316f1b217"
+    "fa61d7df8da15c437d0d93cbe05f6c64b3493b7fb92e3c38f82ce48f9f5f74a7"
 )
 EXPECTED_COMPARISON_BERNSTEIN = [
     ["399", "7217/16", "19579/48", "83069/256", "60921/256"],
     ["60921/256", "38773/256", "371/6", "399/64", "63/16"],
     ["63/16", "105/64", "2527/48", "45115/256", "95697/256"],
     ["95697/256", "146279/256", "80927/96", "1190", "1596"],
+]
+EXPECTED_JOINT_GAP_BERNSTEIN = [
+    ["164897", "756441/4", "2740681/16", "8685265/64", "25279613/256"],
+    ["25279613/256", "7909083/128", "1501277/64", "4667/32", "6077/16"],
+    ["6077/16", "19641/32", "1561173/64", "10271153/128", "43217837/256"],
+    ["43217837/256", "8236671/32", "757397/2", "533383", "714236"],
 ]
 
 
@@ -51,6 +57,9 @@ def test_inherited_stress_is_independently_replayed_and_hash_pinned() -> None:
     }
     assert checks["support_size"] == 13
     assert checks["support_labels"] == tube.EXPECTED_SUPPORT_LABELS
+    assert checks["route_vertex_count"] == 9
+    assert checks["route_vertices"] == [0, 1, 3, 4, 7, 8, 12, 13, 14]
+    assert checks["unused_provenance_coordinates"] == [2, 5, 6, 9, 10, 11]
     assert checks["weights_nonnegative"] is True
     assert checks["weight_denominators_positive"] is True
     assert checks["weights_sum_to_one"] is True
@@ -106,7 +115,7 @@ def test_objective_is_below_minus_one_over_72_on_four_exact_pieces() -> None:
     )
 
 
-def test_orientation_tube_hypotheses_and_exact_error_budget_are_pinned() -> None:
+def test_nine_square_route_hypotheses_and_joint_error_budget_are_pinned() -> None:
     certificate = recorded_certificate()
     statement = certificate["statement"]
     hypotheses = statement["hypotheses"]
@@ -114,19 +123,30 @@ def test_orientation_tube_hypotheses_and_exact_error_budget_are_pinned() -> None
 
     assert "arbitrary points" in hypotheses["centers"]
     assert "no anchor-coordinate approximation" in hypotheses["centers"]
-    assert hypotheses["structured_frames"] == {
+    assert statement["scope"] == (
+        "nine labelled unit squares with labels "
+        "{0,1,3,4,7,8,12,13,14} in [0,23/5]^2"
+    )
+    assert hypotheses["frozen_reference_frames"] == {
         "horizontal_angle_0": [0, 1, 3, 7],
-        "vertical_angle_pi_over_2": [2, 4, 5, 6],
-        "common_tilt_angle_theta": [8, 9, 10, 11, 12, 13, 14],
+        "vertical_angle_pi_over_2": [4],
+        "common_tilt_angle_theta": [8, 12, 13, 14],
         "tilt_parameter": "t=tan(theta/2)",
         "tilt_parameter_interval": ["0", "1"],
     }
+    assert hypotheses["orientation_control"] == {
+        "controlled_roles": [0, 1, 4, 7, 8, 12, 13],
+        "unrestricted_roles": [3, 14],
+        "axis_reference_roles": [0, 1, 4, 7],
+        "common_tilt_reference_roles": [8, 12, 13],
+    }
     angular = hypotheses["angular_distance"]
     assert "min_{k in Z}" in angular["definition"]
-    assert angular["maximum"] == "1/600"
-    assert "|alpha_i-alpha_i_structured|<=1/600" in angular[
+    assert angular["maximum"] == "3/800"
+    assert "|alpha_i-alpha_i_reference|<=3/800" in angular[
         "ordinary_lift_bound"
     ]
+    assert "roles 3 and 14 are unrestricted" in angular["ordinary_lift_bound"]
     assert "labelled u/v roles" in angular["role_compatible_lift"]
     assert "independent" in angular["independence"]
     assert hypotheses["signed_support_word"] == tube.EXPECTED_SUPPORT_LABELS
@@ -139,28 +159,70 @@ def test_orientation_tube_hypotheses_and_exact_error_budget_are_pinned() -> None
     constants = perturbation["constants"]
     assert constants == {
         "container_side_L": "23/5",
-        "angle_radius_epsilon": "1/600",
-        "strict_sqrt2_upper": "10/7",
-        "sqrt2_upper_squared_minus_2": "2/49",
-        "uniform_row_error_cap": "1/75",
-        "base_stress_reserve": "1/72",
-        "robust_stress_reserve": "1/1800",
+        "angle_radius_epsilon": "3/800",
+        "strict_sqrt2_upper": "99/70",
+        "sqrt2_upper_squared_minus_2": "1/4900",
+        "robust_stress_reserve": "4667/430080000",
     }
-    pair = perturbation["pair_row"]
-    assert pair["rational_owner_center_upper_using_sqrt2_lt_10_over_7"] == (
-        "23/2100"
+    assert perturbation["joint_center_error"] == {
+        "telescoping_identity": (
+            "C*((c4-c12).u12+(c12-c14).u12)=C*(c4-c14).u12"
+        ),
+        "formula": "sqrt(2)*L*epsilon*W(t)",
+        "W_definition": "W=2*A+B+2*C+2*D",
+        "W_numerator": ["2", "2", "0", "2"],
+        "W_denominator": ["3", "5", "2", "1", "1"],
+    }
+    support = perturbation["one_sided_support_error"]
+    assert support["zero_upper_error_pair_rows"] == [0, 1, 2, 5, 6, 7]
+    assert support["cross_class_pair_rows"] == [3, 4]
+    assert support["zero_upper_error_axis_boundary_rows"] == [8, 9, 10, 11]
+    assert support["tilted_boundary_row"] == 12
+    assert support["S_definition"] == "S=C+D+E/2"
+    assert support["S_numerator"] == ["3", "4", "2", "4", "-1"]
+    assert support["S_denominator"] == ["12", "20", "8", "4", "4"]
+    assert "roles 3 and 14" in support["unrestricted_roles_justification"]
+
+    joint = perturbation["joint_error"]
+    assert joint["strict_upper_formula"] == (
+        "sqrt(2)*epsilon*(L*W(t)+S(t))"
     )
-    assert pair["rational_other_support_upper_using_sqrt2_lt_10_over_7"] == (
-        "1/420"
+    assert joint["objective_minus_rational_error_numerator"] == [
+        "164897",
+        "387412",
+        "-4034970",
+        "6211412",
+        "-2014515",
+    ]
+    assert joint["objective_minus_rational_error_denominator"] == [
+        "3360000",
+        "5600000",
+        "2240000",
+        "1120000",
+        "1120000",
+    ]
+    assert joint["piece_count"] == 4
+    assert [piece["coefficients"] for piece in joint["pieces"]] == (
+        EXPECTED_JOINT_GAP_BERNSTEIN
     )
-    assert pair["rational_total_upper"] == "1/75"
-    assert pair["owner_support_error"] == "0"
-    assert pair["strict_conclusion"] == "|m_actual-m_frozen|<1/75"
-    boundary = perturbation["boundary_row"]
-    assert boundary["rational_upper_using_sqrt2_lt_10_over_7"] == "1/840"
-    assert perturbation["stress_budget"] == {
-        "identity": "1/72-1/75=1/1800",
-        "weighted_actual_margin_upper": "q+1/75<-1/1800",
+    assert joint["minimum_gap_bernstein_coefficient"] == "4667/32"
+
+    reserve = perturbation["uniform_reserve"]
+    assert reserve == {
+        "denominator_factor": "R(t)=(t+1)^2*(t^2-t+3)",
+        "denominator_factor_bernstein": ["3", "17/4", "35/6", "8", "12"],
+        "twelve_minus_denominator_factor_bernstein": [
+            "9",
+            "31/4",
+            "37/6",
+            "4",
+            "0",
+        ],
+        "joint_gap_denominator_upper": "13440000",
+        "identity": "(4667/32)/13440000=4667/430080000",
+        "weighted_actual_margin_upper": (
+            "q+sqrt(2)*epsilon*(L*W+S)<-4667/430080000"
+        ),
         "weighted_actual_margin_lower_if_rows_nonnegative": "0",
         "contradiction": True,
     }
@@ -176,10 +238,14 @@ def test_committed_certificate_is_canonical_and_replays_with_pinned_hash() -> No
     summary = tube.replay_certificate()
     assert summary == tube.ReplaySummary(
         support_size=13,
+        route_vertex_count=9,
+        controlled_role_count=7,
         objective_pieces=4,
         minimum_comparison_coefficient=Fraction(105, 64),
-        row_error_cap=Fraction(1, 75),
-        robust_reserve=Fraction(1, 1800),
+        joint_gap_pieces=4,
+        minimum_joint_gap_coefficient=Fraction(4667, 32),
+        angle_radius=Fraction(3, 800),
+        robust_reserve=Fraction(4667, 430_080_000),
         certificate_sha256=EXPECTED_CERTIFICATE_SHA256,
     )
 
@@ -232,4 +298,6 @@ def test_normal_replay_imports_no_optimizer(
         return original_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", guarded_import)
-    assert tube.replay_certificate().robust_reserve == Fraction(1, 1800)
+    assert tube.replay_certificate().robust_reserve == Fraction(
+        4667, 430_080_000
+    )

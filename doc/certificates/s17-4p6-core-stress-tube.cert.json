@@ -17,6 +17,18 @@
       "objective_residual": [
         "0"
       ],
+      "route_vertex_count": 9,
+      "route_vertices": [
+        0,
+        1,
+        3,
+        4,
+        7,
+        8,
+        12,
+        13,
+        14
+      ],
       "support_labels": [
         {
           "axis": "L.v",
@@ -101,6 +113,14 @@
         }
       ],
       "support_size": 13,
+      "unused_provenance_coordinates": [
+        2,
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
       "weight_denominators_positive": true,
       "weight_sign_checks": [
         {
@@ -449,45 +469,293 @@
   },
   "orientation_perturbation": {
     "analytic_lemmas": [
-      "2*sin(delta/2)<=delta for 0<=delta<=1/600",
+      "2*sin(delta/2)<=delta for 0<=delta<=3/800",
       "the diameter of [0,L]^2 is sqrt(2)*L",
-      "h(phi)=(|cos(phi)|+|sin(phi)|)/2 is sqrt(2)/2-Lipschitz",
+      "h(phi)=(|cos(phi)|+|sin(phi)|)/2 has global minimum 1/2",
+      "h is sqrt(2)/2-Lipschitz",
       "the relative angle of two frames changes by at most the sum of their angular changes"
     ],
-    "boundary_row": {
-      "center_term_error": "0",
-      "rational_upper_using_sqrt2_lt_10_over_7": "1/840",
-      "strict_conclusion": "|m_actual-m_frozen|<1/840<1/75",
-      "support_error_strict_upper_formula": "sqrt(2)*epsilon/2",
-      "wall_normal": "fixed"
-    },
     "constants": {
-      "angle_radius_epsilon": "1/600",
-      "base_stress_reserve": "1/72",
+      "angle_radius_epsilon": "3/800",
       "container_side_L": "23/5",
-      "robust_stress_reserve": "1/1800",
-      "sqrt2_upper_squared_minus_2": "2/49",
-      "strict_sqrt2_upper": "10/7",
-      "uniform_row_error_cap": "1/75"
+      "robust_stress_reserve": "4667/430080000",
+      "sqrt2_upper_squared_minus_2": "1/4900",
+      "strict_sqrt2_upper": "99/70"
     },
-    "pair_row": {
-      "center_term_error_upper": "sqrt(2)*L*epsilon",
-      "formula": "m=sigma*(c_j-c_i).n-h_i(n)-h_j(n)",
-      "other_relative_angle_change_upper": "2*epsilon",
-      "other_support_error_upper": "sqrt(2)*epsilon",
-      "owner_axis_chord_change_upper": "epsilon",
-      "owner_support_error": "0",
-      "rational_other_support_upper_using_sqrt2_lt_10_over_7": "1/420",
-      "rational_owner_center_upper_using_sqrt2_lt_10_over_7": "23/2100",
-      "rational_total_upper": "1/75",
-      "strict_conclusion": "|m_actual-m_frozen|<1/75",
-      "total_error_strict_upper_formula": "sqrt(2)*(L+1)*epsilon"
+    "joint_center_error": {
+      "W_definition": "W=2*A+B+2*C+2*D",
+      "W_denominator": [
+        "3",
+        "5",
+        "2",
+        "1",
+        "1"
+      ],
+      "W_numerator": [
+        "2",
+        "2",
+        "0",
+        "2"
+      ],
+      "formula": "sqrt(2)*L*epsilon*W(t)",
+      "telescoping_identity": "C*((c4-c12).u12+(c12-c14).u12)=C*(c4-c14).u12"
     },
-    "stress_budget": {
+    "joint_error": {
+      "minimum_gap_bernstein_coefficient": "4667/32",
+      "objective_minus_rational_error_denominator": [
+        "3360000",
+        "5600000",
+        "2240000",
+        "1120000",
+        "1120000"
+      ],
+      "objective_minus_rational_error_numerator": [
+        "164897",
+        "387412",
+        "-4034970",
+        "6211412",
+        "-2014515"
+      ],
+      "piece_count": 4,
+      "pieces": [
+        {
+          "coefficients": [
+            "164897",
+            "756441/4",
+            "2740681/16",
+            "8685265/64",
+            "25279613/256"
+          ],
+          "interval": [
+            "0",
+            "1/4"
+          ],
+          "minimum_coefficient": "25279613/256"
+        },
+        {
+          "coefficients": [
+            "25279613/256",
+            "7909083/128",
+            "1501277/64",
+            "4667/32",
+            "6077/16"
+          ],
+          "interval": [
+            "1/4",
+            "1/2"
+          ],
+          "minimum_coefficient": "4667/32"
+        },
+        {
+          "coefficients": [
+            "6077/16",
+            "19641/32",
+            "1561173/64",
+            "10271153/128",
+            "43217837/256"
+          ],
+          "interval": [
+            "1/2",
+            "3/4"
+          ],
+          "minimum_coefficient": "6077/16"
+        },
+        {
+          "coefficients": [
+            "43217837/256",
+            "8236671/32",
+            "757397/2",
+            "533383",
+            "714236"
+          ],
+          "interval": [
+            "3/4",
+            "1"
+          ],
+          "minimum_coefficient": "43217837/256"
+        }
+      ],
+      "rational_upper_formula": "(99/70)*(3/800)*((23/5)*W(t)+S(t))",
+      "strict_upper_formula": "sqrt(2)*epsilon*(L*W(t)+S(t))"
+    },
+    "one_sided_support_error": {
+      "S_definition": "S=C+D+E/2",
+      "S_denominator": [
+        "12",
+        "20",
+        "8",
+        "4",
+        "4"
+      ],
+      "S_numerator": [
+        "3",
+        "4",
+        "2",
+        "4",
+        "-1"
+      ],
+      "cross_class_pair_rows": [
+        3,
+        4
+      ],
+      "formula": "sqrt(2)*epsilon*S(t)",
+      "tilted_boundary_row": 12,
+      "unrestricted_roles_justification": "roles 3 and 14 occur only as nonowners where frozen support 1/2 is the global minimum; role 3's wall support has the same one-sided property",
+      "zero_upper_error_axis_boundary_rows": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "zero_upper_error_pair_rows": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ]
+    },
+    "uniform_reserve": {
       "contradiction": true,
-      "identity": "1/72-1/75=1/1800",
+      "denominator_factor": "R(t)=(t+1)^2*(t^2-t+3)",
+      "denominator_factor_bernstein": [
+        "3",
+        "17/4",
+        "35/6",
+        "8",
+        "12"
+      ],
+      "identity": "(4667/32)/13440000=4667/430080000",
+      "joint_gap_denominator_upper": "13440000",
+      "twelve_minus_denominator_factor_bernstein": [
+        "9",
+        "31/4",
+        "37/6",
+        "4",
+        "0"
+      ],
       "weighted_actual_margin_lower_if_rows_nonnegative": "0",
-      "weighted_actual_margin_upper": "q+1/75<-1/1800"
+      "weighted_actual_margin_upper": "q+sqrt(2)*epsilon*(L*W+S)<-4667/430080000"
+    },
+    "weight_formulas": {
+      "A": {
+        "denominator": [
+          "3",
+          "5",
+          "2",
+          "1",
+          "1"
+        ],
+        "numerator": [
+          "1/2",
+          "0",
+          "-1",
+          "0",
+          "1/2"
+        ],
+        "rows": [
+          0,
+          1,
+          8
+        ]
+      },
+      "B": {
+        "denominator": [
+          "3",
+          "5",
+          "2",
+          "1",
+          "1"
+        ],
+        "numerator": [
+          "0",
+          "0",
+          "2"
+        ],
+        "rows": [
+          2,
+          9
+        ]
+      },
+      "C": {
+        "denominator": [
+          "3",
+          "5",
+          "2",
+          "1",
+          "1"
+        ],
+        "numerator": [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "rows": [
+          3,
+          6,
+          7
+        ]
+      },
+      "D": {
+        "denominator": [
+          "3",
+          "5",
+          "2",
+          "1",
+          "1"
+        ],
+        "numerator": [
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "rows": [
+          4,
+          5
+        ]
+      },
+      "E": {
+        "denominator": [
+          "3",
+          "5",
+          "2",
+          "1",
+          "1"
+        ],
+        "numerator": [
+          "1/2",
+          "0",
+          "1",
+          "0",
+          "1/2"
+        ],
+        "rows": [
+          12
+        ]
+      },
+      "F": {
+        "denominator": [
+          "3",
+          "5",
+          "2",
+          "1",
+          "1"
+        ],
+        "numerator": [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        "rows": [
+          10,
+          11
+        ]
+      }
     }
   },
   "replay": {
@@ -495,19 +763,67 @@
     "canonical_json": "sorted keys, indent 2, ASCII, final newline",
     "optimizer_required": false
   },
-  "schema": "square-facts.s17-core-stress-orientation-tube.v1",
+  "schema": "square-facts.s17-core-stress-orientation-tube.v2",
   "statement": {
-    "conclusion": "the hypotheses are inconsistent: their normalized nonnegative stress would give a weighted actual-margin sum strictly below -1/1800 although every summand is nonnegative",
+    "conclusion": "the hypotheses are inconsistent: their normalized nonnegative stress would give a weighted actual-margin sum strictly below -4667/430080000 although every summand is nonnegative",
     "hypotheses": {
       "actual_rows": "all thirteen actual signed pair/boundary margins, evaluated with the actual frames and arbitrary centers, are nonnegative",
       "angular_distance": {
         "definition": "d_square(alpha,beta)=min_{k in Z} |alpha-beta-k*pi/2|",
-        "independence": "the fifteen actual frame perturbations are independent; only the structured tilted frames share theta",
-        "maximum": "1/600",
-        "ordinary_lift_bound": "after the role-compatible square-symmetry choice, each lifted actual angle alpha_i satisfies |alpha_i-alpha_i_structured|<=1/600; its labelled frame is u_i=(cos(alpha_i),sin(alpha_i)), v_i=(-sin(alpha_i),cos(alpha_i))",
-        "role_compatible_lift": "for every square choose a minimizing square-symmetry representative whose labelled u/v roles are those in the signed support word"
+        "independence": "the seven controlled actual frame perturbations are independent; only their frozen tilted references share theta",
+        "maximum": "3/800",
+        "ordinary_lift_bound": "after the role-compatible square-symmetry choice, each controlled role i has a lifted actual angle satisfying |alpha_i-alpha_i_reference|<=3/800; its labelled frame is u_i=(cos(alpha_i),sin(alpha_i)), v_i=(-sin(alpha_i),cos(alpha_i)); roles 3 and 14 are unrestricted",
+        "role_compatible_lift": "for every controlled role choose a minimizing square-symmetry representative whose labelled u/v roles are those in the signed support word"
       },
-      "centers": "c_0,...,c_14 are arbitrary points of [0,23/5]^2; no anchor-coordinate approximation is assumed",
+      "centers": "the nine route centers are arbitrary points of [0,23/5]^2; no anchor-coordinate approximation is assumed",
+      "frozen_reference_frames": {
+        "common_tilt_angle_theta": [
+          8,
+          12,
+          13,
+          14
+        ],
+        "horizontal_angle_0": [
+          0,
+          1,
+          3,
+          7
+        ],
+        "tilt_parameter": "t=tan(theta/2)",
+        "tilt_parameter_interval": [
+          "0",
+          "1"
+        ],
+        "vertical_angle_pi_over_2": [
+          4
+        ]
+      },
+      "orientation_control": {
+        "axis_reference_roles": [
+          0,
+          1,
+          4,
+          7
+        ],
+        "common_tilt_reference_roles": [
+          8,
+          12,
+          13
+        ],
+        "controlled_roles": [
+          0,
+          1,
+          4,
+          7,
+          8,
+          12,
+          13
+        ],
+        "unrestricted_roles": [
+          3,
+          14
+        ]
+      },
       "role_requirement": "L/R owner, u/v owner axis, projection sign, boundary side, and square labels are exactly those of the support word",
       "signed_support_word": [
         {
@@ -591,39 +907,11 @@
           "kind": "boundary",
           "side": "bottom"
         }
-      ],
-      "structured_frames": {
-        "common_tilt_angle_theta": [
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14
-        ],
-        "horizontal_angle_0": [
-          0,
-          1,
-          3,
-          7
-        ],
-        "tilt_parameter": "t=tan(theta/2)",
-        "tilt_parameter_interval": [
-          "0",
-          "1"
-        ],
-        "vertical_angle_pi_over_2": [
-          2,
-          4,
-          5,
-          6
-        ]
-      }
+      ]
     },
     "local_not_global": "this excludes the pinned signed chart and does not assert that every putative 17-square packing enters the chart",
-    "name": "robust side-4.6 core-stress orientation-tube theorem",
-    "scope": "a labelled 15-square core selected from a putative packing of 17 interior-disjoint unit squares in [0,23/5]^2"
+    "name": "robust side-4.6 nine-square signed wall-route theorem",
+    "scope": "nine labelled unit squares with labels {0,1,3,4,7,8,12,13,14} in [0,23/5]^2"
   },
   "status": "certified"
 }
