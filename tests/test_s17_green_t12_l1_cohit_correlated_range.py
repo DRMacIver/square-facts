@@ -18,13 +18,13 @@ import s17_green_t12_l1_cohit_correlated_range as range_proof  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "09493fd7826638196c9cc009a78e9b4d58c9df14e2c325e69e3491400ac18f5a"
+    "227c93edd5c1975d97b44ea2e5706f268e3f310700aff692769ca300f6e94609"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "4fa92ad61d2ccaeaf8601b3dfd57806c7ba96cb00e5cef2cb7f06bd32c486d35"
+    "ddf74131947c4b5480c7789f29e89a3ac37ffa6ab20266aa64bb365d16d0f11d"
 )
 
-MAXIMUM_INCREMENT = Fraction(3, 2000)
+MAXIMUM_INCREMENT = Fraction(481, 250000)
 
 
 def test_monotone_range_identities_and_domain_are_pinned() -> None:
@@ -34,7 +34,7 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     audit = range_proof.validate_range_domain(parameters, geometry)
 
     assert parameters == range_proof.RangeParameters(
-        MAXIMUM_INCREMENT, Fraction(1, 5), 3
+        MAXIMUM_INCREMENT, Fraction(27, 125), 3
     )
     assert identities["u"] == "du/dw=(1-w/p)/2>0"
     assert identities["t"] == "dt/dw=-(1+w/p)/2<0"
@@ -43,11 +43,11 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     )
     assert audit["delta_interval"] == [
         "0",
-        "3/2000",
+        "481/250000",
     ]
-    assert audit["channel_radius"] == "1/5"
-    assert audit["angle_bound_reserve"] == 0.0036546013407330455
-    assert audit["kappa_lower"] == 0.48
+    assert audit["channel_radius"] == "27/125"
+    assert audit["angle_bound_reserve"] == 3.131833215545739e-05
+    assert audit["kappa_lower"] == 0.476672
     assert geometry.eta.lo <= 0.0 < geometry.eta.hi
 
 
@@ -129,7 +129,7 @@ def _first_leaf(node: list[object]) -> list[object]:
     return next(candidate for candidate, _ in _walk(node) if candidate[0] == "leaf")
 
 
-def test_certificate_has_eight_fixed_r_cells_then_only_a_z_splits() -> None:
+def test_certificate_has_eight_initial_r_cells_then_adaptive_splits() -> None:
     recorded = json.loads(range_proof.DEFAULT_CERTIFICATE.read_text())
     domain = recorded["domain"]
 
@@ -141,6 +141,7 @@ def test_certificate_has_eight_fixed_r_cells_then_only_a_z_splits() -> None:
         "disjointness of Q and F",
         "all extra scaffold-point exclusions",
     ]
+    post_initial_r_splits = 0
     for branch in recorded["branches"]:
         for node, depth in _walk(branch[4]):
             if node[0] != "split":
@@ -148,7 +149,9 @@ def test_certificate_has_eight_fixed_r_cells_then_only_a_z_splits() -> None:
             elif depth < 3:
                 assert node[1] == "r"
             else:
-                assert node[1] in {"a", "z"}
+                assert node[1] in {"r", "a", "z"}
+                post_initial_r_splits += node[1] == "r"
+    assert post_initial_r_splits == 10_205
 
 
 def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
@@ -161,12 +164,12 @@ def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
     assert recorded["status"] == "certified"
     assert summary.parameters == range_proof.DEFAULT_PARAMETERS
     assert summary.branches == 64
-    assert summary.accepted_leaves == 13_986
-    assert summary.pruned_leaves == 128
-    assert summary.binary_splits == 14_050
-    assert summary.visited_nodes == 28_164
-    assert summary.maximum_depth == 19
-    assert summary.minimum_margin == float.fromhex("0x1.e4b2b9625ffffp-20")
+    assert summary.accepted_leaves == 47_347
+    assert summary.pruned_leaves == 1_680
+    assert summary.binary_splits == 48_963
+    assert summary.visited_nodes == 97_990
+    assert summary.maximum_depth == 18
+    assert summary.minimum_margin == float.fromhex("0x1.cdc8d37aa7fffp-20")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
@@ -217,6 +220,6 @@ def test_command_line_replay_reports_the_uniform_range(
     assert output.startswith(
         "correlated Green L1+T12 conditional cohit range certificate: PASS "
     )
-    assert "delta=[0,3/2000]" in output
-    assert "leaves=13986" in output
+    assert "delta=[0,481/250000]" in output
+    assert "leaves=47347" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output

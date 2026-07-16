@@ -4,13 +4,13 @@
 This is the range version of :mod:`s17_green_t12_l1_cohit_correlated`.
 It proves the same deliberately strong relaxation uniformly for
 
-    0 <= delta <= 3/2000.
+    0 <= delta <= 481/250000.
 
 The exact channel triangle and L1 centre rectangle are eliminated before
 the two-variable owner Farkas LP.  The scaffold quantities are enclosed by
 monotone endpoint hulls over the full delta interval.  A fixed balanced
-depth-three split gives eight channel-orientation cells; descendants split
-only the owner and L1 angle parameters.
+depth-three split gives eight initial channel-orientation cells; descendants
+split the longest root-normalized channel, owner, or L1 angle parameter.
 
 SciPy is used only during generation to propose dyadic Farkas multipliers.
 Normal replay is solver-free and checks every stored multiplier with outward
@@ -34,7 +34,7 @@ import sympy as sp
 import s17_green_t12_l1_cohit_correlated as core
 
 
-KIND = "s17_green_t12_l1_cohit_correlated_range_farkas_v2"
+KIND = "s17_green_t12_l1_cohit_correlated_range_farkas_v3"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT
@@ -42,8 +42,8 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-t12-l1-cohit-correlated-range.cert.json"
 )
-DEFAULT_MAXIMUM_INCREMENT = Fraction(3, 2000)
-DEFAULT_CHANNEL_RADIUS = Fraction(1, 5)
+DEFAULT_MAXIMUM_INCREMENT = Fraction(481, 250000)
+DEFAULT_CHANNEL_RADIUS = Fraction(27, 125)
 DEFAULT_R_PARTITION_DEPTH = 3
 DEFAULT_MAXIMUM_DEPTH = 23
 SPLIT_COORDINATES = ("r", "a", "z")
@@ -263,13 +263,13 @@ def split_box(
     parameters: RangeParameters,
     box: core.Box,
 ) -> tuple[str, float, core.Box, core.Box]:
-    """Apply the pinned r partition, then the deterministic a/z policy."""
+    """Apply the pinned r partition, then split the longest parameter."""
 
     if box.depth < parameters.r_partition_depth:
         coordinate = "r"
     else:
         coordinate = max(
-            ("a", "z"),
+            SPLIT_COORDINATES,
             key=lambda name: (
                 normalized_width(geometry, box, name),
                 -SPLIT_COORDINATES.index(name),
@@ -435,8 +435,8 @@ def expected_domain(
         ],
         "parameter_split_policy": (
             f"first {parameters.r_partition_depth} levels split r; thereafter "
-            "split only the longest root-normalized width among a,z with "
-            "ties a before z"
+            "split the longest root-normalized width among r,a,z with "
+            "ties r before a before z"
         ),
         "qd_axes": list(core.QD_AXES),
         "r_partition_cells": r_partition_cells(geometry, parameters),
