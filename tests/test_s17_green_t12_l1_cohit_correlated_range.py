@@ -1,0 +1,217 @@
+from __future__ import annotations
+
+import builtins
+import hashlib
+import json
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT / "scripts"))
+
+import s17_green_t12_l1_cohit_correlated as core  # noqa: E402
+import s17_green_t12_l1_cohit_correlated_range as range_proof  # noqa: E402
+
+
+EXPECTED_CERTIFICATE_SHA256 = (
+    "82f24ecbc500bed1b005e2befe17a2b11effd89161792a8c8e3074fae1076602"
+)
+EXPECTED_TRANSCRIPT_SHA256 = (
+    "44a05a3bd3992a5b3291f03e3bf46ba2fdd52150b2f0d69d410bf1ad09ecc115"
+)
+
+
+def test_monotone_range_identities_and_domain_are_pinned() -> None:
+    parameters = range_proof.DEFAULT_PARAMETERS
+    geometry = range_proof.make_range_geometry(parameters)
+    identities = range_proof.validate_range_identities()
+    audit = range_proof.validate_range_domain(parameters, geometry)
+
+    assert parameters == range_proof.RangeParameters(
+        Fraction(1, 1_000), Fraction(4, 25), 3
+    )
+    assert identities["u"] == "du/dw=(1-w/p)/2>0"
+    assert identities["t"] == "dt/dw=-(1+w/p)/2<0"
+    assert identities["eta"] == (
+        "deta/dw=1+3(1+w/p)/2>0 and eta(0)=0"
+    )
+    assert audit["delta_interval"] == ["0", "1/1000"]
+    assert audit["channel_radius"] == "4/25"
+    assert audit["angle_bound_reserve"] > 0.00137
+    assert audit["kappa_lower"] > 0.487
+    assert geometry.eta.lo <= 0.0 < geometry.eta.hi
+
+
+def test_monotone_hulls_contain_fixed_scaffolds_across_the_range() -> None:
+    parameters = range_proof.DEFAULT_PARAMETERS
+    ranged = range_proof.make_range_geometry(parameters)
+    fields = (
+        "t",
+        "u",
+        "defect_a",
+        "defect_length",
+        "long_diagonal",
+        "container_side",
+        "my",
+        "eta",
+        "zmax",
+    )
+    for increment in (
+        Fraction(0),
+        Fraction(1, 4_000),
+        Fraction(1, 2_000),
+        Fraction(3, 4_000),
+        Fraction(1, 1_000),
+    ):
+        fixed = core.make_geometry(
+            core.ProofParameters(increment, parameters.channel_radius)
+        )
+        for field in fields:
+            outer = getattr(ranged, field)
+            inner = getattr(fixed, field)
+            assert outer.lo <= inner.lo <= inner.hi <= outer.hi, (
+                increment,
+                field,
+                outer,
+                inner,
+            )
+
+
+def test_range_rows_enclose_fixed_delta_rows() -> None:
+    parameters = range_proof.DEFAULT_PARAMETERS
+    ranged = range_proof.make_range_geometry(parameters)
+    samples = (
+        (Fraction(0), 0.0, -0.4, 0.1, ("q_e", 1, "d_e", 1)),
+        (Fraction(1, 2_000), 0.01, 0.2, -0.08, ("d_f", -1, "f_s", -1)),
+        (Fraction(1, 1_000), -0.05, -0.6, 0.0, ("q_f", 1, "f_n", 1)),
+    )
+    for increment, reduced, owner, z, branch in samples:
+        fixed = core.make_geometry(
+            core.ProofParameters(increment, parameters.channel_radius)
+        )
+        outer_rows, _ = core.build_rows(
+            ranged,
+            core.exact(reduced),
+            core.exact(owner),
+            core.exact(z),
+            *branch,
+        )
+        inner_rows, _ = core.build_rows(
+            fixed,
+            core.exact(reduced),
+            core.exact(owner),
+            core.exact(z),
+            *branch,
+        )
+        assert outer_rows is not None and inner_rows is not None
+        for outer_row, inner_row in zip(outer_rows, inner_rows, strict=True):
+            for outer, inner in zip(outer_row, inner_row, strict=True):
+                assert outer.lo <= inner.lo <= inner.hi <= outer.hi
+
+
+def _walk(node: list[object], depth: int = 0):
+    yield node, depth
+    if node[0] == "split":
+        yield from _walk(node[3], depth + 1)
+        yield from _walk(node[4], depth + 1)
+
+
+def _first_leaf(node: list[object]) -> list[object]:
+    return next(candidate for candidate, _ in _walk(node) if candidate[0] == "leaf")
+
+
+def test_certificate_has_eight_fixed_r_cells_then_only_a_z_splits() -> None:
+    recorded = json.loads(range_proof.DEFAULT_CERTIFICATE.read_text())
+    domain = recorded["domain"]
+
+    assert domain["r_partition_depth"] == 3
+    assert len(domain["r_partition_cells"]) == 8
+    assert domain["dropped_conditions"] == [
+        "containment of D",
+        "containment of F",
+        "disjointness of Q and F",
+        "all extra scaffold-point exclusions",
+    ]
+    for branch in recorded["branches"]:
+        for node, depth in _walk(branch[4]):
+            if node[0] != "split":
+                assert depth >= 3
+            elif depth < 3:
+                assert node[1] == "r"
+            else:
+                assert node[1] in {"a", "z"}
+
+
+def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
+    path = range_proof.DEFAULT_CERTIFICATE
+    recorded_text = path.read_text(encoding="utf-8")
+    recorded = json.loads(recorded_text)
+    summary = range_proof.replay_certificate(path)
+
+    assert recorded["kind"] == range_proof.KIND
+    assert recorded["status"] == "certified"
+    assert summary.parameters == range_proof.DEFAULT_PARAMETERS
+    assert summary.branches == 64
+    assert summary.accepted_leaves == 13_178
+    assert summary.pruned_leaves == 128
+    assert summary.binary_splits == 13_242
+    assert summary.visited_nodes == 26_548
+    assert summary.maximum_depth == 17
+    assert summary.minimum_margin == float.fromhex("0x1.550ddc46047ffp-18")
+    assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
+    assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
+
+    regenerated = range_proof.render_certificate(
+        range_proof.generate_certificate(summary.parameters)
+    )
+    assert regenerated == recorded_text
+
+
+def test_normal_range_replay_never_imports_an_optimizer(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    original_import = builtins.__import__
+
+    def guarded_import(name: str, *args: object, **kwargs: object) -> object:
+        if name == "numpy" or name.startswith("scipy"):
+            raise AssertionError(f"optimizer import during replay: {name}")
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", guarded_import)
+    assert range_proof.replay_certificate().branches == 64
+
+
+def test_range_replay_rejects_a_tampered_weight(tmp_path: Path) -> None:
+    recorded = json.loads(range_proof.DEFAULT_CERTIFICATE.read_text())
+    leaf = _first_leaf(recorded["branches"][0][4])
+    leaf[2][0][1] = "0x0.0p+0"
+    tampered = tmp_path / "tampered-correlated-cohit-range.cert.json"
+    tampered.write_text(range_proof.render_certificate(recorded))
+
+    with pytest.raises(AssertionError, match="invalid dyadic Farkas weight"):
+        range_proof.replay_certificate(tampered)
+
+
+def test_command_line_replay_reports_the_uniform_range(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["s17_green_t12_l1_cohit_correlated_range.py"],
+    )
+    range_proof.main()
+    output = capsys.readouterr().out
+
+    assert output.startswith(
+        "correlated Green L1+T12 conditional cohit range certificate: PASS "
+    )
+    assert "delta=[0,1/1000]" in output
+    assert "leaves=13178" in output
+    assert EXPECTED_CERTIFICATE_SHA256 in output
