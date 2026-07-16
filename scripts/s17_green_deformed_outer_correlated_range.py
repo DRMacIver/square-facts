@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the deformed Green outer packages through delta=1/702.
+"""Certify the deformed Green outer packages through delta=0.001425518882.
 
 The original outer-package replay independently encloses the deformed
 quantities t, u, a=1-u, and the inverted top-wall distance.  That product
@@ -57,8 +57,10 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-deformed-outer-correlated-range.cert.json"
 )
-MAX_INCREMENT = Fraction(1, 702)
-DEFAULT_MAX_DEPTH = 36
+SCALAR_CEILING_LOWER = Fraction(1_425_518_882, 10**12)
+SCALAR_CEILING_UPPER = Fraction(1_425_518_883, 10**12)
+MAX_INCREMENT = SCALAR_CEILING_LOWER
+DEFAULT_MAX_DEPTH = 56
 # This binary64 number is within 4e-11 of the stationary sine throughout the
 # final scalar-ceiling bracket.  Convexity, rather than numerical root
 # finding, turns it into a rigorous global lower bound.
@@ -904,10 +906,6 @@ def certify_boundary_scalar() -> dict[str, object]:
         "global_lower_bound": audit.global_lower_bound,
         "transcript_sha256": transcript.hexdigest(),
     }
-
-
-SCALAR_CEILING_LOWER = Fraction(1_425_518_882, 10**12)
-SCALAR_CEILING_UPPER = Fraction(1_425_518_883, 10**12)
 
 
 def certify_scalar_ceiling() -> dict[str, object]:

@@ -7,29 +7,29 @@
   },
   "boundary_scalar": {
     "delta_derivative_interval_hex": [
-      "-0x1.b5e8754a71f1fp+0",
-      "-0x1.5d26f5343a784p+0"
+      "-0x1.b5e88f029cb9cp+0",
+      "-0x1.5d26ebc823ea1p+0"
     ],
-    "global_lower_bound": 1.5333282193152229e-06,
+    "global_lower_bound": 1.0278276417978725e-12,
     "method": "F decreases in delta; at the terminal delta it is strictly convex in sine, so one certified tangent is a global lower support",
     "sine_convexity_interval_hex": [
-      "0x1.c1648b408a625p-1",
-      "0x1.c1648b408a83dp-1"
+      "0x1.c1644bdd2a8a5p-1",
+      "0x1.c1644bdd2aab3p-1"
     ],
     "tangent_correction_interval_hex": [
-      "-0x1.2049c99bfe930p-25",
-      "0x1.f7c9c36c05b71p-27"
+      "-0x1.ac45a28d3bd73p-46",
+      "0x1.7634bae58853ep-47"
     ],
     "tangent_derivative_interval_hex": [
-      "-0x1.142826fa00001p-22",
-      "-0x1.142825d7fffffp-22"
+      "-0x1.9a40000000001p-43",
+      "-0x1.76fffffffffffp-43"
     ],
     "tangent_sine_hex": "0x1.9d3042feb72c1p-1",
     "tangent_value_interval_hex": [
-      "0x1.a49bd19a04fffp-20",
-      "0x1.a49bd1f6f6801p-20"
+      "0x1.27ffdffffffffp-40",
+      "0x1.2daa080000001p-40"
     ],
-    "transcript_sha256": "d0a08c5cefb11ae84b0884ad4d66b6dec1fd09efb8405c50550d98a2e2b9c224"
+    "transcript_sha256": "4eb412859a720fcf78b4a535b8bda84a5fdcd748ea45a1a8fda9ee88e64418b7"
   },
   "boundary_scalar_ceiling": {
     "conclusion": "the uniform equal-orientation scalar ceiling lies in this interval",
@@ -45,32 +45,32 @@
   },
   "branches": {
     "S<=s": {
-      "evaluation_count": 72235,
-      "leaf_count": 12040,
-      "maximum_depth": 26,
+      "evaluation_count": 184627,
+      "leaf_count": 30772,
+      "maximum_depth": 47,
       "minimum_lower_bounds": {
-        "eA*C": 0.004629506745875272,
-        "eB*S": 1.1449482992082262e-07,
-        "fA": 0.03596025065406062,
-        "fB*S": 1.983351548329744e-10
+        "eA*C": 0.004627254302798203,
+        "eB*S": 2.272414366565216e-14,
+        "fA": 0.03596019915010528,
+        "fB*S": 1.2621981340154085e-15
       },
-      "split_count": 12039,
-      "transcript_sha256": "bd5ab7cfa8155b25800f78884281cfc276d51fe5dd105beb8a7d90a8954dce1c",
-      "visited_node_count": 24079
+      "split_count": 30771,
+      "transcript_sha256": "ba9c7ec8ade9d2816247f2baa071d0542d6bac712d22ce4dd639a5842e887e01",
+      "visited_node_count": 61543
     },
     "S>=s": {
-      "evaluation_count": 2857,
-      "leaf_count": 477,
-      "maximum_depth": 19,
+      "evaluation_count": 5323,
+      "leaf_count": 888,
+      "maximum_depth": 40,
       "minimum_lower_bounds": {
-        "eA": 0.2644564431663928,
-        "eB*S": 2.2149547047750114e-07,
-        "fA": 0.2644564431707037,
-        "fB*S": 2.5608225214272434e-09
+        "eA": 0.26445632282055104,
+        "eB*S": 3.894914383650253e-14,
+        "fA": 0.264456322820551,
+        "fB*S": 5.641343230935494e-14
       },
-      "split_count": 476,
-      "transcript_sha256": "b7aefa7574b5fa924b085fbde821a8de77ab211c53751ca28ac4d1942c61bf8c",
-      "visited_node_count": 953
+      "split_count": 887,
+      "transcript_sha256": "0b33340bb5fca4c0cf0b69686e8b7d3abfca5b3b940ba1749d2f647a6fc60736",
+      "visited_node_count": 1775
     }
   },
   "correlated_geometry": {
@@ -165,71 +165,71 @@
   },
   "exact_transfer": {
     "decimal_margins": {
-      "deformation_eta_cap": "0.00273706079950623423",
-      "deformation_eta_positive": "0.00296094489849946378",
-      "deformation_t_floor": "0.000912353599835411409",
-      "deformation_u_cap": "0.000512147824666013092",
-      "deformed_defect_stays_long": "0.00948880346899372358",
+      "deformation_eta_cap": "0.00273901489740742522",
+      "deformation_eta_positive": "0.00296306063059257478",
+      "deformation_t_floor": "0.000913004965802475072",
+      "deformation_u_cap": "0.000512513916197524928",
+      "deformed_defect_stays_long": "0.00948779557469811121",
       "doubleton_angle_cap": "0.0219166471782634835",
-      "doubleton_angle_monotonicity": "0.359877594089083898",
+      "doubleton_angle_monotonicity": "0.359876576631585323",
       "doubleton_concavity": "0.903314632124247925",
-      "doubleton_defect_below_wall_slack": "0.0691895016800521289",
-      "doubleton_k_exceeds_wall_slack": "0.312037449554290501",
+      "doubleton_defect_below_wall_slack": "0.0691854318500578269",
+      "doubleton_k_exceeds_wall_slack": "0.312031971589225641",
       "doubleton_negative_m": "0.696207850937700400",
-      "doubleton_positive_m_ratio": "0.0108383297977866262",
+      "doubleton_positive_m_ratio": "0.0108368746488524855",
       "l0_angle_cap": "0.00730554905942116116",
-      "l0_angle_derivative": "0.568918864483324811",
-      "l0_bottom_support": "0.337960946910820415",
-      "l0_e_axis_overlap": "0.0157972137274526267",
+      "l0_angle_derivative": "0.568915986678937563",
+      "l0_bottom_support": "0.337959929453321839",
+      "l0_e_axis_overlap": "0.0157958571174545261",
       "l0_negative_m_overlap": "0.0462920281690895098",
-      "l0_positive_m_overlap": "0.00123666388509012591",
+      "l0_positive_m_overlap": "0.00123642406805785530",
       "r0_angle_polynomial_at_15_over_16": "0.00160223392141028080",
       "r0_angle_polynomial_at_3_over_4": "0.00535907693868174969",
       "r0_global_squaring_sign": "0.127739580897282935",
       "r0_parameter_squaring_sign": "0.182255857091202752",
-      "r0_vertex_above_3_over_4": "0.417593729178072110",
-      "r0_vertex_below_15_over_16": "1.31353196607888318",
-      "row_step_exceeds_shear": "0.380369739842845957",
-      "threaded_angle_has_g_gap": "0.0364067824018117507",
-      "wall_distance_exceeds_shear": "0.423747384537725366",
-      "wall_distance_stays_below_one": "0.0800884319288992532"
+      "r0_vertex_above_3_over_4": "0.417589659348077808",
+      "r0_vertex_below_15_over_16": "1.31348983208366148",
+      "row_step_exceeds_shear": "0.380367704927848806",
+      "threaded_angle_has_g_gap": "0.0364060629507149389",
+      "wall_distance_exceeds_shear": "0.423746367080226791",
+      "wall_distance_stays_below_one": "0.0800843620989049512"
     },
     "defect_excess_cap": "-1 + sqrt(40/17 - 16*sqrt(2)/17)",
     "positive_margins": {
-      "deformation_eta_cap": "-15*sqrt(2)/17 - 6301/7956 + 3*sqrt(2 - (-10513/11934 + 6*sqrt(2)/17)**2)/2",
-      "deformation_eta_positive": "-3*sqrt(2 - (-10513/11934 + 6*sqrt(2)/17)**2)/2 + 19039/23868 + 15*sqrt(2)/17",
-      "deformation_t_floor": "-5*sqrt(2)/17 - 6301/23868 + sqrt(2 - (-10513/11934 + 6*sqrt(2)/17)**2)/2",
-      "deformation_u_cap": "-sqrt(2 - (-10513/11934 + 6*sqrt(2)/17)**2)/2 + 6335/23868 + 5*sqrt(2)/17",
-      "deformed_defect_stays_long": "-1 + sqrt(14023/5967 - 16*sqrt(2)/17)",
+      "deformation_eta_cap": "-15*sqrt(2)/17 - 13463649268509/17000000000000 + 3*sqrt(2 - (-7487883089503/8500000000000 + 6*sqrt(2)/17)**2)/2",
+      "deformation_eta_positive": "-3*sqrt(2 - (-7487883089503/8500000000000 + 6*sqrt(2)/17)**2)/2 + 2712116910497/3400000000000 + 15*sqrt(2)/17",
+      "deformation_t_floor": "-5*sqrt(2)/17 - 4487883089503/17000000000000 + sqrt(2 - (-7487883089503/8500000000000 + 6*sqrt(2)/17)**2)/2",
+      "deformation_u_cap": "-sqrt(2 - (-7487883089503/8500000000000 + 6*sqrt(2)/17)**2)/2 + 4512116910497/17000000000000 + 5*sqrt(2)/17",
+      "deformed_defect_stays_long": "-1 + sqrt(9987883089503/4250000000000 - 16*sqrt(2)/17)",
       "doubleton_angle_cap": "-sqrt(2)*(32/17 - 6*sqrt(2)/17)/2 + 1",
-      "doubleton_angle_monotonicity": "-5633/11934 + 10*sqrt(2)/17",
+      "doubleton_angle_monotonicity": "-4012116910497/8500000000000 + 10*sqrt(2)/17",
       "doubleton_concavity": "-sqrt(40/17 - 16*sqrt(2)/17) + 1/2 + sqrt(2)",
-      "doubleton_defect_below_wall_slack": "-sqrt(2) - sqrt(40/17 - 16*sqrt(2)/17) + 1751/702",
-      "doubleton_k_exceeds_wall_slack": "-1049/702 + sqrt(1 - (-347/702 + sqrt(2))**2) + sqrt(2)",
+      "doubleton_defect_below_wall_slack": "-sqrt(2) - sqrt(40/17 - 16*sqrt(2)/17) + 311787240559/125000000000",
+      "doubleton_k_exceeds_wall_slack": "-186787240559/125000000000 + sqrt(1 - (-61787240559/125000000000 + sqrt(2))**2) + sqrt(2)",
       "doubleton_negative_m": "-sqrt(40/17 - 16*sqrt(2)/17) + sqrt(2)/2 + 1",
-      "doubleton_positive_m_ratio": "-sqrt(2)*(6335/11934 + 10*sqrt(2)/17)/2 - (-1 + sqrt(40/17 - 16*sqrt(2)/17))*(-347/702 + sqrt(2))/sqrt(1 - (-347/702 + sqrt(2))**2) + 1",
+      "doubleton_positive_m_ratio": "-sqrt(2)*(4512116910497/8500000000000 + 10*sqrt(2)/17)/2 - (-1 + sqrt(40/17 - 16*sqrt(2)/17))*(-61787240559/125000000000 + sqrt(2))/sqrt(1 - (-61787240559/125000000000 + sqrt(2))**2) + 1",
       "l0_angle_cap": "-2*sqrt(2)*(2*sqrt(2)/17 + 12/17)/3 + 8*sqrt(2)/51 + 31/51",
-      "l0_angle_derivative": "-12/17 - 2*sqrt(2)/17 + 2*sqrt(2)*(14023/11934 - 8*sqrt(2)/17)",
-      "l0_bottom_support": "-8*sqrt(2)/17 + 2089/11934 + 2/(1 + sqrt(2))",
-      "l0_e_axis_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)/3 + 3155/2106",
+      "l0_angle_derivative": "-12/17 - 2*sqrt(2)/17 + 2*sqrt(2)*(9987883089503/8500000000000 - 8*sqrt(2)/17)",
+      "l0_bottom_support": "-8*sqrt(2)/17 + 1487883089503/8500000000000 + 2/(1 + sqrt(2))",
+      "l0_e_axis_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)/3 + 561787240559/375000000000",
       "l0_negative_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - 2*sqrt(2)/3 + 2",
-      "l0_positive_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)*(6335/11934 + 10*sqrt(2)/17)/6 + 4/3",
+      "l0_positive_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)*(4512116910497/8500000000000 + 10*sqrt(2)/17)/6 + 4/3",
       "r0_angle_polynomial_at_15_over_16": "-763/9248 + 275*sqrt(2)/4624",
       "r0_angle_polynomial_at_3_over_4": "-325/578 + 116*sqrt(2)/289",
       "r0_global_squaring_sign": "5/17 - 2*sqrt(2)/17",
       "r0_parameter_squaring_sign": "23/68 - 15*sqrt(2)/136",
-      "r0_vertex_above_3_over_4": "-3*(2*sqrt(2)/17 + 12/17)**2 - 3*(20/17 - 8*sqrt(2)/17)**2 + 8*sqrt(2)/17 + 16814/5967",
-      "r0_vertex_below_15_over_16": "-192/17 - 32*sqrt(2)/17 + 15*(14023/11934 - 8*sqrt(2)/17)**2 + 15*(2*sqrt(2)/17 + 8407/11934)**2",
-      "row_step_exceeds_shear": "5248/5967 - 6*sqrt(2)/17",
-      "threaded_angle_has_g_gap": "-sqrt(2)*(6335/11934 + 10*sqrt(2)/17)/2 + 1",
-      "wall_distance_exceeds_shear": "-1939/5967 + 9*sqrt(2)/17",
-      "wall_distance_stays_below_one": "1049/702 - sqrt(2)"
+      "r0_vertex_above_3_over_4": "-3*(2*sqrt(2)/17 + 12/17)**2 - 3*(20/17 - 8*sqrt(2)/17)**2 + 8*sqrt(2)/17 + 5987883089503/2125000000000",
+      "r0_vertex_below_15_over_16": "-192/17 - 32*sqrt(2)/17 + 15*(9987883089503/8500000000000 - 8*sqrt(2)/17)**2 + 15*(2*sqrt(2)/17 + 5987883089503/8500000000000)**2",
+      "row_step_exceeds_shear": "3737883089503/4250000000000 - 6*sqrt(2)/17",
+      "threaded_angle_has_g_gap": "-sqrt(2)*(4512116910497/8500000000000 + 10*sqrt(2)/17)/2 + 1",
+      "wall_distance_exceeds_shear": "-2762116910497/8500000000000 + 9*sqrt(2)/17",
+      "wall_distance_stays_below_one": "186787240559/125000000000 - sqrt(2)"
     },
-    "range_installed_locally": "1/702",
-    "row_step_floor": "2*sqrt(2)/17 + 8407/11934",
-    "shear_cap": "-2089/11934 + 8*sqrt(2)/17",
+    "range_installed_locally": "712759441/500000000000",
+    "row_step_floor": "2*sqrt(2)/17 + 5987883089503/8500000000000",
+    "shear_cap": "-1487883089503/8500000000000 + 8*sqrt(2)/17",
     "source": "s17_green_deformed_outer_packages.audit_exact_transfer",
-    "wall_distance_cap": "-347/702 + sqrt(2)"
+    "wall_distance_cap": "-61787240559/125000000000 + sqrt(2)"
   },
   "kind": "s17_green_deformed_outer_correlated_range_v2",
   "parameterization": {
@@ -238,7 +238,7 @@
       1.0
     ],
     "lower_orientation": "r=z*sin(theta), phi=theta-asin(r)",
-    "maximum_depth_limit": 36,
+    "maximum_depth_limit": 56,
     "projection_evaluation": "intersection of direct and equal-orientation-centred forms; the centred base scalar is intersected with its global convex-tangent lower bound",
     "q": "sqrt(1-r^2)",
     "split_rule": "three-coordinate deterministic lookahead",
@@ -253,7 +253,7 @@
   "statement": {
     "deformation_interval": [
       "0",
-      "1/702"
+      "712759441/500000000000"
     ],
     "forbidden_closed_cohits": {
       "L0": [

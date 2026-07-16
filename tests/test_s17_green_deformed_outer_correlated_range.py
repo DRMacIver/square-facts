@@ -19,14 +19,14 @@ import s17_green_deformed_outer_packages as production  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "fd55ee97df0a000d439a28b18e17ac2b87e8b61cebfa20a9337c5aa978c15c91"
+    "e4a6545c489f1ebef8b1d801e3cb750a9647cdb4b3ef705f0071ee2fb65f5156"
 )
 EXPECTED_TRANSCRIPTS = {
     "boundary_scalar": (
-        "d0a08c5cefb11ae84b0884ad4d66b6dec1fd09efb8405c50550d98a2e2b9c224"
+        "4eb412859a720fcf78b4a535b8bda84a5fdcd748ea45a1a8fda9ee88e64418b7"
     ),
-    "S<=s": "bd5ab7cfa8155b25800f78884281cfc276d51fe5dd105beb8a7d90a8954dce1c",
-    "S>=s": "b7aefa7574b5fa924b085fbde821a8de77ab211c53751ca28ac4d1942c61bf8c",
+    "S<=s": "ba9c7ec8ade9d2816247f2baa071d0542d6bac712d22ce4dd639a5842e887e01",
+    "S>=s": "0b33340bb5fca4c0cf0b69686e8b7d3abfca5b3b940ba1749d2f647a6fc60736",
 }
 
 
@@ -37,14 +37,14 @@ def test_widened_range_reuses_and_restores_the_exact_outer_audits() -> None:
     inversion = correlated.audit_scaffold_inversion()
 
     assert (production.MAX_INCREMENT, production.D) == original_range
-    assert correlated.MAX_INCREMENT == Fraction(1, 702)
-    widened_delta = sp.Rational(1, 702)
+    assert correlated.MAX_INCREMENT == Fraction(712_759_441, 500_000_000_000)
+    widened_delta = sp.Rational(712_759_441, 500_000_000_000)
     assert exact.wall_distance_cap == production.Y0_EXACT + 4 * widened_delta
     assert exact.shear_cap == production.U0_EXACT + widened_delta
     assert exact.row_step_floor == production.T0_EXACT - widened_delta
     assert all(production.positive(value) for value in exact.margins.values())
     assert min(float(sp.N(value, 18)) for value in exact.margins.values()) == (
-        0.0005121478246660131
+        0.0005125139161975249
     )
 
     assert inversion.point_mapping == tuple(reversed(range(16)))
@@ -108,7 +108,10 @@ def test_recorded_certificate_is_compact_and_records_the_correlated_method() -> 
     assert path.stat().st_size < 12_000
     assert recorded["kind"] == correlated.KIND
     assert recorded["status"] == "certified"
-    assert recorded["statement"]["deformation_interval"] == ["0", "1/702"]
+    assert recorded["statement"]["deformation_interval"] == [
+        "0",
+        "712759441/500000000000",
+    ]
     assert recorded["shared_target_changed"] is False
     assert recorded["arithmetic"] == {
         "normal_replay_solver_free": True,
@@ -123,7 +126,7 @@ def test_recorded_certificate_is_compact_and_records_the_correlated_method() -> 
         "1-q=r^2/(1+q)"
     )
     assert recorded["boundary_scalar"]["global_lower_bound"] == (
-        1.5333282193152229e-06
+        1.0278276417978725e-12
     )
     assert float.fromhex(
         recorded["boundary_scalar"]["delta_derivative_interval_hex"][1]
@@ -136,13 +139,16 @@ def test_recorded_certificate_is_compact_and_records_the_correlated_method() -> 
     )
 
 
-def test_scalar_ceiling_is_rigorously_bracketed_and_selects_1_over_702() -> None:
+def test_scalar_ceiling_is_rigorously_bracketed_at_the_clean_decimal_rung() -> None:
     ceiling = correlated.certify_scalar_ceiling()
 
     lower = Fraction(ceiling["lower"])
     upper = Fraction(ceiling["upper"])
     assert upper - lower == Fraction(1, 10**12)
+    assert correlated.MAX_INCREMENT == lower
     assert Fraction(1, 702) < lower < upper < Fraction(1, 701)
+    assert lower * 10**12 == 1_425_518_882
+    assert upper * 10**12 == 1_425_518_883
     assert ceiling["lower_global_margin"] == 1.0278276417978725e-12
     assert float.fromhex(ceiling["upper_witness_interval_hex"][1]) < 0.0
 
@@ -161,15 +167,15 @@ def test_solver_free_replay_regenerates_the_certificate_byte_for_byte(
     monkeypatch.setattr(builtins, "__import__", guarded_import)
     summary = correlated.replay_certificate()
 
-    assert summary.lower_leaves == 12_040
-    assert summary.upper_leaves == 477
-    assert summary.lower_nodes == 24_079
-    assert summary.upper_nodes == 953
-    assert summary.lower_maximum_depth == 26
-    assert summary.upper_maximum_depth == 19
-    assert summary.minimum_projection_margin == 1.983351548329744e-10
-    assert summary.boundary_scalar_margin == 1.5333282193152229e-06
-    assert summary.minimum_exact_margin == 0.0005121478246660131
+    assert summary.lower_leaves == 30_772
+    assert summary.upper_leaves == 888
+    assert summary.lower_nodes == 61_543
+    assert summary.upper_nodes == 1_775
+    assert summary.lower_maximum_depth == 47
+    assert summary.upper_maximum_depth == 40
+    assert summary.minimum_projection_margin == 1.2621981340154085e-15
+    assert summary.boundary_scalar_margin == 1.0278276417978725e-12
+    assert summary.minimum_exact_margin == 0.0005125139161975249
     assert summary.lower_transcript_sha256 == EXPECTED_TRANSCRIPTS["S<=s"]
     assert summary.upper_transcript_sha256 == EXPECTED_TRANSCRIPTS["S>=s"]
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
