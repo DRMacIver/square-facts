@@ -18,13 +18,13 @@ import s17_green_t12_l1_cohit_correlated_range as range_proof  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "2fdb63ba3857c3f3909c3413123df31a4fad5905ad47c5f31b63289496e82a61"
+    "0f57be9c3db075ad4af6cce0556726e9b54f3892515f14c22ee65e124c7d86f0"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "b5ff6a241d8749ebf0fb1d73a4456b94e4dd980e2e97ccc23a4840322db4c773"
+    "572b73721e4e228438ffd7f0ed2cbc7c376aa7d27d65a81c30173d1c56e4c33b"
 )
 
-MAXIMUM_INCREMENT = Fraction(3, 1000)
+MAXIMUM_INCREMENT = Fraction(31, 10000)
 
 
 def test_monotone_range_identities_and_domain_are_pinned() -> None:
@@ -43,10 +43,10 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     )
     assert audit["delta_interval"] == [
         "0",
-        "3/1000",
+        "31/10000",
     ]
     assert audit["channel_radius"] == "7/25"
-    assert audit["angle_bound_reserve"] == 0.005678041167139741
+    assert audit["angle_bound_reserve"] == 0.0032518298966395906
     assert audit["kappa_lower"] == 0.4608
     assert geometry.eta.lo <= 0.0 < geometry.eta.hi
 
@@ -152,7 +152,7 @@ def test_certificate_has_eight_initial_r_cells_then_adaptive_splits() -> None:
             else:
                 assert node[1] in {"r", "a", "z"}
                 post_initial_r_splits += node[1] == "r"
-    assert post_initial_r_splits == 13_091
+    assert post_initial_r_splits == 15_171
 
 
 def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
@@ -165,7 +165,7 @@ def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
     assert recorded["status"] == "certified"
     assert recorded["proof_parameters"] == {
         "channel_radius": "7/25",
-        "maximum_increment": "3/1000",
+        "maximum_increment": "31/10000",
         "r_partition_depth": 3,
     }
     assert recorded["statement"] == range_proof.expected_statement(
@@ -173,12 +173,12 @@ def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
     )
     assert summary.parameters == range_proof.DEFAULT_PARAMETERS
     assert summary.branches == 64
-    assert summary.accepted_leaves == 53_632
-    assert summary.pruned_leaves == 128
-    assert summary.binary_splits == 53_696
-    assert summary.visited_nodes == 107_456
+    assert summary.accepted_leaves == 58_477
+    assert summary.pruned_leaves == 1_963
+    assert summary.binary_splits == 60_376
+    assert summary.visited_nodes == 120_816
     assert summary.maximum_depth == 18
-    assert summary.minimum_margin == float.fromhex("0x1.ef220c22bffffp-23")
+    assert summary.minimum_margin == float.fromhex("0x1.478bc6a13ffffp-23")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
@@ -229,6 +229,6 @@ def test_command_line_replay_reports_the_uniform_range(
     assert output.startswith(
         "correlated Green L1+T12 conditional cohit range certificate: PASS "
     )
-    assert "delta=[0,3/1000]" in output
-    assert "leaves=53632" in output
+    assert "delta=[0,31/10000]" in output
+    assert "leaves=58477" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
