@@ -893,15 +893,15 @@ The active \(s(17)\) proof project is now documented separately in
 `doc/s17_lower_bound_research_state.md`.  Its promoted theorem is the
 concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+\frac3{1000}
-     =4.448208382054341291\ldots .
+s(17)>\frac{40\sqrt2+19}{17}+\frac{31}{10000}
+     =4.448308382054341291\ldots .
 \]
 This is an explicit numerical separation, not merely a proof that the
 published endpoint bound is strict.  The full aggregate replay passes: it
 checks all twelve certificate manifests, 18 classification faces and 6
 defects, 25 tube cases, 25 carrier types, 10,339 carrier sets, 4 top cases,
 and 468,685 finite rows with zero failures and minimum reserve zero.  Its
-minimum Farkas margin is \(1.06771235531\times10^{-9}\).  Compact attainment
+minimum Farkas margin is \(2.71111197035\times10^{-9}\).  Compact attainment
 makes the displayed inequality strict.  This supersedes the previous
 \(481/250000\) deformation theorem.
 
@@ -918,9 +918,9 @@ each selected tube's endpoint co-hit edge, with the \(R1\) edge
 exact ledger checks 468,685 rows---263,483 without \(T12\), 102,601 in the
 \(p_{13}\)-lost branch, and 102,601 in the singleton escape---with zero
 failures and minimum reserve zero.  The corrected v3 \(L2+T13\) certificate
-is pinned to increment \(3/1000\) and channel radius \(7/25\); it closes all
-512 branches in 86,122 nodes with minimum strict margin
-\(4.60611504579\times10^{-5}\).  A previous uniform-through-\(1/200\) claim
+is pinned to increment \(31/10000\) and channel radius \(7/25\); it closes all
+512 branches in 62,598 nodes with minimum strict margin
+\(1.03753916465\times10^{-5}\).  A previous uniform-through-\(1/200\) claim
 was retired after aggregate validation caught an unjustified monotonic reuse
 of a target-specific parameter package.
 
@@ -931,6 +931,13 @@ the \(p_{10}\) escape are historical rather than live proof inputs.  The
 material below records still older side-\(4.6\) experiments and dead ends.
 Files under `continuity-work/` are historical data sources for those
 experiments, not the home or authoritative state of the \(s(17)\) project.
+
+A full read-only audit makes increment \(7/2000=0.0035\) the next viable
+production rung.  The difficult \(T12\) endpoint package closes there, while
+its unchanged shared-translation relaxation develops strict feasible models
+near increment \(0.0038647\) and fails in all four combined branches by
+\(0.004\).  Thus \(0.004\) requires a new correlated inequality, not merely
+more subdivision.
 
 The targeted wall/corner audit for s(17) > 4.6 is now resolved locally; the
 full derivations are in [s17-conjectures.tex](s17-conjectures.tex) and the
@@ -978,13 +985,18 @@ with equality residuals at numerical roundoff.  After the substitution
 `t = tan(theta/2)`, the fitted stress coefficients and objective are
 quartic-over-quartic rational functions on `0 <= t <= 1`; coefficient
 nonnegativity and denominator positivity pass a whole-interval Bernstein sign
-check, and objective negativity passes after splitting the interval in two.  A
-rigorous version of this fixed-support stress family would rule out any valid
-packing in that structured near-miss motif.  The remaining challenge is the
-global reduction: prove that any surviving 17-square packing after the
-weighted necessary-point obstruction must enter this motif chart, or generate
-enough analogous positive-stress cuts to cover all low-coverage survivor
-charts.
+check, and objective negativity passes after splitting the interval in two.
+This discovery calculation has now been upgraded to a rigorous theorem.  Only
+nine squares occur with nonzero stress, only seven orientations are
+controlled, and a joint perturbation proof permits angular error \(3/800\).
+The selected pair-row graph is the path
+\(0-1-7-8-13-14-12-4-3\), with five selected wall-containment rows; no pair
+contact equality or centre-anchor approximation is assumed.  A complementary
+global route-overlap ellipse forces either short-route mass or shared
+horizontal/vertical contact use, but still does not extract this sign chart.
+The remaining challenge is the global reduction: prove that every surviving
+packing enters such a certified chart, or generate enough analogous stress
+cuts to cover the other low-coverage survivors.
 
 A lower-bound audit over saved `build/search` artifacts gives the current
 constructive baseline.  `continuity-work/scripts/audit_s17_nearmiss_candidates.py`
@@ -1204,8 +1216,9 @@ RMS distance `0.0183` of the anchor after permuting square labels, and the top
 `95` by margin were within RMS distance `0.01`.  The first more visibly
 different search basins in this saved-output scan are substantially worse,
 around deficit `0.0188`.
-See `continuity-work/notes/s17-4p6-core-stress-certificate.md` for the current
-fixed-support stress certificate target and the exact local/global gaps.
+See `doc/s17_4p6_stress_route.md` for the current exact theorem, global
+route-overlap lemma, finite extraction target, and local/global gap.  The
+older note under `continuity-work/` is discovery provenance only.
 
 A coarse orientation-aware center-region relaxation has also been tested as a
 possible global upper-bound shape.  The script

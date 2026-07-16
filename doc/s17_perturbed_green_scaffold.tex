@@ -28,7 +28,7 @@ Let
 \[
  \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots,
  \qquad
- \delta_*:=\frac3{1000}=0.003.
+ \delta_*:=\frac{31}{10000}=0.0031.
 \]
 The endpoint Green argument proves that seventeen interior-disjoint unit
 squares do not fit at side \(\Lambda\).  This note makes that obstruction
@@ -56,8 +56,8 @@ exclude the two channel--tube pairs, and prove the conditional implication
 468,685 compatible rows, split into the no-\(T12\), \(p_{13}\)-lost, and
 singleton-escape branches; every row has nonnegative reserve.  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac3{1000}
-      =4.448208382054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac{31}{10000}
+      =4.448308382054341\ldots.
 \]
 \end{abstract}
 
@@ -313,7 +313,7 @@ give
 If the square centre is at or above \(Y\), the parallel-section formula
 therefore gives a top-row chord of length at least
 \[
- \ell_0=1-2\eta=0.987522884429\ldots.
+ \ell_0=1-2\eta=0.987106612385\ldots.
 \]
 The row is not coincident with a square side because \(H<1\).  Its relative
 interior is consequently in the square interior.  The top gaps have
@@ -418,11 +418,11 @@ Midpoint linear programming proposes nonnegative multipliers; replay checks
 their dyadic values with outward interval arithmetic and imports no
 optimizer.
 
-The complete certificate has 10,515 accepted leaves, 377 infeasible-channel
-prunes, 10,764 binary splits, and 21,656 visited nodes.  Its maximum depth is
-twenty-one and its minimum Farkas reserve is
+The complete certificate has 7,216 accepted leaves, 1,512 infeasible-channel
+prunes, 8,600 binary splits, and 17,328 visited nodes.  Its maximum depth is
+twenty-two and its minimum Farkas reserve is
 \[
- 1.62882666624\times10^{-6}>0.
+ 6.90062370621\times10^{-7}>0.
 \]
 This excludes a singleton \(p_{14}\)-owner in all 128 branches.
 \end{proof}
@@ -461,10 +461,10 @@ weaker systems which close for \(r\geq17/100\).  On the intervening slab
 translation \((y,\zeta)\) and both owner translations simultaneously.
 
 This gives 258 owner-tree records and four shared-translation records.  The
-outward-interval replay visits 530,062 nodes, comprising 263,584 accepted
-leaves, 1,578 infeasible-channel prunes, and 264,900 splits; the maximum
+outward-interval replay visits 574,402 nodes, comprising 285,758 accepted
+leaves, 1,574 infeasible-channel prunes, and 287,070 splits; the maximum
 depth is twenty-four and the minimum strict margin exceeds
-\(1.06771235531\times10^{-9}\).  The same exact angular-cost audit proves
+\(2.71111197034\times10^{-9}\).  The same exact angular-cost audit proves
 that every
 feasible channel used in this local argument has
 \(|r|<27/125\).  Removing the closed branches leaves exactly the two
@@ -477,7 +477,7 @@ Assume the singleton-\(p_{13}\) handoff of
 Theorem~\ref{thm:T12-endpoint-disjunction}.  Then the reduced orientation
 \(a_D=c_D-s_D\) of its owner satisfies
 \[
- -\frac{21}{100}\leq a_D\leq-\frac{17}{100},
+ -\frac{43}{200}\leq a_D\leq-\frac{17}{100},
  \label{eq:T12-owner-guard}
 \]
 and \(p_{10}\) is lost.
@@ -487,8 +487,8 @@ and \(p_{10}\) is lost.
 Four owner-only systems first exclude orientations outside
 \eqref{eq:T12-owner-guard}.  The canonical \(p_{10}\)- and
 \(p_{14}\)-face bounds sharpen the working upper endpoint further to
-\(-867/5000\).  Exact monotonicity of the channel angular cost also proves
-that the inherited tail \(26/125\leq r\leq27/125\) is infeasible.  If
+\(-867/5000\); a separate one-dimensional canonical-face check excludes
+the intervening interval up to \(-17/100\).  If
 \(p_{10}\) were not lost, let \(S\) be its singleton
 owner.  Then \(S\) excludes \(p_5\) and \(p_9\).  For each of the two
 residual \(Q,D\) axes, split the \(D,S\) separating-axis theorem into eight
@@ -512,12 +512,15 @@ the remaining endpoint branches reduce to monotone trigonometric
 expressions.  These reductions eliminate the orientation of \(S\), rather
 than relaxing it away.
 
-The normal replay has 111 roots, 74,791 nodes, 37,435 accepted leaves,
-16 prunes, 37,340 splits, maximum depth twenty-four, and minimum strict
+The normal replay has 111 roots, 73,487 nodes, 36,711 accepted leaves,
+88 prunes, 36,688 splits, maximum depth thirty-two, and minimum strict
 margin
 \[
- 1.55472199967\times10^{-9}>0.
+ 7.51185191827\times10^{-9}>0.
 \]
+At the poorly conditioned endpoint of one \(+q_e\) branch, replay first
+checks that the canonical \(Q,D\) half-plane is already empty; this closes
+the branch without relying on a singular residual \(D,S\) dual.
 It deliberately uses neither the \(p_6\) exclusion, wall constraints,
 \(Q,S\) separation, nor any other scaffold-point exclusion.  Thus the
 contradiction proves that no singleton owner \(S\) exists.
@@ -535,11 +538,11 @@ closed set.
 \begin{proof}
 The owner-face bounds, the two residual \(Q,D\) axes, the guard
 \eqref{eq:T12-owner-guard}, and
-\(3/20\leq r\leq26/125\) form eight closed branches.  Outward-interval
+\(3/20\leq r\leq27/125\) form eight closed branches.  Outward-interval
 replay proves that the midpoint has strict face depth greater than \(7/50\)
-in every branch.  It has 1,772 accepted leaves, four prunes, 1,768 splits,
-3,544 nodes, maximum depth nineteen, and minimum margin
-\(4.57402646009\times10^{-7}\).
+in every branch.  It has 2,594 accepted leaves, twelve prunes, 2,598 splits,
+5,204 nodes, maximum depth twenty, and minimum margin
+\(2.73367350892\times10^{-7}\).
 
 If another closed square contained both endpoints, convexity would make it
 contain their midpoint.  Its interior accumulates there even if the
@@ -568,12 +571,12 @@ eliminated exactly by \eqref{eq:loss-channel-maximum}; if the central
 support \(|n_v|X(z)+|s_v|Y(z)\).  Each branch is therefore a ten-row system
 in the two comparison-square coordinates.
 
-The complete tree has 53,632 accepted leaves, 128 infeasibility prunes,
-53,696 splits, 107,456 nodes, maximum depth eighteen, and minimum reserve
+The complete tree has 58,477 accepted leaves, 1,963 infeasibility prunes,
+60,376 splits, 120,816 nodes, maximum depth eighteen, and minimum reserve
 \[
- 2.30564269086\times10^{-7}>0.
+ 1.52525491827\times10^{-7}>0.
 \]
-It covers the full increment interval through \(3/1000\) and the global
+It covers the full increment interval through \(31/10000\) and the global
 channel radius \(7/25\).
 \end{proof}
 
@@ -748,12 +751,12 @@ system; no shared translation is support-eliminated independently.
 
 Three redundant support rows accelerate subdivision but do not strengthen
 the system.  The production replay is tied to the exact increment
-\(3/1000\) and channel radius \(7/25\); it does not assert a uniform theorem
-at a larger increment or radius.  It has 42,349 accepted leaves, 968
-infeasibility prunes, 42,805 splits, 86,122 visited nodes, maximum depth
-twenty-three, and minimum Farkas reserve
+\(31/10000\) and channel radius \(7/25\); it does not assert a uniform theorem
+at a larger increment or radius.  It has 28,765 accepted leaves, 2,790
+infeasibility prunes, 31,043 splits, 62,598 visited nodes, maximum depth
+twenty-four, and minimum Farkas reserve
 \[
- 4.60611504579\times10^{-5}>0.
+ 1.03753916465\times10^{-5}>0.
 \]
 The certificate assumes no scaffold-point exclusion beyond the channel and
 threading charts.  Its outward-interval leaves therefore exclude the
@@ -805,7 +808,7 @@ Both fixed outer tangent endpoints therefore become more exterior under
 the deformation.  The replay retains this correlation for those two signs
 rather than asking an independent coefficient box to prove them.  To avoid
 dependency loss over the longer interval, it partitions
-\([0,3/1000]\) into seventeen exact
+\([0,31/10000]\) into eighteen exact
 \(\mathbb Q(\sqrt2)\)-enclosed slabs.
 
 The replay first pins the discrete owner-axis pruning: all 80 exact endpoint
@@ -813,9 +816,9 @@ cases split into 36 eliminated cases and the same 44 residual families, and
 the only deformation-sensitive sign \(t^2-(1-u)u>0\) remains strict.  Exact
 \(\mathbb Q(\sqrt2)\)-interval Bernstein conversion then leaves all strict
 charts negative.  Coefficients are folded in a constant-space stream.  The
-38 structural charts have upper bound below \(-0.2385\); all weak support
-and weak contradiction charts are also strictly negative; and all 714
-projection-chart replays over the seventeen slabs lie below
+38 structural charts have upper bound below \(-0.2385\); all 216 weak support
+and weak contradiction charts are also strictly negative; and all 756
+projection-chart replays over the eighteen slabs lie below
 \[
  -0.0212669791.
 \]
@@ -903,9 +906,9 @@ the failed projection tree or its boundary scalar.  The minimum margins for
 the uniform deformation, the \(L0\) argument, and the closed doubleton are
 respectively
 \[
- 0.00107951926184\ldots,\qquad
- 0.000865315309595\ldots,\qquad
- 0.00851619288253\ldots.
+ 0.00111556460244\ldots,\qquad
+ 0.000841745083556\ldots,\qquad
+ 0.00836380049432\ldots.
 \]
 \end{proof}
 
@@ -941,11 +944,11 @@ axes for \(F,D\), eight for \(D,E\), and four escape faces for each of
 \(p_0,p_4\), giving 1,024 branches.  Each remaining branch is a thirteen-row
 linear system in the four owner coordinates.
 
-The complete outward-interval Farkas tree has 108,596 accepted leaves,
-107,572 binary splits, 216,168 visited nodes, maximum depth nineteen, and
+The complete outward-interval Farkas tree has 113,306 accepted leaves,
+112,282 binary splits, 225,588 visited nodes, maximum depth nineteen, and
 minimum reserve
 \[
- 1.80312390964\times10^{-7}>0.
+ 3.06976379927\times10^{-7}>0.
 \]
 The certificate is written at the reference ordinate \(m_y+\eta\).  To put
 an actual bottom \(R0\) chain into that chart, translate the entire auxiliary
@@ -1013,10 +1016,10 @@ disjointness, and every extra scaffold exclusion.  This is why the
 translation is legitimate without treating the deformed scaffold as
 centrally symmetric in the container.
 
-The complete tree has 31,762 accepted leaves, 31,698 binary splits, 63,460
+The complete tree has 40,259 accepted leaves, 40,195 binary splits, 80,454
 visited nodes, maximum depth eighteen, and minimum reserve
 \[
- 7.43397394704\times10^{-7}>0.
+ 1.30733968651\times10^{-8}>0.
 \]
 Thus no owner exists, proving the two unused-point conclusions.
 \end{proof}
@@ -1051,7 +1054,7 @@ displayed pairs, while a strict gap proves that the far branch is
 inaccessible.  On an
 \(8\times8\) outward-rounded subdivision for each pair, a separating-axis
 overlap calculation checks all 256 boxes.  The largest possible axis gap is
-less than \(-0.0195464\), so every candidate pair has overlapping interiors.
+less than \(-0.0193688672\), so every candidate pair has overlapping interiors.
 No containment assumption or open-boundary shortcut enters the argument.
 \end{proof}
 
@@ -1240,8 +1243,8 @@ middle interval certificate need not be made parametric.
 Seventeen interior-disjoint unit squares do not fit in the closed square of
 side \(\Lambda+\delta_*\).  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac3{1000}
-      =4.448208382054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac{31}{10000}
+      =4.448308382054341\ldots.
 \]
 \end{theorem}
 
@@ -1324,12 +1327,12 @@ twenty-five tube cases, twenty-five carrier tangent types with twenty-three
 labels, 10,339 conservative carrier sets, and four top-channel cases.  The
 target classification has
 \[
- \eta=0.00623855778551\ldots,\qquad
- \ell_0=0.987522884429\ldots,\qquad
- d^2=1.01807568570\ldots,
+ \eta=0.00644669380733\ldots,\qquad
+ \ell_0=0.987106612385\ldots,\qquad
+ d^2=1.01794777638\ldots,
 \]
 and the excluded top-wall carrier diamonds have chord deficit
-\(2\eta=0.0124771155710\ldots\).  The exact ledger checks 468,685 rows:
+\(2\eta=0.0128933876147\ldots\).  The exact ledger checks 468,685 rows:
 263,483 without \(T12\), 102,601 in its \(p_{13}\)-lost branch, and 102,601
 in its singleton-escape branch.  It has zero failures and minimum reserve
 zero.  The same target audit directly checks all 81 retained co-hit
@@ -1345,14 +1348,14 @@ unused-point theorem, and the conditional \(L2+T13\) theorem.  The obsolete
 unconditional \(T12\Rightarrow p_{13}\) and
 \(T13\Rightarrow p_{13}\) packages are intentionally absent.  The weakest
 Farkas margin among the relevant trees is
-\(1.06771235531\times10^{-9}\), the direct channel--tube overlap lower bound is
-\(0.0200011262\), and the largest adjacent-tube axis gap is less than
-\(-0.0195464\).  The retained outer replay has minimum uniform,
+\(2.71111197035\times10^{-9}\), the direct channel--tube overlap lower bound is
+\(0.0200011262672\), and the largest adjacent-tube axis gap is less than
+\(-0.0193688672\).  The retained outer replay has minimum uniform,
 \(L0\), and doubleton margins respectively
 \[
- 0.00107951926184\ldots,\qquad
- 0.000865315309595\ldots,\qquad
- 0.00851619288253\ldots.
+ 0.00111556460244\ldots,\qquad
+ 0.000841745083556\ldots,\qquad
+ 0.00836380049432\ldots.
 \]
 
 The proof is deliberately tied to the explicit increment \(\delta_*\).

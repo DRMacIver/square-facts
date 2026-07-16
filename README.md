@@ -18,8 +18,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
   the concrete lower bound
   \[
-  s(17)>\frac{40\sqrt2+19}{17}+\frac{481}{250000}
-       =4.447132382054341\ldots.
+  s(17)>\frac{40\sqrt2+19}{17}+\frac{31}{10000}
+       =4.448308382054341\ldots.
   \]
   The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`.
   The independent semialgebraic extraction in
@@ -32,13 +32,18 @@ See `TODO.md` for current follow-up tasks and verification commands.
   \(L1+T12\) closed-co-hit exclusion; exact audits prove the endpoint co-hit,
   channel--tube, correlated upper-middle, and augmented boundary-classification
   packages.  Past the old outer scalar ceiling, the proof replaces the failed
-  single-point \(R0,L2\) losses by disjunctive losses and three certified
-  repairs: two simultaneous-tube unused-point lemmas and an extra \(T13\)
-  endpoint loss.  The resulting 366,084-row ledger has failure counts
-  \(291\to123\to85\to0\).  The retained outer package proves only the valid
-  \(L0,R2\) losses and their two closed-doubleton exclusions.  Replay the
-  complete unconditional theorem with
+  single-point \(R0,L2\) losses by disjunctive losses and simultaneous-tube
+  unused-point repairs.  A repaired \(T12\) endpoint disjunction and singleton
+  escape split the resulting 468,685-row ledger into three exact branches;
+  all rows close.  The retained outer package proves only the valid \(L0,R2\)
+  losses and their two closed-doubleton exclusions.  Replay the complete
+  unconditional theorem with
   `make verify-s17-green-deformed-bound`.
+- `doc/s17_4p6_stress_route.md` records the separate longer-range route to
+  side \(4.6\): a rigorous nine-square local stress theorem, a global
+  horizontal/vertical route-overlap ellipse, the missing finite extraction
+  lemma, and the established dead ends.  Historical discovery files under
+  `continuity-work/` are provenance, not the project's current home.
 - `SquareFacts/Basic.lean` contains the checked Lean formalization of the
   finite score bookkeeping lemma used by the note, plus the integer grid
   cardinality for the sharpness construction.

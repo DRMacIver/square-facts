@@ -9,19 +9,19 @@ Put
 \[
  L_0:=\frac{40\sqrt2+19}{17}=4.445208382054341\ldots,
  \qquad
- \delta:=\frac3{1000}.
+ \delta:=\frac{31}{10000}.
 \]
 
 The promoted theorem is the explicit bound
 
 \[
  \boxed{s(17)>L_0+\delta
- =4.448208382054341291\ldots}.              \tag{1}
+ =4.448308382054341291\ldots}.              \tag{1}
 \]
 
 This is a genuinely numerical improvement, not merely the assertion that
 the published endpoint inequality is strict.  The geometry and finite ledger
-are evaluated at the chosen side \(L_0+3/1000\); compact attainment is used
+are evaluated at the chosen side \(L_0+31/10000\); compact attainment is used
 only in the final step, to turn exclusion at that side into the strict sign
 in (1).
 
@@ -30,7 +30,7 @@ certificate manifests to the exact target, checks 18 classification faces
 and 6 defects, 25 tube cases, 25 carrier types and 10,339 carrier sets, and 4
 top-channel cases.  Its 468,685 finite rows split as
 \(263{,}483+102{,}601+102{,}601\); there are zero failures, minimum reserve
-zero, and minimum Farkas margin \(1.06771235531\times10^{-9}\).  The ledger
+zero, and minimum Farkas margin \(2.71111197035\times10^{-9}\).  The ledger
 forces \(U+R\ge E\), contradicting (3), and attainment makes the displayed
 bound strict.  Thus (1) is now a promoted repository theorem.  It supersedes
 the previous concrete bound
@@ -101,7 +101,7 @@ acquires slack
  2\delta<\eta<4\delta.
 \]
 
-At \(\delta=3/1000\), exact boundary analysis preserves
+At \(\delta=31/10000\), exact boundary analysis preserves
 
 - the eighteen-face triangulation;
 - all seventeen unit mesh edges;
@@ -132,7 +132,7 @@ increment:
 These arguments are useful independent checks, but the deformed scaffold is
 what yields the much larger explicit increments (2) and now (1).
 
-## Live certificate architecture at \(\delta=3/1000\)
+## Live certificate architecture at \(\delta=31/10000\)
 
 The proof is orientation-sensitive throughout.  It does not pass through an
 orientation-free unavoidable-set relaxation.
@@ -155,11 +155,11 @@ The following parts have been extended or rechecked at the new target.
 | Conditional \(L1+T12\) co-hit exclusion | Delete the co-hit edge \((p_9,p_{13})\) when both \(L1\) and \(T12\) are selected. |
 
 The corrected v3 \(L2+T13\) certificate is pinned to the theorem target
-\(\delta=3/1000\) and channel radius \(7/25\).  It closes 512 SAT branches in
-86,122 nodes: 42,349 accepted leaves, 968 pruned leaves, 42,805 binary splits,
-and maximum depth 23.  Its minimum strict margin is
-\(4.60611504579\times10^{-5}\), and its file SHA-256 is
-`aa24ef186b91e010dc609ff67adaf4d525ae8fe4d22311c929f3297596e3c563`.
+\(\delta=31/10000\) and channel radius \(7/25\).  It closes 512 SAT branches
+in 62,598 nodes: 28,765 accepted leaves, 2,790 pruned leaves, 31,043 binary
+splits, and maximum depth 24.  Its minimum strict margin is
+\(1.03753916465\times10^{-5}\), and its file SHA-256 is
+`3ae3e9c94f73e4abac268c73d8d9646adf5bd8b77be42419c72866b9cb1ddbc6`.
 
 ### The new \(T12\) escape repair
 
@@ -176,8 +176,9 @@ at the new target.  It is replaced by three correlated pieces.
    If \(p_{13}\) is not lost, A hands off a canonical singleton
    \(p_{13}\)-owner \(D\), reduced channel coordinate
    \(r\in[3/20,27/125]\), and one of two residual \(Q\)--\(D\) separating-axis
-   choices.  Its certificate has 262 records, 263,584 leaves, and
-   minimum strict margin about \(1.07\times10^{-9}\).
+   choices.  Its certificate has 262 records, 285,758 accepted leaves,
+   1,574 prunes, and minimum strict margin
+   \(2.71111197034\times10^{-9}\).
 
 2. **Singleton escape certificate B.**  Under that handoff, B proves that
    \(p_{10}\) is lost.  The proof uses the exclusions of \(p_5\) and \(p_9\)
@@ -187,21 +188,22 @@ at the new target.  It is replaced by three correlated pieces.
    also proves the reduced orientation guard
 
    \[
-   a_D\in[-21/100,-17/100],                 \tag{6}
+   a_D\in[-43/200,-17/100],                 \tag{6}
    \]
 
    which is an explicit input to the midpoint certificate below.  The
-   committed production certificate covers 111 roots in 74,791 nodes and
-   37,435 leaves, reaches maximum depth 24, and has minimum strict margin
-   \(1.5547219997\times10^{-9}\).  Its file SHA-256 is
-   `2f98b17344271f5b57b863763c53fe075987e9fa6b4e5ad6e34a5c0f2149a880`.
+   committed production certificate covers 111 roots in 73,487 nodes and
+   36,711 accepted leaves, reaches maximum depth 32, and has minimum strict
+   margin \(7.51185191827\times10^{-9}\).  Its file SHA-256 is
+   `ddfdf115d0c101179d97c065bc50dd1d5c5b3abb14c7d01ede4f10ef02f226bf`.
 
 3. **Special midpoint/co-hit certificate.**  In the canonical escape, the
    midpoint of \(p_{10},p_{14}\) lies strictly inside \(D\).  Hence no unit
    square interior-disjoint from \(D\) can contain both points in its closed
    set.  This deletes the co-hit edge \((p_{10},p_{14})\).  The replay covers
    both residual branches from A, the guarded interval (6), and
-   \(r\in[3/20,26/125]\).
+   \(r\in[3/20,27/125]\).  Its eight roots replay in 5,204 nodes with
+   minimum strict margin \(2.73367350892\times10^{-7}\).
 
 There is a second midpoint mechanism which is independent of the special
 \(T12\) owner.  For every selected defect tube, the midpoint of its defect
@@ -306,7 +308,7 @@ the \(s(17)\) argument.
    verified source update.  None of this computation belongs in routine
    atlas closure.
 
-### Beyond increment \(3/1000\)
+### Beyond increment \(31/10000\)
 
 The first structural ceiling of the current two-channel classification is at
 increment
@@ -319,20 +321,33 @@ where the top chord ceases to dominate the next horizontal gap.  This is an
 upper limit on the current classification, not a promise that the local
 certificates reach it.
 
-The best near-term attack after (1) is promoted is to inspect the first
-failing leaves of A and B as \(\delta\) increases, then seek another
-orientation-sensitive lost-point or co-hit disjunction.  The old scalar
-implications should not be revived: their failures are genuine.  Crossing
-the classification ceiling will require new channel packages or a refined
-boundary classification.
+The next rational rung \(\delta=7/2000=0.0035\) has passed a complete
+read-only audit of the difficult \(T12\) stack.  One clean parameter set uses
+local radius \(9/40\), shared-tree cut \(183/1000\), owner handoff lower
+endpoint \(-9/40\), and midpoint threshold \(37/100\).  Endpoint
+disjunction A closes in 1,209,524 nodes with minimum margin
+\(2.8860\times10^{-11}\); B and the midpoint package also close.  This makes
+\(0.0035\) the next production target, subject to replaying every other
+global package and the aggregate ledger.
+
+The unchanged shared-translation relaxation has a genuine ceiling before
+\(0.004\).  Strict feasible models appear in all four combined A branches at
+\(\delta=0.004\), with onset numerically near \(0.0038647\).  B and the
+midpoint package still pass there, so the obstruction is localized: crossing
+that value needs a new correlated geometric inequality in A, not a different
+splitter or cut.  The old scalar implications should not be revived; their
+failures are genuine.
 
 For a substantially larger improvement, particularly anything approaching
 side \(4.6\), the retained fallback is a global stressed-route/capacity
-argument.  The useful established ingredients are the minimum-side physical
-stress, the opposite-wall route reduction, and low-dimensional four-route
-charts.  What is still missing is a universal capacity certificate over all
-closed cheap-route strata.  This is a separate research programme, not an
-extension of the present local ladder.
+argument.  The new exact local theorem excludes a nine-square selected-row
+path with only seven controlled orientations, uniformly through angular
+radius \(3/800\).  A separate global route-overlap ellipse proves that a
+minimum-side stress has either positive mass on three-contact opposite-wall
+routes or substantial shared use by its horizontal and vertical flows.  It
+still does not extract the nine-role sign chart.  The theorem, ellipse,
+finite route-or-capacity target, and exact remaining gap are documented in
+`doc/s17_4p6_stress_route.md`.
 
 ## Historical results and dead ends
 
@@ -372,7 +387,7 @@ bridge.
 | \(T12\Rightarrow p_{13}\) lost at all larger increments | Endpoint disjunction A plus the singleton escape B and the special midpoint deletion. |
 | \(L1\) is essential to make \(p_{10}\) lost in the escape | False.  B uses only the \(p_5,p_9\) exclusions.  \(L1+T12\) is still needed for the distinct \((p_9,p_{13})\) co-hit deletion. |
 | Unconditional \(T12\Rightarrow\neg(9,13)\) | False by an exact tangential counterexample.  Use the certified conditional \(L1+T12\) version. |
-| The old v2 \(L2+T13\) certificate is uniform through increment \(1/200\) | Not established.  Aggregate validation found an unjustified monotonic reuse of a target-specific parameter package; the \(\delta=3/1000\) tube domain was not covered merely because the old parameter values were numerically larger.  The v3 certificate and assembler now pin exactly \(\delta=3/1000\), radius \(7/25\). |
+| The old v2 \(L2+T13\) certificate is uniform through increment \(1/200\) | Not established.  Aggregate validation found an unjustified monotonic reuse of a target-specific parameter package; the original \(\delta=3/1000\) tube domain was not covered merely because the old parameter values were numerically larger.  The current v3 certificate and assembler pin exactly \(\delta=31/10000\), radius \(7/25\). |
 | Old single-point \(R0\Rightarrow p_2\) and \(L2\Rightarrow p_{13}\) clauses | Their scalar changes sign near increment \(0.001425518882\).  Use disjunctive outer losses and two-tube repairs. |
 | Natural Green scaffold is an unavoidable set | It has six robust empty-square tubes.  Classify and charge the tubes instead of denying them. |
 | Fixed scaffold with five new top/right channels | Its corrected finite audit retains deficient rows; the deformed two-channel scaffold is cleaner. |
@@ -415,6 +430,6 @@ global stressed-route programme or another genuinely new scaffold.
   bound promotion belongs in an explicit source-update step.
 
 At the present stopping point the mathematical architecture for the explicit
-increment \(3/1000\) is complete, the finite charge implication is exact,
+increment \(31/10000\) is complete, the finite charge implication is exact,
 all twelve certificate inputs are promoted, and the full aggregate theorem
 replay passes.  This establishes (1).
