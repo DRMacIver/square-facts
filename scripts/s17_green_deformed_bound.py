@@ -2,15 +2,17 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit replays every certificate used at ``delta=481/250000``, verifies that its
-statement agrees exactly with the labels and clauses consumed by the finite
-charge ledger, and checks that the repaired ledger has no deficient row.
+audit pins those statements to the exact target ``delta=3/1000`` and to the
+finite escape ledger.  In the exceptional T12 branch it retains the endpoint
+certificate's canonical singleton p13-owner, uses candidate B to lose p10 and
+confine the owner's orientation, and then deletes the p10--p14 closed co-hit
+edge by the midpoint certificate.
 
 For a hypothetical packing of seventeen squares, let ``E`` be the number
-whose interiors avoid the sixteen scaffold points, ``U`` the number of
-unused scaffold points, and ``R`` the excess point incidence in the other
-squares.  Incidence counting gives ``E=U+R+1``.  The classification and local
-packages make the matching ledger force ``U+R>=E``, a contradiction.
+whose interiors avoid the sixteen scaffold points, ``U`` the number of unused
+scaffold points, and ``R`` the excess point incidence in the other squares.
+Incidence counting gives ``E=U+R+1``.  The classification and local packages
+make the exact matching ledger force ``U+R>=E``, a contradiction.
 
 This is an opt-in proof replay.  It neither reads nor writes an atlas.
 """
@@ -32,15 +34,18 @@ import s17_green_deformed_carrier_graph as carriers
 import s17_green_deformed_classification as classification
 import s17_green_deformed_outer_retained as outer
 import s17_green_deformed_top_conditional_ledger as deformation
+import s17_green_defect_midpoint_cohits as defect_midpoint
 import s17_green_l0_r0_p2_unused_correlated as two_tube
-import s17_green_post_outer_conditional_ledger as post_ledger
+import s17_green_l2_t13_p13_unused_correlated as l2_t13
 import s17_green_r0_disjunctive_loss_correlated as disjunctive
+import s17_green_t12_endpoint_disjunction_correlated as t12_endpoint
+import s17_green_t12_escape_conditional_ledger as escape_ledger
 import s17_green_t12_l1_cohit_correlated_range as t12_l1
-import s17_green_t12_loss as t12
-import s17_green_t13_p13_loss_correlated as t13_p13
+import s17_green_t12_p10_loss_correlated as t12_p10
+import s17_green_t12_p13_midpoint_cohit_correlated as escape_midpoint
 import s17_green_t13_loss as t13_box
 import s17_green_t13_loss_correlated as t13
-import s17_green_top_channel_midpoint as midpoint
+import s17_green_top_channel_midpoint as top_midpoint
 import s17_green_top_channel_tube_direct as channel_tube
 import s17_green_upper_middle_correlated_range as upper_middle
 from s17_green_deformed_target import (
@@ -54,6 +59,11 @@ from s17_green_deformed_target import (
 SQRT2 = sp.sqrt(2)
 LAMBDA = (40 * SQRT2 + 19) / 17
 TARGET_SIDE = LAMBDA + TARGET_INCREMENT_Q
+EXPECTED_LEDGER_BRANCH_ROWS = (
+    ("none", 263_483),
+    (escape_ledger.T12_STANDARD, 102_601),
+    (escape_ledger.T12_ESCAPE, 102_601),
+)
 
 
 @dataclass(frozen=True)
@@ -69,22 +79,18 @@ class BoundSummary:
     carrier_set_count: int
     top_channel_case_count: int
     ledger_row_count: int
-    baseline_failure_count: int
+    ledger_branch_rows: tuple[tuple[str, int], ...]
     final_failure_count: int
     final_minimum_reserve: int
-    post_outer_failure_counts: tuple[int, ...]
-    post_outer_failure_pattern_counts: tuple[int, ...]
-    post_outer_minimum_reserves: tuple[int, ...]
-    certified_post_outer_lemma_count: int
+    certificate_count: int
     minimum_farkas_margin: float
-    disjunctive_loss_margin: float
-    two_tube_unused_margin: float
-    t13_extra_loss_margin: float
     channel_tube_overlap_lower: float
     adjacent_axis_gap_upper: float
     retained_outer_minimum_uniform_margin: float
     retained_outer_minimum_l0_margin: float
     retained_outer_minimum_doubleton_margin: float
+    top_channel_midpoint_reserve: float
+    defect_midpoint_reserve_lower: sp.Rational
     carrier_minimum_endpoint_surplus: int
 
 
@@ -95,33 +101,61 @@ def _load_certificate(path: Path, kind: str) -> dict[str, Any]:
     return certificate
 
 
-def audit_increment_alignment() -> None:
-    """Check that every exact and interval package covers the same target."""
+def _minimum_margin(summary: Any) -> float:
+    """Read the common positive Farkas margin from dict or dataclass replay."""
 
+    if isinstance(summary, dict):
+        return float(summary["minimum_margin"])
+    return float(summary.minimum_margin)
+
+
+def audit_increment_alignment() -> None:
+    """Check that every exact and interval package covers the target."""
+
+    assert TARGET_INCREMENT == Fraction(3, 1000)
+    assert CHANNEL_RADIUS == Fraction(7, 25)
     assert classification.DELTA == TARGET_INCREMENT_Q
     assert deformation.DELTA == TARGET_INCREMENT_Q
-    assert TARGET_INCREMENT <= channel_tube.DELTA_EXACT
-    assert CHANNEL_RADIUS <= channel_tube.CHANNEL_R_CAP_EXACT
     assert deformation.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
-    assert adjacent.DELTA_EXACT == TARGET_INCREMENT
+    assert adjacent.MAX_INCREMENT == TARGET_INCREMENT
     assert TARGET_INCREMENT <= outer.MAX_INCREMENT
     assert TARGET_INCREMENT <= upper_middle.MAX_INCREMENT
     assert TARGET_INCREMENT <= t12_l1.DEFAULT_PARAMETERS.maximum_increment
     assert CHANNEL_RADIUS <= t12_l1.DEFAULT_PARAMETERS.channel_radius
     assert disjunctive.DEFAULT_INCREMENT == TARGET_INCREMENT
     assert two_tube.DELTA_EXACT == TARGET_INCREMENT
-    assert t13_p13.DELTA_EXACT == TARGET_INCREMENT
-    assert t13_p13.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
 
-    # The Farkas packages use outward binary64 intervals.  The exact decimal
-    # target, rather than just the nearest float, must lie inside them.
+    assert TARGET_INCREMENT <= channel_tube.DELTA_EXACT
+    assert CHANNEL_RADIUS <= channel_tube.CHANNEL_R_CAP_EXACT
+    assert TARGET_INCREMENT <= defect_midpoint.MAX_INCREMENT
+    assert l2_t13.DELTA_EXACT >= TARGET_INCREMENT
+    assert l2_t13.CHANNEL_RADIUS_EXACT >= CHANNEL_RADIUS
+
+    assert t13.DELTA_EXACT == TARGET_INCREMENT
+    assert t13.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
     assert t13_box.exact_float(t13_box.DELTA_I.lo) <= TARGET_INCREMENT
     assert TARGET_INCREMENT <= t13_box.exact_float(t13_box.DELTA_I.hi)
     assert CHANNEL_RADIUS <= t13_box.exact_float(t13_box.R_Q)
-    assert t13.DELTA_EXACT == TARGET_INCREMENT
-    assert t13.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
-    assert t12.DELTA_EXACT == TARGET_INCREMENT
-    assert t12.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
+
+    # The endpoint proof has its own sharper feasibility cutoff.  It proves
+    # every feasible T12 angle lies strictly inside this smaller local radius.
+    assert t12_endpoint.DELTA == TARGET_INCREMENT
+    assert t12_endpoint.RADIUS == Fraction(27, 125)
+    assert t12_endpoint.RADIUS < CHANNEL_RADIUS
+    assert t12_endpoint.validate_channel_domain()["radius"] == "27/125"
+    assert t12_p10.DELTA_EXACT == TARGET_INCREMENT
+    assert t12_p10.CHANNEL_RADIUS == t12_endpoint.RADIUS
+    assert t12_p10.CUT == t12_endpoint.CUT_LEFT
+    assert escape_midpoint.CUT == t12_endpoint.CUT_LEFT == Fraction(3, 20)
+    assert t12_p10.R_UPPER == escape_midpoint.R_UPPER
+    assert escape_midpoint.R_UPPER == Fraction(26, 125)
+    assert escape_midpoint.R_UPPER < t12_endpoint.RADIUS
+    assert t12_p10.HANDOFF_A_EXACT == escape_midpoint.OWNER_A_EXACT
+    assert t12_p10.QD_CHOICES == tuple(
+        (branch[2], branch[3])
+        for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
+    )
+    assert escape_midpoint.validate_domain()["r_upper"] == "26/125"
 
     assert sp.simplify(classification.L - TARGET_SIDE) == 0
     assert sp.simplify(deformation.L0 - LAMBDA) == 0
@@ -129,10 +163,18 @@ def audit_increment_alignment() -> None:
 
 
 def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
-    """Match committed certificate statements to the finite ledger inputs."""
+    """Match every committed theorem statement to a finite-ledger input."""
 
     t13_certificate = _load_certificate(t13.DEFAULT_CERTIFICATE, t13.KIND)
-    t12_certificate = _load_certificate(t12.DEFAULT_CERTIFICATE, t12.KIND)
+    endpoint_certificate = _load_certificate(
+        t12_endpoint.DEFAULT_CERTIFICATE, t12_endpoint.KIND
+    )
+    p10_certificate = _load_certificate(
+        t12_p10.DEFAULT_CERTIFICATE, t12_p10.KIND
+    )
+    escape_midpoint_certificate = _load_certificate(
+        escape_midpoint.DEFAULT_CERTIFICATE, escape_midpoint.KIND
+    )
     t12_l1_certificate = _load_certificate(t12_l1.DEFAULT_CERTIFICATE, t12_l1.KIND)
     adjacent_certificate = _load_certificate(
         adjacent.DEFAULT_CERTIFICATE, adjacent.KIND
@@ -150,23 +192,96 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     two_tube_certificate = _load_certificate(
         two_tube.DEFAULT_CERTIFICATE, two_tube.KIND
     )
-    t13_p13_certificate = _load_certificate(t13_p13.DEFAULT_CERTIFICATE, t13_p13.KIND)
+    l2_t13_certificate = _load_certificate(l2_t13.DEFAULT_CERTIFICATE, l2_t13.KIND)
 
     t13_statement = t13_certificate["statement"]
-    assert t13_statement["container_increment"] == str(TARGET_INCREMENT)
+    assert t13_statement == t13.expected_statement()
     assert t13_statement["channel"] == "T13=(p13,p14)"
     assert t13_statement["forced_lost_point"] == "p14"
 
-    t12_statement = t12_certificate["statement"]
-    assert t12_statement["container_increment"] == str(TARGET_INCREMENT)
-    assert t12_statement["channel"] == "T12=(p12,p13)"
-    assert t12_statement["forced_lost_point"] == "p13"
+    endpoint_statement = endpoint_certificate["statement"]
+    assert endpoint_statement == t12_endpoint.expected_statement()
+    assert endpoint_statement["delta"] == str(TARGET_INCREMENT)
+    assert endpoint_statement["trigger"] == "T12"
+    assert endpoint_statement["conclusion_any"] == ["p12_lost", "p13_lost"]
+    handoff = endpoint_statement["p13_singleton_handoff"]
+    assert handoff["channel_reduced_interval"] == ["3/20", "27/125"]
+    assert handoff["residual_qd_branches"] == [
+        list(branch) for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
+    ]
+
+    p10_statement = p10_certificate["statement"]
+    p10_guard_statement = p10_certificate["orientation_guard_statement"]
+    p10_refinement_statement = p10_certificate["canonical_guard_refinement"]
+    assert p10_statement == t12_p10.expected_statement()
+    assert p10_guard_statement == t12_p10.expected_guard_statement()
+    assert p10_refinement_statement == (
+        t12_p10.expected_canonical_refinement_statement()
+    )
+    assert p10_statement["delta"] == str(TARGET_INCREMENT)
+    assert p10_statement["channel_reduced_interval"] == ["3/20", "26/125"]
+    assert p10_statement["inherited_channel_radius"] == "27/125"
+    assert p10_statement["endpoint_residual_branches"] == handoff[
+        "residual_qd_branches"
+    ]
+    assert p10_statement["guard_owner_reduced_interval"] == (
+        p10_guard_statement["orientation_window"]
+    )
+    assert p10_statement["working_owner_reduced_interval"] == (
+        p10_refinement_statement["working_orientation_window"]
+    )
+    residual_qd_choices = [
+        list(branch[2:]) for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
+    ]
+    assert p10_statement["residual_qd_choices"] == residual_qd_choices
+    assert p10_guard_statement["residual_qd_choices"] == residual_qd_choices
+    assert p10_statement["conditional_on"] == [
+        "T12 channel geometry",
+        "p13 has a canonical singleton owner D",
+        "p10 leaves D through e- and p14 leaves D through e+",
+        "the Q--D separating SAT axis is one of residual_qd_choices",
+    ]
+    assert p10_statement["conclusion"] == "p10_lost"
+    assert p10_statement["conclusion_meaning"] == "p10 has no singleton owner"
+    assert p10_statement["singleton_exclusions_used"] == ["p5", "p9"]
+    assert p10_statement["deliberately_omitted"] == [
+        "p6 exclusion",
+        "wall constraints",
+        "Q--S separation",
+        "all other point exclusions",
+    ]
+    assert p10_guard_statement["conditional_on"] == [
+        "T12 channel geometry",
+        "p13 has a canonical singleton owner D",
+        "p10 leaves D through e- and p14 leaves D through e+",
+        "the Q--D SAT branch is one of residual_qd_choices",
+    ]
+    assert p10_guard_statement["conclusion"] == (
+        "the reduced orientation of D lies in the closed window"
+    )
+
+    midpoint_statement = escape_midpoint_certificate["statement"]
+    assert midpoint_statement == escape_midpoint.expected_statement()
+    assert midpoint_statement["delta"] == str(TARGET_INCREMENT)
+    assert midpoint_statement["residual_qd_branches"] == handoff[
+        "residual_qd_branches"
+    ]
+    assert midpoint_statement["owner_reduced_interval"] == ["-21/100", "-17/100"]
+    assert midpoint_statement["owner_reduced_interval"] == p10_guard_statement[
+        "orientation_window"
+    ]
+    assert midpoint_statement["cohit_consequence"] == (
+        "no unit square interior-disjoint from D can have both p10 and p14 "
+        "in its closed set"
+    )
 
     conditional_statement = t12_l1_certificate["statement"]
+    assert conditional_statement == t12_l1.expected_statement(
+        t12_l1.DEFAULT_PARAMETERS
+    )
     conditional_interval = conditional_statement["container_increment_interval"]
     assert Fraction(conditional_interval[0]) == 0
     assert Fraction(conditional_interval[1]) >= TARGET_INCREMENT
-    assert conditional_statement["channel"] == "T12=(p12,p13)"
     assert conditional_statement["conditional_on_tube"] == "L1=(p5,p9)"
     assert conditional_statement["forbidden_closed_cohit"] == ["p9", "p13"]
     conditional_parameters = t12_l1_certificate["proof_parameters"]
@@ -174,33 +289,42 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     assert Fraction(conditional_parameters["channel_radius"]) >= CHANNEL_RADIUS
 
     adjacent_statement = adjacent_certificate["statement"]
-    assert adjacent_statement["delta_interval"] == ["0", str(TARGET_INCREMENT)]
-    assert adjacent_statement["same_tube_labels"] == [
-        "L0",
-        "L1",
-        "L2",
-        "R0",
-        "R1",
-        "R2",
-    ]
-    assert adjacent_statement["incompatible_adjacent_pairs"] == [
-        ["L0", "L1"],
-        ["L1", "L2"],
-        ["R0", "R1"],
-        ["R1", "R2"],
-    ]
+    assert adjacent_statement == {
+        "delta_interval": ["0", str(TARGET_INCREMENT)],
+        "hypotheses": (
+            "two empty unit squares with disjoint interiors, properly "
+            "threaded by labelled deformed Green defect edges"
+        ),
+        "same_tube_labels": list(defect_midpoint.TUBE_ENDPOINTS),
+        "incompatible_adjacent_pairs": [
+            ["L0", "L1"],
+            ["L1", "L2"],
+            ["R0", "R1"],
+            ["R1", "R2"],
+        ],
+        "boundary_scaffold_contacts_allowed": True,
+    }
 
     outer_statement = outer_certificate["statement"]
     outer_interval = outer_statement["deformation_interval"]
     assert Fraction(outer_interval[0]) == 0
     assert Fraction(outer_interval[1]) >= TARGET_INCREMENT
-    assert outer_statement["claims"] == list(outer.CLAIMS)
     assert outer.CLAIMS == (
         "L0 hole implies p1 lost",
         "R2 hole implies p14 lost",
         "L0 hole excludes a closed co-hit square containing p1 and p2",
         "R2 hole excludes a closed co-hit square containing p13 and p14",
     )
+    assert outer_statement == {
+        "deformation_interval": ["0", str(outer.MAX_INCREMENT)],
+        "hypotheses": (
+            "F is a contained unit square, its interior avoids all 16 "
+            "scaffold points, and F properly threads the named defect; "
+            "every comparison square D is contained and interior-disjoint "
+            "from F"
+        ),
+        "claims": list(outer.CLAIMS),
+    }
     dependency_boundary = outer_certificate["dependency_boundary"]
     assert dependency_boundary["projection_tree_used"] is False
     assert dependency_boundary["boundary_scalar_used"] is False
@@ -215,6 +339,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     upper_middle_interval = upper_middle_certificate["delta_interval"]
     assert Fraction(upper_middle_interval[0]) == 0
     assert Fraction(upper_middle_interval[1]) >= TARGET_INCREMENT
+    assert upper_middle_certificate["theorem_scope"] == upper_middle.THEOREM_SCOPE
     assert upper_middle_certificate["claims"] == [
         "L1 hole implies p9 lost or p12 lost",
         "R1 hole implies p6 lost or p3 lost",
@@ -229,25 +354,22 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
 
     two_tube_statement = two_tube_certificate["statement"]
     assert two_tube_statement == two_tube.expected_statement()
-    assert two_tube_statement["bottom_tubes"] == [
-        "L0=(p1,p5)",
-        "R0=(p2,p6)",
-    ]
-    assert two_tube_statement["top_tubes"] == [
-        "L2=(p9,p13)",
-        "R2=(p10,p14)",
-    ]
     assert two_tube_statement["conclusions"] == [
         "L0 and R0 threaded implies p2 unused",
         "L2 and R2 threaded implies p13 unused",
     ]
 
-    t13_p13_statement = t13_p13_certificate["statement"]
-    assert t13_p13_statement == t13_p13.expected_statement()
-    assert t13_p13_statement["channel"] == "T13=(p13,p14)"
-    assert t13_p13_statement["forced_lost_point"] == "p13"
+    l2_t13_statement = l2_t13_certificate["statement"]
+    assert l2_t13_statement == l2_t13.expected_statement()
+    assert Fraction(l2_t13_statement["container_increment"]) >= TARGET_INCREMENT
+    assert l2_t13_statement["channel"] == "closed T13=(p13,p14) channel"
+    assert l2_t13_statement["conclusion"] == (
+        "no contained packed unit square has p13 in its interior"
+    )
 
-    assert post_ledger.CLAUSES == {
+    # Pin the exact finite theorem interface.  Each entry is connected above
+    # to the local geometric package that proves it.
+    assert escape_ledger.CLAUSES == {
         "L0": ((1,),),
         "L1": ((9, 12),),
         "L2": ((13, 14),),
@@ -255,78 +377,56 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         "R1": ((6, 3),),
         "R2": ((14,),),
     }
-    assert post_ledger.TOP_PACKAGES == {
-        "T12": post_ledger.TopChannelPackage(13, ((12, 13),), ("L2",)),
-        "T13": post_ledger.TopChannelPackage(14, ((13, 14),), ("R2",)),
+    assert escape_ledger.TOP_PACKAGES == {
+        "T12": escape_ledger.TopChannelPackage(13, (12, 13), "L2"),
+        "T13": escape_ledger.TopChannelPackage(14, (13, 14), "R2"),
     }
-    assert post_ledger.TOP_CHANNEL_CASES == (
+    assert escape_ledger.TOP_CHANNEL_CASES == (
         (),
         ("T12",),
         ("T13",),
         ("T12", "T13"),
     )
-    assert tuple(
-        (assumption.key, assumption.statement)
-        for assumption in post_ledger.POST_OUTER_GEOMETRIC_ASSUMPTIONS
-    ) == (
-        (
-            "L0_R0_UNUSED_P2",
-            "L0 and R0 together force p2 to be unused",
-        ),
-        (
-            "L2_R2_UNUSED_P13",
-            "L2 and R2 together force p13 to be unused",
-        ),
-        (
-            "T13_EXTRA_P13_LOSS",
-            "T13 loses p13 in addition to its inherited p14 loss",
-        ),
-    )
-    assert all(
-        not assumption.certified_by_this_script
-        for assumption in post_ledger.POST_OUTER_GEOMETRIC_ASSUMPTIONS
-    )
-    assert post_ledger.FINITE_INPUT_MANIFEST == {
+    assert escape_ledger.FINITE_INPUT_MANIFEST == {
         "same_side_incompatible_tube_pairs": (
             ("L0", "L1"),
             ("L1", "L2"),
             ("R0", "R1"),
             ("R1", "R2"),
         ),
-        "closed_doubleton_deletions": {
-            "L0": (1, 2),
-            "R2": (13, 14),
-        },
-        "conditional_closed_cohit_deletion": {
-            "tubes": ("L1",),
-            "channels": ("T12",),
-            "edge": (9, 13),
-        },
-        "top_tube_exclusions": {
-            "T12": ("L2",),
-            "T13": ("R2",),
-        },
-        "extra_unused_triggers": (
-            (("L0", "R0"), 2),
-            (("L2", "R2"), 13),
+        "outer_closed_doubleton_edges": {"L0": (1, 2), "R2": (13, 14)},
+        "defect_midpoint_edges": defect_midpoint.TUBE_ENDPOINTS,
+        "conditional_l1_t12_edge": (9, 13),
+        "top_channel_edges": {"T12": (12, 13), "T13": (13, 14)},
+        "top_channel_tube_exclusions": {"T12": "L2", "T13": "R2"},
+        "unconditional_unused_triggers": (
+            (("L0", "R0"), (), 2),
+            (("L2", "R2"), (), 13),
         ),
-        "extra_loss_trigger": {
-            "channel": "T13",
-            "point": 13,
+        "conditional_l2_t13_unused_trigger": (("L2",), ("T13",), 13),
+        "t12_endpoint_disjunction": {
+            escape_ledger.T12_STANDARD: ((13,),),
+            escape_ledger.T12_ESCAPE: ((12,), (10,)),
         },
+        "t12_escape_closed_cohit_edge": (10, 14),
     }
-    assert midpoint.CHANNEL_ENDPOINTS == {
-        "T12": (12, 13),
-        "T13": (13, 14),
+    assert defect_midpoint.TUBE_ENDPOINTS == escape_ledger.TUBE_ENDPOINT_EDGES
+    assert top_midpoint.CHANNEL_ENDPOINTS == {
+        name: package.closed_cohit_edge
+        for name, package in escape_ledger.TOP_PACKAGES.items()
     }
-    assert midpoint.CLAIMS == (
+    assert top_midpoint.CLAIMS == (
         "at most one interior-disjoint empty square occupies each of T12 and T13",
         "T12 excludes a closed co-hit square containing p12 and p13",
         "T13 excludes a closed co-hit square containing p13 and p14",
     )
+    assert tuple(boundary.CARRIER_EDGES) == tuple(carriers.boundary.CARRIER_EDGES)
+
     return (
         t13_certificate,
-        t12_certificate,
+        endpoint_certificate,
+        p10_certificate,
+        escape_midpoint_certificate,
         t12_l1_certificate,
         adjacent_certificate,
         outer_certificate,
@@ -334,7 +434,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         upper_middle_certificate,
         disjunctive_certificate,
         two_tube_certificate,
-        t13_p13_certificate,
+        l2_t13_certificate,
     )
 
 
@@ -350,40 +450,48 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     """Replay the complete dependency chain and return the certified bound."""
 
     audit_increment_alignment()
-    audit_certificate_manifest_alignment()
+    certificates = audit_certificate_manifest_alignment()
+    certificate_count = len(certificates)
+    # The large tree payloads are loaded again one at a time by their replay
+    # checkers; do not retain all twelve decoded manifests during that pass.
+    del certificates
     audit_incidence_identity()
 
     classification_summary = classification.run_audit()
     deformation_summary = deformation.run_deformation_audit()
-    midpoint_summary = midpoint.run_audit()
+    top_midpoint_summary = top_midpoint.run_audit()
+    defect_midpoint_summary = defect_midpoint.run_audit()
     channel_tube.validate_exact_identities()
     channel_tube.validate_domain()
     carrier_summary = carriers.run_audit()
-    post_outer = post_ledger.run_audit()
-    baseline = post_outer.stages[0]
-    final = post_outer.stages[-1]
+    ledger = escape_ledger.run_audit()
 
     assert deformation_summary.delta == TARGET_INCREMENT_Q
     assert deformation_summary.direct_deformed_nonedge_count == 81
     assert classification_summary.face_count == 18
     assert classification_summary.defect_edge_count == 6
     assert classification_summary.unit_edge_count == 17
-    assert midpoint_summary.midpoint_longitudinal_reserve > 0.0
+    assert top_midpoint_summary.midpoint_longitudinal_reserve > 0.0
+    assert defect_midpoint_summary.maximum_increment >= TARGET_INCREMENT_Q
+    assert defect_midpoint_summary.midpoint_reserve_lower > 0
+    assert defect_midpoint_summary.deleted_edges == tuple(
+        escape_ledger.TUBE_ENDPOINT_EDGES.values()
+    )
     assert carrier_summary.mesh_type_count + carrier_summary.wall_type_count == 25
     assert carrier_summary.carrier_label_count == len(boundary.CARRIER_EDGES) == 23
     assert carrier_summary.conservative_carrier_set_count == 10_339
     assert carrier_summary.minimum_nonempty_endpoint_surplus == 1
-    assert post_outer.failure_counts == (291, 123, 85, 0)
-    assert post_outer.failure_pattern_counts == (17, 10, 6, 0)
-    assert post_outer.minimum_reserves == (-2, -1, -1, 0)
-    assert len(post_ledger.POST_OUTER_GEOMETRIC_ASSUMPTIONS) == 3
-    assert final.failure_count == 0
-    assert final.minimum_reserve == 0
+
+    assert ledger.tube_case_count == 25
+    assert ledger.carrier_set_count == 10_339
+    assert ledger.top_channel_case_count == 4
+    assert ledger.checked_row_count == 468_685
+    assert ledger.branch_row_counts == EXPECTED_LEDGER_BRANCH_ROWS
+    assert ledger.failure_count == 0
+    assert ledger.minimum_reserve == 0
+    assert ledger.failure_patterns == ()
 
     minimum_farkas_margin = float("nan")
-    disjunctive_loss_margin = float("nan")
-    two_tube_unused_margin = float("nan")
-    t13_extra_loss_margin = float("nan")
     adjacent_axis_gap = float("nan")
     retained_outer_uniform_margin = float("nan")
     retained_outer_l0_margin = float("nan")
@@ -391,7 +499,9 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     channel_tube_overlap_lower = float("nan")
     if replay_certificates:
         t13_summary = t13.replay_certificate()
-        t12_summary = t12.replay_certificate()
+        endpoint_summary = t12_endpoint.replay_certificate()
+        p10_summary = t12_p10.replay_certificate()
+        escape_midpoint_summary = escape_midpoint.replay_certificate()
         t12_l1_summary = t12_l1.replay_certificate()
         adjacent_summary = adjacent.replay_certificate()
         outer_summary = outer.replay_certificate()
@@ -399,24 +509,27 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
         upper_middle_summary = upper_middle.replay_certificate()
         disjunctive_summary = disjunctive.replay_certificate()
         two_tube_summary = two_tube.replay_certificate()
-        t13_p13_summary = t13_p13.replay_certificate()
-        disjunctive_loss_margin = disjunctive_summary.minimum_margin
-        two_tube_unused_margin = two_tube_summary.minimum_margin
-        t13_extra_loss_margin = t13_p13_summary.minimum_margin
-        minimum_farkas_margin = min(
-            t13_summary.minimum_margin,
-            t12_summary.minimum_margin,
-            t12_l1_summary.minimum_margin,
-            disjunctive_loss_margin,
-            two_tube_unused_margin,
-            t13_extra_loss_margin,
+        l2_t13_summary = l2_t13.replay_certificate()
+        farkas_margins = tuple(
+            _minimum_margin(summary)
+            for summary in (
+                t13_summary,
+                endpoint_summary,
+                p10_summary,
+                escape_midpoint_summary,
+                t12_l1_summary,
+                disjunctive_summary,
+                two_tube_summary,
+                l2_t13_summary,
+            )
         )
+        assert all(margin > 0.0 for margin in farkas_margins)
+        minimum_farkas_margin = min(farkas_margins)
         adjacent_axis_gap = adjacent_summary.maximum_axis_gap
         retained_outer_uniform_margin = outer_summary.minimum_uniform_margin
         retained_outer_l0_margin = outer_summary.minimum_l0_margin
         retained_outer_doubleton_margin = outer_summary.minimum_doubleton_margin
         channel_tube_overlap_lower = channel_tube_summary.global_lower_bound
-        assert minimum_farkas_margin > 0.0
         assert adjacent_axis_gap < 0.0
         assert adjacent_summary.same_tube_length_reserve > 0.0
         assert retained_outer_uniform_margin > 0.0
@@ -430,31 +543,29 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
         target_side=TARGET_SIDE,
         classification_face_count=classification_summary.face_count,
         classification_defect_count=classification_summary.defect_edge_count,
-        tube_case_count=post_outer.tube_case_count,
+        tube_case_count=ledger.tube_case_count,
         carrier_type_count=(
             carrier_summary.mesh_type_count + carrier_summary.wall_type_count
         ),
-        carrier_set_count=post_outer.carrier_set_count,
-        top_channel_case_count=post_outer.top_channel_case_count,
-        ledger_row_count=final.checked_row_count,
-        baseline_failure_count=baseline.failure_count,
-        final_failure_count=final.failure_count,
-        final_minimum_reserve=final.minimum_reserve,
-        post_outer_failure_counts=post_outer.failure_counts,
-        post_outer_failure_pattern_counts=post_outer.failure_pattern_counts,
-        post_outer_minimum_reserves=post_outer.minimum_reserves,
-        certified_post_outer_lemma_count=len(
-            post_ledger.POST_OUTER_GEOMETRIC_ASSUMPTIONS
-        ),
+        carrier_set_count=ledger.carrier_set_count,
+        top_channel_case_count=ledger.top_channel_case_count,
+        ledger_row_count=ledger.checked_row_count,
+        ledger_branch_rows=ledger.branch_row_counts,
+        final_failure_count=ledger.failure_count,
+        final_minimum_reserve=ledger.minimum_reserve,
+        certificate_count=certificate_count,
         minimum_farkas_margin=minimum_farkas_margin,
-        disjunctive_loss_margin=disjunctive_loss_margin,
-        two_tube_unused_margin=two_tube_unused_margin,
-        t13_extra_loss_margin=t13_extra_loss_margin,
         channel_tube_overlap_lower=channel_tube_overlap_lower,
         adjacent_axis_gap_upper=adjacent_axis_gap,
         retained_outer_minimum_uniform_margin=retained_outer_uniform_margin,
         retained_outer_minimum_l0_margin=retained_outer_l0_margin,
-        retained_outer_minimum_doubleton_margin=(retained_outer_doubleton_margin),
+        retained_outer_minimum_doubleton_margin=retained_outer_doubleton_margin,
+        top_channel_midpoint_reserve=(
+            top_midpoint_summary.midpoint_longitudinal_reserve
+        ),
+        defect_midpoint_reserve_lower=(
+            defect_midpoint_summary.midpoint_reserve_lower
+        ),
         carrier_minimum_endpoint_surplus=(
             carrier_summary.minimum_nonempty_endpoint_surplus
         ),
@@ -466,7 +577,7 @@ def main() -> None:
     parser.add_argument(
         "--assembly-only",
         action="store_true",
-        help="check theorem wiring without replaying the ten committed certificates",
+        help="check theorem wiring without replaying the twelve certificates",
     )
     args = parser.parse_args()
     summary = run_audit(replay_certificates=not args.assembly_only)
@@ -485,8 +596,7 @@ def main() -> None:
     )
     print(
         f"ledger_rows={summary.ledger_row_count} "
-        "post_outer_failures="
-        f"{'->'.join(str(value) for value in summary.post_outer_failure_counts)} "
+        f"branch_rows={dict(summary.ledger_branch_rows)} "
         f"final_failures={summary.final_failure_count} "
         f"minimum_reserve={summary.final_minimum_reserve}"
     )
