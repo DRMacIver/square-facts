@@ -18,11 +18,13 @@ import s17_green_t12_l1_cohit_correlated_range as range_proof  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "82f24ecbc500bed1b005e2befe17a2b11effd89161792a8c8e3074fae1076602"
+    "b485b5c24188d3a9b4a3a312bed0dc6575ae7c0fb228319eea8869c3e4d80b3e"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "44a05a3bd3992a5b3291f03e3bf46ba2fdd52150b2f0d69d410bf1ad09ecc115"
+    "3ccd45659fe64e7cb815af1dfd319615b792ed1707ab4f560bc548dbf3064a0d"
 )
+
+MAXIMUM_INCREMENT = Fraction(712_759_441, 500_000_000_000)
 
 
 def test_monotone_range_identities_and_domain_are_pinned() -> None:
@@ -32,17 +34,20 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     audit = range_proof.validate_range_domain(parameters, geometry)
 
     assert parameters == range_proof.RangeParameters(
-        Fraction(1, 1_000), Fraction(4, 25), 3
+        MAXIMUM_INCREMENT, Fraction(19, 100), 3
     )
     assert identities["u"] == "du/dw=(1-w/p)/2>0"
     assert identities["t"] == "dt/dw=-(1+w/p)/2<0"
     assert identities["eta"] == (
         "deta/dw=1+3(1+w/p)/2>0 and eta(0)=0"
     )
-    assert audit["delta_interval"] == ["0", "1/1000"]
-    assert audit["channel_radius"] == "4/25"
-    assert audit["angle_bound_reserve"] > 0.00137
-    assert audit["kappa_lower"] > 0.487
+    assert audit["delta_interval"] == [
+        "0",
+        "712759441/500000000000",
+    ]
+    assert audit["channel_radius"] == "19/100"
+    assert audit["angle_bound_reserve"] == 0.0015600340965997036
+    assert audit["kappa_lower"] == 0.48195
     assert geometry.eta.lo <= 0.0 < geometry.eta.hi
 
 
@@ -62,10 +67,10 @@ def test_monotone_hulls_contain_fixed_scaffolds_across_the_range() -> None:
     )
     for increment in (
         Fraction(0),
-        Fraction(1, 4_000),
-        Fraction(1, 2_000),
-        Fraction(3, 4_000),
-        Fraction(1, 1_000),
+        MAXIMUM_INCREMENT / 4,
+        MAXIMUM_INCREMENT / 2,
+        3 * MAXIMUM_INCREMENT / 4,
+        MAXIMUM_INCREMENT,
     ):
         fixed = core.make_geometry(
             core.ProofParameters(increment, parameters.channel_radius)
@@ -87,7 +92,7 @@ def test_range_rows_enclose_fixed_delta_rows() -> None:
     samples = (
         (Fraction(0), 0.0, -0.4, 0.1, ("q_e", 1, "d_e", 1)),
         (Fraction(1, 2_000), 0.01, 0.2, -0.08, ("d_f", -1, "f_s", -1)),
-        (Fraction(1, 1_000), -0.05, -0.6, 0.0, ("q_f", 1, "f_n", 1)),
+        (MAXIMUM_INCREMENT, -0.05, -0.6, 0.0, ("q_f", 1, "f_n", 1)),
     )
     for increment, reduced, owner, z, branch in samples:
         fixed = core.make_geometry(
@@ -156,12 +161,12 @@ def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
     assert recorded["status"] == "certified"
     assert summary.parameters == range_proof.DEFAULT_PARAMETERS
     assert summary.branches == 64
-    assert summary.accepted_leaves == 13_178
-    assert summary.pruned_leaves == 128
-    assert summary.binary_splits == 13_242
-    assert summary.visited_nodes == 26_548
-    assert summary.maximum_depth == 17
-    assert summary.minimum_margin == float.fromhex("0x1.550ddc46047ffp-18")
+    assert summary.accepted_leaves == 18_829
+    assert summary.pruned_leaves == 0
+    assert summary.binary_splits == 18_765
+    assert summary.visited_nodes == 37_594
+    assert summary.maximum_depth == 23
+    assert summary.minimum_margin == float.fromhex("0x1.14e5ffc80afffp-17")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
@@ -212,6 +217,6 @@ def test_command_line_replay_reports_the_uniform_range(
     assert output.startswith(
         "correlated Green L1+T12 conditional cohit range certificate: PASS "
     )
-    assert "delta=[0,1/1000]" in output
-    assert "leaves=13178" in output
+    assert "delta=[0,712759441/500000000000]" in output
+    assert "leaves=18829" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
