@@ -18,13 +18,13 @@ import s17_green_t12_l1_cohit_correlated_range as range_proof  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "b485b5c24188d3a9b4a3a312bed0dc6575ae7c0fb228319eea8869c3e4d80b3e"
+    "09493fd7826638196c9cc009a78e9b4d58c9df14e2c325e69e3491400ac18f5a"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "3ccd45659fe64e7cb815af1dfd319615b792ed1707ab4f560bc548dbf3064a0d"
+    "4fa92ad61d2ccaeaf8601b3dfd57806c7ba96cb00e5cef2cb7f06bd32c486d35"
 )
 
-MAXIMUM_INCREMENT = Fraction(712_759_441, 500_000_000_000)
+MAXIMUM_INCREMENT = Fraction(3, 2000)
 
 
 def test_monotone_range_identities_and_domain_are_pinned() -> None:
@@ -34,7 +34,7 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     audit = range_proof.validate_range_domain(parameters, geometry)
 
     assert parameters == range_proof.RangeParameters(
-        MAXIMUM_INCREMENT, Fraction(19, 100), 3
+        MAXIMUM_INCREMENT, Fraction(1, 5), 3
     )
     assert identities["u"] == "du/dw=(1-w/p)/2>0"
     assert identities["t"] == "dt/dw=-(1+w/p)/2<0"
@@ -43,11 +43,11 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     )
     assert audit["delta_interval"] == [
         "0",
-        "712759441/500000000000",
+        "3/2000",
     ]
-    assert audit["channel_radius"] == "19/100"
-    assert audit["angle_bound_reserve"] == 0.0015600340965997036
-    assert audit["kappa_lower"] == 0.48195
+    assert audit["channel_radius"] == "1/5"
+    assert audit["angle_bound_reserve"] == 0.0036546013407330455
+    assert audit["kappa_lower"] == 0.48
     assert geometry.eta.lo <= 0.0 < geometry.eta.hi
 
 
@@ -161,12 +161,12 @@ def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
     assert recorded["status"] == "certified"
     assert summary.parameters == range_proof.DEFAULT_PARAMETERS
     assert summary.branches == 64
-    assert summary.accepted_leaves == 18_829
-    assert summary.pruned_leaves == 0
-    assert summary.binary_splits == 18_765
-    assert summary.visited_nodes == 37_594
-    assert summary.maximum_depth == 23
-    assert summary.minimum_margin == float.fromhex("0x1.14e5ffc80afffp-17")
+    assert summary.accepted_leaves == 13_986
+    assert summary.pruned_leaves == 128
+    assert summary.binary_splits == 14_050
+    assert summary.visited_nodes == 28_164
+    assert summary.maximum_depth == 19
+    assert summary.minimum_margin == float.fromhex("0x1.e4b2b9625ffffp-20")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
@@ -217,6 +217,6 @@ def test_command_line_replay_reports_the_uniform_range(
     assert output.startswith(
         "correlated Green L1+T12 conditional cohit range certificate: PASS "
     )
-    assert "delta=[0,712759441/500000000000]" in output
-    assert "leaves=18829" in output
+    assert "delta=[0,3/2000]" in output
+    assert "leaves=13986" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
