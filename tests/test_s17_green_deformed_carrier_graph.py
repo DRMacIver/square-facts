@@ -17,7 +17,7 @@ def test_inventory_keeps_23_labels_but_removes_both_top_wall_diamonds() -> None:
     rows = carriers.carrier_types()
     summary = carriers.run_audit()
 
-    assert carriers.deformed.DELTA == sp.Rational(31, 10_000)
+    assert carriers.deformed.DELTA == sp.Rational(7, 2_000)
     assert len(rows) == 25
     assert summary.mesh_type_count == 17
     assert summary.wall_type_count == 8
@@ -42,7 +42,7 @@ def test_top_wall_diamond_chord_is_strictly_shorter_than_unit_gap() -> None:
     assert sp.simplify(chord - (1 - 2 * carriers.deformed.ETA)) == 0
     assert sp.simplify(summary.top_wall_chord_deficit - 2 * carriers.deformed.ETA) == 0
     assert carriers.positive(summary.top_wall_chord_deficit)
-    assert 0.01289 < float(summary.top_wall_chord_deficit) < 0.01290
+    assert 0.01455 < float(summary.top_wall_chord_deficit) < 0.01456
 
 
 def test_all_carrier_types_have_slide_independent_unit_inward_normals() -> None:

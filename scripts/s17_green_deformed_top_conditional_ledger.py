@@ -17,7 +17,7 @@ leaves slack only above the top row.  Consequently the conditional ledger has
 only the two new top channels ``T12`` and ``T13``.  It deliberately permits
 both channels at once; their mutual incompatibility is not an input.
 
-At the current shared target ``DELTA=31/10000``, this 69-row repair is retained
+At the current shared target ``DELTA=7/2000``, this 69-row repair is retained
 only as a historical finite diagnostic: its singleton ``R0`` and ``L2`` loss
 clauses cease to be geometrically valid beyond the old outer scalar ceiling.
 The current theorem imports :func:`run_deformation_audit` from this module but
@@ -36,7 +36,11 @@ import sympy as sp
 import s17_green_boundary_charge_ledger as boundary
 import s17_green_deformed_classification as deformed
 import s17_green_defect_charge_ledger as tube
-from s17_green_deformed_target import CHANNEL_RADIUS_Q, TARGET_INCREMENT_Q
+from s17_green_deformed_target import (
+    CHANNEL_RADIUS_Q,
+    TARGET_INCREMENT_Q,
+    channel_radius_cover_reserve,
+)
 
 
 DELTA = TARGET_INCREMENT_Q
@@ -111,6 +115,7 @@ class DeformationSummary:
     squared_distance_perturbation_bound: sp.Rational
     direct_deformed_nonedge_count: int
     channel_r_bound: sp.Expr
+    channel_angular_cost_reserve: sp.Expr
 
 
 @dataclass(frozen=True)
@@ -157,15 +162,27 @@ def run_deformation_audit() -> DeformationSummary:
     assert _strictly_positive(4 * DELTA - TOP_SLACK)
 
     # The long face edges stay genuinely long: d^2=2(1-u)>1.  The top
-    # channel chart gives r^2 <= (6+4 sqrt(2))*top_slack, safely below the
-    # common channel radius.  Its direct chord lower bound remains longer
-    # than every shorter exterior top-row gap, so only the two unit gaps can
-    # host a new top channel.
+    # channel chart has angular cost
+    #
+    #   A(r)=sqrt(2-r^2)+r^2/2-sqrt(2).
+    #
+    # As a function of x=r^2 its derivative is
+    # 1/2-1/(2*sqrt(2-x))>0 for 0<=x<1.  The exact endpoint comparison below
+    # therefore proves that every feasible channel has |r|<CHANNEL_RADIUS.
+    # Its direct chord lower bound remains longer than every shorter exterior
+    # top-row gap, so only the two unit gaps can host a new top channel.
     assert _strictly_positive(sp.Rational(1, 2) - U_DELTA)
     assert _strictly_positive(2 * (1 - U_DELTA) - 1)
-    channel_r_squared = (6 + 4 * SQRT_TWO) * TOP_SLACK
+    channel_angular_cost_reserve = channel_radius_cover_reserve(
+        DELTA, CHANNEL_RADIUS
+    )
+    assert _strictly_positive(channel_angular_cost_reserve)
+    channel_root_term = (SQRT_TWO - 1) ** 2 - 2 * TOP_SLACK
+    assert _strictly_positive(channel_root_term)
+    channel_r_squared = 2 - (1 + sp.sqrt(channel_root_term)) ** 2
+    assert _strictly_positive(channel_r_squared)
     assert _strictly_positive(CHANNEL_RADIUS**2 - channel_r_squared)
-    channel_kappa_lower = (1 - channel_r_squared) / 2
+    channel_kappa_lower = (1 - CHANNEL_RADIUS**2) / 2
     # The older 19/40 floor was only a convenient decimal reserve.  The
     # classification needs positive channel curvature and a positive chord
     # advantage over the shorter top gaps; the following exact reserves keep
@@ -225,6 +242,7 @@ def run_deformation_audit() -> DeformationSummary:
         squared_distance_perturbation_bound=squared_distance_perturbation_bound,
         direct_deformed_nonedge_count=direct_deformed_nonedge_count,
         channel_r_bound=sp.sqrt(channel_r_squared),
+        channel_angular_cost_reserve=channel_angular_cost_reserve,
     )
 
 
