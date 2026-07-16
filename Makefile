@@ -103,7 +103,7 @@ verify-s17-green-t12-loss:
 
 verify-s17-green-t12-l1-cohit:
 	$(PYTHON) scripts/s17_green_t12_l1_cohit.py --certificate \
-		doc/certificates/s17-green-t12-l1-cohit.cert.json
+		doc/certificates/s17-green-t12-l1-cohit-correlated.cert.json
 
 verify-s17-green-top-channel-cohits:
 	$(PYTHON) scripts/s17_green_top_channel_midpoint.py
@@ -116,7 +116,7 @@ verify-s17-green-top-channel-tube-coarse:
 	$(PYTHON) scripts/s17_green_top_channel_tube_incompatibility.py
 
 verify-s17-green-upper-middle-perturbation:
-	$(PYTHON) scripts/s17_green_upper_middle_perturbation.py
+	$(PYTHON) scripts/s17_green_upper_middle_correlated_range.py
 
 verify-s17-green-deformed-top-ledger:
 	$(PYTHON) scripts/s17_green_deformed_top_conditional_ledger.py

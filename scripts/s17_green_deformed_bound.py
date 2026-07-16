@@ -2,7 +2,7 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit replays every certificate used at ``delta=1/100000``, verifies that its
+audit replays every certificate used at ``delta=1/10000``, verifies that its
 statement agrees exactly with the labels and clauses consumed by the finite
 charge ledger, and checks that the repaired ledger has no deficient row.
 
@@ -32,13 +32,13 @@ import s17_green_deformed_carrier_graph as carriers
 import s17_green_deformed_classification as classification
 import s17_green_deformed_outer_packages as outer
 import s17_green_deformed_top_conditional_ledger as ledger
-import s17_green_t12_l1_cohit as t12_l1
+import s17_green_t12_l1_cohit_correlated as t12_l1
 import s17_green_t12_loss as t12
 import s17_green_t13_loss as t13_box
 import s17_green_t13_loss_correlated as t13
 import s17_green_top_channel_midpoint as midpoint
 import s17_green_top_channel_tube_direct as channel_tube
-import s17_green_upper_middle_perturbation as upper_middle
+import s17_green_upper_middle_correlated_range as upper_middle
 from s17_green_deformed_target import (
     CHANNEL_RADIUS,
     CHANNEL_RADIUS_Q,
@@ -92,7 +92,7 @@ def audit_increment_alignment() -> None:
     assert ledger.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
     assert adjacent.DELTA_EXACT == TARGET_INCREMENT
     assert outer.MAX_INCREMENT == TARGET_INCREMENT
-    assert upper_middle.DELTA == TARGET_INCREMENT
+    assert TARGET_INCREMENT <= upper_middle.MAX_INCREMENT
 
     # The Farkas packages use outward binary64 intervals.  The exact decimal
     # target, rather than just the nearest float, must lie inside them.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Certify both upper-middle Green loss clauses after a tiny deformation.
+"""Legacy independent-box kernel for the upper-middle Green loss clauses.
 
-For ``0 <= delta <= 1/100000`` put ``w=w0+delta``, where
+For ``0 <= delta <= TARGET_INCREMENT`` put ``w=w0+delta``, where
 ``w0=(6*sqrt(2)-15)/17``, and
 
 ``t=(sqrt(2-w^2)-w)/2``, ``u=(sqrt(2-w^2)+w)/2``.
@@ -16,8 +16,10 @@ one remains exact.  This checker proves the two local implications
 It uses exact intervals with endpoints in ``Q(sqrt(2))``.  The intervals
 deliberately forget every correlation among ``t,u,mx`` and the wall slack,
 and one common wall interval covers both the upper ``L1`` and lower ``R1``
-charts.  Exact interval--Bernstein coefficients certify every formerly
-strict branch.
+charts.  That independent enclosure is conclusive only at very small targets;
+the production range theorem in :mod:`s17_green_upper_middle_correlated_range`
+repairs the lost tangent correlation.  This module remains its exact
+interval--Bernstein implementation kernel.
 
 The six endpoint-nonstrict ``h+`` charts use an analytic stability identity.
 For ``phi >= psi`` their relaxed gap factors as

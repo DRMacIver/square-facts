@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify carrier sharing for the bottom-anchored deformed Green scaffold.
 
-At ``delta=1/100000`` the augmented classification retains all 23 old carrier
+At ``delta=1/10000`` the augmented classification retains all 23 old carrier
 *labels*, represented by 17 mesh tangent types, two bottom-wall-diamond
 types, and six side-wall-diamond types.  A mesh carrier square may slide in
 the direction tangent to its two carrier sides; this module records only its

@@ -2,7 +2,7 @@
 """Certify the six deformed Green outer packages uniformly.
 
 For the bottom-anchored deformation with container increment
-``0 <= delta <= 1/100000``, this checker proves the four retained outer-loss
+``0 <= delta <= 1/10000``, this checker proves the four retained outer-loss
 clauses
 
 ``L0 => p1 lost``, ``R0 => p2 lost``, ``L2 => p13 lost``, and
@@ -17,7 +17,7 @@ the *container*.  Central inversion of the scaffold turns their local charts
 into the bottom charts while replacing the wall distance ``y0`` by
 ``y0+eta``.  The exact audit below therefore uses the common wall domain
 
-``y0 <= y <= y0 + 1/25000``.
+``y0 <= y <= y0 + 1/2500``.
 
 The L0 loss and closed-doubleton proofs are analytic: every scalar strict
 inequality used in the endpoint proof is replayed exactly on a conservative
