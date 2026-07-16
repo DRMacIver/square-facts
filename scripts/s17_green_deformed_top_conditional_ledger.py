@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the conditional top-channel ledger for a deformed Green scaffold.
+"""Replay a historical conditional top-channel ledger and the deformation audit.
 
 This checker proves only a finite implication.  It does **not** prove that the
 deformed scaffold classifies every empty square, nor any of the perturbative
@@ -16,6 +16,12 @@ The deformation makes the horizontal fence fill ``L0 + DELTA`` exactly and
 leaves slack only above the top row.  Consequently the conditional ledger has
 only the two new top channels ``T12`` and ``T13``.  It deliberately permits
 both channels at once; their mutual incompatibility is not an input.
+
+At the current shared target ``DELTA=3/2000``, this 69-row repair is retained
+only as a historical finite diagnostic: its singleton ``R0`` and ``L2`` loss
+clauses cease to be geometrically valid beyond the old outer scalar ceiling.
+The current theorem imports :func:`run_deformation_audit` from this module but
+uses :mod:`s17_green_post_outer_conditional_ledger` for its finite bridge.
 """
 
 from __future__ import annotations
@@ -28,6 +34,7 @@ from fractions import Fraction
 import sympy as sp
 
 import s17_green_boundary_charge_ledger as boundary
+import s17_green_deformed_classification as deformed
 import s17_green_defect_charge_ledger as tube
 from s17_green_deformed_target import CHANNEL_RADIUS_Q, TARGET_INCREMENT_Q
 
@@ -46,9 +53,10 @@ EPSILON = T0 - T_DELTA
 TOP_SLACK = DELTA + 3 * EPSILON
 
 
-# These are the only endpoint loss clauses retained by the conditional
-# ledger.  In particular, the expensive L1 lower-middle clause (5 or 2) and
-# its half-turn (10 or 13) are not assumptions.
+# These are the endpoint-style loss clauses used by the historical finite
+# diagnostic.  R0 and L2 are not current geometric inputs at DELTA=3/2000.
+# The expensive L1 lower-middle clause (5 or 2) and its half-turn (10 or 13)
+# are not assumptions.
 OLD_CLAUSES: dict[str, tuple[tuple[int, ...], ...]] = {
     "L0": ((1,),),
     "L1": ((9, 12),),
@@ -101,6 +109,7 @@ class DeformationSummary:
     top_slack: sp.Expr
     cohit_nonedge_margin: Fraction
     squared_distance_perturbation_bound: sp.Rational
+    direct_deformed_nonedge_count: int
     channel_r_bound: sp.Expr
 
 
@@ -189,6 +198,21 @@ def run_deformation_audit() -> DeformationSummary:
     squared_distance_perturbation_bound = 24 * DELTA
     assert squared_distance_perturbation_bound < sp.Rational(1, 5)
 
+    # Replay the actual target scaffold as well as the uniform perturbation
+    # estimate above.  This pins every old co-hit nonedge directly in the
+    # deformed geometry consumed by the current theorem.
+    deformed_points = deformed.scaffold_points()
+    direct_deformed_nonedge_count = 0
+    for left in range(16):
+        for right in range(left):
+            if adjacency[left] & (1 << right):
+                continue
+            dx = deformed_points[left][0] - deformed_points[right][0]
+            dy = deformed_points[left][1] - deformed_points[right][1]
+            assert _strictly_positive(sp.simplify(dx**2 + dy**2 - 2))
+            direct_deformed_nonedge_count += 1
+    assert direct_deformed_nonedge_count == 81
+
     return DeformationSummary(
         delta=DELTA,
         t0=T0,
@@ -199,6 +223,7 @@ def run_deformation_audit() -> DeformationSummary:
         top_slack=TOP_SLACK,
         cohit_nonedge_margin=Fraction(1, 5),
         squared_distance_perturbation_bound=squared_distance_perturbation_bound,
+        direct_deformed_nonedge_count=direct_deformed_nonedge_count,
         channel_r_bound=sp.sqrt(channel_r_squared),
     )
 
@@ -525,7 +550,7 @@ def main() -> None:
     baseline = run_conditional_ledger_audit(False)
     ledger = run_conditional_ledger_audit(True)
     sensitivity = run_sensitivity_audit()
-    print("conditional deformed Green top-channel audit: PASS")
+    print("historical conditional deformed Green top-channel audit: PASS")
     print(
         f"delta={deformation.delta} epsilon={sp.N(deformation.epsilon, 16)} "
         f"top_slack={sp.N(deformation.top_slack, 16)}"
@@ -542,9 +567,9 @@ def main() -> None:
     )
     print(f"necessary_component_witnesses={len(sensitivity)}")
     print(
-        "FINITE BRIDGE ONLY: the separately certified L1+T12 cohit theorem "
-        "and the global geometric packages are inputs; run "
-        "s17_green_deformed_bound.py for their unconditional assembly"
+        "HISTORICAL FINITE DIAGNOSTIC ONLY: R0 and L2 singleton losses are "
+        "not valid at the current target; the unconditional theorem uses "
+        "s17_green_post_outer_conditional_ledger.py"
     )
 
 

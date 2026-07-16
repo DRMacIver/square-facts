@@ -13,8 +13,8 @@ import s17_green_t13_loss as enclosure  # noqa: E402
 
 
 def test_legacy_global_channel_enclosure_tracks_the_shared_target() -> None:
-    assert target.TARGET_INCREMENT == Fraction(712_759_441, 500_000_000_000)
-    assert target.CHANNEL_RADIUS == Fraction(19, 100)
+    assert target.TARGET_INCREMENT == Fraction(3, 2_000)
+    assert target.CHANNEL_RADIUS == Fraction(1, 5)
     assert enclosure.DELTA_EXACT == target.TARGET_INCREMENT
     assert enclosure.exact_float(enclosure.ETA.lo) > 0
     assert enclosure.exact_float(enclosure.ETA.hi) < 4 * enclosure.DELTA_EXACT

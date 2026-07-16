@@ -14,8 +14,7 @@ def test_post_outer_formulation_and_assumption_status() -> None:
     assert ledger.CLAUSES["R0"] == ((2, 1),)
     assert ledger.CLAUSES["L2"] == ((13, 14),)
     assert tuple(
-        assumption.key
-        for assumption in ledger.POST_OUTER_GEOMETRIC_ASSUMPTIONS
+        assumption.key for assumption in ledger.POST_OUTER_GEOMETRIC_ASSUMPTIONS
     ) == (
         "L0_R0_UNUSED_P2",
         "L2_R2_UNUSED_P13",
@@ -25,6 +24,35 @@ def test_post_outer_formulation_and_assumption_status() -> None:
         not assumption.certified_by_this_script
         for assumption in ledger.POST_OUTER_GEOMETRIC_ASSUMPTIONS
     )
+    assert ledger.FINITE_INPUT_MANIFEST == {
+        "same_side_incompatible_tube_pairs": (
+            ("L0", "L1"),
+            ("L1", "L2"),
+            ("R0", "R1"),
+            ("R1", "R2"),
+        ),
+        "closed_doubleton_deletions": {
+            "L0": (1, 2),
+            "R2": (13, 14),
+        },
+        "conditional_closed_cohit_deletion": {
+            "tubes": ("L1",),
+            "channels": ("T12",),
+            "edge": (9, 13),
+        },
+        "top_tube_exclusions": {
+            "T12": ("L2",),
+            "T13": ("R2",),
+        },
+        "extra_unused_triggers": (
+            (("L0", "R0"), 2),
+            (("L2", "R2"), 13),
+        ),
+        "extra_loss_trigger": {
+            "channel": "T13",
+            "point": 13,
+        },
+    }
 
 
 def test_exact_sequential_post_outer_ledger_counts() -> None:

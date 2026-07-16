@@ -96,6 +96,39 @@ POST_OUTER_GEOMETRIC_ASSUMPTIONS = (
     ),
 )
 
+# Exact finite inputs consumed in addition to the displayed loss clauses.
+# The theorem assembler pins this manifest to the corresponding geometric
+# certificate statements before it accepts the ledger result.
+FINITE_INPUT_MANIFEST = {
+    "same_side_incompatible_tube_pairs": (
+        ("L0", "L1"),
+        ("L1", "L2"),
+        ("R0", "R1"),
+        ("R1", "R2"),
+    ),
+    "closed_doubleton_deletions": {
+        "L0": (1, 2),
+        "R2": (13, 14),
+    },
+    "conditional_closed_cohit_deletion": {
+        "tubes": ("L1",),
+        "channels": ("T12",),
+        "edge": (9, 13),
+    },
+    "top_tube_exclusions": {
+        "T12": ("L2",),
+        "T13": ("R2",),
+    },
+    "extra_unused_triggers": (
+        (("L0", "R0"), 2),
+        (("L2", "R2"), 13),
+    ),
+    "extra_loss_trigger": {
+        "channel": "T13",
+        "point": 13,
+    },
+}
+
 
 @dataclass(frozen=True)
 class StageDefinition:
@@ -181,8 +214,9 @@ def _choice_masks(
 ) -> tuple[int, ...]:
     required = [clause for name in tubes for clause in CLAUSES[name]]
     required.extend((TOP_PACKAGES[name].lost_point,) for name in channels)
-    if assume_t13_extra_p13_loss and "T13" in channels:
-        required.append((13,))
+    extra_loss = FINITE_INPUT_MANIFEST["extra_loss_trigger"]
+    if assume_t13_extra_p13_loss and extra_loss["channel"] in channels:
+        required.append((extra_loss["point"],))
     if not required:
         return (0,)
     return tuple(
@@ -200,14 +234,16 @@ def _removed_edges(
 ) -> tuple[Carrier, ...]:
     inherited = tube.removed_collision_edges(tubes)
     channel_edges = (
-        edge
-        for name in channels
-        for edge in TOP_PACKAGES[name].closed_cohit_deletions
+        edge for name in channels for edge in TOP_PACKAGES[name].closed_cohit_deletions
     )
     # This separately established conditional input is retained from the
     # deformed ledger: L1+T12 excludes a closed (p9,p13) co-hit.
+    conditional_input = FINITE_INPUT_MANIFEST["conditional_closed_cohit_deletion"]
     conditional = (
-        ((9, 13),) if "L1" in tubes and "T12" in channels else ()
+        (conditional_input["edge"],)
+        if set(conditional_input["tubes"]).issubset(tubes)
+        and set(conditional_input["channels"]).issubset(channels)
+        else ()
     )
     return _normalized_edges(itertools.chain(inherited, channel_edges, conditional))
 
@@ -227,6 +263,13 @@ def _row_is_compatible(
     left_conflict, right_conflict = boundary.closed_doubleton_conflicts(
         tubes, carrier.edges
     )
+    closed_doubletons = FINITE_INPUT_MANIFEST["closed_doubleton_deletions"]
+    assert left_conflict == (
+        "L0" in selected_tubes and closed_doubletons["L0"] in carrier.edges
+    )
+    assert right_conflict == (
+        "R2" in selected_tubes and closed_doubletons["R2"] in carrier.edges
+    )
     if left_conflict or right_conflict:
         return False
 
@@ -235,22 +278,23 @@ def _row_is_compatible(
         for name in channels
         for edge in TOP_PACKAGES[name].closed_cohit_deletions
     }
-    if "L1" in tubes and "T12" in channels:
-        forbidden_edges.add((9, 13))
-    return all(
-        tuple(sorted(edge)) not in forbidden_edges for edge in carrier.edges
-    )
+    conditional_input = FINITE_INPUT_MANIFEST["conditional_closed_cohit_deletion"]
+    if set(conditional_input["tubes"]).issubset(tubes) and set(
+        conditional_input["channels"]
+    ).issubset(channels):
+        forbidden_edges.add(conditional_input["edge"])
+    return all(tuple(sorted(edge)) not in forbidden_edges for edge in carrier.edges)
 
 
-def _extra_unused_mask(
-    tubes: tuple[str, ...], assumption_count: int
-) -> int:
+def _extra_unused_mask(tubes: tuple[str, ...], assumption_count: int) -> int:
     selected = set(tubes)
     mask = 0
-    if assumption_count >= 1 and {"L0", "R0"}.issubset(selected):
-        mask |= 1 << 2
-    if assumption_count >= 2 and {"L2", "R2"}.issubset(selected):
-        mask |= 1 << 13
+    triggers = FINITE_INPUT_MANIFEST["extra_unused_triggers"]
+    for required_assumptions, (required_tubes, point) in enumerate(triggers, start=1):
+        if assumption_count >= required_assumptions and set(required_tubes).issubset(
+            selected
+        ):
+            mask |= 1 << point
     return mask
 
 
@@ -283,6 +327,13 @@ def _row_reserve(
 def run_audit() -> AuditSummary:
     """Replay all four cumulative stages over the identical finite domain."""
 
+    assert {
+        name: package.excluded_tubes for name, package in TOP_PACKAGES.items()
+    } == FINITE_INPUT_MANIFEST["top_tube_exclusions"]
+    tube_cases = boundary.all_tube_cases()
+    for left, right in FINITE_INPUT_MANIFEST["same_side_incompatible_tube_pairs"]:
+        assert all(not {left, right}.issubset(tubes) for tubes in tube_cases)
+
     checked_rows = [0 for _ in STAGES]
     failure_counts = [0 for _ in STAGES]
     minimum_reserves = [17 for _ in STAGES]
@@ -290,7 +341,7 @@ def run_audit() -> AuditSummary:
         defaultdict(lambda: [0, 17]) for _ in STAGES
     ]
 
-    for tubes in boundary.all_tube_cases():
+    for tubes in tube_cases:
         for channels in TOP_CHANNEL_CASES:
             edges = _removed_edges(tubes, channels)
             matching = _matching_for_edges(edges)
@@ -298,13 +349,9 @@ def run_audit() -> AuditSummary:
                 if not _row_is_compatible(tubes, channels, carrier):
                     continue
                 for index, stage in enumerate(STAGES):
-                    reserve = _row_reserve(
-                        tubes, channels, carrier, stage, matching
-                    )
+                    reserve = _row_reserve(tubes, channels, carrier, stage, matching)
                     checked_rows[index] += 1
-                    minimum_reserves[index] = min(
-                        minimum_reserves[index], reserve
-                    )
+                    minimum_reserves[index] = min(minimum_reserves[index], reserve)
                     if reserve >= 0:
                         continue
                     failure_counts[index] += 1
@@ -326,15 +373,13 @@ def run_audit() -> AuditSummary:
             minimum_reserve=minimum_reserves[index],
             failure_patterns=tuple(
                 FailurePattern(tubes, channels, values[0], values[1])
-                for (tubes, channels), values in sorted(
-                    pattern_rows[index].items()
-                )
+                for (tubes, channels), values in sorted(pattern_rows[index].items())
             ),
         )
         for index, stage in enumerate(STAGES)
     )
     summary = AuditSummary(
-        tube_case_count=len(boundary.all_tube_cases()),
+        tube_case_count=len(tube_cases),
         carrier_set_count=len(boundary.carrier_cases()),
         top_channel_case_count=len(TOP_CHANNEL_CASES),
         stages=stage_summaries,

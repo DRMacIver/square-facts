@@ -25,6 +25,17 @@ from dataclasses import dataclass
 import s17_green_t13_loss as base
 
 
+CHANNEL_ENDPOINTS = {
+    "T12": (12, 13),
+    "T13": (13, 14),
+}
+CLAIMS = (
+    "at most one interior-disjoint empty square occupies each of T12 and T13",
+    "T12 excludes a closed co-hit square containing p12 and p13",
+    "T13 excludes a closed co-hit square containing p13 and p14",
+)
+
+
 @dataclass(frozen=True)
 class MidpointSummary:
     clearance_upper: float

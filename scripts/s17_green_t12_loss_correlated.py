@@ -3,7 +3,7 @@
 
 This experimental certificate proves the local implication at
 
-    delta = 0.001425518882,    |r| <= 19/100,
+    delta = 3/2000,    |r| <= 1/5,
 
 where ``r`` is the reduced orientation of the T12 channel square.  It is a
 strictly stronger replacement for the independent global Q-centre box used

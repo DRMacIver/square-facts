@@ -27,8 +27,17 @@ def test_unconditional_t12_p9_p13_cohit_deletion_has_a_robust_counterexample() -
 
 
 def test_every_top_channel_contains_its_gap_midpoint_with_large_reserve() -> None:
+    assert midpoint.CHANNEL_ENDPOINTS == {
+        "T12": (12, 13),
+        "T13": (13, 14),
+    }
+    assert midpoint.CLAIMS == (
+        "at most one interior-disjoint empty square occupies each of T12 and T13",
+        "T12 excludes a closed co-hit square containing p12 and p13",
+        "T13 excludes a closed co-hit square containing p13 and p14",
+    )
     summary = midpoint.run_audit()
 
-    assert summary.clearance_upper < 0.0062
-    assert summary.chord_length_lower > 0.9938
-    assert summary.midpoint_longitudinal_reserve > 0.4938
+    assert summary.clearance_upper < 0.0065
+    assert summary.chord_length_lower > 0.9935
+    assert summary.midpoint_longitudinal_reserve > 0.4935

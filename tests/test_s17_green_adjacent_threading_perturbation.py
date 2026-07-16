@@ -12,7 +12,7 @@ import s17_green_adjacent_threading_perturbation as adjacent  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "b35d7e373ac243263f4541c241030786238d18a86784d0f0889a8b4bb36a3ecc"
+    "028d85be8d3d4c52b67b761e445c1f9d181e3090f10ffb89d327c4e43a46ea2e"
 )
 
 
@@ -83,7 +83,7 @@ def test_eight_by_eight_cover_proves_every_axis_for_every_adjacent_pair() -> Non
     for bounds in pair_bounds.values():
         assert set(bounds) == set(adjacent.AXIS_NAMES)
         assert max(bounds[name]["upper"] for name in ("n0", "n1")) < -0.022
-        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.067
+        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.0669
     assert certificate["maximum_adjacent_axis_gap_upper_bound"] < -0.022
     assert certificate["statement"]["boundary_scaffold_contacts_allowed"] is True
 

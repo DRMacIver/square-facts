@@ -18,29 +18,25 @@ import s17_green_deformed_target as target  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "86c07f022e3707dd8b3f98179a36976c1b267c0bb65718162f1804915cf4229d"
+    "36886dd9f4586e4b3ef81a8fbf1febbe4118d65db6c790408b20001ea8894470"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "f91867f3ca95337db128eacb23d8e005ce5f7a51f343c7d36344867ca1913c34"
+    "eac560778c4b9512ee3488f39fa071eef58a80608b4c8691902a096eb60ab997"
 )
 
 
 def test_correlated_t13_certificate_has_pinned_summary_and_replays() -> None:
     summary = correlated.replay_certificate()
 
-    assert correlated.DELTA_EXACT == target.TARGET_INCREMENT == Fraction(
-        712_759_441, 500_000_000_000
-    )
-    assert correlated.CHANNEL_RADIUS_EXACT == target.CHANNEL_RADIUS == Fraction(
-        19, 100
-    )
+    assert correlated.DELTA_EXACT == target.TARGET_INCREMENT == Fraction(3, 2_000)
+    assert correlated.CHANNEL_RADIUS_EXACT == target.CHANNEL_RADIUS == Fraction(1, 5)
     assert summary.branches == 128
-    assert summary.accepted_leaves == 5_393
-    assert summary.pruned_leaves == 1_504
-    assert summary.binary_splits == 6_769
-    assert summary.visited_nodes == 13_666
+    assert summary.accepted_leaves == 8_304
+    assert summary.pruned_leaves == 564
+    assert summary.binary_splits == 8_740
+    assert summary.visited_nodes == 17_608
     assert summary.maximum_depth == 20
-    assert summary.minimum_margin == float.fromhex("0x1.174abc0ba0fffp-18")
+    assert summary.minimum_margin == float.fromhex("0x1.5d16c4a2bfffep-17")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert (
@@ -54,7 +50,7 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
 
     assert recorded["statement"] == {
         "channel": "T13=(p13,p14)",
-        "container_increment": "712759441/500000000000",
+        "container_increment": "3/2000",
         "forced_lost_point": "p14",
         "local_conclusion": "p14-owner contains p11 or p15",
         "method": "exact channel triangle eliminated before owner Farkas LP",
@@ -69,7 +65,7 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
 
 
 def test_t13_boundary_straddling_box_samples_the_feasible_side() -> None:
-    boundary_box = correlated.Interval(-0.15, -0.14)
+    boundary_box = correlated.Interval(-0.155, -0.145)
     assert correlated.channel_terms(
         correlated.exact(correlated.midpoint(boundary_box))
     ).remaining.hi < 0.0
