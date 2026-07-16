@@ -16,10 +16,10 @@ import s17_green_r0_disjunctive_loss_correlated as correlated  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "76f40169997b27f0db5bb70c965a74c6a13593d6a008b662a9c53075c555ddb4"
+    "dd10dcbc6c88fcfdde070a112028f78a95927f6e9675a2b5a08c497aa007c1bf"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "555d4f7a01b8fb780454dc148c90d32940a91a988c84f6ee420325a2a9579b54"
+    "3aac949e70770312a794325bdadd28b354af1aa95cd701767b84a559b7738b9b"
 )
 
 
@@ -28,12 +28,12 @@ def test_exact_geometry_and_complete_branch_domain_are_pinned() -> None:
     identities = correlated.validate_exact_identities()
     domain = correlated.validate_domain(geometry)
 
-    assert correlated.DEFAULT_INCREMENT == Fraction(3, 2000)
+    assert correlated.DEFAULT_INCREMENT == Fraction(481, 250_000)
     assert identities["f_rectangle_support"] == (
         "abs(nv)*X(z)+abs(sv)*Y(z)"
     )
     assert identities["scaffold_inversion"].startswith("p_i maps to p_(15-i)")
-    assert domain["delta"] == "3/2000"
+    assert domain["delta"] == "481/250000"
     assert 1.0 < geometry.defect_length.lo < geometry.defect_length.hi < 1.02
     assert 0.13 < geometry.zmax.lo < geometry.zmax.hi < 0.15
     assert 0.91 < geometry.bottom_distance.lo < geometry.bottom_distance.hi < 0.92
@@ -191,14 +191,14 @@ def test_complete_certificate_replays_without_an_optimizer(
     monkeypatch.setattr(builtins, "__import__", guarded_import)
     summary = correlated.replay_certificate()
 
-    assert summary.increment == Fraction(3, 2000)
+    assert summary.increment == Fraction(481, 250_000)
     assert summary.branches == 1024
     assert summary.complete_branch_cover is True
-    assert summary.accepted_leaves == 109_911
-    assert summary.binary_splits == 108_887
-    assert summary.visited_nodes == 218_798
+    assert summary.accepted_leaves == 109_342
+    assert summary.binary_splits == 108_318
+    assert summary.visited_nodes == 217_660
     assert summary.maximum_depth == 19
-    assert summary.minimum_margin == float.fromhex("0x1.c8bd8b0917ffdp-26")
+    assert summary.minimum_margin == float.fromhex("0x1.85d139097fffdp-23")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert (

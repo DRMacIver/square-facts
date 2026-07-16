@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify the disjunctive endpoint loss forced by a deformed Green R0 tube.
 
-At ``delta=3/2000`` let ``F`` be a unit square threaded by
+At ``delta=481/250000`` let ``F`` be a unit square threaded by
 ``R0=p2p6``.  Suppose that a contained unit square ``D`` contains ``p2``
 and is interior-disjoint from ``F``.  This checker proves that there is no
 unit square ``E`` which
@@ -70,7 +70,7 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-r0-disjunctive-loss-correlated.cert.json"
 )
-DEFAULT_INCREMENT = Fraction(3, 2000)
+DEFAULT_INCREMENT = Fraction(481, 250_000)
 DEFAULT_MAX_DEPTH = 28
 FD_AXES = ("d_e", "d_f", "f_n", "f_s")
 DE_AXES = ("d_e", "d_f", "e_e", "e_f")
