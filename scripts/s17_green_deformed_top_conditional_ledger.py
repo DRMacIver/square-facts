@@ -173,13 +173,24 @@ def run_deformation_audit() -> DeformationSummary:
     # top-row gap, so only the two unit gaps can host a new top channel.
     assert _strictly_positive(sp.Rational(1, 2) - U_DELTA)
     assert _strictly_positive(2 * (1 - U_DELTA) - 1)
+    angular_x = sp.symbols("angular_x", real=True)
+    angular_p = sp.sqrt(2 - angular_x)
+    angular_cost = angular_p + angular_x / 2 - SQRT_TWO
+    assert sp.simplify(
+        sp.diff(angular_cost, angular_x)
+        - (angular_p - 1) / (2 * angular_p)
+    ) == 0
     channel_angular_cost_reserve = channel_radius_cover_reserve(
         DELTA, CHANNEL_RADIUS
     )
     assert _strictly_positive(channel_angular_cost_reserve)
     channel_root_term = (SQRT_TWO - 1) ** 2 - 2 * TOP_SLACK
     assert _strictly_positive(channel_root_term)
-    channel_r_squared = 2 - (1 + sp.sqrt(channel_root_term)) ** 2
+    channel_root_p = 1 + sp.sqrt(channel_root_term)
+    channel_r_squared = 2 - channel_root_p**2
+    assert sp.simplify(
+        channel_root_p + channel_r_squared / 2 - SQRT_TWO - TOP_SLACK
+    ) == 0
     assert _strictly_positive(channel_r_squared)
     assert _strictly_positive(CHANNEL_RADIUS**2 - channel_r_squared)
     channel_kappa_lower = (1 - CHANNEL_RADIUS**2) / 2
