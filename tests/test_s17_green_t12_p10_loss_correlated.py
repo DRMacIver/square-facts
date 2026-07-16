@@ -20,10 +20,10 @@ import s17_green_t12_p10_loss_correlated as loss  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "a9a5d9e85f6a070f6ece590656827703a201a7f168d9648beb43808839164c09"
+    "0bbe4e862b4616bab30b07947ded306ec03d73964c6b726c694ead40b783a40b"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "b906053bda5440ebb735a66b084d8acf73b13b97897f82df6c24d7f3611a3331"
+    "aa704226519cc9b838f0037f250fe80035dc460da7b3adc73d0e3a26eefe20ff"
 )
 
 
@@ -56,20 +56,20 @@ def test_handoff_windows_domain_and_conclusion_are_pinned() -> None:
     statement = loss.expected_statement()
     domain = loss.validate_domain()
 
-    assert loss.DELTA_EXACT == Fraction(7, 2000)
+    assert loss.DELTA_EXACT == Fraction(19, 5000)
     assert loss.CUT == Fraction(3, 20)
-    assert loss.R_UPPER == Fraction(9, 40)
-    assert loss.CHANNEL_RADIUS == Fraction(9, 40)
-    assert loss.HANDOFF_A_EXACT == (Fraction(-9, 40), Fraction(-17, 100))
+    assert loss.R_UPPER == Fraction(47, 200)
+    assert loss.CHANNEL_RADIUS == Fraction(47, 200)
+    assert loss.HANDOFF_A_EXACT == (Fraction(-6, 25), Fraction(-17, 100))
     assert loss.OWNER_A_EXACT == (
-        Fraction(-9, 40), Fraction(-867, 5000)
+        Fraction(-6, 25), Fraction(-867, 5000)
     )
     assert loss.QD_CHOICES == (("owner_f", -1), ("q_e", 1))
-    assert guard["orientation_window"] == ["-9/40", "-17/100"]
+    assert guard["orientation_window"] == ["-6/25", "-17/100"]
     assert guard["residual_qd_choices"] == [["owner_f", -1], ["q_e", 1]]
     assert refinement["excluded_interval"] == ["-867/5000", "-17/100"]
     assert refinement["working_orientation_window"] == [
-        "-9/40", "-867/5000"
+        "-6/25", "-867/5000"
     ]
     assert statement["endpoint_residual_branches"] == [
         ["e-", "e+", "owner_f", -1],
@@ -78,7 +78,7 @@ def test_handoff_windows_domain_and_conclusion_are_pinned() -> None:
     assert statement["conclusion"] == "p10_lost"
     assert statement["singleton_exclusions_used"] == ["p5", "p9"]
     assert "p6 exclusion" in statement["deliberately_omitted"]
-    assert domain["derivative_radius"] == "9/40"
+    assert domain["derivative_radius"] == "47/200"
     assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.13
     assert float.fromhex(domain["upper_remaining"][1]) < 0.0
 
@@ -86,9 +86,9 @@ def test_handoff_windows_domain_and_conclusion_are_pinned() -> None:
 def test_full_endpoint_residual_handoff_matches_source_rows() -> None:
     audit = loss.validate_identities()
     assert audit["endpoint_kind"] == loss.endpoint.KIND
-    assert audit["endpoint_delta"] == "7/2000"
-    assert audit["source_delta"] == "7/2000"
-    assert audit["source_channel_radius"] == "9/40"
+    assert audit["endpoint_delta"] == "19/5000"
+    assert audit["source_delta"] == "19/5000"
+    assert audit["source_channel_radius"] == "47/200"
     assert audit["endpoint_residual_branches"] == [
         ["e-", "e+", "owner_f", -1],
         ["e-", "e+", "q_e", 1],
@@ -107,8 +107,8 @@ def test_source_parameter_injection_is_isolated(monkeypatch) -> None:
     for target_name in target_names:
         monkeypatch.delitem(sys.modules, target_name, raising=False)
     geometry = loss.endpoint.load_module()
-    assert geometry.DELTA_EXACT == Fraction(7, 2000)
-    assert geometry.CHANNEL_RADIUS_EXACT == Fraction(9, 40)
+    assert geometry.DELTA_EXACT == Fraction(19, 5000)
+    assert geometry.CHANNEL_RADIUS_EXACT == Fraction(47, 200)
     assert all(target_name not in sys.modules for target_name in target_names)
     assert tuple(sys.path) == path_before
 
@@ -190,8 +190,8 @@ def test_endpoint_topology_is_explicit_and_canonical() -> None:
 def test_q_e_endpoint_qd_empty_fallback_replays_and_rejects_tampering() -> None:
     branch = ("q_e", 1, "s_e", -1, "f+", "e+")
     box = loss.Box(
-        loss.m.exact(0.162),
-        loss.m.exact(-0.1752),
+        loss.m.exact(0.155),
+        loss.m.exact(-0.235),
         loss.B_RANGE,
     )
     leaf = loss.certify_dual(box, branch)
@@ -281,12 +281,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
     summary = loss.replay_certificate()
     assert summary == {
         "roots": 111,
-        "nodes": 53_893,
-        "leaves": 26_966,
+        "nodes": 54_763,
+        "leaves": 27_401,
         "prunes": 36,
-        "splits": 26_891,
-        "maximum_depth": 30,
-        "minimum_margin": float.fromhex("0x1.6578894fffffep-25"),
+        "splits": 27_326,
+        "maximum_depth": 25,
+        "minimum_margin": float.fromhex("0x1.62bd3bbffffffp-27"),
         "sha256": EXPECTED_CERTIFICATE_SHA256,
     }
     data = _certificate()
