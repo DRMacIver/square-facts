@@ -18,8 +18,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
   the concrete lower bound
   \[
-  s(17)>\frac{40\sqrt2+19}{17}+\frac{7}{2000}
-       =4.448708382054341\ldots.
+  s(17)>\frac{40\sqrt2+19}{17}+\frac{19}{5000}
+       =4.449008382054341\ldots.
   \]
   The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`.
   The independent semialgebraic extraction in
