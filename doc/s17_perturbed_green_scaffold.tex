@@ -28,7 +28,7 @@ Let
 \[
  \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots,
  \qquad
- \delta_*:=\frac1{100{,}000}=10^{-5}.
+ \delta_*:=\frac1{10{,}000}=10^{-4}.
 \]
 The endpoint Green argument proves that seventeen interior-disjoint unit
 squares do not fit at side \(\Lambda\).  This note makes that obstruction
@@ -55,8 +55,8 @@ incompatibility; a target-specific tangent audit preserves the conservative
 carrier-sharing graph.  The corrected
 366,084-row finite ledger then closes unconditionally.  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac1{100{,}000}
-      =4.445218382054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
+      =4.445308382054341\ldots.
 \]
 \end{abstract}
 
@@ -195,7 +195,7 @@ Since \(p\geq1\), the coefficient in \(A(r)\) is at least
 For \(\delta\leq\delta_*\), equations
 \eqref{eq:deformation-bounds} and \eqref{eq:channel-angle} imply
 \begin{equation}
- |r|<0.015563<R,\qquad R:=\frac{39}{2500}=0.0156.
+ |r|<0.049215<R,\qquad R:=\frac1{20}=0.05.
 \label{eq:channel-R}
 \end{equation}
 
@@ -212,7 +212,7 @@ square is incompatible with every closed unit square containing both
 Equations \eqref{eq:channel-clearance} and \eqref{eq:channel-R} give
 \[
  \kappa>\frac{49}{100},\qquad
- 0\leq\epsilon\leq\frac{\eta}{\kappa}<\frac1{24{,}000}.
+ 0\leq\epsilon\leq\frac{\eta}{\kappa}<\frac1{2{,}000}.
 \]
 The channel's chord on the unit gap has endpoint clearances
 \(\alpha,\beta\geq0\) with \(\alpha+\beta=\epsilon\).  Hence the gap
@@ -309,7 +309,7 @@ give
 If the square centre is at or above \(Y\), the parallel-section formula
 therefore gives a top-row chord of length at least
 \[
- \ell_0=1-2\eta=0.999958445150\ldots.
+ \ell_0=1-2\eta=0.999584440797\ldots.
 \]
 The row is not coincident with a square side because \(H<1\).  Its relative
 interior is consequently in the square interior.  The top gaps have
@@ -319,8 +319,8 @@ lengths
 \]
 and the exact reserves are
 \[
- \ell_0-m_x>0.0218732,\qquad
- \ell_0-u>0.5109103.
+ \ell_0-m_x>0.0214831,\qquad
+ \ell_0-u>0.5104786.
 \]
 An empty chord can therefore lie only in \(p_{12}p_{13}\) or
 \(p_{13}p_{14}\).
@@ -448,11 +448,11 @@ Because \(|\alpha|,|\beta|\leq1/2\), this is a rigorous Farkas
 contradiction.  The multipliers are stored as dyadic rationals, so no
 correctness property of the numerical optimizer is assumed.
 
-The committed certificate has 7,094 accepted leaves, 940 infeasible-channel
-prunes, 7,906 binary splits, and 15,940 visited nodes.  Its maximum depth is
-nineteen and its weakest certified Farkas reserve is
+The committed certificate has 5,600 accepted leaves, 1,128 infeasible-channel
+prunes, 6,600 binary splits, and 13,328 visited nodes.  Its maximum depth is
+eighteen and its weakest certified Farkas reserve is
 \[
- 9.46713375058\times10^{-6}>0.
+ 1.10128858336\times10^{-5}>0.
 \]
 It covers all 128 branches.  Therefore the two assumed exclusions and
 separation cannot occur simultaneously.  If \(p_{14}\) were not lost, its
@@ -480,11 +480,11 @@ Translate the exact channel chart by one unit and use
 \(p_{10}-p_{13}=(u,-t)\), \(p_{14}-p_{13}=(1,0)\).  The same closed
 point-face and separating-axis split, followed by the exact elimination
 \eqref{eq:loss-channel-maximum}, again has 128 branches and eleven owner
-rows.  Its committed outward-interval Farkas certificate has 14,624
-accepted leaves, 1,000 infeasible-channel prunes, 15,496 binary splits, and
-31,120 visited nodes.  Its maximum depth is twenty and its weakest reserve is
+rows.  Its committed outward-interval Farkas certificate has 12,144
+accepted leaves, 1,200 infeasible-channel prunes, 13,216 binary splits, and
+26,560 visited nodes.  Its maximum depth is nineteen and its weakest reserve is
 \[
- 4.39275469989\times10^{-6}>0.
+ 1.10128858336\times10^{-5}>0.
 \]
 It therefore excludes a singleton \(p_{13}\)-owner in every branch.
 Normal replay imports no optimizer.
@@ -511,12 +511,20 @@ closed set contains both \(p_9,p_{13}\) can be interior-disjoint from both
 The certificate proves a stronger relaxation: it drops containment of
 \(D,F\), disjointness of \(Q,F\), and every extra scaffold-point exclusion.
 For an owner orientation and an \(L1\) threading angle, the two
-separating-axis choices give 64 branch pairs, each linear in four centre
-coordinates.  A complete two-parameter outward-interval Farkas tree has
-6,024 leaves, 11,984 visited nodes, maximum depth twenty-two, and minimum
-reserve
+separating-axis choices give 64 branch pairs.  The channel variables occur
+only in the \(Q,D\) separator and are eliminated by
+\eqref{eq:loss-channel-maximum}.  If the exact central \(L1\) chart is
+\(\lvert x\rvert\leq X(z)\), \(\lvert y\rvert\leq Y(z)\), then its centre
+variables occur only in the \(F,D\) separator and have exact support
 \[
- 3.40983142009\times10^{-6}>0.
+ \max(n_vx+s_vy)=|n_v|X(z)+|s_v|Y(z).
+\]
+Thus every branch becomes a ten-row linear system in only the two
+owner-centre coordinates.  A complete three-angle outward-interval Farkas
+tree has 4,224 leaves, 4,160 binary splits, 8,384 visited nodes, maximum
+depth fourteen, and minimum reserve
+\[
+ 1.07992682459\times10^{-4}>0.
 \]
 Thus \(D\) cannot avoid both prescribed empty squares.  Stored multipliers
 are dyadic and normal replay is solver-free.
@@ -526,7 +534,8 @@ are dyadic and normal replay is solver-free.
 The unconditional assertion \(T12\Rightarrow\neg(9,13)\) is false.  There
 is an exact tangential configuration in which a \(T12\) square is disjoint
 from a contained square having \(p_9\) strictly inside and \(p_{13}\) at a
-corner.  The audit finds a \(p_9\) face reserve greater than \(0.0179\).
+corner.  At the present target the audit finds a \(p_9\) face reserve
+greater than \(0.0092\).
 Proposition~\ref{prop:T12-L1-cohit} says precisely that an additional
 \(L1\) square blocks this configuration.
 \end{remark}
@@ -686,6 +695,19 @@ The \(L1\) upper-wall chart has support \(m_y+\eta\), whereas reflecting
 the \(R1\) chart through the vertical line at \(p_6\) gives the exact
 bottom support \(m_y\).  The independent interval
 \(m_y\leq Y_0\leq m_y+4\delta\) therefore covers both local problems.
+It loses one threaded-boundary tangent sign at this target.  On the actual
+scaffold, however, write
+\[
+ a=1-u,\qquad F_z=(a+1)z^2-2tz+(1-a).
+\]
+For \(-1<w<0\) and \(0<z<1\), exact differentiation gives
+\[
+ \frac{dF_z}{dw}
+ =\frac{(1-z^2)(1-w/p)}2+z(1+w/p)>0.
+\]
+Both fixed outer tangent endpoints therefore become more exterior under
+the deformation.  The replay retains this correlation for those two signs
+rather than asking an independent coefficient box to prove them.
 
 The replay first pins the discrete owner-axis pruning: all 80 exact endpoint
 cases split into 36 eliminated cases and the same 44 residual families, and
@@ -694,9 +716,9 @@ the only deformation-sensitive sign \(t^2-(1-u)u>0\) remains strict.  Exact
 charts negative.  Coefficients are folded in a constant-space stream.  The
 weakest outward upper coefficients are
 \begin{align*}
- -0.277823899875&\quad(38\text{ structural}),&
- -0.648477489988&\quad(6\text{ weak}),\\
- -0.0219016471783&\quad(42\text{ projection}).&&
+ -0.276642487111&\quad(38\text{ structural}),&
+ -0.645924285074&\quad(6\text{ weak}),\\
+ -0.0217666471783&\quad(42\text{ projection}).&&
 \end{align*}
 For the six endpoint-nonstrict \(h^+\) charts, put \(G\) for the relaxed
 gap.  If \(\phi\geq\psi\), exact simplification gives
@@ -755,10 +777,10 @@ the common enclosure \(m_y\leq m_y+\eta\leq m_y+4\delta\) covers the image.
 This maps \(R2\) to \(L0\), \(L2\) to \(R0\), and also maps the relevant
 owner, neighbour, and closed-co-hit labels exactly.
 
-The two adaptive interval trees have 19,232 and 4,497 leaves.  Their weakest interval
-reserve is greater than \(1.59\times10^{-8}\); after separating the small
+The two adaptive interval trees have 21,889 and 5,101 leaves.  Their weakest interval
+reserve is greater than \(6.99\times10^{-8}\); after separating the small
 deformation-domain inequalities, the weakest geometric margin is greater
-than \(0.0015700\).  Every squaring and angle-monotonicity step has its sign
+than \(0.0015488\).  Every squaring and angle-monotonicity step has its sign
 checked before use.
 \end{proof}
 
@@ -787,7 +809,7 @@ displayed pairs, while a strict gap proves that the far branch is
 inaccessible.  On an
 \(8\times8\) outward-rounded subdivision for each pair, a separating-axis
 overlap calculation checks all 256 boxes.  The largest possible axis gap is
-less than \(-0.0248582\), so every candidate pair has overlapping interiors.
+less than \(-0.0246982\), so every candidate pair has overlapping interiors.
 No containment assumption or open-boundary shortcut enters the argument.
 \end{proof}
 
@@ -914,8 +936,8 @@ middle interval certificate need not be made parametric.
 Seventeen interior-disjoint unit squares do not fit in the closed square of
 side \(\Lambda+\delta_*\).  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac1{100{,}000}
-      =4.445218382054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
+      =4.445308382054341\ldots.
 \]
 \end{theorem}
 
@@ -986,10 +1008,10 @@ labels, 10,339 conservative carrier sets, and four top-channel cases.  The
 pairwise ledger has 69 deficient rows before the certified conditional
 \(L1+T12\) deletion and none afterwards, across 366,084 rows.  The weakest
 of the three channel Farkas margins is
-\(3.40983142009\times10^{-6}\), the direct channel--tube overlap lower
+\(1.10128858336\times10^{-5}\), the direct channel--tube overlap lower
 bound is \(0.0200011262\), the largest adjacent-tube axis gap is less than
-\(-0.0248582\), and the weakest substantive outer-package geometric
-margin exceeds \(0.0015700\).
+\(-0.0246982\), and the weakest substantive outer-package geometric
+margin exceeds \(0.0015488\).
 
 The proof is deliberately tied to the explicit increment \(\delta_*\).
 The positive reserves suggest that a larger increment is possible, but no

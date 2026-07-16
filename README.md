@@ -18,8 +18,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
   the concrete lower bound
   \[
-  s(17)>\frac{40\sqrt2+19}{17}+\frac1{100{,}000}
-       =4.445218382054341\ldots.
+  s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
+       =4.445308382054341\ldots.
   \]
   The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`.
   The independent semialgebraic extraction in
@@ -28,9 +28,9 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_perturbed_green_scaffold.tex` proves the displayed improvement by
   deforming the
   Green scaffold so that only two top-wall channels remain.  Outward-interval
-  certificates prove both channel losses and the corrected
+  certificates prove both channel losses and the corrected exact
   \(L1+T12\) closed-co-hit exclusion; exact audits prove the endpoint co-hit,
-  channel--tube, retained upper-middle, and augmented boundary-classification
+  channel--tube, correlated upper-middle, and augmented boundary-classification
   packages.  Uniform certificates also prove the outer-loss, doubleton,
   adjacent-tube, and carrier-sharing packages.  The pairwise-only
   366,084-row ledger has exactly 69 deficits, all removed by the certified

@@ -892,11 +892,13 @@ open cells.
 The active (s(17)) proof project is now documented separately in
 `doc/s17_lower_bound_research_state.md`.  It proves the concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+\frac1{100{,}000}
-     =4.445218382054341\ldots
+s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
+     =4.445308382054341\ldots
 \]
-by a deformed Green scaffold, and its next task is an exact-channel proof of
-the limiting conditional \(L1+T12\) co-hit exclusion.  The material below
+by a deformed Green scaffold.  The former conditional \(L1+T12\) co-hit
+bottleneck now has an exact correlation-preserving certificate; the next
+promotion target is the shared increment \(1/1000\), using correlated outer
+and upper-middle range proofs.  The material below
 records older side-(4.6) local experiments and
 dead ends.  Files under `continuity-work/` are historical data sources for
 those experiments, not the home or authoritative state of the (s(17))
