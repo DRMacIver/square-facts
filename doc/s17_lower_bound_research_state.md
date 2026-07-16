@@ -296,10 +296,10 @@ the \(s(17)\) argument.
 
 ## Promising next steps
 
-### Post-promotion consolidation
+### Maintaining the promoted theorem
 
-1. Update, render, and visually inspect the TeX exposition against the
-   promoted manifest.
+1. Keep the rendered TeX exposition synchronized with any future manifest
+   or certificate change.
 2. Preserve the target-specific parameter guards and full aggregate replay
    in future extensions of the stack.
 3. If the theorem is to feed the atlas, do so through a separate
