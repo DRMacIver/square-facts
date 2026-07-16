@@ -9,7 +9,7 @@ from fractions import Fraction
 import sympy as sp
 
 
-TARGET_INCREMENT = Fraction(3, 1000)
+TARGET_INCREMENT = Fraction(31, 10_000)
 TARGET_INCREMENT_Q = sp.Rational(
     TARGET_INCREMENT.numerator, TARGET_INCREMENT.denominator
 )
