@@ -1010,6 +1010,19 @@ def certify_dual(box, branch):
         return None
     endpoint = endpoint_owner_orientation(branch)
     if endpoint is not None:
+        # The selected p9 face makes every nonendpoint S orientation
+        # coordinate-empty.  At the sole closed endpoint, a q_e/+ Q--D
+        # branch can already be impossible on the canonical D-coordinate
+        # box.  Check that two-coordinate obstruction before constructing a
+        # residual D--S dual: it is independent of the endpoint S frame and
+        # remains well conditioned when the latter changes topology.
+        if qd_choice == ("q_e", 1):
+            common, _ = q_e_common_bounds(box.r, box.a)
+            if common is not None:
+                empty_gap = common[5]
+                if empty_gap.lo > 0.0:
+                    return ["endpoint_qe_qd_empty", endpoint.hex(),
+                            empty_gap.lo.hex()]
         endpoint_b = m.exact(endpoint)
         endpoint_gap = residual_gap(
             box.a, endpoint_b, local_residual_branch(branch)
@@ -1385,10 +1398,12 @@ def replay_tree(tree, box, branch, stats):
         stats["leaves"] += 1
         stats["minimum_margin"] = min(stats["minimum_margin"], gap.lo)
         return
-    if tag in ("endpoint_empty", "endpoint_direct", "endpoint_dual"):
+    if tag in ("endpoint_qe_qd_empty", "endpoint_empty", "endpoint_direct",
+               "endpoint_dual"):
         if not is_residual_branch(branch):
             raise AssertionError(tree)
         expected_length = {
+            "endpoint_qe_qd_empty": 3,
             "endpoint_empty": 2,
             "endpoint_direct": 3,
             "endpoint_dual": 4,
@@ -1396,6 +1411,19 @@ def replay_tree(tree, box, branch, stats):
         if len(tree) != expected_length:
             raise AssertionError(tree)
         endpoint = replay_endpoint_topology(branch, tree[1])
+        if tag == "endpoint_qe_qd_empty":
+            if tuple(branch[:2]) != ("q_e", 1):
+                raise AssertionError(("bad endpoint q_e branch", branch))
+            common, _ = q_e_common_bounds(box.r, box.a)
+            if common is None:
+                raise AssertionError(("missing endpoint q_e bounds", box))
+            gap = common[5]
+            if gap.lo <= 0.0 or gap.lo.hex() != tree[2]:
+                raise AssertionError(("bad endpoint q_e QD leaf", branch,
+                                      box, gap))
+            stats["leaves"] += 1
+            stats["minimum_margin"] = min(stats["minimum_margin"], gap.lo)
+            return
         endpoint_b = m.exact(endpoint)
         residual_branch = local_residual_branch(branch)
         if tag == "endpoint_empty":

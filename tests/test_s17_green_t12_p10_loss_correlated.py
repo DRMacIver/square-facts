@@ -187,6 +187,36 @@ def test_endpoint_topology_is_explicit_and_canonical() -> None:
         loss.replay_endpoint_topology(eplus, (1.0).hex())
 
 
+def test_q_e_endpoint_qd_empty_fallback_replays_and_rejects_tampering() -> None:
+    branch = ("q_e", 1, "s_e", -1, "f+", "e+")
+    box = loss.Box(
+        loss.m.exact(0.162),
+        loss.m.exact(-0.1752),
+        loss.B_RANGE,
+    )
+    leaf = loss.certify_dual(box, branch)
+    assert leaf is not None
+    assert leaf[0] == "endpoint_qe_qd_empty"
+    assert leaf[1] == (-1.0).hex()
+    assert float.fromhex(leaf[2]) > 0.0015
+
+    stats = _stats()
+    loss.replay_tree(leaf, box, branch, stats)
+    assert stats["leaves"] == 1
+    assert stats["minimum_margin"] == float.fromhex(leaf[2])
+
+    damaged_endpoint = copy.deepcopy(leaf)
+    damaged_endpoint[1] = (1.0).hex()
+    with pytest.raises(AssertionError):
+        loss.replay_tree(damaged_endpoint, box, branch, _stats())
+
+    damaged_margin = copy.deepcopy(leaf)
+    margin = float.fromhex(damaged_margin[2])
+    damaged_margin[2] = math.nextafter(margin, math.inf).hex()
+    with pytest.raises(AssertionError):
+        loss.replay_tree(damaged_margin, box, branch, _stats())
+
+
 @pytest.mark.parametrize(
     ("key", "replacement"),
     [
