@@ -18,10 +18,10 @@ import s17_green_t12_p13_midpoint_cohit_correlated as cohit  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "7c19aa708529c6f44b87fc3452c4f00eca8eef3d73a0a6a5072ae046843b4cdb"
+    "43bd5385da7dbb6adcf864195d1a8872b6f0df2463d19b85d080bf1382ffe90f"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "d40fc88da7d662d88b75ca3dfd9232fbd279df84966ae8765dd99a8694f51e85"
+    "d6b35704581510bae06c6f3c79500dd25e1b40ee40fa01963ab67106dad1f566"
 )
 
 
@@ -34,12 +34,12 @@ def test_guard_interface_domain_and_conclusion_are_pinned() -> None:
     domain = cohit.validate_domain()
 
     assert cohit.CUT == Fraction(3, 20)
-    assert cohit.R_UPPER == Fraction(9, 40)
-    assert cohit.OWNER_A_EXACT == (Fraction(-9, 40), Fraction(-17, 100))
+    assert cohit.R_UPPER == Fraction(47, 200)
+    assert cohit.OWNER_A_EXACT == (Fraction(-6, 25), Fraction(-17, 100))
     assert cohit.QD_CHOICES == (("owner_f", -1), ("q_e", 1))
-    assert statement["delta"] == "7/2000"
-    assert statement["channel_reduced_interval"] == ["3/20", "9/40"]
-    assert statement["owner_reduced_interval"] == ["-9/40", "-17/100"]
+    assert statement["delta"] == "19/5000"
+    assert statement["channel_reduced_interval"] == ["3/20", "47/200"]
+    assert statement["owner_reduced_interval"] == ["-6/25", "-17/100"]
     assert statement["residual_qd_branches"] == [
         ["e-", "e+", "owner_f", -1],
         ["e-", "e+", "q_e", 1],
@@ -50,7 +50,7 @@ def test_guard_interface_domain_and_conclusion_are_pinned() -> None:
         "no unit square interior-disjoint from D can have both p10 and p14 "
         "in its closed set"
     )
-    assert domain["r_upper"] == "9/40"
+    assert domain["r_upper"] == "47/200"
     assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.14
     assert float.fromhex(domain["upper_remaining"][1]) < 0.0
 
@@ -138,12 +138,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
     summary = cohit.replay_certificate()
     assert summary == {
         "roots": 8,
-        "nodes": 522,
-        "leaves": 259,
-        "prunes": 6,
-        "splits": 257,
-        "maximum_depth": 17,
-        "minimum_margin": float.fromhex("0x1.32048b74aa8ffp-17"),
+        "nodes": 806,
+        "leaves": 399,
+        "prunes": 8,
+        "splits": 399,
+        "maximum_depth": 18,
+        "minimum_margin": float.fromhex("0x1.1349c6621fffep-18"),
         "sha256": EXPECTED_CERTIFICATE_SHA256,
     }
     certificate = json.loads(

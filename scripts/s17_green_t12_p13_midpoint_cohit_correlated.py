@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Certify the conditional p10--p14 cohit deletion at ``delta=7/2000``.
+"""Certify the conditional p10--p14 cohit deletion at ``delta=19/5000``.
 
-Candidate B first confines the p13-owner orientation to [-9/40,-17/100].
+Candidate B first confines the p13-owner orientation to [-6/25,-17/100].
 For either residual Q--D separating axis, this script proves that the
 midpoint of p10 and p14 has both D-local coordinates strictly between
 -37/100 and 37/100.  Its distance from every face of D is therefore strictly
@@ -45,9 +45,9 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-p13-midpoint-cohit-correlated.cert.json"
 )
 CUT = Fraction(3, 20)
-R_UPPER = Fraction(9, 40)
+R_UPPER = Fraction(47, 200)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
-OWNER_A_EXACT = (Fraction(-9, 40), Fraction(-17, 100))
+OWNER_A_EXACT = (Fraction(-6, 25), Fraction(-17, 100))
 A_RANGE = Interval(
     m.lower_float(OWNER_A_EXACT[0]), m.upper_float(OWNER_A_EXACT[1])
 )
@@ -396,7 +396,7 @@ def expected_statement() -> dict[str, Any]:
             "singleton p13-owner D",
             "p10 leaves D through e- and p14 leaves D through e+",
             "one endpoint-certificate residual Q--D SAT branch",
-            "B guard confines the D orientation to [-9/40,-17/100]",
+            "B guard confines the D orientation to [-6/25,-17/100]",
         ],
         "point": "midpoint(p10,p14)",
         "strict_local_coordinate_absolute_upper": str(THRESHOLD),
