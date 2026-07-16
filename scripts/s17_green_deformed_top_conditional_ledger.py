@@ -58,7 +58,7 @@ TOP_SLACK = DELTA + 3 * EPSILON
 
 
 # These are the endpoint-style loss clauses used by the historical finite
-# diagnostic.  R0 and L2 are not current geometric inputs at DELTA=31/10000.
+# diagnostic.  R0 and L2 are not current geometric inputs at DELTA=7/2000.
 # The expensive L1 lower-middle clause (5 or 2) and its half-turn (10 or 13)
 # are not assumptions.
 OLD_CLAUSES: dict[str, tuple[tuple[int, ...], ...]] = {

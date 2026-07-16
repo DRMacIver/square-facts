@@ -893,17 +893,17 @@ The active \(s(17)\) proof project is now documented separately in
 `doc/s17_lower_bound_research_state.md`.  Its promoted theorem is the
 concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+\frac{31}{10000}
-     =4.448308382054341291\ldots .
+s(17)>\frac{40\sqrt2+19}{17}+\frac{7}{2000}
+     =4.448708382054341291\ldots .
 \]
 This is an explicit numerical separation, not merely a proof that the
 published endpoint bound is strict.  The full aggregate replay passes: it
 checks all twelve certificate manifests, 18 classification faces and 6
 defects, 25 tube cases, 25 carrier types, 10,339 carrier sets, 4 top cases,
 and 468,685 finite rows with zero failures and minimum reserve zero.  Its
-minimum Farkas margin is \(2.71111197035\times10^{-9}\).  Compact attainment
+minimum Farkas margin is \(2.88604541317\times10^{-11}\).  Compact attainment
 makes the displayed inequality strict.  This supersedes the previous
-\(481/250000\) deformation theorem.
+\(31/10000\) deformation theorem.
 
 The new \(T12\) architecture replaces the false unconditional loss by
 \(T12\Rightarrow(p_{12}\text{ lost})\lor(p_{13}\text{ lost})\).  In the
@@ -918,9 +918,9 @@ each selected tube's endpoint co-hit edge, with the \(R1\) edge
 exact ledger checks 468,685 rows---263,483 without \(T12\), 102,601 in the
 \(p_{13}\)-lost branch, and 102,601 in the singleton escape---with zero
 failures and minimum reserve zero.  The corrected v3 \(L2+T13\) certificate
-is pinned to increment \(31/10000\) and channel radius \(7/25\); it closes all
-512 branches in 62,598 nodes with minimum strict margin
-\(1.03753916465\times10^{-5}\).  A previous uniform-through-\(1/200\) claim
+is pinned to increment \(7/2000\) and channel radius \(9/40\); it closes all
+512 branches in 98,406 nodes with minimum strict margin
+about \(5.8\times10^{-6}\).  A previous uniform-through-\(1/200\) claim
 was retired after aggregate validation caught an unjustified monotonic reuse
 of a target-specific parameter package.
 
@@ -932,12 +932,15 @@ material below records still older side-\(4.6\) experiments and dead ends.
 Files under `continuity-work/` are historical data sources for those
 experiments, not the home or authoritative state of the \(s(17)\) project.
 
-A full read-only audit makes increment \(7/2000=0.0035\) the next viable
-production rung.  The difficult \(T12\) endpoint package closes there, while
-its unchanged shared-translation relaxation develops strict feasible models
-near increment \(0.0038647\) and fails in all four combined branches by
-\(0.004\).  Thus \(0.004\) requires a new correlated inequality, not merely
-more subdivision.
+Increment \(7/2000=0.0035\) is the current promoted production rung.  The
+difficult \(T12\) endpoint package closes there in 1,209,524 nodes with
+minimum strict margin \(2.88604541317\times10^{-11}\).  The next rational
+rung \(19/5000=0.0038\) is under read-only audit.  Its complete \(T12\)
+stack closes, but the non-\(T12\) packages have not yet been promoted.  The
+unchanged shared-translation
+relaxation develops strict feasible models near increment \(0.0038647\) and
+fails in all four combined branches by \(0.004\).  Thus \(0.004\) requires a
+new correlated inequality, not merely more subdivision.
 
 The targeted wall/corner audit for s(17) > 4.6 is now resolved locally; the
 full derivations are in [s17-conjectures.tex](s17-conjectures.tex) and the
