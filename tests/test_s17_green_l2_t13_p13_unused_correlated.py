@@ -18,10 +18,10 @@ import s17_green_l2_t13_p13_unused_correlated as conditional  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "aa24ef186b91e010dc609ff67adaf4d525ae8fe4d22311c929f3297596e3c563"
+    "3ae3e9c94f73e4abac268c73d8d9646adf5bd8b77be42419c72866b9cb1ddbc6"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "913b3f6c011cd4a042f851b007c2869b5b073c6b30af073fb45e754a250aee8a"
+    "dcb8d50722377f3f7bf96ece280cefd0e4f36753f5582e30b51bf4c281be8f5d"
 )
 
 
@@ -58,10 +58,10 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
     tube_audit = conditional.validate_tube_domain()
     identities = conditional.exact_identities()
 
-    assert conditional.DELTA_EXACT == Fraction(3, 1000)
+    assert conditional.DELTA_EXACT == Fraction(31, 10000)
     assert conditional.CHANNEL_RADIUS_EXACT == Fraction(7, 25)
     assert conditional.PROOF_PARAMETERS == conditional.ProofParameters(
-        delta=Fraction(3, 1000),
+        delta=Fraction(31, 10000),
         channel_radius=Fraction(7, 25),
     )
     assert channel_audit["channel_reduced_interval"] == ["-7/25", "7/25"]
@@ -83,12 +83,12 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
 
 def test_exact_parameter_api_rejects_the_old_monotonic_substitution() -> None:
     assert conditional.require_exact_parameters(
-        Fraction(3, 1000), Fraction(7, 25)
+        Fraction(31, 10000), Fraction(7, 25)
     ) == conditional.PROOF_PARAMETERS
     with pytest.raises(AssertionError, match="do not equal"):
         conditional.require_exact_parameters(Fraction(1, 200), Fraction(7, 20))
     with pytest.raises(AssertionError, match="do not equal"):
-        conditional.require_exact_parameters(Fraction(3, 1000), Fraction(7, 20))
+        conditional.require_exact_parameters(Fraction(31, 10000), Fraction(7, 20))
 
 
 def test_target_l2_tube_strictly_covers_the_larger_d003_domain() -> None:
@@ -288,11 +288,11 @@ def test_certificate_records_only_the_hypotheses_used() -> None:
     recorded = json.loads(conditional.DEFAULT_CERTIFICATE.read_text())
 
     assert recorded["statement"] == conditional.expected_statement()
-    assert recorded["statement"]["container_increment"] == "3/1000"
+    assert recorded["statement"]["container_increment"] == "31/10000"
     assert recorded["statement"]["channel_radius"] == "7/25"
     assert recorded["domain"]["proof_parameters"] == {
         "channel_radius": "7/25",
-        "delta": "3/1000",
+        "delta": "31/10000",
         "reuse_policy": "exact equality required",
     }
     assert recorded["domain"]["primary_row_count"] == 27
@@ -315,12 +315,12 @@ def test_certificate_replays_and_regenerates_byte_for_byte() -> None:
     summary = conditional.replay_certificate(path)
 
     assert summary.branches == 512
-    assert summary.accepted_leaves == 42_349
-    assert summary.pruned_leaves == 968
-    assert summary.binary_splits == 42_805
-    assert summary.visited_nodes == 86_122
-    assert summary.maximum_depth == 23
-    assert summary.minimum_margin == float.fromhex("0x1.8263914233fffp-15")
+    assert summary.accepted_leaves == 28_765
+    assert summary.pruned_leaves == 2_790
+    assert summary.binary_splits == 31_043
+    assert summary.visited_nodes == 62_598
+    assert summary.maximum_depth == 24
+    assert summary.minimum_margin == float.fromhex("0x1.5c23ef8421fffp-17")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
