@@ -93,7 +93,7 @@ def test_midpoint_and_residual_row_signs_are_audited() -> None:
 
 
 def test_parameter_injection_does_not_poison_sys_modules(monkeypatch) -> None:
-    target_name = "s17_green_deformed_target"
+    target_name = "s17_green_t12_loss_parameters"
     path_before = tuple(sys.path)
 
     monkeypatch.delitem(sys.modules, target_name, raising=False)

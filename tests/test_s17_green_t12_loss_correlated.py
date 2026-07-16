@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "scripts"))
 
 import s17_green_t12_loss_correlated as correlated  # noqa: E402
-import s17_green_deformed_target as target  # noqa: E402
+import s17_green_t12_loss_parameters as parameters  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
@@ -29,8 +29,16 @@ def test_exact_chart_identities_and_target_domain_are_pinned() -> None:
     identities = correlated.validate_exact_identities()
     domain = correlated.validate_domain()
 
-    assert correlated.DELTA_EXACT == target.TARGET_INCREMENT == Fraction(481, 250_000)
-    assert correlated.CHANNEL_RADIUS_EXACT == target.CHANNEL_RADIUS == Fraction(27, 125)
+    assert (
+        correlated.DELTA_EXACT
+        == parameters.TARGET_INCREMENT
+        == Fraction(481, 250_000)
+    )
+    assert (
+        correlated.CHANNEL_RADIUS_EXACT
+        == parameters.CHANNEL_RADIUS
+        == Fraction(27, 125)
+    )
     assert identities["triangle_maximum"] == "h*max(0,cy+abs(cz)/kappa)"
     assert identities["global_channel_frame"] == "q_e=(C,-S), q_f=(S,C)"
     assert domain["channel_reduced_interval"] == ["-27/125", "27/125"]

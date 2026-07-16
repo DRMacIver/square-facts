@@ -53,10 +53,10 @@ A13_WINDOW_EXACT = (Fraction(-19, 100), Fraction(-17, 100))
 def load_module():
     scripts_path = str(SCRIPTS)
     sys.path.insert(0, scripts_path)
-    target_name = "s17_green_deformed_target"
+    target_name = "s17_green_t12_loss_parameters"
     missing = object()
     previous_target = sys.modules.get(target_name, missing)
-    target = types.ModuleType("s17_green_deformed_target")
+    target = types.ModuleType(target_name)
     target.TARGET_INCREMENT = DELTA
     target.CHANNEL_RADIUS = RADIUS
     sys.modules[target_name] = target

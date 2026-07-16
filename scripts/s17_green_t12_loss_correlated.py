@@ -53,7 +53,7 @@ from s17_green_adjacent_threading import (
     sqrt_interval,
     up,
 )
-from s17_green_deformed_target import CHANNEL_RADIUS, TARGET_INCREMENT
+from s17_green_t12_loss_parameters import CHANNEL_RADIUS, TARGET_INCREMENT
 
 
 KIND = "s17_green_t12_loss_correlated_farkas_v1"
