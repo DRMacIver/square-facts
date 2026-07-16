@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Certify the conditional p10--p14 cohit deletion at ``delta=31/10000``.
+"""Certify the conditional p10--p14 cohit deletion at ``delta=7/2000``.
 
-Candidate B first confines the p13-owner orientation to [-43/200,-17/100].
+Candidate B first confines the p13-owner orientation to [-9/40,-17/100].
 For either residual Q--D separating axis, this script proves that the
 midpoint of p10 and p14 has both D-local coordinates strictly between
--9/25 and 9/25.  Its distance from every face of D is therefore strictly
-greater than 7/50.
+-37/100 and 37/100.  Its distance from every face of D is therefore strictly
+greater than 13/100.
 
 Generation uses SciPy only to propose binary64 Farkas weights.  Replay checks
 the stored subdivision and weights with outward-rounded interval arithmetic
@@ -45,17 +45,17 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-p13-midpoint-cohit-correlated.cert.json"
 )
 CUT = Fraction(3, 20)
-R_UPPER = Fraction(27, 125)
+R_UPPER = Fraction(9, 40)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
-OWNER_A_EXACT = (Fraction(-43, 200), Fraction(-17, 100))
+OWNER_A_EXACT = (Fraction(-9, 40), Fraction(-17, 100))
 A_RANGE = Interval(
     m.lower_float(OWNER_A_EXACT[0]), m.upper_float(OWNER_A_EXACT[1])
 )
 QD_CHOICES = tuple(
     (branch[2], branch[3]) for branch in endpoint.P13_RESIDUAL_BRANCHES
 )
-THRESHOLD = Fraction(9, 25)
-RESERVE = Fraction(7, 50)
+THRESHOLD = Fraction(37, 100)
+RESERVE = Fraction(13, 100)
 TARGETS = tuple(itertools.product(("e", "f"), (-1, 1)))
 BRANCHES = tuple((*qd_choice, axis, sign)
                  for qd_choice in QD_CHOICES for axis, sign in TARGETS)
@@ -158,7 +158,7 @@ def rows_for(r, a, branch):
     add(rows, q_alpha, q_beta, q_rhs)
 
     # m=(p10+p14)/2, relative to p13.  If its selected signed local
-    # coordinate were at least 9/25, this additional row would hold.
+    # coordinate were at least 37/100, this additional row would hold.
     midpoint_displacement = ((m.U + ONE) / m.TWO, -m.T / m.TWO)
     target_frame = de if target_axis == "e" else df
     midpoint_projection = m.dot(midpoint_displacement, target_frame)
@@ -371,8 +371,8 @@ def validate_identities() -> dict[str, Any]:
             "beta+(-(u+1)s-t*c)/2",
         ],
         "closed_violation_row": (
-            "sign*coordinate>=9/25 is encoded as "
-            "-sign*owner_coordinate<=sign*projection-9/25"
+            "sign*coordinate>=37/100 is encoded as "
+            "-sign*owner_coordinate<=sign*projection-37/100"
         ),
         "residual_rows_match_endpoint_certificate": True,
         "generic_r2_endpoints": [10, 14],
@@ -396,7 +396,7 @@ def expected_statement() -> dict[str, Any]:
             "singleton p13-owner D",
             "p10 leaves D through e- and p14 leaves D through e+",
             "one endpoint-certificate residual Q--D SAT branch",
-            "B guard confines the D orientation to [-43/200,-17/100]",
+            "B guard confines the D orientation to [-9/40,-17/100]",
         ],
         "point": "midpoint(p10,p14)",
         "strict_local_coordinate_absolute_upper": str(THRESHOLD),
