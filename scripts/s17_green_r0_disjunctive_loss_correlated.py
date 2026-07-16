@@ -70,7 +70,7 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-r0-disjunctive-loss-correlated.cert.json"
 )
-DEFAULT_INCREMENT = Fraction(481, 250_000)
+DEFAULT_INCREMENT = Fraction(3, 1_000)
 DEFAULT_MAX_DEPTH = 28
 FD_AXES = ("d_e", "d_f", "f_n", "f_s")
 DE_AXES = ("d_e", "d_f", "e_e", "e_f")
