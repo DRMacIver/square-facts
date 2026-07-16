@@ -1,3 +1,4 @@
+import builtins
 import hashlib
 import json
 import sys
@@ -12,7 +13,7 @@ import s17_green_adjacent_threading_perturbation as adjacent  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "85409d7f3ec0f1f21915e59b1edb32d98aa2154b785a46305aeb7b693e699a9f"
+    "4b74016fb34f2c6db20e13d135a63b55cb64b6ec548ee9de84cd7f1bae2b1661"
 )
 
 
@@ -37,6 +38,7 @@ def test_exact_family_and_all_label_isometries_are_checked() -> None:
 def test_uniform_angle_chart_and_far_branch_have_strict_reserve() -> None:
     checks = adjacent.validate_geometry()
 
+    assert adjacent.MAX_INCREMENT == Fraction(3, 1000)
     assert adjacent.exact_float(adjacent.DEFECT_SQUARED_LENGTH.lo) > 1
     assert (
         adjacent.exact_float(adjacent.DEFECT_SQUARED_LENGTH.hi)
@@ -77,14 +79,15 @@ def test_eight_by_eight_cover_proves_every_axis_for_every_adjacent_pair() -> Non
     pair_bounds = certificate["adjacent_pair_axis_gap_upper_bounds"]
 
     assert certificate["status"] == "certified"
+    assert certificate["statement"]["delta_interval"] == ["0", "3/1000"]
     assert certificate["boxes_per_adjacent_pair"] == 64
     assert certificate["total_pair_boxes"] == 256
     assert set(pair_bounds) == {"L0-L1", "L1-L2", "R0-R1", "R1-R2"}
     for bounds in pair_bounds.values():
         assert set(bounds) == set(adjacent.AXIS_NAMES)
-        assert max(bounds[name]["upper"] for name in ("n0", "n1")) < -0.0214
-        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.0661
-    assert certificate["maximum_adjacent_axis_gap_upper_bound"] < -0.0214
+        assert max(bounds[name]["upper"] for name in ("n0", "n1")) < -0.0195
+        assert max(bounds[name]["upper"] for name in ("s0", "s1")) < -0.0642
+    assert certificate["maximum_adjacent_axis_gap_upper_bound"] < -0.0195
     assert certificate["statement"]["boundary_scaffold_contacts_allowed"] is True
 
 
@@ -113,9 +116,21 @@ def test_committed_certificate_replays_byte_for_byte_with_pinned_hash() -> None:
     summary = adjacent.replay_certificate(path)
     assert summary.pairs == 4
     assert summary.boxes == 256
-    assert summary.maximum_axis_gap < -0.0214
+    assert summary.maximum_axis_gap < -0.0195
     assert summary.same_tube_length_reserve > 0.989
     assert summary.sha256 == EXPECTED_CERTIFICATE_SHA256
+
+
+def test_committed_replay_never_imports_an_optimizer(monkeypatch) -> None:
+    original_import = builtins.__import__
+
+    def guarded_import(name, *args, **kwargs):
+        if name == "numpy" or name.startswith("scipy"):
+            raise AssertionError(f"optimizer import during replay: {name}")
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", guarded_import)
+    assert adjacent.replay_certificate().pairs == 4
 
 
 def test_command_line_replay_reports_both_exclusions(monkeypatch, capsys) -> None:

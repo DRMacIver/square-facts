@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify same- and adjacent-tube exclusion for the deformed Green set.
 
-For ``0 <= delta <= 481/250000`` the deformed scaffold has unit-circle
+For ``0 <= delta <= 3/1000`` the deformed scaffold has unit-circle
 parameters
 
     w = w0 + delta,  p = sqrt(2-w^2),
@@ -39,7 +39,6 @@ from typing import Any
 import sympy as sp
 
 import s17_green_adjacent_threading as endpoint
-from s17_green_deformed_target import TARGET_INCREMENT
 
 
 KIND = "s17_green_adjacent_threading_perturbation_v1"
@@ -51,7 +50,7 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-adjacent-threading-perturbation.cert.json"
 )
 DEFAULT_SPLITS = 8
-DELTA_EXACT = TARGET_INCREMENT
+MAX_INCREMENT = Fraction(3, 1000)
 ANGLE_CAP_EXACT = Fraction(3, 20)
 AXIS_NAMES = ("n0", "s0", "n1", "s1")
 TUBE_LABELS = ("L0", "L1", "L2", "R0", "R1", "R2")
@@ -96,7 +95,7 @@ def rational_interval(value: Fraction) -> Interval:
 
 
 SQRT2 = endpoint.SQRT2
-DELTA_RANGE = Interval(0.0, upper_float(DELTA_EXACT))
+DELTA_RANGE = Interval(0.0, upper_float(MAX_INCREMENT))
 T0 = (12.0 + 2.0 * SQRT2) / 17.0
 U0 = (8.0 * SQRT2 - 3.0) / 17.0
 W0 = U0 - T0
@@ -463,7 +462,7 @@ def generate_certificate(splits: int = DEFAULT_SPLITS) -> dict[str, Any]:
         "kind": KIND,
         "status": status,
         "statement": {
-            "delta_interval": ["0", str(DELTA_EXACT)],
+            "delta_interval": ["0", str(MAX_INCREMENT)],
             "hypotheses": (
                 "two empty unit squares with disjoint interiors, "
                 "properly threaded by labelled deformed Green defect edges"
