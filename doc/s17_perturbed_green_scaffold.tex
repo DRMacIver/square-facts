@@ -28,7 +28,7 @@ Let
 \[
  \Lambda=\frac{40\sqrt2+19}{17}=4.445208382054\ldots,
  \qquad
- \delta_*:=\frac1{10{,}000}=10^{-4}.
+ \delta_*:=\frac3{2000}=0.0015.
 \]
 The endpoint Green argument proves that seventeen interior-disjoint unit
 squares do not fit at side \(\Lambda\).  This note makes that obstruction
@@ -38,25 +38,28 @@ constraint so that it continues to fill the enlarged container horizontally.
 Only the top fence acquires slack; the three troublesome right-wall channels
 never arise.
 
-Correlation-preserving outward-interval Farkas certificates prove the
-losses forced by both top channels.  They eliminate the exact triangular
-domain of channel translations before certifying the remaining owner-square
-systems.  A third certificate proves the subtler closed co-hit exclusion
-needed only when an \(L1\) defect and the left top channel coexist; an exact
-counterexample explains why the corresponding unconditional assertion is
-false.  Direct separating-axis arguments exclude the two outer
-channel--tube pairs with uniform projection-overlap margin greater than
-\(1/50\), and exact Bernstein replay makes the retained upper-middle
-losses uniform.  An augmented boundary theorem classifies every empty
-square, including all equality cases, as an old tube, an old carrier, or
-one of the two channels.  Uniform certificates preserve the four outer
-losses, both closed-doubleton exclusions, and same- and adjacent-tube
-incompatibility; a target-specific tangent audit preserves the conservative
-carrier-sharing graph.  The corrected
-366,084-row finite ledger then closes unconditionally.  Consequently
+Correlation-preserving outward-interval Farkas certificates prove the two
+inherited top-channel losses and the subtler closed co-hit exclusion needed
+only when an \(L1\) defect and the left top channel coexist.  Direct
+separating-axis arguments exclude the two outer channel--tube pairs with
+uniform projection-overlap margin greater than \(1/50\), and exact
+Bernstein replay makes the retained upper-middle losses uniform.  An
+augmented boundary theorem classifies every empty square, including all
+equality cases, as an old tube, an old carrier, or one of the two channels.
+
+The original single-point outer clauses
+\(R0\Rightarrow p_2\) lost and \(L2\Rightarrow p_{13}\) lost do not survive
+to this target: their exact scalar ceiling lies between
+\(0.001425518882\) and \(0.001425518883\), and the local implications
+genuinely fail beyond it.  The proof retains only the valid \(L0,R2\)
+single-point clauses and their two closed-doubleton exclusions.  New
+certificates replace the failed clauses by disjunctive losses, prove the two
+simultaneous-outer-tube unused-point repairs, and give \(T13\) a second lost
+endpoint.  The exact 366,084-row ledger then closes in the stages
+\(291\to123\to85\to0\).  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
-      =4.445308382054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac3{2000}
+      =4.446708382054341\ldots.
 \]
 \end{abstract}
 
@@ -195,7 +198,7 @@ Since \(p\geq1\), the coefficient in \(A(r)\) is at least
 For \(\delta\leq\delta_*\), equations
 \eqref{eq:deformation-bounds} and \eqref{eq:channel-angle} imply
 \begin{equation}
- |r|<0.049215<R,\qquad R:=\frac1{20}=0.05.
+ |r|<0.190645<R,\qquad R:=\frac15=0.2.
 \label{eq:channel-R}
 \end{equation}
 
@@ -211,8 +214,8 @@ square is incompatible with every closed unit square containing both
 \begin{proof}
 Equations \eqref{eq:channel-clearance} and \eqref{eq:channel-R} give
 \[
- \kappa>\frac{49}{100},\qquad
- 0\leq\epsilon\leq\frac{\eta}{\kappa}<\frac1{2{,}000}.
+ \kappa>\frac{12}{25},\qquad
+ 0\leq\epsilon\leq\frac{\eta}{\kappa}<\frac{13}{2{,}000}.
 \]
 The channel's chord on the unit gap has endpoint clearances
 \(\alpha,\beta\geq0\) with \(\alpha+\beta=\epsilon\).  Hence the gap
@@ -309,7 +312,7 @@ give
 If the square centre is at or above \(Y\), the parallel-section formula
 therefore gives a top-row chord of length at least
 \[
- \ell_0=1-2\eta=0.999584440797\ldots.
+ \ell_0=1-2\eta=0.993764115449\ldots.
 \]
 The row is not coincident with a square side because \(H<1\).  Its relative
 interior is consequently in the square interior.  The top gaps have
@@ -319,8 +322,8 @@ lengths
 \]
 and the exact reserves are
 \[
- \ell_0-m_x>0.0214831,\qquad
- \ell_0-u>0.5104786.
+ \ell_0-m_x>0.0154111,\qquad
+ \ell_0-u>0.5037617.
 \]
 An empty chord can therefore lie only in \(p_{12}p_{13}\) or
 \(p_{13}p_{14}\).
@@ -356,6 +359,10 @@ python scripts/s17_green_deformed_classification.py
 \end{verbatim}
 
 \section{Certified losses forced by the top channels}
+
+Call a scaffold point \emph{lost} if it is unused by packed-square
+interiors or if its owner square contains at least two scaffold points.
+Thus a point which is not lost has a unique singleton owner.
 
 The relevant neighboring vectors are
 \begin{equation}
@@ -448,11 +455,11 @@ Because \(|\alpha|,|\beta|\leq1/2\), this is a rigorous Farkas
 contradiction.  The multipliers are stored as dyadic rationals, so no
 correctness property of the numerical optimizer is assumed.
 
-The committed certificate has 5,600 accepted leaves, 1,128 infeasible-channel
-prunes, 6,600 binary splits, and 13,328 visited nodes.  Its maximum depth is
-eighteen and its weakest certified Farkas reserve is
+The committed certificate has 8,304 accepted leaves, 564 infeasible-channel
+prunes, 8,740 binary splits, and 17,608 visited nodes.  Its maximum depth is
+twenty and its weakest certified Farkas reserve is
 \[
- 1.10128858336\times10^{-5}>0.
+ 1.04036610699\times10^{-5}>0.
 \]
 It covers all 128 branches.  Therefore the two assumed exclusions and
 separation cannot occur simultaneously.  If \(p_{14}\) were not lost, its
@@ -480,20 +487,62 @@ Translate the exact channel chart by one unit and use
 \(p_{10}-p_{13}=(u,-t)\), \(p_{14}-p_{13}=(1,0)\).  The same closed
 point-face and separating-axis split, followed by the exact elimination
 \eqref{eq:loss-channel-maximum}, again has 128 branches and eleven owner
-rows.  Its committed outward-interval Farkas certificate has 12,144
-accepted leaves, 1,200 infeasible-channel prunes, 13,216 binary splits, and
-26,560 visited nodes.  Its maximum depth is nineteen and its weakest reserve is
+rows.  Its committed outward-interval Farkas certificate has 17,892
+accepted leaves, 600 infeasible-channel prunes, 18,364 binary splits, and
+36,856 visited nodes.  Its maximum depth is twenty-two and its weakest reserve is
 \[
- 1.10128858336\times10^{-5}>0.
+ 2.60543587146\times10^{-7}>0.
 \]
 It therefore excludes a singleton \(p_{13}\)-owner in every branch.
 Normal replay imports no optimizer.
 \end{proof}
 
-The two exact correlated certificates are replayed by
+At the promoted target the right channel in fact loses its other endpoint as
+well.  This strengthening is not needed in the old pairwise ledger, but it is
+the last repair needed after the outer scalar ceiling.
+
+\begin{theorem}[Certified second \(T13\) endpoint loss]
+\label{thm:T13-p13-loss}
+Let \(\delta=\delta_*\).  If \(Q\) belongs to the closed \(T13\) channel
+family, \(D\) is a contained unit square interior-disjoint from \(Q\), and
+\(p_{13}\in\interior D\), then
+\[
+ p_9\in\interior D\quad\hbox{or}\quad
+ p_{12}\in\interior D.
+\]
+Consequently a \(T13\) empty square forces \(p_{13}\), as well as
+\(p_{14}\), to be lost.
+\end{theorem}
+
+\begin{proof}
+Here
+\[
+ p_9-p_{13}=(u-1,-t),\qquad p_{12}-p_{13}=(-1,0).
+\]
+Use the same exact channel triangle
+\eqref{eq:loss-channel-triangle}, the same elimination identity
+\eqref{eq:loss-channel-maximum}, and a first-quadrant frame for the
+\(p_{13}\)-owner.  Choosing one of four closed escape faces for each of
+\(p_9,p_{12}\), and one of eight signed separating-axis alternatives, gives
+128 branches.  After eliminating the channel variables, each is again an
+eleven-row system in the two owner coordinates.
+
+The complete outward-interval Farkas tree has 22,473 accepted leaves, 600
+infeasible-channel prunes, 22,945 binary splits, and 46,018 visited nodes.
+Its maximum depth is twenty-three and its minimum reserve is
+\[
+ 1.13839312291\times10^{-8}>0.
+\]
+Thus a singleton \(p_{13}\)-owner cannot be disjoint from a \(T13\) square.
+The certificate permits the owner point to lie on its boundary and normal
+replay verifies only stored dyadic multipliers.
+\end{proof}
+
+The three exact correlated channel-loss certificates are replayed by
 \begin{verbatim}
 python scripts/s17_green_t13_loss_correlated.py
 python scripts/s17_green_t12_loss.py
+python scripts/s17_green_t13_p13_loss_correlated.py
 \end{verbatim}
 
 The endpoint-pair exclusions in Lemma~\ref{lem:channel-chord} do not extend
@@ -521,10 +570,11 @@ variables occur only in the \(F,D\) separator and have exact support
 \]
 Thus every branch becomes a ten-row linear system in only the two
 owner-centre coordinates.  A complete three-angle outward-interval Farkas
-tree has 4,224 leaves, 4,160 binary splits, 8,384 visited nodes, maximum
-depth fourteen, and minimum reserve
+tree has 13,986 accepted leaves, 128 infeasible-channel prunes, 14,050
+binary splits, 28,164 visited nodes, maximum depth nineteen, and minimum
+reserve
 \[
- 1.07992682459\times10^{-4}>0.
+ 1.80564128324\times10^{-6}>0.
 \]
 Thus \(D\) cannot avoid both prescribed empty squares.  Stored multipliers
 are dyadic and normal replay is solver-free.
@@ -535,7 +585,7 @@ The unconditional assertion \(T12\Rightarrow\neg(9,13)\) is false.  There
 is an exact tangential configuration in which a \(T12\) square is disjoint
 from a contained square having \(p_9\) strictly inside and \(p_{13}\) at a
 corner.  At the present target the audit finds a \(p_9\) face reserve
-greater than \(0.0092\).
+greater than \(0.0544\).
 Proposition~\ref{prop:T12-L1-cohit} says precisely that an additional
 \(L1\) square blocks this configuration.
 \end{remark}
@@ -707,19 +757,21 @@ For \(-1<w<0\) and \(0<z<1\), exact differentiation gives
 \]
 Both fixed outer tangent endpoints therefore become more exterior under
 the deformation.  The replay retains this correlation for those two signs
-rather than asking an independent coefficient box to prove them.
+rather than asking an independent coefficient box to prove them.  To avoid
+dependency loss over the longer interval, it partitions
+\([0,3/2000]\) into nine exact \(\mathbb Q(\sqrt2)\)-enclosed slabs.
 
 The replay first pins the discrete owner-axis pruning: all 80 exact endpoint
 cases split into 36 eliminated cases and the same 44 residual families, and
 the only deformation-sensitive sign \(t^2-(1-u)u>0\) remains strict.  Exact
 \(\mathbb Q(\sqrt2)\)-interval Bernstein conversion then leaves all strict
 charts negative.  Coefficients are folded in a constant-space stream.  The
-weakest outward upper coefficients are
-\begin{align*}
- -0.276642487111&\quad(38\text{ structural}),&
- -0.645924285074&\quad(6\text{ weak}),\\
- -0.0217666471783&\quad(42\text{ projection}).&&
-\end{align*}
+38 structural charts have upper bound below \(-0.2582\), the six weak
+contradiction charts below \(-0.6062\), and all 378 projection-chart replays
+over the nine slabs below
+\[
+ -0.0215369.
+\]
 For the six endpoint-nonstrict \(h^+\) charts, put \(G\) for the relaxed
 gap.  If \(\phi\geq\psi\), exact simplification gives
 \[
@@ -735,21 +787,47 @@ strict ownership gives \(W<1/2\).  The production replay uses no optimizer
 or floating-point sign decision.
 \end{proof}
 
-\section{Stable outer, tube, and carrier packages}
+\section{The post-ceiling outer repair}
 
-It remains to check that the endpoint packages used away from the two new
-top channels survive the deformation.  This cannot be inferred merely from
-strictness at \(\delta=0\), because the endpoint proof contains closed
-boundary cases.  The first two results are uniform on the deformation
-interval, and the third audits the carrier graph at the target.
+The endpoint outer package has two qualitatively different halves.  The
+analytic \(L0\) argument, its \(R2\) image, and their two closed-doubleton
+exclusions survive to the present target.  The single-point \(R0,L2\)
+clauses do not.  This distinction is essential: the failed clauses are
+historical diagnostics, not dependencies of the promoted proof.
 
-\begin{theorem}[Uniform outer packages]
+\begin{remark}[The genuine old outer ceiling]
+Put \(a=1-u\), \(Y=m_y+\eta\), and, for an equal-orientation sine
+\(s\), put \(c=\sqrt{1-s^2}\).  The decisive boundary scalar in the old
+\(R0\) proof is
+\[
+ F_\delta(s)=c+2s-Y-(1+a)cs-ts^2.
+\]
+It decreases with \(\delta\) and is strictly convex in \(s\) on the
+relevant interval.  Exact tangent and interval replay brackets its uniform
+zero by
+\[
+ 0.001425518882<\delta_{\rm scalar}<0.001425518883.
+\]
+This is not merely an interval-dependency failure.  At
+\(\delta=3/2000\), the rational choice \(s=807/1000\) gives the exact
+algebraic inequality
+\[
+ F_{3/2000}(807/1000)
+   =-0.000114704375920\ldots<0,
+\]
+and the corresponding equal-orientation chart realizes a contained empty
+\(R0\)-threaded square together with a contained singleton \(p_2\)-owner.
+Scaffold inversion gives the analogous \(L2,p_{13}\) counterexample.
+Thus the implications \(R0\Rightarrow p_2\) lost and
+\(L2\Rightarrow p_{13}\) lost cannot appear in the theorem below.
+\end{remark}
+
+\begin{theorem}[Uniform retained outer packages]
 \label{thm:deformed-outer-packages}
-For \(0\leq\delta\leq\delta_*\), the four outer loss clauses remain valid:
+For \(0\leq\delta\leq\delta_*\), the following two outer loss clauses
+remain valid:
 \[
  L0\Rightarrow p_1\text{ lost},\quad
- R0\Rightarrow p_2\text{ lost},\quad
- L2\Rightarrow p_{13}\text{ lost},\quad
  R2\Rightarrow p_{14}\text{ lost}.
 \]
 Moreover an \(L0\)-threaded empty square is incompatible with every
@@ -759,30 +837,147 @@ whose closed set contains \(p_{13},p_{14}\).
 \end{theorem}
 
 \begin{proof}
-The lower clauses split into two kinds.  For \(L0\), the original analytic
-owner argument remains valid after replacing every deformation-sensitive
-quantity by its exact interval over \([0,\delta_*]\); it proves the stronger
-local implication that a contained \(p_1\)-owner interior-disjoint from the
-threaded square contains \(p_0\) in its interior.  The same chart proves the closed
-\(\{p_1,p_2\}\) exclusion.  The \(R0\) argument has eight closed branches,
-according to owner face and separating axis.  Outward interval evaluation
-checks eight explicit scaled overlap slacks on adaptive subdivisions of both
-triangular angle domains.
+For \(L0\), exact intervals over \([0,\delta_*]\) preserve the original
+analytic owner argument.  It proves the stronger local implication that a
+contained \(p_1\)-owner disjoint from the threaded square contains \(p_0\)
+in its interior.  The same chart proves the closed \(\{p_1,p_2\}\)
+exclusion.
 
-The upper clauses are transferred by central inversion of the scaffold,
+The upper clause is transferred by central inversion of the scaffold,
 not by a symmetry of the deformed container.  Exactly,
 \(p_i\mapsto p_{15-i}\); the top wall becomes \(y=-\eta\), and its support
 is \(m_y+\eta\).  The lower proofs use only this wall-support inequality, so
 the common enclosure \(m_y\leq m_y+\eta\leq m_y+4\delta\) covers the image.
-This maps \(R2\) to \(L0\), \(L2\) to \(R0\), and also maps the relevant
-owner, neighbour, and closed-co-hit labels exactly.
+This maps \(R2\) to \(L0\), including the owner, neighbour, and closed-co-hit
+labels.
 
-The two adaptive interval trees have 21,889 and 5,101 leaves.  Their weakest interval
-reserve is greater than \(6.99\times10^{-8}\); after separating the small
-deformation-domain inequalities, the weakest geometric margin is greater
-than \(0.0015488\).  Every squaring and angle-monotonicity step has its sign
-checked before use.
+The exact retained replay serializes twenty-one margins and does not invoke
+the failed projection tree or its boundary scalar.  The minimum margins for
+the uniform deformation, the \(L0\) argument, and the closed doubleton are
+respectively
+\[
+ 0.000539314091697\ldots,\qquad
+ 0.00121886870018\ldots,\qquad
+ 0.0107302067174\ldots.
+\]
 \end{proof}
+
+The failed single-point clauses have the following replacement.
+
+\begin{theorem}[Post-ceiling disjunctive outer losses]
+\label{thm:post-outer-disjunctions}
+At \(\delta=\delta_*\),
+\[
+ R0\Rightarrow(p_2\text{ lost or }p_1\text{ lost}),\qquad
+ L2\Rightarrow(p_{13}\text{ lost or }p_{14}\text{ lost}).
+\]
+\end{theorem}
+
+\begin{proof}
+Consider an \(R0\)-threaded empty square \(F\).  If neither conclusion held,
+there would be a singleton \(p_2\)-owner \(D\) and a singleton
+\(p_1\)-owner \(E\).  In particular, \(D\) is contained and disjoint from
+\(F\), while \(E\) is disjoint from \(D\) and avoids \(p_0,p_4\).
+The certificate proves the stronger infeasibility obtained by dropping
+containment of \(E\), disjointness of \(E,F\), containment of \(F\) after
+installing its exact threaded chart, and every other scaffold-point
+exclusion.
+
+Write the exact centre chart of \(F\) as
+\[
+ c_F=\frac{(1-u,t)}2+xn+ys,\qquad
+ |x|\leq X(z),\quad |y|\leq Y(z).
+\]
+The variables \(x,y\) occur only in the \(F,D\) separating row, and hence
+are eliminated exactly by \(|n_v|X(z)+|s_v|Y(z)\).  There are eight signed
+axes for \(F,D\), eight for \(D,E\), and four escape faces for each of
+\(p_0,p_4\), giving 1,024 branches.  Each remaining branch is a thirteen-row
+linear system in the four owner coordinates.
+
+The complete outward-interval Farkas tree has 109,911 accepted leaves,
+108,887 binary splits, 218,798 visited nodes, maximum depth nineteen, and
+minimum reserve
+\[
+ 2.65857904895\times10^{-8}>0.
+\]
+The certificate is written at the reference ordinate \(m_y+\eta\).  To put
+an actual bottom \(R0\) chain into that chart, translate the entire auxiliary
+local configuration upward by \(\eta\): the squares \(F,D,E\), the
+\(R0\) endpoint pair, and the reference copies of \(p_0,p_1,p_2,p_4\).
+Threading, ownership, avoidance, and disjointness are translation-invariant.
+The sole retained containment row is that of \(D\), and its translated top
+remains below the container wall since
+\(m_y+\eta+\sqrt2<\Lambda+\delta_*\).  Containment of \(E,F\) and all other
+scaffold exclusions were dropped, so these translated points and segments
+are only auxiliary local data.
+
+For the top statement, let \(H(x,y)=(\Lambda+\delta_*-x,
+\Lambda+\delta_*-y)\) be the container half-turn.  Exact calculation gives
+\[
+ H(p_i)=p_{15-i}+(0,\eta)\qquad(0\leq i\leq15).
+\]
+Thus \(H\) sends an \(L2\) chain directly to the same translated \(R0\)
+local chart and sends the conclusions \(p_{13},p_{14}\) to the auxiliary
+copies of \(p_2,p_1\).  This proves the displayed top disjunction without
+assuming that the scaffold itself is centrally symmetric in the container.
+\end{proof}
+
+The disjunctions leave two simultaneous-tube cases that admit a stronger
+unused-point conclusion.
+
+\begin{theorem}[Simultaneous outer tubes force unused points]
+\label{thm:post-outer-two-tube}
+At \(\delta=\delta_*\),
+\[
+ L0+R0\Rightarrow p_2\text{ is unused},\qquad
+ L2+R2\Rightarrow p_{13}\text{ is unused}.
+\]
+Here ``unused'' means contained in the interior of no packed square.
+\end{theorem}
+
+\begin{proof}
+Suppose first that an owner \(D\) of the relevant point is disjoint from
+both threaded squares.  In each of the two separation rows, the corresponding
+tube-centre rectangle occurs nowhere else, so both translations are removed
+exactly by their support functions.  The two signed separating-axis choices
+leave \((4\cdot2)^2=64\) branches, each a ten-row linear system in the two
+owner coordinates.  The proof deliberately drops containment of both tube
+squares, their mutual disjointness, and all extra scaffold exclusions.
+
+The reference point in the certified system has ordinate \(m_y+\eta\), not
+\(m_y\).  With the container half-turn \(H\) just defined, the exact
+pointwise identity needed for the top pair is
+\[
+ H(p_9,p_{13},p_{10},p_{14})
+   =(p_6,p_2,p_5,p_1)+(0,\eta).
+\]
+Consequently \(H\) sends the actual \(L2,R2,p_{13}\) configuration to the
+certified auxiliary chart: the translated pairs
+\((p_6,p_2)+(0,\eta)\) and \((p_5,p_1)+(0,\eta)\) are precisely its two
+defect segments.
+
+For the bottom \(L0+R0\) assertion, translate the entire auxiliary local
+configuration upward by \(\eta\), including the reference point, both
+defect endpoint pairs and segments, the owner, and both tube squares.
+Threading and disjointness are unchanged.  The owner remains contained
+because \(m_y+\eta+\sqrt2<\Lambda+\delta_*\).  The translated endpoint
+pairs are auxiliary: the local LP drops tube containment, mutual tube
+disjointness, and every extra scaffold exclusion.  This is why the
+translation is legitimate without treating the deformed scaffold as
+centrally symmetric in the container.
+
+The complete tree has 28,231 accepted leaves, 28,167 binary splits, 56,398
+visited nodes, maximum depth eighteen, and minimum reserve
+\[
+ 2.74396315913\times10^{-7}>0.
+\]
+Thus no owner exists, proving the two unused-point conclusions.
+\end{proof}
+
+\section{Stable tube and carrier packages}
+
+The remaining endpoint packages are uniform on the deformation interval;
+the carrier graph is audited at the target.
 
 \begin{theorem}[Uniform same- and adjacent-tube exclusion]
 \label{thm:deformed-adjacent-tubes}
@@ -809,7 +1004,7 @@ displayed pairs, while a strict gap proves that the far branch is
 inaccessible.  On an
 \(8\times8\) outward-rounded subdivision for each pair, a separating-axis
 overlap calculation checks all 256 boxes.  The largest possible axis gap is
-less than \(-0.0246982\), so every candidate pair has overlapping interiors.
+less than \(-0.0222105\), so every candidate pair has overlapping interiors.
 No containment assumption or open-boundary shortcut enters the argument.
 \end{proof}
 
@@ -849,9 +1044,11 @@ interior, a sufficiently small ball would meet this half-ball, contradicting
 interior disjointness.  Hence every counted endpoint is unused.
 \end{proof}
 
-The three solver-free replays are
+The solver-free replays for the outer, tube, and carrier packages are
 \begin{verbatim}
-python scripts/s17_green_deformed_outer_packages.py
+python scripts/s17_green_deformed_outer_retained.py
+python scripts/s17_green_r0_disjunctive_loss_correlated.py
+python scripts/s17_green_l0_r0_p2_unused_correlated.py
 python scripts/s17_green_adjacent_threading_perturbation.py
 python scripts/s17_green_deformed_carrier_graph.py
 \end{verbatim}
@@ -863,7 +1060,7 @@ a matching bound.  Replaying that finite calculation with both top channels
 allowed simultaneously gives the following precise target.  Allowing both
 is conservative; no \(T12\)--\(T13\) incompatibility is needed.
 
-\begin{conditional}[Top-only augmented ledger]
+\begin{conditional}[Post-outer augmented ledger]
 \label{cond:ledger}
 Use the exhaustive classification of
 Theorem~\ref{thm:deformed-classification}, and assume its old carriers
@@ -872,10 +1069,10 @@ endpoint packages:
 \[
 \begin{array}{c|c}
 L0&p_1\\
-R0&p_2\\
+R0&p_2\text{ or }p_1\\
 L1&p_9\text{ or }p_{12}\\
 R1&p_6\text{ or }p_3\\
-L2&p_{13}\\
+L2&p_{13}\text{ or }p_{14}\\
 R2&p_{14}
 \end{array}
 \]
@@ -894,6 +1091,12 @@ Finally assume the closed triple exclusion
  L1+T12\quad\Longrightarrow\quad
  \text{no third square whose closed set contains both }p_9,p_{13}.
 \]
+Assume also the three post-ceiling repairs
+\begin{align*}
+ L0+R0&\Rightarrow p_2\text{ unused},\\
+ L2+R2&\Rightarrow p_{13}\text{ unused},\\
+ T13&\Rightarrow p_{13}\text{ lost in addition to }p_{14}.
+\end{align*}
 Then seventeen interior-disjoint unit squares do not fit in side
 \(\Lambda+\delta_*\).
 \end{conditional}
@@ -901,27 +1104,40 @@ Then seventeen interior-disjoint unit squares do not fit in side
 \begin{proof}
 Lemma~\ref{lem:channel-chord} justifies the zero-or-one multiplicity used
 for each top label.
-The exact replay permits every conservative endpoint-carrier set, every independent old
-tube set, neither, either, or both top channels, and every choice in the two
-disjunctive retained clauses.  It deletes only the displayed co-hit edges
-and geometrically forbidden combinations.  With only the pairwise packages,
-the 366,084-row enumeration has exactly 69 deficient rows, all of reserve
-\(-1\).  Every one contains \(L1+T12\) and uses \((9,13)\) as a matching
-edge.  Applying the displayed triple exclusion removes that edge only in
-those simultaneous cases.  All 366,084 conservative rows then satisfy
+The exact replay permits every conservative endpoint-carrier set, every
+independent old tube set, neither, either, or both top channels, and every
+choice in the four disjunctive tube clauses.  It deletes only the displayed
+co-hit edges and geometrically forbidden combinations.  The closed
+\(L1+T12\) exclusion is installed at every stage.
+
+With the weakened \(R0,L2\) disjunctions but none of the three post-ceiling
+repairs, the 366,084-row enumeration has 291 deficient rows in seventeen
+tube/channel patterns and minimum reserve \(-2\).  Adding the
+\(L0+R0\Rightarrow p_2\) unused repair leaves 123 rows in ten patterns, with
+minimum reserve \(-1\).  Adding the \(L2+R2\Rightarrow p_{13}\) unused
+repair leaves 85 rows in six patterns, again with minimum reserve \(-1\).
+Finally giving \(T13\) the extra \(p_{13}\) loss leaves no deficient row and
+minimum reserve zero.  Thus all 366,084 conservative rows satisfy
 \[
  |A|+|M|-\nu(\Gamma[M])\geq E,
 \]
 where \(A\) is the forced-unused carrier-endpoint set, \(M\) is the chosen
-additional lost set, and \(E\) is the number of empty squares.  The Green
-incidence identity gives \(U+R=E-1\), a contradiction.
+additional lost set, \(\Gamma[M]\) is the induced conservative co-hit graph
+after the displayed edge deletions, and \(\nu\) is matching number.  The
+standard matching refinement gives
+\[
+ U+R\geq |A|+|M|-\nu(\Gamma[M]).
+\]
+The Green incidence identity gives \(U+R=E-1\), a contradiction.
 \end{proof}
 
-The pairwise baseline, repaired enumeration, and fifteen one-component
-sensitivity witnesses are replayed by
+The four cumulative finite stages are replayed by
 \begin{verbatim}
-python scripts/s17_green_deformed_top_conditional_ledger.py
+python scripts/s17_green_post_outer_conditional_ledger.py
 \end{verbatim}
+This script deliberately treats the three displayed repairs as finite-ledger
+assumptions; Theorems~\ref{thm:post-outer-two-tube} and
+\ref{thm:T13-p13-loss} certify them geometrically.
 
 The two lower-middle clauses used by the endpoint proof,
 \(L1\Rightarrow(p_5\text{ or }p_2)\) and
@@ -936,8 +1152,8 @@ middle interval certificate need not be made parametric.
 Seventeen interior-disjoint unit squares do not fit in the closed square of
 side \(\Lambda+\delta_*\).  Consequently
 \[
- s(17)>\frac{40\sqrt2+19}{17}+\frac1{10{,}000}
-      =4.445308382054341\ldots.
+ s(17)>\frac{40\sqrt2+19}{17}+\frac3{2000}
+      =4.446708382054341\ldots.
 \]
 \end{theorem}
 
@@ -964,9 +1180,13 @@ conservative cases while making all of its counted endpoints unused.
 
 The loss and collision inputs are exactly those in Conditional Theorem
 \ref{cond:ledger}.  Theorem~\ref{thm:deformed-outer-packages} supplies the
-four outer losses and two closed-doubleton exclusions.  Theorem
+retained \(L0,R2\) losses and two closed-doubleton exclusions.  Theorem
+\ref{thm:post-outer-disjunctions} supplies the replacement \(R0,L2\)
+disjunctions, and Theorem~\ref{thm:post-outer-two-tube} supplies both
+simultaneous-tube unused-point repairs.  Theorem
 \ref{thm:upper-middle-stability} supplies the two disjunctive middle losses.
 Theorems~\ref{thm:T12-loss} and \ref{thm:T13-loss} supply the channel losses;
+Theorem~\ref{thm:T13-p13-loss} supplies the second \(T13\) endpoint loss;
 Lemma~\ref{lem:channel-chord} supplies their endpoint-pair co-hit deletions;
 Theorem~\ref{thm:channel-tube} supplies both channel--tube exclusions; and
 Proposition~\ref{prop:T12-L1-cohit} supplies the sole conditional triple
@@ -977,7 +1197,10 @@ every old co-hit nonedge has squared distance greater than \(11/5\).  A
 pairwise horizontal difference changes by less than \(\delta\), a vertical
 difference by less than \(3\delta\), and the resulting squared-distance
 change is less than \(24\delta<1/5\).  Thus the old conservative co-hit graph
-still contains every possible double-hit pair.
+still contains every possible double-hit pair.  In addition to this uniform
+estimate, the target deformation audit evaluates all 81 old co-hit nonedges
+in the actual deformed scaffold and proves directly that each squared
+distance remains greater than \(2\).
 
 Conditional Theorem~\ref{cond:ledger} now applies without an unproved
 hypothesis.  Its matching calculation gives \(U+R\geq E\), contradicting
@@ -1005,13 +1228,33 @@ make verify-s17-green-deformed-bound
 The replay reports eighteen classification faces, six defect labels,
 twenty-five tube cases, twenty-five carrier tangent types with twenty-three
 labels, 10,339 conservative carrier sets, and four top-channel cases.  The
-pairwise ledger has 69 deficient rows before the certified conditional
-\(L1+T12\) deletion and none afterwards, across 366,084 rows.  The weakest
-of the three channel Farkas margins is
-\(1.10128858336\times10^{-5}\), the direct channel--tube overlap lower
-bound is \(0.0200011262\), the largest adjacent-tube axis gap is less than
-\(-0.0246982\), and the weakest substantive outer-package geometric
-margin exceeds \(0.0015488\).
+target classification has
+\[
+ \eta=0.00311794227509\ldots,\qquad
+ \ell_0=0.993764115449\ldots,\qquad
+ d^2=1.01999527536\ldots,
+\]
+and the excluded top-wall carrier diamonds have chord deficit
+\(2\eta=0.00623588455018\ldots\).  The post-outer ledger has failure counts
+\(291\to123\to85\to0\), with minimum reserves
+\(-2\to-1\to-1\to0\), across the same 366,084 rows at every stage.
+The same target audit directly checks all 81 retained co-hit nonedges.
+
+The statement manifest contains ten certificates: the three channel-loss
+trees, the conditional \(L1+T12\) co-hit tree, same/adjacent-tube exclusion,
+the retained outer package, direct channel--tube exclusion, upper-middle
+stability, the post-ceiling outer disjunction, and the simultaneous-tube
+unused-point theorem.  The old correlated \(R0,L2\) scalar package is
+intentionally absent.  The weakest Farkas margin among the six relevant
+trees is \(1.13839312291\times10^{-8}\), the direct channel--tube overlap
+lower bound is \(0.0200011262\), and the largest adjacent-tube axis gap is
+less than \(-0.0222105\).  The retained outer replay has minimum uniform,
+\(L0\), and doubleton margins respectively
+\[
+ 0.000539314091697\ldots,\qquad
+ 0.00121886870018\ldots,\qquad
+ 0.0107302067174\ldots.
+\]
 
 The proof is deliberately tied to the explicit increment \(\delta_*\).
 The positive reserves suggest that a larger increment is possible, but no
