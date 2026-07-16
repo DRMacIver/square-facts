@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the Green upper-middle clauses through ``delta=3/1000``.
+"""Certify the Green upper-middle clauses through ``delta=31/10000``.
 
 The legacy upper-middle checker deliberately forgets the correlations among
 the deformed scaffold quantities
@@ -7,9 +7,9 @@ the deformed scaffold quantities
 ``w=w0+delta, p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u``.
 
 One coarse independent box is still enough for the structural, owner, and
-nonstrict families through ``delta=3/1000``.  It is not enough for either all
+nonstrict families through ``delta=31/10000``.  It is not enough for either all
 42 strict projection charts or the twelve weak charts.  This checker covers
-both families by seventeen exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
+both families by eighteen exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
 endpoints are enclosed by an exact integer bisection; no floating-point value
 participates even in locating the bracket.
 
@@ -71,7 +71,7 @@ import s17_green_upper_middle_perturbation as base  # noqa: E402
 Q = base.Q
 Interval = base.Interval
 OUTER_CEILING_INCREMENT = Fraction(712_759_441, 500_000_000_000)
-MAX_INCREMENT = Fraction(3, 1_000)
+MAX_INCREMENT = Fraction(31, 10_000)
 SLAB_ENDPOINTS = (
     Fraction(0),
     Fraction(1, 5_000),
@@ -90,6 +90,7 @@ SLAB_ENDPOINTS = (
     Fraction(1, 400),
     Fraction(27, 10_000),
     Fraction(29, 10_000),
+    Fraction(3, 1_000),
     MAX_INCREMENT,
 )
 SQRT_DECIMAL_PLACES = 40
@@ -561,8 +562,32 @@ def _audit_record(audit: base.UpperAudit) -> dict[str, object]:
     }
 
 
+def _projection_chart_specs() -> tuple[tuple[str, object, bool, str], ...]:
+    """Return the canonical 42-chart order used by the endpoint fold."""
+
+    specs = [
+        (label, order, False, f"{label}|{''.join(order)}|full")
+        for label in base.STRICT_LABELS
+        for order in base.endpoint.ORDERS
+    ]
+    specs.extend(
+        (
+            label,
+            order,
+            True,
+            f"{label}|{''.join(order)}|p13-cap",
+        )
+        for label in ("g_e_p13_0", "hplus_e_p13_0")
+        for order in base.P13_ORDERS
+    )
+    assert len(specs) == 42
+    return tuple(specs)
+
+
 def _worker_payload(
-    family: str, slab_index: int | None = None
+    family: str,
+    slab_index: int | None = None,
+    chart_index: int | None = None,
 ) -> dict[str, object]:
     """Run one memory-intensive exact fold in an isolated process."""
 
@@ -579,16 +604,134 @@ def _worker_payload(
         record["weak_p_support"] = _audit_record(weak_p)
         record["weak_contradiction"] = _audit_record(weak_sum)
         return {"projection_slab": record}
+    if family == "projection-chart":
+        if slab_index is None or chart_index is None:
+            raise ValueError("projection-chart worker requires slab and chart indices")
+        label, order, p13_cap, key = _projection_chart_specs()[chart_index]
+        with installed_projection_slab(slab_index):
+            geometry = base.make_geometry(order, p13_cap=p13_cap)
+            function = base.target(label, geometry)
+            upper = base.maximum_upper(function.numerator)
+        return {"key": key, "upper": base.quadratic_record(upper)}
+    if family in {"weak-p-chart", "weak-sum-chart"}:
+        if slab_index is None or chart_index is None:
+            raise ValueError("weak chart worker requires slab and chart indices")
+        order = base.endpoint.ORDERS[chart_index]
+        with installed_projection_slab(slab_index):
+            p_numerator, sum_numerator = base.weak_polynomials(order)
+            numerator = (
+                p_numerator if family == "weak-p-chart" else sum_numerator
+            )
+            upper = base.maximum_upper(numerator)
+        return {
+            "key": "".join(order),
+            "upper": base.quadratic_record(upper),
+        }
+    if family == "projection-fold":
+        if slab_index is None or chart_index is not None:
+            raise ValueError("projection-fold worker requires only a slab index")
+        fold = base.UpperFold("projection")
+        for index in range(len(_projection_chart_specs())):
+            payload = _run_worker("projection-chart", slab_index, index)
+            fold.add(str(payload["key"]), _q_from_record(payload["upper"]))
+        return {"audit": _audit_record(fold.finish(42, strictly_negative=True))}
+    if family == "weak-fold":
+        if slab_index is None or chart_index is not None:
+            raise ValueError("weak-fold worker requires only a slab index")
+        p_fold = base.UpperFold("weak-p")
+        sum_fold = base.UpperFold("weak-sum")
+        for index in range(len(base.endpoint.ORDERS)):
+            p_payload = _run_worker("weak-p-chart", slab_index, index)
+            sum_payload = _run_worker("weak-sum-chart", slab_index, index)
+            key = str(p_payload["key"])
+            if sum_payload["key"] != key:
+                raise AssertionError("weak chart key mismatch")
+            p_fold.add(key, _q_from_record(p_payload["upper"]))
+            sum_fold.add(key, _q_from_record(sum_payload["upper"]))
+        return {
+            "p_audit": _audit_record(p_fold.finish(6, strictly_negative=True)),
+            "sum_audit": _audit_record(
+                sum_fold.finish(6, strictly_negative=True)
+            ),
+        }
     if slab_index is not None:
         raise ValueError("slab index is valid only for projection workers")
+    if chart_index is not None:
+        raise ValueError("chart index is valid only for chart workers")
     with installed_range():
         if family == "structural":
             return {"structural": _audit_record(base.audit_structural())}
     raise ValueError(family)
 
 
-def _run_worker(family: str, slab_index: int | None = None) -> dict[str, object]:
+def _run_worker(
+    family: str,
+    slab_index: int | None = None,
+    chart_index: int | None = None,
+) -> dict[str, object]:
     """Isolate exact polynomial folds so their peak tensors are released."""
+
+    if family in {
+        "projection-chart",
+        "weak-p-chart",
+        "weak-sum-chart",
+        "projection-fold",
+        "weak-fold",
+    } and hasattr(os, "fork"):
+        read_fd, write_fd = os.pipe()
+        process_id = os.fork()
+        if process_id == 0:  # pragma: no cover - exercised through parent replay
+            os.close(read_fd)
+            try:
+                unguarded_import = builtins.__import__
+
+                def guarded_import(
+                    name: str, *args: object, **kwargs: object
+                ) -> object:
+                    level = kwargs.get("level", args[3] if len(args) > 3 else 0)
+                    if level == 0 and (name == "numpy" or name.startswith("scipy")):
+                        raise AssertionError(
+                            f"numerical solver import during exact replay: {name}"
+                        )
+                    return unguarded_import(name, *args, **kwargs)
+
+                builtins.__import__ = guarded_import
+                envelope = {
+                    "ok": _worker_payload(family, slab_index, chart_index)
+                }
+            except BaseException as error:
+                envelope = {
+                    "error": f"{type(error).__name__}: {error}"
+                }
+            data = json.dumps(
+                envelope, separators=(",", ":"), sort_keys=True
+            ).encode("utf-8")
+            try:
+                while data:
+                    written = os.write(write_fd, data)
+                    data = data[written:]
+            finally:
+                os.close(write_fd)
+            os._exit(0)
+
+        os.close(write_fd)
+        chunks: list[bytes] = []
+        while True:
+            chunk = os.read(read_fd, 65_536)
+            if not chunk:
+                break
+            chunks.append(chunk)
+        os.close(read_fd)
+        _, status = os.waitpid(process_id, 0)
+        if status != 0:
+            raise RuntimeError(f"exact chart worker exited with status {status}")
+        envelope = json.loads(b"".join(chunks))
+        if "error" in envelope:
+            raise RuntimeError(str(envelope["error"]))
+        payload = envelope["ok"]
+        if not isinstance(payload, dict):
+            raise TypeError(type(payload))
+        return payload
 
     command = [
         sys.executable,
@@ -598,6 +741,8 @@ def _run_worker(family: str, slab_index: int | None = None) -> dict[str, object]
     ]
     if slab_index is not None:
         command.extend(("--slab-index", str(slab_index)))
+    if chart_index is not None:
+        command.extend(("--chart-index", str(chart_index)))
     environment = os.environ.copy()
     environment["S17_EXACT_REPLAY_IMPORT_GUARD"] = "1"
     completed = subprocess.run(
@@ -611,6 +756,33 @@ def _run_worker(family: str, slab_index: int | None = None) -> dict[str, object]
     if not isinstance(payload, dict):
         raise TypeError(type(payload))
     return payload
+
+
+def _run_projection_slab(index: int) -> dict[str, object]:
+    """Fold one slab with each high-memory chart in a fresh subprocess."""
+
+    weak_p = base.UpperFold("weak-p")
+    weak_sum = base.UpperFold("weak-sum")
+    for chart_index in range(len(base.endpoint.ORDERS)):
+        p_payload = _run_worker("weak-p-chart", index, chart_index)
+        sum_payload = _run_worker("weak-sum-chart", index, chart_index)
+        key = str(p_payload["key"])
+        if sum_payload["key"] != key:
+            raise AssertionError("weak chart key mismatch")
+        weak_p.add(key, _q_from_record(p_payload["upper"]))
+        weak_sum.add(key, _q_from_record(sum_payload["upper"]))
+    projection = _run_worker("projection-fold", index)
+
+    slab = slab_constants(index).record()
+    slab["wall"] = "L1 upper wall (pointwise worst for R1)"
+    slab["audit"] = projection["audit"]
+    slab["weak_p_support"] = _audit_record(
+        weak_p.finish(6, strictly_negative=True)
+    )
+    slab["weak_contradiction"] = _audit_record(
+        weak_sum.finish(6, strictly_negative=True)
+    )
+    return slab
 
 
 def _q_from_record(record: dict[str, object]) -> Q:
@@ -679,18 +851,14 @@ def _transcript_sha256(
 
 @functools.lru_cache(maxsize=1)
 def generate_certificate() -> dict[str, object]:
-    """Regenerate the exact seventeen-slab upper-middle manifest."""
+    """Regenerate the exact eighteen-slab upper-middle manifest."""
 
-    # Each slab fold has a large temporary exact tensor.  Sequential
-    # subprocesses guarantee that it is released before the next slab.  The
-    # weak charts run in the same exact slab before that worker exits.
+    # Each chart has a large temporary exact tensor.  Disposable workers
+    # release it before the next chart; the parent retains only compact exact
+    # endpoint records and transcript folds.
     projection_slabs: list[dict[str, object]] = []
     for index in range(len(SLAB_ENDPOINTS) - 1):
-        payload = _run_worker("projection", index)
-        slab = payload["projection_slab"]
-        if not isinstance(slab, dict):
-            raise TypeError(type(slab))
-        projection_slabs.append(slab)
+        projection_slabs.append(_run_projection_slab(index))
 
     strict_records: dict[str, object] = {"projection_slabs": projection_slabs}
     strict_records.update(_run_worker("structural"))
@@ -842,22 +1010,31 @@ def main() -> None:
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument(
         "--worker",
-        choices=("structural", "projection"),
+        choices=(
+            "structural",
+            "projection",
+            "projection-chart",
+            "weak-p-chart",
+            "weak-sum-chart",
+            "projection-fold",
+            "weak-fold",
+        ),
         help=argparse.SUPPRESS,
     )
     parser.add_argument("--slab-index", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--chart-index", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.worker is not None:
         print(
             json.dumps(
-                _worker_payload(args.worker, args.slab_index),
+                _worker_payload(args.worker, args.slab_index, args.chart_index),
                 separators=(",", ":"),
                 sort_keys=True,
             )
         )
         return
-    if args.slab_index is not None:
-        parser.error("--slab-index is internal to projection workers")
+    if args.slab_index is not None or args.chart_index is not None:
+        parser.error("--slab-index and --chart-index are internal worker options")
     if args.write_certificate:
         text = render_certificate(generate_certificate())
         args.certificate.parent.mkdir(parents=True, exist_ok=True)
