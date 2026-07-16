@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Certify the conditional p10--p14 cohit deletion at ``delta=3/1000``.
+"""Certify the conditional p10--p14 cohit deletion at ``delta=31/10000``.
 
-Candidate B first confines the p13-owner orientation to [-21/100,-17/100].
+Candidate B first confines the p13-owner orientation to [-43/200,-17/100].
 For either residual Q--D separating axis, this script proves that the
 midpoint of p10 and p14 has both D-local coordinates strictly between
 -9/25 and 9/25.  Its distance from every face of D is therefore strictly
@@ -45,9 +45,9 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-p13-midpoint-cohit-correlated.cert.json"
 )
 CUT = Fraction(3, 20)
-R_UPPER = Fraction(26, 125)
+R_UPPER = Fraction(27, 125)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
-OWNER_A_EXACT = (Fraction(-21, 100), Fraction(-17, 100))
+OWNER_A_EXACT = (Fraction(-43, 200), Fraction(-17, 100))
 A_RANGE = Interval(
     m.lower_float(OWNER_A_EXACT[0]), m.upper_float(OWNER_A_EXACT[1])
 )
@@ -396,7 +396,7 @@ def expected_statement() -> dict[str, Any]:
             "singleton p13-owner D",
             "p10 leaves D through e- and p14 leaves D through e+",
             "one endpoint-certificate residual Q--D SAT branch",
-            "B guard confines the D orientation to [-21/100,-17/100]",
+            "B guard confines the D orientation to [-43/200,-17/100]",
         ],
         "point": "midpoint(p10,p14)",
         "strict_local_coordinate_absolute_upper": str(THRESHOLD),
@@ -421,7 +421,7 @@ def payload():
     result = {
         "kind": KIND,
         "status": "certified",
-        "delta": "3/1000",
+        "delta": str(endpoint.DELTA),
         "r_range": [R_RANGE.lo.hex(), R_RANGE.hi.hex()],
         "owner_orientation_window": [str(value) for value in OWNER_A_EXACT],
         "domain_audit": validate_domain(),
@@ -438,7 +438,7 @@ def payload():
 def replay(data):
     if data.get("kind") != KIND or data.get("status") != "certified":
         raise AssertionError(data.get("kind"))
-    if data.get("delta") != "3/1000":
+    if data.get("delta") != str(endpoint.DELTA):
         raise AssertionError(data.get("delta"))
     if data.get("r_range") != [R_RANGE.lo.hex(), R_RANGE.hi.hex()]:
         raise AssertionError("r range mismatch")

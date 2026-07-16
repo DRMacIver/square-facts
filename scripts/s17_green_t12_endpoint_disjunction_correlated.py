@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the T12 endpoint disjunction at increment ``3/1000``.
+"""Certify the T12 endpoint disjunction at increment ``31/10000``.
 
 Claim: a closed T12 channel square forces p12 or p13 to be lost.  If both
 points had singleton owners, choose escape faces and a separating SAT axis
@@ -40,7 +40,7 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-endpoint-disjunction-correlated.cert.json"
 )
 KIND = "s17_green_t12_endpoint_disjunction_correlated_farkas_v1"
-DELTA = Fraction(3, 1000)
+DELTA = Fraction(31, 10000)
 RADIUS = Fraction(27, 125)
 CUT_LEFT = Fraction(3, 20)
 CUT_RIGHT = Fraction(17, 100)
@@ -53,13 +53,22 @@ A13_WINDOW_EXACT = (Fraction(-19, 100), Fraction(-17, 100))
 def load_module():
     scripts_path = str(SCRIPTS)
     sys.path.insert(0, scripts_path)
-    target_name = "s17_green_t12_loss_parameters"
+    target_names = (
+        "s17_green_deformed_target",
+        "s17_green_t12_loss_parameters",
+    )
     missing = object()
-    previous_target = sys.modules.get(target_name, missing)
-    target = types.ModuleType(target_name)
-    target.TARGET_INCREMENT = DELTA
-    target.CHANNEL_RADIUS = RADIUS
-    sys.modules[target_name] = target
+    previous_targets = {
+        target_name: sys.modules.get(target_name, missing)
+        for target_name in target_names
+    }
+    injected_targets = {}
+    for target_name in target_names:
+        target = types.ModuleType(target_name)
+        target.TARGET_INCREMENT = DELTA
+        target.CHANNEL_RADIUS = RADIUS
+        sys.modules[target_name] = target
+        injected_targets[target_name] = target
     name = "s17_t12_endpoint_disjunction_certificate_geometry"
     spec = importlib.util.spec_from_file_location(name, SOURCE)
     if spec is None or spec.loader is None:
@@ -69,11 +78,14 @@ def load_module():
     try:
         spec.loader.exec_module(module)
     finally:
-        if previous_target is missing:
-            if sys.modules.get(target_name) is target:
-                del sys.modules[target_name]
-        else:
-            sys.modules[target_name] = previous_target
+        for target_name in target_names:
+            previous_target = previous_targets[target_name]
+            target = injected_targets[target_name]
+            if previous_target is missing:
+                if sys.modules.get(target_name) is target:
+                    del sys.modules[target_name]
+            else:
+                sys.modules[target_name] = previous_target
         if sys.path and sys.path[0] == scripts_path:
             del sys.path[0]
         else:
@@ -125,7 +137,7 @@ def validate_channel_domain() -> dict[str, Any]:
     """Prove that ``[-RADIUS,RADIUS]`` covers every feasible T12 angle.
 
     The production certificate's convenient quadratic estimate is too weak
-    at delta=3/1000.  Here we instead audit the exact angular cost
+    at delta=31/10000.  Here we instead audit the exact angular cost
 
         A(x) = x * (1/2 - 1/(sqrt(2) + sqrt(2-x))),  x=r^2.
 

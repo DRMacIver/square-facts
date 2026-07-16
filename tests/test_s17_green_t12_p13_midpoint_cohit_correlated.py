@@ -18,10 +18,10 @@ import s17_green_t12_p13_midpoint_cohit_correlated as cohit  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "2f0f7ce6937ce3713f26df3006d6b5b1e4a95e3dad8c3c96d4b4690b263879bf"
+    "9e5f07b02708c5527bf6498c52feb560fdb0187b3348ba4fd420ed7cbcb8837b"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "cec5821e28d0a86cd33b96c2fd02c04c1a33926d80d62542f9f3bd883b72307a"
+    "2d9b1c406f9dd075fa079eddea929fd5f94df8ea78d59ec84391f2dd6e0e4428"
 )
 
 
@@ -34,12 +34,12 @@ def test_guard_interface_domain_and_conclusion_are_pinned() -> None:
     domain = cohit.validate_domain()
 
     assert cohit.CUT == Fraction(3, 20)
-    assert cohit.R_UPPER == Fraction(26, 125)
-    assert cohit.OWNER_A_EXACT == (Fraction(-21, 100), Fraction(-17, 100))
+    assert cohit.R_UPPER == Fraction(27, 125)
+    assert cohit.OWNER_A_EXACT == (Fraction(-43, 200), Fraction(-17, 100))
     assert cohit.QD_CHOICES == (("owner_f", -1), ("q_e", 1))
-    assert statement["delta"] == "3/1000"
-    assert statement["channel_reduced_interval"] == ["3/20", "26/125"]
-    assert statement["owner_reduced_interval"] == ["-21/100", "-17/100"]
+    assert statement["delta"] == "31/10000"
+    assert statement["channel_reduced_interval"] == ["3/20", "27/125"]
+    assert statement["owner_reduced_interval"] == ["-43/200", "-17/100"]
     assert statement["residual_qd_branches"] == [
         ["e-", "e+", "owner_f", -1],
         ["e-", "e+", "q_e", 1],
@@ -50,7 +50,7 @@ def test_guard_interface_domain_and_conclusion_are_pinned() -> None:
         "no unit square interior-disjoint from D can have both p10 and p14 "
         "in its closed set"
     )
-    assert domain["r_upper"] == "26/125"
+    assert domain["r_upper"] == "27/125"
     assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.14
     assert float.fromhex(domain["upper_remaining"][1]) < 0.0
 
@@ -93,18 +93,27 @@ def test_midpoint_and_residual_row_signs_are_audited() -> None:
 
 
 def test_parameter_injection_does_not_poison_sys_modules(monkeypatch) -> None:
-    target_name = "s17_green_t12_loss_parameters"
     path_before = tuple(sys.path)
-
-    monkeypatch.delitem(sys.modules, target_name, raising=False)
+    target_names = (
+        "s17_green_deformed_target",
+        "s17_green_t12_loss_parameters",
+    )
+    for target_name in target_names:
+        monkeypatch.delitem(sys.modules, target_name, raising=False)
     cohit.endpoint.load_module()
-    assert target_name not in sys.modules
+    assert all(target_name not in sys.modules for target_name in target_names)
     assert tuple(sys.path) == path_before
 
-    sentinel = types.ModuleType(target_name)
-    monkeypatch.setitem(sys.modules, target_name, sentinel)
+    sentinels = {
+        target_name: types.ModuleType(target_name) for target_name in target_names
+    }
+    for target_name, sentinel in sentinels.items():
+        monkeypatch.setitem(sys.modules, target_name, sentinel)
     cohit.endpoint.load_module()
-    assert sys.modules[target_name] is sentinel
+    assert all(
+        sys.modules[target_name] is sentinel
+        for target_name, sentinel in sentinels.items()
+    )
     assert tuple(sys.path) == path_before
 
 
@@ -129,12 +138,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
     summary = cohit.replay_certificate()
     assert summary == {
         "roots": 8,
-        "nodes": 3_544,
-        "leaves": 1_772,
-        "prunes": 4,
-        "splits": 1_768,
-        "maximum_depth": 19,
-        "minimum_margin": float.fromhex("0x1.eb21e1c87fffep-22"),
+        "nodes": 5_204,
+        "leaves": 2_594,
+        "prunes": 12,
+        "splits": 2_598,
+        "maximum_depth": 20,
+        "minimum_margin": float.fromhex("0x1.2586a52e731ffp-22"),
         "sha256": EXPECTED_CERTIFICATE_SHA256,
     }
     certificate = json.loads(

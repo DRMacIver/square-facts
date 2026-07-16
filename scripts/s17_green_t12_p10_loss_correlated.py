@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the conditional candidate-B p10 loss at ``delta=3/1000``.
+"""Certify the conditional candidate-B p10 loss at ``delta=31/10000``.
 
 The endpoint disjunction leaves two canonical p13-owner branches on the
 right T12 slab: p10 leaves D through e-, p14 through e+, and Q--D separates
@@ -7,7 +7,7 @@ either on -f_D or on +q_e.  If p10 had a singleton owner S, S would exclude
 p5 and p9.
 
 Four D-only roots first confine the residual p13-owner orientation to
-[-21/100,-17/100], and one canonical-face root sharpens its working upper
+[-43/200,-17/100], and one canonical-face root sharpens its working upper
 endpoint to -867/5000.  The first D--S stage then support-eliminates the
 entire S translation: five of eight SAT branches close for each Q--D choice.
 The three survivors are refined by the four p5 and four p9 faces together.
@@ -50,14 +50,14 @@ CHANNEL_RADIUS = Fraction(27, 125)
 # A short rational upper guard beyond the numerical channel endpoint.  The
 # interval check in validate_domain proves that the remaining channel height
 # is already comfortably negative there, so no feasible T12 channel is lost.
-R_UPPER = Fraction(26, 125)
+R_UPPER = Fraction(27, 125)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
 FULL_A_RANGE = Interval(-1.0, 1.0)
-HANDOFF_A_EXACT = (Fraction(-21, 100), Fraction(-17, 100))
+HANDOFF_A_EXACT = (Fraction(-43, 200), Fraction(-17, 100))
 # The upper endpoint -867/5000 strengthens the four-QD-guard handoff.  The
 # short intervening interval up to -17/100 is excluded by one separate,
 # one-dimensional canonical-face check.
-OWNER_A_EXACT = (Fraction(-21, 100), Fraction(-867, 5000))
+OWNER_A_EXACT = (Fraction(-43, 200), Fraction(-867, 5000))
 A_RANGE = Interval(m.lower_float(OWNER_A_EXACT[0]),
                    m.upper_float(OWNER_A_EXACT[1]))
 B_RANGE = Interval(-1.0, 1.0)
@@ -1538,7 +1538,7 @@ def validate_identities() -> dict[str, Any]:
     )
     if endpoint.P13_RESIDUAL_BRANCHES != expected_residual:
         raise AssertionError(endpoint.P13_RESIDUAL_BRANCHES)
-    if (DELTA_EXACT != Fraction(3, 1000)
+    if (DELTA_EXACT != Fraction(31, 10000)
             or m.DELTA_EXACT != DELTA_EXACT
             or m.CHANNEL_RADIUS_EXACT != CHANNEL_RADIUS):
         raise AssertionError("injected T12 geometry parameters changed")

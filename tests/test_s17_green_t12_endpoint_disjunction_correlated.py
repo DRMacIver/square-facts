@@ -18,10 +18,10 @@ import s17_green_t12_endpoint_disjunction_correlated as disjunction  # noqa: E40
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "f4cfcc35a1803cec970743126b35e755f2e453be1018d74986839f7e1cc6bf61"
+    "b04ed80be9e172e32a597ae0043b6ea3ce701d0f0acf9dd94b15e6fc161fe04b"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "42d40d6d815ce5989c239f2441bac2bee3dbb791758eb25ef3ca84e47ce3a212"
+    "117019b148f326eb5413f6975782d7a13003df2614e5f928d6804081990812c0"
 )
 
 
@@ -30,10 +30,11 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
     domain = disjunction.validate_channel_domain()
     coverage = disjunction.validate_coverage_manifest()
 
-    assert disjunction.DELTA == Fraction(3, 1000)
+    assert disjunction.DELTA == Fraction(31, 10000)
+    assert disjunction.m.DELTA_EXACT == Fraction(31, 10000)
     assert disjunction.RADIUS == Fraction(27, 125)
     assert statement == {
-        "delta": "3/1000",
+        "delta": "31/10000",
         "channel_radius": "27/125",
         "trigger": "T12",
         "conclusion_any": ["p12_lost", "p13_lost"],
@@ -51,7 +52,7 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
     assert domain["radius_square"] == "729/15625"
     assert domain["kappa_exact_lower"] == "7448/15625"
     assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.14
-    assert float.fromhex(domain["boundary_remaining"][1]) < -0.00049
+    assert float.fromhex(domain["boundary_remaining"][1]) < -0.00028
     assert coverage["p13_noncritical_full"] == 126
     assert coverage["p13_critical_left"] == 2
     assert coverage["p12_noncritical_full"] == 120
@@ -85,18 +86,27 @@ def test_grouping_and_shared_channel_row_signs_are_audited() -> None:
 
 
 def test_parameter_injection_does_not_poison_sys_modules(monkeypatch) -> None:
-    target_name = "s17_green_t12_loss_parameters"
     path_before = tuple(sys.path)
-
-    monkeypatch.delitem(sys.modules, target_name, raising=False)
+    target_names = (
+        "s17_green_deformed_target",
+        "s17_green_t12_loss_parameters",
+    )
+    for target_name in target_names:
+        monkeypatch.delitem(sys.modules, target_name, raising=False)
     disjunction.load_module()
-    assert target_name not in sys.modules
+    assert all(target_name not in sys.modules for target_name in target_names)
     assert tuple(sys.path) == path_before
 
-    sentinel = types.ModuleType(target_name)
-    monkeypatch.setitem(sys.modules, target_name, sentinel)
+    sentinels = {
+        target_name: types.ModuleType(target_name) for target_name in target_names
+    }
+    for target_name, sentinel in sentinels.items():
+        monkeypatch.setitem(sys.modules, target_name, sentinel)
     disjunction.load_module()
-    assert sys.modules[target_name] is sentinel
+    assert all(
+        sys.modules[target_name] is sentinel
+        for target_name, sentinel in sentinels.items()
+    )
     assert tuple(sys.path) == path_before
 
 
@@ -138,12 +148,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
 
     assert summary == {
         "records": 262,
-        "leaves": 263_584,
-        "prunes": 1_578,
-        "splits": 264_900,
-        "nodes": 530_062,
+        "leaves": 285_758,
+        "prunes": 1_574,
+        "splits": 287_070,
+        "nodes": 574_402,
         "maximum_depth": 24,
-        "minimum_margin": float.fromhex("0x1.257d93dcaf2ffp-30"),
+        "minimum_margin": float.fromhex("0x1.749cc5b8040bfp-29"),
     }
     certificate = json.loads(
         disjunction.DEFAULT_CERTIFICATE.read_text(encoding="utf-8")
