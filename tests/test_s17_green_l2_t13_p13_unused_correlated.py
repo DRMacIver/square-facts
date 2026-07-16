@@ -18,10 +18,10 @@ import s17_green_l2_t13_p13_unused_correlated as conditional  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "d46b380d92a343a56fb3294074a98c652ed149ba21468f4a697137b5efa69a06"
+    "aa24ef186b91e010dc609ff67adaf4d525ae8fe4d22311c929f3297596e3c563"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "9bd4f3d8e9c53c92fb919496686b2926b5b57e04674b42909f5f6c39568354ae"
+    "913b3f6c011cd4a042f851b007c2869b5b073c6b30af073fb45e754a250aee8a"
 )
 
 
@@ -58,9 +58,13 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
     tube_audit = conditional.validate_tube_domain()
     identities = conditional.exact_identities()
 
-    assert conditional.DELTA_EXACT == Fraction(1, 200)
-    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(7, 20)
-    assert channel_audit["channel_reduced_interval"] == ["-7/20", "7/20"]
+    assert conditional.DELTA_EXACT == Fraction(3, 1000)
+    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(7, 25)
+    assert conditional.PROOF_PARAMETERS == conditional.ProofParameters(
+        delta=Fraction(3, 1000),
+        channel_radius=Fraction(7, 25),
+    )
+    assert channel_audit["channel_reduced_interval"] == ["-7/25", "7/25"]
     assert channel_audit["angle_bound_reserve"] > 0.0
     assert tube_audit["tube_sine_interval"] == [
         conditional.Z_RANGE.lo.hex(),
@@ -75,6 +79,38 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
     assert identities["channel_support_sign"] == (
         "Q-F uses channel_bonus(sign=-sigma) to maximise sigma*(cQ translation).v"
     )
+
+
+def test_exact_parameter_api_rejects_the_old_monotonic_substitution() -> None:
+    assert conditional.require_exact_parameters(
+        Fraction(3, 1000), Fraction(7, 25)
+    ) == conditional.PROOF_PARAMETERS
+    with pytest.raises(AssertionError, match="do not equal"):
+        conditional.require_exact_parameters(Fraction(1, 200), Fraction(7, 20))
+    with pytest.raises(AssertionError, match="do not equal"):
+        conditional.require_exact_parameters(Fraction(3, 1000), Fraction(7, 20))
+
+
+def test_target_l2_tube_strictly_covers_the_larger_d003_domain() -> None:
+    old_delta = conditional.tight_rational_interval(Fraction(1, 200))
+    old_w = conditional.U0 - conditional.T0 + old_delta
+    old_total = conditional.sqrt_interval(
+        conditional.TWO - conditional.square_interval(old_w)
+    )
+    old_u = (old_total + old_w) / conditional.TWO
+    old_t = (old_total - old_w) / conditional.TWO
+    old_defect_a = conditional.ONE - old_u
+    old_defect_length = conditional.sqrt_interval(
+        conditional.square_interval(old_defect_a)
+        + conditional.square_interval(old_t)
+    )
+    old_zmax = conditional.sqrt_interval(
+        conditional.square_interval(old_defect_length) - conditional.ONE
+    ) / old_defect_length
+
+    assert conditional.ZMAX.lo > old_zmax.hi
+    assert conditional.R_RANGE.lo <= -float(Fraction(7, 25))
+    assert conditional.R_RANGE.hi >= float(Fraction(7, 25))
 
 
 def test_six_variable_centres_and_all_primary_sat_signs() -> None:
@@ -252,6 +288,13 @@ def test_certificate_records_only_the_hypotheses_used() -> None:
     recorded = json.loads(conditional.DEFAULT_CERTIFICATE.read_text())
 
     assert recorded["statement"] == conditional.expected_statement()
+    assert recorded["statement"]["container_increment"] == "3/1000"
+    assert recorded["statement"]["channel_radius"] == "7/25"
+    assert recorded["domain"]["proof_parameters"] == {
+        "channel_radius": "7/25",
+        "delta": "3/1000",
+        "reuse_policy": "exact equality required",
+    }
     assert recorded["domain"]["primary_row_count"] == 27
     assert recorded["domain"]["row_count"] == 30
     assert recorded["domain"]["pairwise_axes"] == {
@@ -272,12 +315,12 @@ def test_certificate_replays_and_regenerates_byte_for_byte() -> None:
     summary = conditional.replay_certificate(path)
 
     assert summary.branches == 512
-    assert summary.accepted_leaves == 37_015
-    assert summary.pruned_leaves == 2_472
-    assert summary.binary_splits == 38_975
-    assert summary.visited_nodes == 78_462
-    assert summary.maximum_depth == 25
-    assert summary.minimum_margin == float.fromhex("0x1.35c534795ffffp-18")
+    assert summary.accepted_leaves == 42_349
+    assert summary.pruned_leaves == 968
+    assert summary.binary_splits == 42_805
+    assert summary.visited_nodes == 86_122
+    assert summary.maximum_depth == 23
+    assert summary.minimum_margin == float.fromhex("0x1.8263914233fffp-15")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
@@ -319,6 +362,30 @@ def test_replay_rejects_a_tampered_weight(tmp_path: Path) -> None:
     tampered.write_text(conditional.render_certificate(recorded))
 
     with pytest.raises(AssertionError, match="invalid dyadic Farkas weight"):
+        conditional.replay_certificate(tampered)
+
+
+@pytest.mark.parametrize(
+    ("section", "field", "replacement", "message"),
+    [
+        ("statement", "container_increment", "1/200", "statement mismatch"),
+        ("statement", "channel_radius", "7/20", "statement mismatch"),
+        ("domain", "proof_parameters", {}, "domain mismatch"),
+        ("domain_audit", "channel", {}, "domain audit mismatch"),
+    ],
+)
+def test_replay_rejects_parameter_metadata_tampering(
+    tmp_path: Path,
+    section: str,
+    field: str,
+    replacement: object,
+    message: str,
+) -> None:
+    recorded = json.loads(conditional.DEFAULT_CERTIFICATE.read_text())
+    recorded[section][field] = replacement
+    tampered = tmp_path / f"tampered-{section}-{field}.cert.json"
+    tampered.write_text(conditional.render_certificate(recorded))
+    with pytest.raises(AssertionError, match=message):
         conditional.replay_certificate(tampered)
 
 

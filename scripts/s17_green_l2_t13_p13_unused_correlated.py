@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the conditional ``L2 + T13 => p13 unused`` lemma at ``delta=1/200``.
+"""Certify the conditional ``L2 + T13 => p13 unused`` lemma at ``delta=3/1000``.
 
 Let ``F`` be a contained unit square threaded by ``L2=(p9,p13)``, and let
 ``Q`` be a contained unit square in the closed ``T13=(p13,p14)`` channel.
@@ -57,17 +57,44 @@ from s17_green_adjacent_threading import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-KIND = "s17_green_l2_t13_p13_unused_full_farkas_v2"
+KIND = "s17_green_l2_t13_p13_unused_full_farkas_v3"
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-l2-t13-p13-unused-correlated.cert.json"
 )
-DELTA_EXACT = Fraction(1, 200)
-CHANNEL_RADIUS_EXACT = Fraction(7, 20)
+
+
+@dataclass(frozen=True)
+class ProofParameters:
+    delta: Fraction
+    channel_radius: Fraction
+
+
+PROOF_PARAMETERS = ProofParameters(
+    delta=Fraction(3, 1000),
+    channel_radius=Fraction(7, 25),
+)
+DELTA_EXACT = PROOF_PARAMETERS.delta
+CHANNEL_RADIUS_EXACT = PROOF_PARAMETERS.channel_radius
 DEFAULT_MAX_DEPTH = 32
 NVAR = 6
 VARIABLES = ("alpha", "beta", "tau", "zeta", "x", "y")
 AXIS_INDEXES = range(4)
 SIGNS = (-1, 1)
+
+
+def require_exact_parameters(
+    delta: Fraction,
+    channel_radius: Fraction,
+) -> ProofParameters:
+    """Reject monotonic reuse: this certificate is tied to one exact target."""
+
+    supplied = ProofParameters(delta=delta, channel_radius=channel_radius)
+    if supplied != PROOF_PARAMETERS:
+        raise AssertionError(
+            f"L2+T13 certificate parameters {supplied!r} do not equal "
+            f"{PROOF_PARAMETERS!r}"
+        )
+    return supplied
 
 
 def rational_interval(value: Fraction) -> Interval:
@@ -373,6 +400,7 @@ def tube_separator_row(
 
 
 def validate_channel_domain() -> dict[str, Any]:
+    require_exact_parameters(DELTA_EXACT, CHANNEL_RADIUS_EXACT)
     if not exact_float(DELTA_I.lo) <= DELTA_EXACT <= exact_float(DELTA_I.hi):
         raise ArithmeticError("delta interval misses the exact target")
     if not exact_float(R_RANGE.lo) <= -CHANNEL_RADIUS_EXACT:
@@ -1079,6 +1107,7 @@ def branches():
 def expected_statement() -> dict[str, Any]:
     return {
         "channel": "closed T13=(p13,p14) channel",
+        "channel_radius": str(CHANNEL_RADIUS_EXACT),
         "conclusion": ("no contained packed unit square has p13 in its interior"),
         "container_increment": str(DELTA_EXACT),
         "hypotheses": [
@@ -1122,6 +1151,11 @@ def expected_domain(max_depth: int) -> dict[str, Any]:
             "r before h before z"
         ),
         "primary_row_count": 27,
+        "proof_parameters": {
+            "channel_radius": str(CHANNEL_RADIUS_EXACT),
+            "delta": str(DELTA_EXACT),
+            "reuse_policy": "exact equality required",
+        },
         "redundant_support_rows": [
             "D-Q channel triangle eliminated, alpha and beta retained",
             (
