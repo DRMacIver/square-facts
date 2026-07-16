@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Certify the Green upper-middle clauses through ``delta=481/250000``.
+"""Certify the Green upper-middle clauses through ``delta=3/1000``.
 
 The legacy upper-middle checker deliberately forgets the correlations among
 the deformed scaffold quantities
 
 ``w=w0+delta, p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u``.
 
-One coarse independent box is still enough for the structural, weak, owner,
-and nonstrict families through ``delta=481/250000``.  It is not enough for all
-42 strict projection charts.  This checker covers those charts by eleven exact
-``Q(sqrt(2))`` endpoint slabs: the previous eight through the outer scalar
-ceiling, followed by three exact tail slabs.  Square-root endpoints are enclosed
-by an exact integer bisection; no floating-point value participates even in
-locating the bracket.
+One coarse independent box is still enough for the structural, owner, and
+nonstrict families through ``delta=3/1000``.  It is not enough for either all
+42 strict projection charts or the twelve weak charts.  This checker covers
+both families by seventeen exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
+endpoints are enclosed by an exact integer bisection; no floating-point value
+participates even in locating the bracket.
 
 The upper ``L1`` wall has coordinate ``y0+eta``, where
 ``eta=delta+3*(t0-t)``.  Every projection target is nondecreasing in that
@@ -72,7 +71,7 @@ import s17_green_upper_middle_perturbation as base  # noqa: E402
 Q = base.Q
 Interval = base.Interval
 OUTER_CEILING_INCREMENT = Fraction(712_759_441, 500_000_000_000)
-MAX_INCREMENT = Fraction(481, 250_000)
+MAX_INCREMENT = Fraction(3, 1_000)
 SLAB_ENDPOINTS = (
     Fraction(0),
     Fraction(1, 5_000),
@@ -85,10 +84,16 @@ SLAB_ENDPOINTS = (
     OUTER_CEILING_INCREMENT,
     Fraction(3, 2_000),
     Fraction(17, 10_000),
+    Fraction(481, 250_000),
+    Fraction(21, 10_000),
+    Fraction(23, 10_000),
+    Fraction(1, 400),
+    Fraction(27, 10_000),
+    Fraction(29, 10_000),
     MAX_INCREMENT,
 )
 SQRT_DECIMAL_PLACES = 40
-KIND = "s17_green_upper_middle_correlated_range_v5"
+KIND = "s17_green_upper_middle_correlated_range_v6"
 THEOREM_SCOPE = (
     f"bottom-anchored deformed Green scaffold for 0 <= delta <= "
     f"{MAX_INCREMENT}; L1 upper loss and R1 upper loss"
@@ -374,8 +379,15 @@ def audit_symbolic_correlations() -> dict[str, str]:
     a = 1 - u
     boundary = (a + 1) * z**2 - 2 * t * z + (1 - a)
     derivative = (1 - z**2) * (1 - w / p) / 2 + z * (1 + w / p)
+    p13_cap_gap = z * (p - w) - (1 - z**2) * (1 - (p + w) / 2)
+    p13_cap_derivative = (
+        (1 - z**2) / 2
+        - z
+        - ((1 - z**2) / 2 + z) * w / p
+    )
 
     assert sp.simplify(sp.diff(boundary, w) - derivative) == 0
+    assert sp.simplify(sp.diff(p13_cap_gap, w) - p13_cap_derivative) == 0
     assert sp.simplify(t**2 + u**2 - 1) == 0
     assert sp.simplify(t**2 - a * u - a) == 0
 
@@ -385,6 +397,10 @@ def audit_symbolic_correlations() -> dict[str, str]:
         "derivative": (
             "dF_z/dw=(1-z^2)(1-w/p)/2+z(1+w/p)>0 "
             "for -1<w<0 and 0<z<1"
+        ),
+        "p13_cap_gap": "G_z=z*(p-w)-(1-z^2)*(1-(p+w)/2)",
+        "p13_cap_derivative": (
+            "dG_z/dw=(1-z^2)/2-z-((1-z^2)/2+z)*w/p"
         ),
         "owner_identity": "t^2-a*u=a>0",
     }
@@ -420,13 +436,21 @@ def audit_correlated_angle_domain() -> dict[str, object]:
     assert independent_upper.lo.sign() < 0
 
     interior = -_boundary_value(Fraction(3, 5))
-    p13 = -(
-        base.A * (1 - base.P13_CAP * base.P13_CAP)
-        - base.T * (2 * base.P13_CAP)
+    cap = base.P13_CAP
+    cap_constant = (1 - cap * cap) * Fraction(1, 2) - cap
+    cap_w_coefficient = (1 - cap * cap) * Fraction(1, 2) + cap
+    assert cap_constant > 0
+    assert cap_w_coefficient > 0
+    # For G=2*z*t-(1-z^2)*a the symbolic identity above gives
+    # G'=cap_constant-cap_w_coefficient*w/p.  Thus G'>0 because w<0<p,
+    # and its exact minimum is the undeformed endpoint below.
+    p13_minimum = (
+        base.T0 * (2 * cap) - base.A0 * (1 - cap * cap)
     )
+    assert p13_minimum.sign() > 0
     remaining = {
         "threaded_interior_inside": interior,
-        "p13_cap_negative": p13,
+        "p13_cap_correlated_minimum": Interval.coerce(p13_minimum),
         "one_minus_t": 1 - base.T,
         "owner_identity_box": base.T * base.T - base.A * base.U,
     }
@@ -456,6 +480,13 @@ def audit_correlated_angle_domain() -> dict[str, object]:
             "lower_endpoint": base.interval_record(independent_lower),
             "upper_endpoint": base.interval_record(independent_upper),
             "purpose": "diagnostic only; lower endpoints are negative",
+        },
+        "p13_cap_correlation": {
+            "cap": str(cap),
+            "derivative": symbolic["p13_cap_derivative"],
+            "positive_constant_term": str(cap_constant),
+            "positive_negative_w_coefficient": str(cap_w_coefficient),
+            "minimum_at_delta_zero": base.quadratic_record(p13_minimum),
         },
         "remaining_interval_checks": {
             name: base.interval_record(value) for name, value in remaining.items()
@@ -540,22 +571,19 @@ def _worker_payload(
             raise ValueError("projection worker requires a slab index")
         slab = slab_constants(slab_index)
         with installed_projection_slab(slab_index):
-            audit = base.audit_strict_projection()
+            projection = base.audit_strict_projection()
+            weak_p, weak_sum = base.audit_weak()
         record = slab.record()
         record["wall"] = "L1 upper wall (pointwise worst for R1)"
-        record["audit"] = _audit_record(audit)
+        record["audit"] = _audit_record(projection)
+        record["weak_p_support"] = _audit_record(weak_p)
+        record["weak_contradiction"] = _audit_record(weak_sum)
         return {"projection_slab": record}
     if slab_index is not None:
         raise ValueError("slab index is valid only for projection workers")
     with installed_range():
         if family == "structural":
             return {"structural": _audit_record(base.audit_structural())}
-        if family == "weak":
-            weak_p, weak_sum = base.audit_weak()
-            return {
-                "weak_p_support": _audit_record(weak_p),
-                "weak_contradiction": _audit_record(weak_sum),
-            }
     raise ValueError(family)
 
 
@@ -596,7 +624,7 @@ def _strict_audit_records(
     strict: dict[str, object],
 ) -> list[tuple[str, dict[str, object]]]:
     records: list[tuple[str, dict[str, object]]] = []
-    for name in ("structural", "weak_p_support", "weak_contradiction"):
+    for name in ("structural",):
         record = strict[name]
         if not isinstance(record, dict):
             raise TypeError(type(record))
@@ -605,9 +633,17 @@ def _strict_audit_records(
     if not isinstance(slabs, list):
         raise TypeError(type(slabs))
     for slab in slabs:
-        if not isinstance(slab, dict) or not isinstance(slab.get("audit"), dict):
+        if not isinstance(slab, dict):
             raise TypeError(type(slab))
-        records.append((f"projection_slab_{slab['slab_index']}", slab["audit"]))
+        for family, key in (
+            ("projection", "audit"),
+            ("weak_p_support", "weak_p_support"),
+            ("weak_contradiction", "weak_contradiction"),
+        ):
+            audit = slab.get(key)
+            if not isinstance(audit, dict):
+                raise TypeError(type(audit))
+            records.append((f"{family}_slab_{slab['slab_index']}", audit))
     return records
 
 
@@ -643,10 +679,11 @@ def _transcript_sha256(
 
 @functools.lru_cache(maxsize=1)
 def generate_certificate() -> dict[str, object]:
-    """Regenerate the exact eleven-slab upper-middle manifest."""
+    """Regenerate the exact seventeen-slab upper-middle manifest."""
 
-    # Each projection fold has a large temporary exact tensor.  Sequential
-    # subprocesses guarantee that it is released before the next slab.
+    # Each slab fold has a large temporary exact tensor.  Sequential
+    # subprocesses guarantee that it is released before the next slab.  The
+    # weak charts run in the same exact slab before that worker exits.
     projection_slabs: list[dict[str, object]] = []
     for index in range(len(SLAB_ENDPOINTS) - 1):
         payload = _run_worker("projection", index)
@@ -656,8 +693,7 @@ def generate_certificate() -> dict[str, object]:
         projection_slabs.append(slab)
 
     strict_records: dict[str, object] = {"projection_slabs": projection_slabs}
-    for family in ("structural", "weak"):
-        strict_records.update(_run_worker(family))
+    strict_records.update(_run_worker("structural"))
 
     range_partition = audit_exact_slab_partition()
     wall_monotonicity = audit_wall_monotonicity()
@@ -784,9 +820,10 @@ def replay_certificate(path: Path = DEFAULT_CERTIFICATE) -> ReplaySummary:
         projection_slabs=int(summary["slab_count"]),
         projection_chart_replays=int(summary["total_chart_replays"]),
         structural_charts=int(strict["structural"]["charts"]),
-        weak_charts=(
-            int(strict["weak_p_support"]["charts"])
-            + int(strict["weak_contradiction"]["charts"])
+        weak_charts=sum(
+            int(slab[key]["charts"])
+            for slab in strict["projection_slabs"]
+            for key in ("weak_p_support", "weak_contradiction")
         ),
         minimum_strict_margin=(-largest).to_float(),
         transcript_sha256=str(recorded["transcript_sha256"]),
@@ -805,7 +842,7 @@ def main() -> None:
     parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument(
         "--worker",
-        choices=("structural", "weak", "projection"),
+        choices=("structural", "projection"),
         help=argparse.SUPPRESS,
     )
     parser.add_argument("--slab-index", type=int, help=argparse.SUPPRESS)
