@@ -9,10 +9,10 @@ A useful-scale concrete improvement is now proved:
 \[
  L_0:=\frac{40\sqrt2+19}{17}=4.445208382054341\ldots,
 \qquad
- \delta_*:=\frac3{2000}=0.0015,
+ \delta_*:=\frac{481}{250000}=0.001924,
  \qquad
  \boxed{s(17)>L_0+\delta_*
- =4.446708382054341\ldots}.
+ =4.447132382054341\ldots}.
 \]
 
 [Friedman's 2009 survey](https://doi.org/10.37236/28) records the non-strict
@@ -33,10 +33,11 @@ The certified quantitative ladder is now:
 | \(1/10{,}000=10^{-4}\) | \(4.445308382054341\ldots\) | exact conditional co-hit and correlated upper-middle tangent |
 | \(1/1000\) | \(4.446208382054341\ldots\) | first milliscale theorem |
 | \(\delta_{\rm old}:=712759441/500000000000\) | \(4.446633900936341291\ldots\) | last certified rung of the old single-point outer package |
-| \(3/2000\) | \(4.446708382054341\ldots\) | current theorem; disjunctive outer replacement and three post-outer repairs |
+| \(3/2000\) | \(4.446708382054341\ldots\) | first rung beyond the old outer scalar ceiling |
+| \(481/250000\) | \(4.447132382054341\ldots\) | current theorem; enlarged channel domain and near-maximal endpoint-loss certificates |
 
 Each row was separately assembled and replayed before promotion.  In
-particular, the last two rows are not extrapolations from margins at
+particular, the last three rows are not extrapolations from margins at
 \(1/1000\).
 
 The successful idea is a quantitative, orientation-sensitive
@@ -123,15 +124,29 @@ deformed-scaffold theorem is incomparably stronger.
 
 ### Working numerical ceilings and next step
 
-The current proof target is no longer \(1/1000\); that rung and the larger
-old-package rung \(\delta_{\rm old}\) are certified history.  The next useful
-attack is to enlarge every target-sensitive certificate together, with early
-attention to the extra \(T13\Rightarrow p_{13}\) loss and the inherited
-\(T12\Rightarrow p_{13}\) loss.  Numerical root localization places both
-next failures near increment \(0.001924\).  This is working numerical
-evidence only: no value beyond \(3/2000\) should be quoted as a lower bound
-until a single rational target has passed the full manifest and certificate
-replay.
+The full theorem replay now passes at \(\delta_*=481/250000\).  This lies only
+about \(5.4\times10^{-8}\) below the first genuine endpoint-loss obstruction.
+For the inherited \(T12\Rightarrow p_{13}\) lemma, the governing scalar root
+is numerically bracketed by
+\[
+ 0.001924054<\delta_{T12}<0.001924055,
+\]
+and at \(\delta=0.0019241\) an outward-interval witness has every relevant
+strict slack positive.  Thus deeper subdivision of the same lemma cannot
+produce a meaningful next rung.
+
+The best next local attack is a correlated replacement.  A scratch
+solver-free certificate already proves, uniformly through \(\delta=1/200\),
+\[
+ L2+T13\Longrightarrow p_{13}\text{ is unused}.
+\]
+It retains the shared translations and all three pairwise separating-axis
+conditions for the owner and the two empty squares; all 512 branches close
+with minimum margin greater than \(7.4\times10^{-6}\).  This can replace the
+unconditional extra \(T13\Rightarrow p_{13}\) loss because every one of the
+85 rows needing that final repair contains \(L2\).  It is not yet a theorem
+dependency: the remaining live task is to replace the genuinely false
+inherited \(T12\Rightarrow p_{13}\) loss by a similarly correlated charge.
 
 The old outer scalar is now a diagnosed dead end, not a live bottleneck.  Its
 zero is rigorously bracketed by
@@ -329,7 +344,7 @@ note, while the finite audits and ledgers are in the listed replay scripts.
 | Post-outer geometric repairs | Separate certificates prove \(L0+R0\Rightarrow p_2\) unused, its inverted \(L2+R2\Rightarrow p_{13}\) unused form, and the extra loss \(T13\Rightarrow p_{13}\) in addition to its inherited \(p_{14}\) loss. |
 | Deformed carrier graph | Seventeen mesh and eight wall tangent types yield five necessary shared-label pairs, a subset of the old six-pair over-relaxation.  Tangential slide does not affect inward normals or the common open carrier segment.  All 10,339 conservative sets are path forests with endpoint surplus at least one. |
 | Post-outer deformed ledger | With the disjunctive \(R0,L2\) clauses, the four cumulative stages have failure counts \(291\to123\to85\to0\) over the same 366,084 rows.  The three certified repairs are added in the order \(L0+R0\), \(L2+R2\), then extra \(T13\) loss. |
-| Concrete deformed bound | The theorem assembler checks ten certificate manifests against the ledger and replays the complete chain.  The ledger forces \(U+R\ge E\), contradicting \(E=U+R+1\).  Compact attainment therefore gives \(s(17)>L_0+3/2000=4.446708382054341\ldots\). |
+| Concrete deformed bound | The theorem assembler checks ten certificate manifests against the ledger and replays the complete chain.  The ledger forces \(U+R\ge E\), contradicting \(E=U+R+1\).  Compact attainment therefore gives \(s(17)>L_0+481/250000=4.447132382054341\ldots\). |
 | Minimum-side physical stress | After freezing frames and minimizing the side, a normalized LP stress is supported only on physical contacts, and some positive-stress component joins opposite walls. |
 | Augmented route work | At \(L_0\), some labelled scalar-flow route satisfies \(\widetilde W(P)\leq L_0\), hence has three or four contact edges. |
 | Four-route monotonicity | Every four-square opposite-wall physical route at \(L\geq L_0\) advances strictly across the container and its union is an ordered compact crosscut. |
@@ -862,7 +877,7 @@ The chord deficit is
 \]
 Thus the two endpoint clearances and the angle still form a three-scalar
 chart.  At \(\delta=\delta_*\), the exact audit gives
-\(|r|<0.190645<1/5\).
+\(|r|<0.215928<27/125\).
 
 The two top-loss proofs now retain this chart rather than enclosing channel
 centre and orientation independently.  Put
@@ -944,7 +959,7 @@ closed by exact analytic identities and strict ownership.
 The augmented boundary classification is also complete at the target.
 The deformed 18-face triangulation keeps its 17 unit edges and six defect
 edges, while every top-row chord has length at least
-\(1-2\eta=0.993764115449\ldots>m_x>u\).  Hence a top-cap square can use
+\(1-2\eta=0.992000469308\ldots>m_x>u\).  Hence a top-cap square can use
 only the two unit gaps.  The equality audit routes axis-aligned length-one
 sections to the old mesh carriers and all non-axis cap contacts, including
 zero clearance, to the closed \(T12/T13\) families.  The bottom, side, and
@@ -964,7 +979,7 @@ The theorem-level replay therefore has no residual assumption.  It checks
 the package manifests, closes all 366,084 rows, and combines
 \(U+R\ge E\) with \(E=U+R+1\).  Compact attainment gives the promoted bound
 \[
- s(17)>L_0+\delta_*=4.446708382054341\ldots.
+ s(17)>L_0+\delta_*=4.447132382054341\ldots.
 \]
 
 The fixed lower-left scaffold with five new top/right channels is retired as
@@ -1127,12 +1142,13 @@ rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_four_center_kite_obstruction.log
 ~~~
 
-The endpoint proof and the \(3/2000\) deformation theorem are complete.  The
-next local work is to extend the extra \(T13\) and inherited \(T12\) loss
-certificates toward the numerically indicated \(0.001924\) scale and then
-rerun every target-sensitive package at one rational increment.  The
-stressed-route fallback remains unfinished and should be resumed only for a
-substantially larger explicit bound or an independent proof: it would require
-terminalizing every cheap labelled four- and five-square route in the closed
-endpoint families, or a stronger stress/incidence reduction that removes the
-surviving route boxes.
+The endpoint proof and the \(481/250000\) deformation theorem are complete.
+The next local work is to promote the conditional \(L2+T13\) unused-point
+certificate, then find a charge replacement for the inherited \(T12\) loss
+which genuinely fails just above the current target.  Only after that repair
+should the full stack be pushed toward the classification ceiling near
+\(0.0050480663\).  The stressed-route fallback remains unfinished and should
+be resumed only for a substantially larger explicit bound or an independent
+proof: it would require terminalizing every cheap labelled four- and
+five-square route in the closed endpoint families, or a stronger
+stress/incidence reduction that removes the surviving route boxes.

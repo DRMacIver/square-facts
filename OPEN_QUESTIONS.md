@@ -892,19 +892,23 @@ open cells.
 The active \(s(17)\) proof project is now documented separately in
 `doc/s17_lower_bound_research_state.md`.  It proves the concrete bound
 \[
-s(17)>\frac{40\sqrt2+19}{17}+\frac3{2000}
-     =4.446708382054341\ldots
+s(17)>\frac{40\sqrt2+19}{17}+\frac{481}{250000}
+     =4.447132382054341\ldots
 \]
 by a deformed Green scaffold.  The old single-point \(R0\) and \(L2\) outer
 implications genuinely fail beyond their scalar ceiling near
 \(0.001425518882\); the promoted proof bypasses them with disjunctive losses
 and three separately certified repairs.  Its post-outer finite ledger closes
-in the sequence \(291\to123\to85\to0\) over 366,084 rows.  The next live
-certificate bottlenecks are the extra \(T13\) endpoint loss and the \(T12\)
-loss, both numerically near increment \(0.001924\); the present two-channel
+in the sequence \(291\to123\to85\to0\) over 366,084 rows.  The inherited
+\(T12\Rightarrow p_{13}\) loss genuinely fails just above increment
+\(0.001924054\), so subdivision of the current lemma cannot produce the next
+rung.  A scratch solver-free certificate supplies one new correlation:
+\(L2+T13\Rightarrow p_{13}\) unused uniformly through increment \(1/200\).
+This can replace the extra \(T13\) loss in the ledger, but a new charge for
+the failing \(T12\) branch is still required.  The present two-channel
 classification has its first structural ceiling at
-\(0.0050480663\ldots\).  These numerical ceilings are working evidence, not
-promoted bounds.  The material below records older side-\(4.6\) local
+\(0.0050480663\ldots\).  Values beyond \(481/250000\) remain working targets,
+not promoted bounds.  The material below records older side-\(4.6\) local
 experiments and dead ends.  Files under `continuity-work/` are historical data
 sources for those experiments, not the home or authoritative state of the
 \(s(17)\) project.
