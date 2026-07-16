@@ -902,11 +902,16 @@ and three separately certified repairs.  Its post-outer finite ledger closes
 in the sequence \(291\to123\to85\to0\) over 366,084 rows.  The inherited
 \(T12\Rightarrow p_{13}\) loss genuinely fails just above increment
 \(0.001924054\), so subdivision of the current lemma cannot produce the next
-rung.  A scratch solver-free certificate supplies one new correlation:
-\(L2+T13\Rightarrow p_{13}\) unused uniformly through increment \(1/200\).
-This can replace the extra \(T13\) loss in the ledger, but a new charge for
-the failing \(T12\) branch is still required.  The present two-channel
-classification has its first structural ceiling at
+rung.  A promoted solver-free certificate supplies one new correlation:
+\(L2+T13\Rightarrow p_{13}\) unused uniformly through increment \(1/200\),
+with all 512 SAT branches closed and minimum margin
+\(4.61593764933\times10^{-6}\).  The leading next-rung candidate targets
+increment \(3/1000\): replace the failing implication by
+\(T12\Rightarrow(p_{12}\text{ lost})\lor(p_{13}\text{ lost})\), and in the
+singleton-\(p_{13}\) branch prove that simultaneous \(L1+T12\) makes
+\(p_{10}\) unused.  The exact finite ledger closes under these assumptions,
+but their geometric certificates are still in progress.  The present
+two-channel classification has its first structural ceiling at
 \(0.0050480663\ldots\).  Values beyond \(481/250000\) remain working targets,
 not promoted bounds.  The material below records older side-\(4.6\) local
 experiments and dead ends.  Files under `continuity-work/` are historical data

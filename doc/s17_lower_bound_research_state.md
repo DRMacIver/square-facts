@@ -135,18 +135,41 @@ and at \(\delta=0.0019241\) an outward-interval witness has every relevant
 strict slack positive.  Thus deeper subdivision of the same lemma cannot
 produce a meaningful next rung.
 
-The best next local attack is a correlated replacement.  A scratch
-solver-free certificate already proves, uniformly through \(\delta=1/200\),
+The best next local attack is a correlated replacement.  A promoted
+solver-free certificate proves, uniformly through \(\delta=1/200\),
 \[
  L2+T13\Longrightarrow p_{13}\text{ is unused}.
 \]
 It retains the shared translations and all three pairwise separating-axis
-conditions for the owner and the two empty squares; all 512 branches close
-with minimum margin greater than \(7.4\times10^{-6}\).  This can replace the
-unconditional extra \(T13\Rightarrow p_{13}\) loss because every one of the
-85 rows needing that final repair contains \(L2\).  It is not yet a theorem
-dependency: the remaining live task is to replace the genuinely false
-inherited \(T12\Rightarrow p_{13}\) loss by a similarly correlated charge.
+conditions for the owner and the two empty squares.  All 512 branches close
+in 78,462 nodes with minimum margin
+\(4.61593764933\times10^{-6}\).  Exact centre/sign tests, solver-free replay,
+byte-exact regeneration, and tamper rejection protect the corrected
+certificate.  This can replace the unconditional extra
+\(T13\Rightarrow p_{13}\) loss because every one of the 85 rows needing that
+final repair contains \(L2\).  It is deliberately not yet wired into the
+current theorem assembler: the remaining live task is to replace the
+genuinely false inherited \(T12\Rightarrow p_{13}\) loss by a correlated
+charge and then change both finite inputs together.
+
+The first concrete post-ceiling candidate targets \(\delta=3/1000\), hence
+side \(4.448208382054341\ldots\).  Its proposed two-part replacement is
+\[
+ \begin{split}
+ T12&\Longrightarrow p_{12}\text{ lost or }p_{13}\text{ lost},\\
+ L1+T12+(p_{13}\text{ singleton})
+   &\Longrightarrow p_{10}\text{ unused}.
+ \end{split}
+\]
+The exact finite ledger proves that these two statements, together with the
+promoted \(L2+T13\) lemma, close every row.  Numerical probes support the
+first statement through \(0.003\) but find a genuine three-square escape
+between \(0.003\) and \(0.004\).  For the second, a \(T12\), singleton
+\(p_{13}\)-owner, and separate \(p_{10}\)-owner can coexist at \(0.003\), so
+the \(L1\) hypothesis is essential; inserting an \(L1\) square into the
+tight parallel-owner escape produces large overlap.  These are working
+claims, not certified theorem inputs.  The next proof task is an exact
+multi-owner interval--Farkas treatment of both statements.
 
 The old outer scalar is now a diagnosed dead end, not a live bottleneck.  Its
 zero is rigorously bracketed by
@@ -271,6 +294,9 @@ inequality.  No torque qualification is used in this reduction.
 | Two-tube unused-point certificate | `doc/certificates/s17-green-l0-r0-p2-unused-correlated.cert.json` |
 | Extra \(T13\Rightarrow p_{13}\) loss checker | `scripts/s17_green_t13_p13_loss_correlated.py` |
 | Extra-\(T13\)-loss certificate | `doc/certificates/s17-green-t13-p13-loss-correlated.cert.json` |
+| Conditional \(L2+T13\Rightarrow p_{13}\) unused checker | `scripts/s17_green_l2_t13_p13_unused_correlated.py` |
+| Conditional \(L2+T13\) certificate | `doc/certificates/s17-green-l2-t13-p13-unused-correlated.cert.json` |
+| Conditional \(L2+T13\) replay | `make verify-s17-green-l2-t13-p13-unused` |
 | Uniform deformed adjacent-tube replay | `make verify-s17-green-adjacent-threading-perturbation` |
 | Uniform adjacent-tube certificate | `doc/certificates/s17-green-adjacent-threading-perturbation.cert.json` |
 | Retained outer-package replay | `make verify-s17-green-deformed-outer-packages` |
@@ -342,6 +368,7 @@ note, while the finite audits and ledgers are in the listed replay scripts.
 | Retained deformed outer package | Uniform proofs retain exactly \(L0\Rightarrow p_1\), \(R2\Rightarrow p_{14}\), and the two closed-doubleton exclusions.  This package deliberately omits the failed single-point \(R0\) and \(L2\) losses. |
 | Disjunctive outer replacement | A correlation-preserving interval--Farkas certificate proves \(R0\Rightarrow(p_2\text{ lost})\lor(p_1\text{ lost})\).  Exact scaffold inversion gives \(L2\Rightarrow(p_{13}\text{ lost})\lor(p_{14}\text{ lost})\). |
 | Post-outer geometric repairs | Separate certificates prove \(L0+R0\Rightarrow p_2\) unused, its inverted \(L2+R2\Rightarrow p_{13}\) unused form, and the extra loss \(T13\Rightarrow p_{13}\) in addition to its inherited \(p_{14}\) loss. |
+| Future conditional \(L2+T13\) repair | A standalone solver-free certificate, uniform through \(\delta=1/200\), proves that simultaneous \(L2\) and \(T13\) empty squares force \(p_{13}\) unused.  Its 512 SAT branches retain all three pairwise separations and close with minimum margin \(4.61593764933\times10^{-6}\).  It is ready to replace the extra unconditional \(T13\) loss once the failing \(T12\) branch also has a sound replacement. |
 | Deformed carrier graph | Seventeen mesh and eight wall tangent types yield five necessary shared-label pairs, a subset of the old six-pair over-relaxation.  Tangential slide does not affect inward normals or the common open carrier segment.  All 10,339 conservative sets are path forests with endpoint surplus at least one. |
 | Post-outer deformed ledger | With the disjunctive \(R0,L2\) clauses, the four cumulative stages have failure counts \(291\to123\to85\to0\) over the same 366,084 rows.  The three certified repairs are added in the order \(L0+R0\), \(L2+R2\), then extra \(T13\) loss. |
 | Concrete deformed bound | The theorem assembler checks ten certificate manifests against the ledger and replays the complete chain.  The ledger forces \(U+R\ge E\), contradicting \(E=U+R+1\).  Compact attainment therefore gives \(s(17)>L_0+481/250000=4.447132382054341\ldots\). |
@@ -1142,11 +1169,12 @@ rg -n "LaTeX Warning|Undefined control|Overfull|Underfull|multiply defined" \
   build/s17_four_center_kite_obstruction.log
 ~~~
 
-The endpoint proof and the \(481/250000\) deformation theorem are complete.
-The next local work is to promote the conditional \(L2+T13\) unused-point
-certificate, then find a charge replacement for the inherited \(T12\) loss
-which genuinely fails just above the current target.  Only after that repair
-should the full stack be pushed toward the classification ceiling near
+The endpoint proof, the \(481/250000\) deformation theorem, and the standalone
+conditional \(L2+T13\) unused-point certificate are complete.  The next local
+work is to certify the two-part \(T12\) escape repair above at the concrete
+target \(\delta=3/1000\), install all three correlated changes in a new finite
+ledger, and replay the full theorem stack.  Only after that repair should the
+same stack be pushed toward the classification ceiling near
 \(0.0050480663\).  The stressed-route fallback remains unfinished and should
 be resumed only for a substantially larger explicit bound or an independent
 proof: it would require terminalizing every cheap labelled four- and
