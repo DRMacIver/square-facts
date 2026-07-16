@@ -4,7 +4,7 @@
 This is the range version of :mod:`s17_green_t12_l1_cohit_correlated`.
 It proves the same deliberately strong relaxation uniformly for
 
-    0 <= delta <= 31/10000.
+    0 <= delta <= 7/2000.
 
 The exact channel triangle and L1 centre rectangle are eliminated before
 the two-variable owner Farkas LP.  The scaffold quantities are enclosed by
@@ -34,7 +34,7 @@ import sympy as sp
 import s17_green_t12_l1_cohit_correlated as core
 
 
-KIND = "s17_green_t12_l1_cohit_correlated_range_farkas_v3"
+KIND = "s17_green_t12_l1_cohit_correlated_range_farkas_v4"
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT
@@ -42,8 +42,8 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-t12-l1-cohit-correlated-range.cert.json"
 )
-DEFAULT_MAXIMUM_INCREMENT = Fraction(31, 10000)
-DEFAULT_CHANNEL_RADIUS = Fraction(7, 25)
+DEFAULT_MAXIMUM_INCREMENT = Fraction(7, 2000)
+DEFAULT_CHANNEL_RADIUS = Fraction(9, 40)
 DEFAULT_R_PARTITION_DEPTH = 3
 DEFAULT_MAXIMUM_DEPTH = 23
 SPLIT_COORDINATES = ("r", "a", "z")
@@ -144,6 +144,11 @@ def validate_range_identities() -> dict[str, str]:
     assert sp.simplify(sp.diff(long_diagonal, ell) + ell / long_diagonal) == 0
     assert sp.simplify(sp.diff(zmax, ell) - 1 / (ell**3 * zmax)) == 0
 
+    x = sp.symbols("x", nonnegative=True)
+    angular_cost = sp.sqrt(2 - x) + x / 2 - sp.sqrt(2)
+    angular_cost_derivative = sp.Rational(1, 2) - 1 / (2 * sp.sqrt(2 - x))
+    assert sp.simplify(sp.diff(angular_cost, x) - angular_cost_derivative) == 0
+
     root_two = sp.sqrt(2)
     t0 = (12 + 2 * root_two) / 17
     lambda0 = (40 * root_two + 19) / 17
@@ -158,6 +163,9 @@ def validate_range_identities() -> dict[str, str]:
         "long_diagonal": "sqrt(4-ell^2) increases",
         "eta": "deta/dw=1+3(1+w/p)/2>0 and eta(0)=0",
         "zmax": "sqrt(1-ell^-2) decreases",
+        "channel_angular_cost": (
+            "A'(x)=1/2-1/(2*sqrt(2-x))>0 for 0<=x<1"
+        ),
     }
 
 
@@ -189,10 +197,15 @@ def validate_range_domain(
         raise ArithmeticError("L1 long diagonal is not uniformly longer")
 
     radius_square = parameters.channel_radius**2
-    angle_rhs = (
-        6 + 4 * core.exact_float(core.SQRT2.hi)
-    ) * core.exact_float(geometry.eta.hi)
-    if radius_square <= angle_rhs:
+    radius_x = core.Interval(0.0, core.upper_float(radius_square))
+    radius_p = core.sqrt_interval(core.TWO - radius_x)
+    angular_cost_derivative = core.HALF - core.ONE / (core.TWO * radius_p)
+    if angular_cost_derivative.lo <= 0.0:
+        raise ArithmeticError("channel angular cost is not increasing")
+    boundary = core.channel_terms(
+        geometry, core.rational_interval(parameters.channel_radius)
+    ).remaining
+    if boundary.hi >= 0.0:
         raise ArithmeticError("channel radius does not cover the delta range")
     kappa_lower = (1 - radius_square) / 2
     if kappa_lower <= 0:
@@ -226,7 +239,11 @@ def validate_range_domain(
         },
     }
     return {
-        "angle_bound_reserve": float(radius_square - angle_rhs),
+        "angle_bound_reserve": -boundary.hi,
+        "channel_angular_cost_derivative": interval_hex(
+            angular_cost_derivative
+        ),
+        "channel_boundary_remaining": interval_hex(boundary),
         "channel_radius": str(parameters.channel_radius),
         "delta_interval": ["0", str(parameters.maximum_increment)],
         "endpoint_hulls": endpoint_hulls,
