@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify same- and adjacent-tube exclusion for the deformed Green set.
 
-For ``0 <= delta <= 7/2000`` the deformed scaffold has unit-circle
+For ``0 <= delta <= 19/5000`` the deformed scaffold has unit-circle
 parameters
 
     w = w0 + delta,  p = sqrt(2-w^2),
@@ -50,7 +50,7 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-adjacent-threading-perturbation.cert.json"
 )
 DEFAULT_SPLITS = 8
-MAX_INCREMENT = Fraction(7, 2000)
+MAX_INCREMENT = Fraction(19, 5000)
 ANGLE_CAP_EXACT = Fraction(3, 20)
 AXIS_NAMES = ("n0", "s0", "n1", "s1")
 TUBE_LABELS = ("L0", "L1", "L2", "R0", "R1", "R2")
