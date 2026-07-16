@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the conditional ``L2 + T13 => p13 unused`` lemma at ``delta=31/10000``.
+"""Certify the conditional ``L2 + T13 => p13 unused`` lemma at ``delta=7/2000``.
 
 Let ``F`` be a contained unit square threaded by ``L2=(p9,p13)``, and let
 ``Q`` be a contained unit square in the closed ``T13=(p13,p14)`` channel.
@@ -37,6 +37,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
@@ -54,6 +55,7 @@ from s17_green_adjacent_threading import (
     sqrt_interval,
     up,
 )
+from s17_green_deformed_target import channel_radius_cover_reserve
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,8 +72,8 @@ class ProofParameters:
 
 
 PROOF_PARAMETERS = ProofParameters(
-    delta=Fraction(31, 10000),
-    channel_radius=Fraction(7, 25),
+    delta=Fraction(7, 2000),
+    channel_radius=Fraction(9, 40),
 )
 DELTA_EXACT = PROOF_PARAMETERS.delta
 CHANNEL_RADIUS_EXACT = PROOF_PARAMETERS.channel_radius
@@ -411,15 +413,18 @@ def validate_channel_domain() -> dict[str, Any]:
         raise ArithmeticError("target top slack is not positive")
     if exact_float(ETA.hi) >= 4 * DELTA_EXACT:
         raise ArithmeticError("failed to prove eta<4*delta")
-    radius_square = CHANNEL_RADIUS_EXACT**2
-    angle_rhs = (6 + 4 * exact_float(SQRT2.hi)) * exact_float(ETA.hi)
-    if radius_square <= angle_rhs:
+    cover_reserve = channel_radius_cover_reserve(
+        DELTA_EXACT, CHANNEL_RADIUS_EXACT
+    )
+    if not bool(cover_reserve > 0):
         raise ArithmeticError("channel radius does not cover every T13 angle")
+    radius_square = CHANNEL_RADIUS_EXACT**2
     kappa_lower = (1 - radius_square) / 2
     if kappa_lower <= 0:
         raise ArithmeticError("channel kappa can vanish")
     return {
-        "angle_bound_reserve": float(radius_square - angle_rhs),
+        "channel_cover_method": "exact monotone angular cost A(r^2)",
+        "exact_channel_cover_reserve": float(sp.N(cover_reserve, 18)),
         "channel_reduced_interval": [
             str(-CHANNEL_RADIUS_EXACT),
             str(CHANNEL_RADIUS_EXACT),
@@ -1190,6 +1195,63 @@ def transcript_sha256(records: list[list[Any]]) -> str:
     return hashlib.sha256(payload.encode("ascii")).hexdigest()
 
 
+def generate_record_batch(
+    selected: list[tuple[int, Any]],
+    root: Box,
+    max_depth: int,
+) -> list[list[Any]]:
+    """Generate a small branch batch in a disposable optimizer process."""
+
+    if not selected:
+        return []
+    if not hasattr(os, "fork"):
+        return [
+            [index, branch, generate_tree(root, branch, max_depth)]
+            for index, branch in selected
+        ]
+
+    read_fd, write_fd = os.pipe()
+    process_id = os.fork()
+    if process_id == 0:  # pragma: no cover - checked through parent generation
+        os.close(read_fd)
+        try:
+            payload: dict[str, Any] = {
+                "ok": [
+                    [index, branch, generate_tree(root, branch, max_depth)]
+                    for index, branch in selected
+                ]
+            }
+        except BaseException as error:
+            payload = {"error": f"{type(error).__name__}: {error}"}
+        data = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode()
+        try:
+            while data:
+                written = os.write(write_fd, data)
+                data = data[written:]
+        finally:
+            os.close(write_fd)
+        os._exit(0)
+
+    os.close(write_fd)
+    chunks: list[bytes] = []
+    while True:
+        chunk = os.read(read_fd, 65_536)
+        if not chunk:
+            break
+        chunks.append(chunk)
+    os.close(read_fd)
+    _, status = os.waitpid(process_id, 0)
+    if status != 0:
+        raise RuntimeError(f"L2+T13 generation worker exited with status {status}")
+    payload = json.loads(b"".join(chunks))
+    if "error" in payload:
+        raise RuntimeError(str(payload["error"]))
+    records = payload["ok"]
+    if not isinstance(records, list):
+        raise TypeError(type(records))
+    return records
+
+
 def generate_certificate(max_depth: int = DEFAULT_MAX_DEPTH) -> dict[str, Any]:
     domain_audit = {
         "channel": channel.validate_domain(),
@@ -1197,9 +1259,15 @@ def generate_certificate(max_depth: int = DEFAULT_MAX_DEPTH) -> dict[str, Any]:
     }
     identities = exact_identities()
     root = Box(channel.R_RANGE, tube.H_RANGE, tube.Z_RANGE)
+    indexed_branches = list(enumerate(branches()))
     records: list[list[Any]] = []
-    for index, branch in enumerate(branches()):
-        records.append([index, branch, generate_tree(root, branch, max_depth)])
+    batch_size = 8
+    for start in range(0, len(indexed_branches), batch_size):
+        records.extend(
+            generate_record_batch(
+                indexed_branches[start : start + batch_size], root, max_depth
+            )
+        )
     rows = [stats(record[2]) for record in records]
     return {
         "domain": expected_domain(max_depth),
