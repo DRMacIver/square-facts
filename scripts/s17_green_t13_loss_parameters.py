@@ -11,5 +11,5 @@ from __future__ import annotations
 from fractions import Fraction
 
 
-TARGET_INCREMENT = Fraction(3, 1000)
+TARGET_INCREMENT = Fraction(31, 10000)
 CHANNEL_RADIUS = Fraction(7, 25)

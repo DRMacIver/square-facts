@@ -3,7 +3,7 @@
 
 At the pinned production target
 
-    delta = 3/1000,    |r| <= 7/25,
+    delta = 31/10000,    |r| <= 7/25,
 
 every face/separating-axis branch is linear in the two owner-centre
 coordinates once the channel reduced orientation ``r`` and owner reduced

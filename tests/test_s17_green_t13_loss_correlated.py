@@ -18,10 +18,10 @@ import s17_green_t13_loss_parameters as parameters  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "52ac6eede2d9897d0c304283fc0bc6052f7147db0a59f839e0ff1030f3501cd0"
+    "dc8d46e0c1795fef2671884b501f56e725a3110eebb567a389d8bb76d28ecba0"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "341dde81fdaea141314a92bfc67155a2b6b165bb11460fd8d1070c43ddba8930"
+    "00a90573f50280d5eedfcdcc3b8e3ab7e07c2ff895a7b209cba939f6aa17ff82"
 )
 
 
@@ -31,7 +31,7 @@ def test_correlated_t13_certificate_has_pinned_summary_and_replays() -> None:
     assert (
         correlated.DELTA_EXACT
         == parameters.TARGET_INCREMENT
-        == Fraction(3, 1000)
+        == Fraction(31, 10000)
     )
     assert (
         correlated.CHANNEL_RADIUS_EXACT
@@ -39,12 +39,12 @@ def test_correlated_t13_certificate_has_pinned_summary_and_replays() -> None:
         == Fraction(7, 25)
     )
     assert summary.branches == 128
-    assert summary.accepted_leaves == 10_515
-    assert summary.pruned_leaves == 377
-    assert summary.binary_splits == 10_764
-    assert summary.visited_nodes == 21_656
-    assert summary.maximum_depth == 21
-    assert summary.minimum_margin == float.fromhex("0x1.b53c1dbf26fffp-20")
+    assert summary.accepted_leaves == 7_216
+    assert summary.pruned_leaves == 1_512
+    assert summary.binary_splits == 8_600
+    assert summary.visited_nodes == 17_328
+    assert summary.maximum_depth == 22
+    assert summary.minimum_margin == float.fromhex("0x1.72797336627ffp-21")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert (
@@ -58,7 +58,7 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
 
     assert recorded["statement"] == {
         "channel": "T13=(p13,p14)",
-        "container_increment": "3/1000",
+        "container_increment": "31/10000",
         "forced_lost_point": "p14",
         "local_conclusion": "p14-owner contains p11 or p15",
         "method": "exact channel triangle eliminated before owner Farkas LP",
@@ -73,7 +73,7 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
         "-7/25",
         "7/25",
     ]
-    assert recorded["domain_audit"]["angle_bound_reserve"] > 0.0056
+    assert recorded["domain_audit"]["angle_bound_reserve"] > 0.0032
 
 
 def test_t13_boundary_straddling_box_samples_the_feasible_side() -> None:
