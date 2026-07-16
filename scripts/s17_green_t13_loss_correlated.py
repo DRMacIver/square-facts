@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Certify the T13 loss while preserving the exact channel correlation.
 
-At the shared target
+At the pinned production target
 
-    delta = 481/250000,    |r| <= 27/125,
+    delta = 3/1000,    |r| <= 7/25,
 
 every face/separating-axis branch is linear in the two owner-centre
 coordinates once the channel reduced orientation ``r`` and owner reduced
@@ -34,6 +34,7 @@ import hashlib
 import json
 import math
 from dataclasses import dataclass
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -48,13 +49,7 @@ from s17_green_adjacent_threading import (
     sqrt_interval,
     up,
 )
-from s17_green_deformed_target import (
-    CHANNEL_RADIUS,
-    TARGET_INCREMENT,
-    float_interval,
-    lower_float,
-    upper_float,
-)
+from s17_green_t13_loss_parameters import CHANNEL_RADIUS, TARGET_INCREMENT
 
 
 KIND = "s17_green_t13_loss_correlated_farkas_v1"
@@ -62,12 +57,38 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-t13-loss-correlated.cert.json"
 )
-DELTA_EXACT = TARGET_INCREMENT
-CHANNEL_RADIUS_EXACT = CHANNEL_RADIUS
 DEFAULT_MAX_DEPTH = 22
 FACES = ("e+", "e-", "f+", "f-")
 AXES = ("owner_e", "owner_f", "q_e", "q_f")
 ROW_COUNT = 11
+
+
+def lower_float(value: Fraction) -> float:
+    """Return the greatest binary64 value no larger than ``value``."""
+
+    result = float(value)
+    while exact_float(result) > value:
+        result = down(result)
+    return result
+
+
+def upper_float(value: Fraction) -> float:
+    """Return the least binary64 value no smaller than ``value``."""
+
+    result = float(value)
+    while exact_float(result) < value:
+        result = up(result)
+    return result
+
+
+def float_interval(value: Fraction) -> tuple[float, float]:
+    """Return the tight outward binary64 enclosure of one rational."""
+
+    return lower_float(value), upper_float(value)
+
+
+DELTA_EXACT = TARGET_INCREMENT
+CHANNEL_RADIUS_EXACT = CHANNEL_RADIUS
 
 
 def exact(value: float) -> Interval:

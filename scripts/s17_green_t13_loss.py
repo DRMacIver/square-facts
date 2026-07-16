@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify that the new Green top channel ``T13`` forces ``p14`` lost.
 
-At ``delta = 481/250000`` the Green scaffold is deformed only in its horizontal
+At ``delta = 3/1000`` the Green scaffold is deformed only in its horizontal
 shear: if ``w0=u0-t0``, put ``w=w0+delta``,
 ``p=sqrt(2-w^2)``, ``u=(p+w)/2``, and ``t=(p-w)/2``.  This absorbs the
 container increment horizontally and leaves a small derived top slack
@@ -46,12 +46,7 @@ from s17_green_adjacent_threading import (
     square_interval,
     sqrt_interval,
 )
-from s17_green_deformed_target import (
-    CHANNEL_RADIUS,
-    TARGET_INCREMENT,
-    float_interval,
-    upper_float,
-)
+from s17_green_t13_loss_parameters import CHANNEL_RADIUS, TARGET_INCREMENT
 
 
 KIND = "s17_green_t13_loss_farkas_v1"
@@ -59,12 +54,38 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates" / "s17-green-t13-loss.cert.json"
 )
-DELTA_EXACT = TARGET_INCREMENT
-R_Q = upper_float(CHANNEL_RADIUS)
 DEFAULT_MAX_DEPTH = 18
 FACES = ("e+", "e-", "f+", "f-")
 AXES = ("owner_e", "owner_f", "q_e", "q_f")
 ROW_COUNT = 11
+
+
+def lower_float(value: Fraction) -> float:
+    """Return the greatest binary64 value no larger than ``value``."""
+
+    result = float(value)
+    while exact_float(result) > value:
+        result = math.nextafter(result, -math.inf)
+    return result
+
+
+def upper_float(value: Fraction) -> float:
+    """Return the least binary64 value no smaller than ``value``."""
+
+    result = float(value)
+    while exact_float(result) < value:
+        result = math.nextafter(result, math.inf)
+    return result
+
+
+def float_interval(value: Fraction) -> tuple[float, float]:
+    """Return the tight outward binary64 enclosure of one rational."""
+
+    return lower_float(value), upper_float(value)
+
+
+DELTA_EXACT = TARGET_INCREMENT
+R_Q = upper_float(CHANNEL_RADIUS)
 
 
 def exact(value: float) -> Interval:

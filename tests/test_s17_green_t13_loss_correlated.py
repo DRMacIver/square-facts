@@ -14,29 +14,37 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "scripts"))
 
 import s17_green_t13_loss_correlated as correlated  # noqa: E402
-import s17_green_deformed_target as target  # noqa: E402
+import s17_green_t13_loss_parameters as parameters  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "83fc063f0a0f7c568ffb42b4ffa0057310139a4f125a2e4e699fc192a2dbb963"
+    "52ac6eede2d9897d0c304283fc0bc6052f7147db0a59f839e0ff1030f3501cd0"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "0448d07932c8e73dd5ea40ba3b993dff9300661d0c11d14cb1765cc45a2784a5"
+    "341dde81fdaea141314a92bfc67155a2b6b165bb11460fd8d1070c43ddba8930"
 )
 
 
 def test_correlated_t13_certificate_has_pinned_summary_and_replays() -> None:
     summary = correlated.replay_certificate()
 
-    assert correlated.DELTA_EXACT == target.TARGET_INCREMENT == Fraction(481, 250_000)
-    assert correlated.CHANNEL_RADIUS_EXACT == target.CHANNEL_RADIUS == Fraction(27, 125)
+    assert (
+        correlated.DELTA_EXACT
+        == parameters.TARGET_INCREMENT
+        == Fraction(3, 1000)
+    )
+    assert (
+        correlated.CHANNEL_RADIUS_EXACT
+        == parameters.CHANNEL_RADIUS
+        == Fraction(7, 25)
+    )
     assert summary.branches == 128
-    assert summary.accepted_leaves == 7_345
-    assert summary.pruned_leaves == 1_128
-    assert summary.binary_splits == 8_345
-    assert summary.visited_nodes == 16_818
+    assert summary.accepted_leaves == 10_515
+    assert summary.pruned_leaves == 377
+    assert summary.binary_splits == 10_764
+    assert summary.visited_nodes == 21_656
     assert summary.maximum_depth == 21
-    assert summary.minimum_margin == float.fromhex("0x1.32bc2e7dffffep-24")
+    assert summary.minimum_margin == float.fromhex("0x1.b53c1dbf26fffp-20")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert (
@@ -50,7 +58,7 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
 
     assert recorded["statement"] == {
         "channel": "T13=(p13,p14)",
-        "container_increment": "481/250000",
+        "container_increment": "3/1000",
         "forced_lost_point": "p14",
         "local_conclusion": "p14-owner contains p11 or p15",
         "method": "exact channel triangle eliminated before owner Farkas LP",
@@ -61,11 +69,15 @@ def test_correlated_t13_certificate_records_exact_triangle_elimination() -> None
     assert recorded["identities"]["global_channel_frame"] == (
         "q_e=(C,-S), q_f=(S,C)"
     )
-    assert recorded["domain_audit"]["angle_bound_reserve"] > 0.0
+    assert recorded["domain_audit"]["channel_reduced_interval"] == [
+        "-7/25",
+        "7/25",
+    ]
+    assert recorded["domain_audit"]["angle_bound_reserve"] > 0.0056
 
 
 def test_t13_boundary_straddling_box_samples_the_feasible_side() -> None:
-    boundary_box = correlated.Interval(-0.175, -0.16)
+    boundary_box = correlated.Interval(-0.28, -0.15)
     assert correlated.channel_terms(
         correlated.exact(correlated.midpoint(boundary_box))
     ).remaining.hi < 0.0

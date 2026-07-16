@@ -8,19 +8,29 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "scripts"))
 
-import s17_green_deformed_target as target  # noqa: E402
 import s17_green_t13_loss as enclosure  # noqa: E402
+import s17_green_t13_loss_parameters as parameters  # noqa: E402
 
 
-def test_legacy_global_channel_enclosure_tracks_the_shared_target() -> None:
-    assert target.TARGET_INCREMENT == Fraction(481, 250_000)
-    assert target.CHANNEL_RADIUS == Fraction(27, 125)
-    assert enclosure.DELTA_EXACT == target.TARGET_INCREMENT
+def test_global_channel_enclosure_tracks_the_pinned_t13_target() -> None:
+    assert parameters.TARGET_INCREMENT == Fraction(3, 1000)
+    assert parameters.CHANNEL_RADIUS == Fraction(7, 25)
+    assert enclosure.DELTA_EXACT == parameters.TARGET_INCREMENT
     assert enclosure.exact_float(enclosure.ETA.lo) > 0
     assert enclosure.exact_float(enclosure.ETA.hi) < 4 * enclosure.DELTA_EXACT
     assert enclosure.exact_float(enclosure.R_Q) ** 2 > (
         6 + 4 * enclosure.exact_float(enclosure.SQRT2.hi)
     ) * enclosure.exact_float(enclosure.ETA.hi)
+
+
+def test_t13_package_does_not_import_the_assembled_target() -> None:
+    for path in (
+        ROOT / "scripts" / "s17_green_t13_loss.py",
+        ROOT / "scripts" / "s17_green_t13_loss_correlated.py",
+    ):
+        source = path.read_text(encoding="utf-8")
+        assert "s17_green_deformed_target" not in source
+        assert "s17_green_t13_loss_parameters" in source
 
 
 def test_legacy_box_still_builds_every_closed_branch_relaxation() -> None:
