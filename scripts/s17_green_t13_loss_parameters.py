@@ -13,5 +13,5 @@ from fractions import Fraction
 from s17_green_deformed_target import channel_radius_cover_reserve
 
 
-TARGET_INCREMENT = Fraction(1, 250)
-CHANNEL_RADIUS = Fraction(241, 1000)
+TARGET_INCREMENT = Fraction(9, 2000)
+CHANNEL_RADIUS = Fraction(32, 125)

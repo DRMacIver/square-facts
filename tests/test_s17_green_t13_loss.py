@@ -13,8 +13,8 @@ import s17_green_t13_loss_parameters as parameters  # noqa: E402
 
 
 def test_global_channel_enclosure_tracks_the_pinned_t13_target() -> None:
-    assert parameters.TARGET_INCREMENT == Fraction(1, 250)
-    assert parameters.CHANNEL_RADIUS == Fraction(241, 1000)
+    assert parameters.TARGET_INCREMENT == Fraction(9, 2000)
+    assert parameters.CHANNEL_RADIUS == Fraction(32, 125)
     assert enclosure.DELTA_EXACT == parameters.TARGET_INCREMENT
     assert enclosure.exact_float(enclosure.ETA.lo) > 0
     assert enclosure.exact_float(enclosure.ETA.hi) < 4 * enclosure.DELTA_EXACT
