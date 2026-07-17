@@ -18,13 +18,13 @@ import s17_green_t12_l1_cohit_correlated_range as range_proof  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "3ab47b20ed08592f58d9ee5909f2b23484b04bb5f62ffdc20a180e28dc919c1c"
+    "80bde90134def1286ed8a9f33c72cc3e2535a59c810546431ad6bfa7309bb830"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "6154feffaf09a2cbad4b1d089d5256f087fbf32916e8c830fc7c250eabeaddce"
+    "a19055a9e09117b5740512590bc2bd7682b2bc53ab71bf2b5b523f208e791ff4"
 )
 
-MAXIMUM_INCREMENT = Fraction(9, 2000)
+MAXIMUM_INCREMENT = Fraction(1, 200)
 
 
 def test_monotone_range_identities_and_domain_are_pinned() -> None:
@@ -34,7 +34,7 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     audit = range_proof.validate_range_domain(parameters, geometry)
 
     assert parameters == range_proof.RangeParameters(
-        MAXIMUM_INCREMENT, Fraction(32, 125), 3
+        MAXIMUM_INCREMENT, Fraction(27, 100), 3
     )
     assert identities["u"] == "du/dw=(1-w/p)/2>0"
     assert identities["t"] == "dt/dw=-(1+w/p)/2<0"
@@ -43,13 +43,13 @@ def test_monotone_range_identities_and_domain_are_pinned() -> None:
     )
     assert audit["delta_interval"] == [
         "0",
-        "9/2000",
+        "1/200",
     ]
-    assert audit["channel_radius"] == "32/125"
-    assert audit["angle_bound_reserve"] == 4.269332439224039e-05
-    assert float.fromhex(audit["channel_angular_cost_derivative"][0]) > 0.14
+    assert audit["channel_radius"] == "27/100"
+    assert audit["angle_bound_reserve"] == 3.3178797033324777e-05
+    assert float.fromhex(audit["channel_angular_cost_derivative"][0]) > 0.139
     assert float.fromhex(audit["channel_boundary_remaining"][1]) < 0.0
-    assert audit["kappa_lower"] == 0.467232
+    assert audit["kappa_lower"] == 0.46355
     assert geometry.eta.lo <= 0.0 < geometry.eta.hi
 
 
@@ -154,7 +154,7 @@ def test_certificate_has_eight_initial_r_cells_then_adaptive_splits() -> None:
             else:
                 assert node[1] in {"r", "a", "z"}
                 post_initial_r_splits += node[1] == "r"
-    assert post_initial_r_splits == 17_809
+    assert post_initial_r_splits == 20_991
 
 
 def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
@@ -166,8 +166,8 @@ def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
     assert recorded["kind"] == range_proof.KIND
     assert recorded["status"] == "certified"
     assert recorded["proof_parameters"] == {
-        "channel_radius": "32/125",
-        "maximum_increment": "9/2000",
+        "channel_radius": "27/100",
+        "maximum_increment": "1/200",
         "r_partition_depth": 3,
     }
     assert recorded["statement"] == range_proof.expected_statement(
@@ -175,12 +175,12 @@ def test_range_certificate_replays_and_regenerates_byte_for_byte() -> None:
     )
     assert summary.parameters == range_proof.DEFAULT_PARAMETERS
     assert summary.branches == 64
-    assert summary.accepted_leaves == 75_168
+    assert summary.accepted_leaves == 81_725
     assert summary.pruned_leaves == 0
-    assert summary.binary_splits == 75_104
-    assert summary.visited_nodes == 150_272
+    assert summary.binary_splits == 81_661
+    assert summary.visited_nodes == 163_386
     assert summary.maximum_depth == 18
-    assert summary.minimum_margin == float.fromhex("0x1.bd4f319821fffp-20")
+    assert summary.minimum_margin == float.fromhex("0x1.f83676091ffffp-24")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == EXPECTED_CERTIFICATE_SHA256
@@ -231,6 +231,6 @@ def test_command_line_replay_reports_the_uniform_range(
     assert output.startswith(
         "correlated Green L1+T12 conditional cohit range certificate: PASS "
     )
-    assert "delta=[0,9/2000]" in output
-    assert "leaves=75168" in output
+    assert "delta=[0,1/200]" in output
+    assert "leaves=81725" in output
     assert EXPECTED_CERTIFICATE_SHA256 in output
