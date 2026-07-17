@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the Green upper-middle clauses through ``delta=1/250``.
+"""Certify the Green upper-middle clauses through ``delta=9/2000``.
 
 The legacy upper-middle checker deliberately forgets the correlations among
 the deformed scaffold quantities
@@ -7,9 +7,9 @@ the deformed scaffold quantities
 ``w=w0+delta, p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u``.
 
 One coarse independent box is still enough for the structural, owner, and
-nonstrict families through ``delta=1/250``.  It is not enough for either all
+nonstrict families through ``delta=9/2000``.  It is not enough for either all
 42 strict projection charts or the twelve weak charts.  This checker covers
-both families by twenty-four exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
+both families by twenty-six exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
 endpoints are enclosed by an exact integer bisection; no floating-point value
 participates even in locating the bracket.
 
@@ -71,7 +71,7 @@ import s17_green_upper_middle_perturbation as base  # noqa: E402
 Q = base.Q
 Interval = base.Interval
 OUTER_CEILING_INCREMENT = Fraction(712_759_441, 500_000_000_000)
-MAX_INCREMENT = Fraction(1, 250)
+MAX_INCREMENT = Fraction(9, 2000)
 SLAB_ENDPOINTS = (
     Fraction(0),
     Fraction(1, 5_000),
@@ -97,10 +97,12 @@ SLAB_ENDPOINTS = (
     Fraction(17, 5_000),
     Fraction(7, 2_000),
     Fraction(19, 5_000),
+    Fraction(1, 250),
+    Fraction(17, 4_000),
     MAX_INCREMENT,
 )
 SQRT_DECIMAL_PLACES = 40
-KIND = "s17_green_upper_middle_correlated_range_v7"
+KIND = "s17_green_upper_middle_correlated_range_v8"
 THEOREM_SCOPE = (
     f"bottom-anchored deformed Green scaffold for 0 <= delta <= "
     f"{MAX_INCREMENT}; L1 upper loss and R1 upper loss"
@@ -857,7 +859,7 @@ def _transcript_sha256(
 
 @functools.lru_cache(maxsize=1)
 def generate_certificate() -> dict[str, object]:
-    """Regenerate the exact twenty-four-slab upper-middle manifest."""
+    """Regenerate the exact twenty-six-slab upper-middle manifest."""
 
     # Replay the cheap global audits before starting the expensive chart
     # workers, so a broken scalar precondition fails immediately.
