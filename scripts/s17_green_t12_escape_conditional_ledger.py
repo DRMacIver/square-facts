@@ -3,7 +3,7 @@
 
 This script proves only a finite implication.  It assumes the geometric
 packages listed in ``FINITE_INPUT_MANIFEST`` and checks every compatible tube,
-top-channel, and conservative carrier case.  In the T12 case it checks three
+top-channel, and conservative carrier case.  In the T12 case it checks four
 alternatives separately:
 
 * p13 is lost; or
@@ -11,7 +11,10 @@ alternatives separately:
   a closed co-hit square containing p10 and p14; or
 * p12 and p13 both have canonical singleton owners, while p10 is lost and the
   p13 owner excludes a closed co-hit square containing p10 and p14.  If L1 is
-  also selected, the double-singleton geometry additionally loses p8.
+  also selected, the double-singleton geometry additionally loses p8; or
+* p13 and p10 both have their canonical singleton owners, p12 is lost, and the
+  high-angle tail geometry excludes L1.  The p13 owner still excludes a closed
+  co-hit square containing p10 and p14.
 
 The generic defect-midpoint theorem deletes the endpoint co-hit edge of every
 selected tube.  Only the R1 deletion of (p6,p10) is essential for this ledger,
@@ -60,6 +63,7 @@ TOP_CHANNEL_CASES = ((), ("T12",), ("T13",), ("T12", "T13"))
 T12_STANDARD = "p13_lost"
 T12_ESCAPE = "p13_singleton_escape"
 T12_DOUBLE = "p12_p13_double_singleton_escape"
+T12_L1_EXCLUDED_TAIL = "p13_p10_double_singleton_l1_excluded_tail"
 
 TUBE_ENDPOINT_EDGES: dict[str, Carrier] = {
     "L0": (1, 5),
@@ -98,9 +102,11 @@ FINITE_INPUT_MANIFEST = {
         T12_STANDARD: ((13,),),
         T12_ESCAPE: ((12,), (10,)),
         T12_DOUBLE: ((10,),),
+        T12_L1_EXCLUDED_TAIL: ((12,),),
     },
     "t12_escape_closed_cohit_edge": (10, 14),
     "conditional_l1_t12_double_lost_point": 8,
+    "t12_tail_excluded_tube": "L1",
 }
 
 
@@ -136,7 +142,7 @@ def _matching_for_edges(edges: tuple[Carrier, ...]):
 
 def _t12_branches(channels: tuple[str, ...]) -> tuple[str, ...]:
     return (
-        (T12_STANDARD, T12_ESCAPE, T12_DOUBLE)
+        (T12_STANDARD, T12_ESCAPE, T12_DOUBLE, T12_L1_EXCLUDED_TAIL)
         if "T12" in channels
         else ("none",)
     )
@@ -176,7 +182,7 @@ def _removed_edges(
     edges.extend(TOP_PACKAGES[name].closed_cohit_edge for name in channels)
     if "L1" in selected and "T12" in channels:
         edges.append(FINITE_INPUT_MANIFEST["conditional_l1_t12_edge"])
-    if t12_branch in (T12_ESCAPE, T12_DOUBLE):
+    if t12_branch in (T12_ESCAPE, T12_DOUBLE, T12_L1_EXCLUDED_TAIL):
         edges.append(FINITE_INPUT_MANIFEST["t12_escape_closed_cohit_edge"])
     return _normalized_edges(edges)
 
@@ -186,8 +192,14 @@ def _compatible(
     channels: tuple[str, ...],
     carrier: boundary.CarrierCase,
     removed_edges: tuple[Carrier, ...],
+    t12_branch: str,
 ) -> bool:
     selected = set(tubes)
+    if (
+        t12_branch == T12_L1_EXCLUDED_TAIL
+        and FINITE_INPUT_MANIFEST["t12_tail_excluded_tube"] in selected
+    ):
+        return False
     if any(TOP_PACKAGES[name].excluded_tube in selected for name in channels):
         return False
     return all(edge not in carrier.edges for edge in removed_edges)
@@ -231,7 +243,7 @@ def _reserve(
 
 @functools.cache
 def run_audit() -> AuditSummary:
-    """Check both T12 alternatives over every compatible exact finite row."""
+    """Check all T12 alternatives over every compatible exact finite row."""
 
     tube_cases = boundary.all_tube_cases()
     carriers = boundary.carrier_cases()
@@ -255,7 +267,9 @@ def run_audit() -> AuditSummary:
                 removed = _removed_edges(tubes, channels, t12_branch)
                 matching = _matching_for_edges(removed)
                 for carrier in carriers:
-                    if not _compatible(tubes, channels, carrier, removed):
+                    if not _compatible(
+                        tubes, channels, carrier, removed, t12_branch
+                    ):
                         continue
                     reserve = _reserve(
                         tubes, channels, t12_branch, carrier, matching
