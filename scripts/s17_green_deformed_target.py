@@ -9,11 +9,11 @@ from fractions import Fraction
 import sympy as sp
 
 
-TARGET_INCREMENT = Fraction(9, 2000)
+TARGET_INCREMENT = Fraction(1, 200)
 TARGET_INCREMENT_Q = sp.Rational(
     TARGET_INCREMENT.numerator, TARGET_INCREMENT.denominator
 )
-CHANNEL_RADIUS = Fraction(32, 125)
+CHANNEL_RADIUS = Fraction(27, 100)
 CHANNEL_RADIUS_Q = sp.Rational(
     CHANNEL_RADIUS.numerator, CHANNEL_RADIUS.denominator
 )

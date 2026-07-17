@@ -17,7 +17,7 @@ leaves slack only above the top row.  Consequently the conditional ledger has
 only the two new top channels ``T12`` and ``T13``.  It deliberately permits
 both channels at once; their mutual incompatibility is not an input.
 
-At the current shared target ``DELTA=9/2000``, this 69-row repair is retained
+At the current shared target ``DELTA=1/200``, this 69-row repair is retained
 only as a historical finite diagnostic: its singleton ``R0`` and ``L2`` loss
 clauses cease to be geometrically valid beyond the old outer scalar ceiling.
 The current theorem imports :func:`run_deformation_audit` from this module but
@@ -58,7 +58,7 @@ TOP_SLACK = DELTA + 3 * EPSILON
 
 
 # These are the endpoint-style loss clauses used by the historical finite
-# diagnostic.  R0 and L2 are not current geometric inputs at DELTA=9/2000.
+# diagnostic.  R0 and L2 are not current geometric inputs at DELTA=1/200.
 # The expensive L1 lower-middle clause (5 or 2) and its half-turn (10 or 13)
 # are not assumptions.
 OLD_CLAUSES: dict[str, tuple[tuple[int, ...], ...]] = {

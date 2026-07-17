@@ -21,15 +21,15 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
 
     assert len(certificates) == 14
     assert all(certificate["status"] == "certified" for certificate in certificates)
-    assert bound.TARGET_INCREMENT == Fraction(9, 2000)
-    assert bound.CHANNEL_RADIUS == Fraction(32, 125)
-    assert bound.t12_endpoint.RADIUS == Fraction(32, 125)
+    assert bound.TARGET_INCREMENT == Fraction(1, 200)
+    assert bound.CHANNEL_RADIUS == Fraction(27, 100)
+    assert bound.t12_endpoint.RADIUS == Fraction(27, 100)
     assert bound.l2_t13.DELTA_EXACT == bound.TARGET_INCREMENT
     assert bound.l2_t13.CHANNEL_RADIUS_EXACT == bound.CHANNEL_RADIUS
     assert (
         sp.simplify(
             bound.TARGET_SIDE
-            - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(9, 2000))
+            - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(1, 200))
         )
         == 0
     )
@@ -41,15 +41,15 @@ def test_l2_t13_certificate_is_pinned_to_the_exact_theorem_target() -> None:
 
     assert bound.l2_t13.KIND == "s17_green_l2_t13_p13_unused_full_farkas_v3"
     assert certificate["kind"] == bound.l2_t13.KIND
-    assert certificate["statement"]["container_increment"] == "9/2000"
-    assert certificate["statement"]["channel_radius"] == "32/125"
-    assert certificate["domain_audit"]["channel"]["delta"] == "9/2000"
+    assert certificate["statement"]["container_increment"] == "1/200"
+    assert certificate["statement"]["channel_radius"] == "27/100"
+    assert certificate["domain_audit"]["channel"]["delta"] == "1/200"
     assert certificate["domain_audit"]["channel"][
         "channel_reduced_interval"
-    ] == ["-32/125", "32/125"]
+    ] == ["-27/100", "27/100"]
     assert certificate["domain"]["proof_parameters"] == {
-        "channel_radius": "32/125",
-        "delta": "9/2000",
+        "channel_radius": "27/100",
+        "delta": "1/200",
         "reuse_policy": "exact equality required",
     }
     assert bound.l2_t13.require_exact_parameters(
@@ -64,18 +64,18 @@ def test_escape_handoffs_match_the_exact_finite_manifest() -> None:
     tail_certificate = certificates[3]
 
     assert bound.t12_p10.HANDOFF_A_EXACT == (
-        Fraction(-32, 125),
+        Fraction(-27, 100),
         Fraction(-17, 100),
     )
     assert bound.t12_p10.OWNER_A_EXACT == (
-        Fraction(-32, 125),
+        Fraction(-27, 100),
         Fraction(-867, 5000),
     )
-    assert bound.t12_p10.R_UPPER == Fraction(32, 125)
+    assert bound.t12_p10.R_UPPER == Fraction(27, 100)
     assert tail_certificate["kind"] == bound.t12_tail.KIND
     assert tail_certificate["statement"]["channel_reduced_interval"] == [
-        "1/5",
-        "32/125",
+        "21/100",
+        "27/100",
     ]
     assert tail_certificate["statement"]["conclusion"] == "L1_excluded"
     assert tail_certificate["statement"]["exhaustive_cover"] == {
@@ -108,8 +108,8 @@ def test_escape_handoffs_match_the_exact_finite_manifest() -> None:
         "t12_tail_excluded_tube"
     ] == "L1"
     assert bound.t12_l1_p8.R_WINDOW_EXACT == (
-        Fraction(73, 500),
-        Fraction(39, 200),
+        Fraction(57, 400),
+        Fraction(41, 200),
     )
     assert bound.defect_midpoint.TUBE_ENDPOINTS == {
         "L0": (1, 5),
@@ -128,7 +128,7 @@ def test_incidence_identity_is_the_exact_final_contradiction() -> None:
 def test_unconditional_assembly_closes_every_escape_ledger_row() -> None:
     summary = bound.run_audit(replay_certificates=False)
 
-    assert summary.increment == Fraction(9, 2000)
+    assert summary.increment == Fraction(1, 200)
     assert summary.classification_face_count == 18
     assert summary.classification_defect_count == 6
     assert summary.tube_case_count == 25
@@ -155,4 +155,4 @@ def test_unconditional_assembly_closes_every_escape_ledger_row() -> None:
     assert math.isnan(summary.retained_outer_minimum_uniform_margin)
     assert math.isnan(summary.retained_outer_minimum_l0_margin)
     assert math.isnan(summary.retained_outer_minimum_doubleton_margin)
-    assert float(sp.N(summary.target_side, 18)) > 4.44970838
+    assert float(sp.N(summary.target_side, 18)) > 4.45020838

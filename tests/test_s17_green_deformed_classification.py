@@ -17,12 +17,12 @@ import s17_green_deformed_classification as classification  # noqa: E402
 def test_deformed_classification_exact_audit_has_pinned_reserves() -> None:
     summary = classification.run_audit()
 
-    assert 0.0093618 < float(summary.eta) < 0.0093619
-    assert 0.9235 < float(summary.top_row_depth) < 0.9236
-    assert float(summary.side_wall_reach_reserve) > 0.0211
-    assert float(summary.top_chord_lower) > 0.9812
-    assert float(summary.top_chord_short_gap_reserve) > 0.4893
-    assert 1.0161 < float(summary.defect_squared_length) < 1.0162
+    assert 0.0104035 < float(summary.eta) < 0.0104036
+    assert 0.92461 < float(summary.top_row_depth) < 0.92462
+    assert float(summary.side_wall_reach_reserve) > 0.0210
+    assert float(summary.top_chord_lower) > 0.9791
+    assert float(summary.top_chord_short_gap_reserve) > 0.4869
+    assert 1.0155 < float(summary.defect_squared_length) < 1.0156
     assert summary.unit_edge_count == 17
     assert summary.defect_edge_count == 6
     assert summary.face_count == 18
@@ -52,7 +52,7 @@ def test_piecewise_side_wall_section_lemma_and_ceiling_are_exact() -> None:
 
 @pytest.mark.parametrize(
     "delta",
-    (Fraction(9, 2000), Fraction(1, 100)),
+    (Fraction(1, 200), Fraction(1, 100)),
 )
 def test_correlated_side_wall_audit_outlives_the_independent_chord_bound(
     delta: Fraction,
