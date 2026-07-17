@@ -40,13 +40,13 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-endpoint-disjunction-correlated.cert.json"
 )
 KIND = "s17_green_t12_endpoint_residual_correlated_farkas_v2"
-DELTA = Fraction(1, 250)
-RADIUS = Fraction(241, 1000)
-CUT_LEFT = Fraction(3, 20)
-CUT_RIGHT = Fraction(183, 1000)
-MAX_DEPTH_TWO = 48
+DELTA = Fraction(9, 2000)
+RADIUS = Fraction(32, 125)
+CUT_LEFT = Fraction(73, 500)
+CUT_RIGHT = Fraction(39, 200)
+MAX_DEPTH_TWO = 56
 MAX_DEPTH_SIX = 42
-A12_WINDOW_EXACT = (Fraction(-19, 100), Fraction(-3, 25))
+A12_WINDOW_EXACT = (Fraction(-39, 200), Fraction(-1, 10))
 A13_WINDOW_EXACT = (Fraction(-41, 200), Fraction(-7, 40))
 
 

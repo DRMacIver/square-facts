@@ -18,10 +18,10 @@ import s17_green_t12_endpoint_disjunction_correlated as disjunction  # noqa: E40
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "8c853c5e7c321e8d40c3194f269e86c460bd9071e3d6b29ff4bdc16e653cdcd4"
+    "2b7781a6380c4c38c54a2def6bb7478d850df30368ad3a8149cb61fa332b1384"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "6bbaa626ba0676c2ec1733464f5b861b03c5e889e761ddf5636de5e680829af8"
+    "679583dd245060a9904b70e3ee9aaa01cf5c6fab9a090bd6c4f5e607d61ba9d7"
 )
 
 
@@ -30,17 +30,17 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
     domain = disjunction.validate_channel_domain()
     coverage = disjunction.validate_coverage_manifest()
 
-    assert disjunction.DELTA == Fraction(1, 250)
-    assert disjunction.m.DELTA_EXACT == Fraction(1, 250)
-    assert disjunction.RADIUS == Fraction(241, 1000)
+    assert disjunction.DELTA == Fraction(9, 2000)
+    assert disjunction.m.DELTA_EXACT == Fraction(9, 2000)
+    assert disjunction.RADIUS == Fraction(32, 125)
     assert statement == {
-        "delta": "1/250",
-        "channel_radius": "241/1000",
+        "delta": "9/2000",
+        "channel_radius": "32/125",
         "trigger": "T12",
         "conclusion_cases": ["p13_lost", "p13_singleton_handoff"],
-        "cuts": ["3/20", "183/1000"],
+        "cuts": ["73/500", "39/200"],
         "p13_singleton_handoff": {
-            "channel_reduced_interval": ["3/20", "241/1000"],
+            "channel_reduced_interval": ["73/500", "32/125"],
             "residual_owner_branches": [
                 ["e-", "e+", "owner_f", -1],
                 ["e-", "e+", "q_e", 1],
@@ -51,8 +51,8 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
             ],
         },
         "p12_singleton_handoff": {
-            "channel_reduced_interval": ["3/20", "183/1000"],
-            "owner_reduced_interval": ["-19/100", "-3/25"],
+            "channel_reduced_interval": ["73/500", "39/200"],
+            "owner_reduced_interval": ["-39/200", "-1/10"],
             "p8_escape_face": "f-",
             "residual_qd_choices": [
                 ["owner_e", -1],
@@ -60,8 +60,8 @@ def test_statement_domain_and_complete_cover_are_pinned() -> None:
             ],
         },
     }
-    assert domain["radius_square"] == "58081/1000000"
-    assert domain["kappa_exact_lower"] == "941919/2000000"
+    assert domain["radius_square"] == "1024/15625"
+    assert domain["kappa_exact_lower"] == "14601/31250"
     assert domain["angular_cost_identity"] == (
         "A'(x)=(sqrt(2-x)-1)/(2*sqrt(2-x))>0 for 0<=x<1"
     )
@@ -145,12 +145,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
 
     assert summary == {
         "records": 254,
-        "leaves": 189_011,
-        "prunes": 399,
-        "splits": 189_156,
-        "nodes": 378_566,
-        "maximum_depth": 34,
-        "minimum_margin": float.fromhex("0x1.a5103bffc7fffp-33"),
+        "leaves": 164_306,
+        "prunes": 403,
+        "splits": 164_455,
+        "nodes": 329_164,
+        "maximum_depth": 30,
+        "minimum_margin": float.fromhex("0x1.60ddccf7fffffp-34"),
     }
     certificate = json.loads(
         disjunction.DEFAULT_CERTIFICATE.read_text(encoding="utf-8")
