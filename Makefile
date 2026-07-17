@@ -69,7 +69,7 @@ export PDFLATEX
 .PHONY: verify-s17-green-l1-hard-global verify-s17-green-l1-upper-pruning verify-s17-green-l1-upper-weak verify-s17-green-l1-upper-owner-pruning verify-s17-green-l1-upper-projection verify-s17-green-middle-domino verify-s17-green-endpoint
 .PHONY: verify-s17-green-adjacent-threading-perturbation verify-s17-green-defect-midpoint-cohits verify-s17-green-t12-escape-ledger verify-s17-green-deformed-outer-packages verify-s17-green-deformed-carrier-graph verify-s17-green-deformed-bound verify-s17-green-top-channel-tube-coarse
 .PHONY: verify-s17-green-post-outer-ledger verify-s17-green-r0-disjunctive-loss verify-s17-green-l0-r0-p2-unused verify-s17-green-t13-p13-loss verify-s17-green-l2-t13-p13-unused verify-s17-green-deformed-outer-correlated-range
-.PHONY: verify-s17-green-t12-endpoint-disjunction verify-s17-green-t12-p10-loss verify-s17-green-t12-p13-midpoint-cohit
+.PHONY: verify-s17-green-t12-endpoint-disjunction verify-s17-green-t12-p10-loss verify-s17-green-t12-p10-l1-tail verify-s17-green-t12-p13-midpoint-cohit
 .PHONY: verify-s17-green-t12-l1-p8-loss
 
 all: lean pdf rust
@@ -111,6 +111,10 @@ verify-s17-green-t12-endpoint-disjunction:
 verify-s17-green-t12-p10-loss:
 	$(PYTHON) scripts/s17_green_t12_p10_loss_correlated.py --certificate \
 		doc/certificates/s17-green-t12-p10-loss-correlated.cert.json
+
+verify-s17-green-t12-p10-l1-tail:
+	$(PYTHON) scripts/s17_green_t12_p10_l1_tail_correlated.py --certificate \
+		doc/certificates/s17-green-t12-p10-l1-tail-correlated.cert.json.gz
 
 verify-s17-green-t12-p13-midpoint-cohit:
 	$(PYTHON) scripts/s17_green_t12_p13_midpoint_cohit_correlated.py --certificate \
