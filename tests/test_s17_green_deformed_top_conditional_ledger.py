@@ -31,11 +31,15 @@ def test_exact_deformation_audit() -> None:
     assert summary.channel_r_bound < conditional.CHANNEL_RADIUS
     assert summary.channel_angular_cost_reserve > 0
     assert summary.channel_clearance_upper == 2 * conditional.TOP_SLACK
-    assert summary.channel_short_gap_reserve > 0
+    assert summary.top_row_depth < 1
+    assert summary.side_wall_reach_reserve > 0
     classification_summary = classification.run_audit()
     assert sp.simplify(
-        summary.channel_short_gap_reserve
-        - classification_summary.top_chord_wall_gap_reserve
+        summary.top_row_depth - classification_summary.top_row_depth
+    ) == 0
+    assert sp.simplify(
+        summary.side_wall_reach_reserve
+        - classification_summary.side_wall_reach_reserve
     ) == 0
 
 

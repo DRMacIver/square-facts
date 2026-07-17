@@ -117,7 +117,8 @@ class DeformationSummary:
     channel_r_bound: sp.Expr
     channel_angular_cost_reserve: sp.Expr
     channel_clearance_upper: sp.Expr
-    channel_short_gap_reserve: sp.Expr
+    top_row_depth: sp.Expr
+    side_wall_reach_reserve: sp.Expr
 
 
 @dataclass(frozen=True)
@@ -171,8 +172,9 @@ def run_deformation_audit() -> DeformationSummary:
     # As a function of x=r^2 its derivative is
     # 1/2-1/(2*sqrt(2-x))>0 for 0<=x<1.  The exact endpoint comparison below
     # therefore proves that every feasible channel has |r|<CHANNEL_RADIUS.
-    # Its direct chord lower bound remains longer than every shorter exterior
-    # top-row gap, so only the two unit gaps can host a new top channel.
+    # Its direct chord lower bound closes the short U gap.  The correlated
+    # side-wall section lemma closes the outer MX gaps, so only the two unit
+    # gaps can host a new top channel.
     assert _strictly_positive(sp.Rational(1, 2) - U_DELTA)
     assert _strictly_positive(2 * (1 - U_DELTA) - 1)
     angular_x = sp.symbols("angular_x", real=True)
@@ -211,14 +213,26 @@ def run_deformation_audit() -> DeformationSummary:
     # The numerator is largest at r=0 while kappa is smallest at the angular
     # cutoff, so replacing both by independent extrema creates a false scalar
     # ceiling.  The correlated bound is also the uniform top-chord estimate
-    # used by the deformed classification.
+    # used for the short U gap in the deformed classification.  The outer MX
+    # gaps use the separate correlated side-wall section lemma.
     assert _strictly_positive(channel_kappa_lower - sp.Rational(9, 20))
     channel_cost_coefficient_lower = sp.Rational(3, 2) - SQRT_TWO
     assert _strictly_positive(channel_cost_coefficient_lower - TOP_SLACK)
     channel_clearance_upper = 2 * TOP_SLACK
     mx = SQRT_TWO - T_DELTA / 2
-    channel_short_gap_reserve = 1 - mx - channel_clearance_upper
-    assert _strictly_positive(channel_short_gap_reserve)
+    top_row_depth = deformed.MY + TOP_SLACK
+    side_wall = deformed.audit_top_side_wall(DELTA)
+    side_wall_reach_reserve = 1 - mx
+    assert sp.simplify(
+        channel_cost_coefficient_lower
+        - TOP_SLACK
+        - (1 - top_row_depth)
+    ) == 0
+    assert sp.simplify(side_wall.top_row_depth - top_row_depth) == 0
+    assert sp.simplify(
+        side_wall.side_wall_reach_reserve - side_wall_reach_reserve
+    ) == 0
+    assert _strictly_positive(side_wall_reach_reserve)
 
     # The old exact co-hit graph has every nonedge at squared distance >11/5.
     # Under the deformation, a pairwise x difference changes by <delta and a
@@ -268,7 +282,8 @@ def run_deformation_audit() -> DeformationSummary:
         channel_r_bound=sp.sqrt(channel_r_squared),
         channel_angular_cost_reserve=channel_angular_cost_reserve,
         channel_clearance_upper=channel_clearance_upper,
-        channel_short_gap_reserve=channel_short_gap_reserve,
+        top_row_depth=top_row_depth,
+        side_wall_reach_reserve=side_wall_reach_reserve,
     )
 
 
