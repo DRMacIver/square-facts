@@ -18,10 +18,10 @@ import s17_green_l2_t13_p13_unused_correlated as conditional  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "a89f93e5d2520d0c3623050ae4f9a5ab7eff6376d7aa219267e504556a60570e"
+    "1dc7a1adf834684368a788e6f63cff72d4a9ad507318e7c7dd281541e99affc9"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "0d5d49a0bac150d3628d4c6736a7f4ce1568addd1c91a0ecc87720318059507d"
+    "7b8897902f9e5484d4e074407fb7776992a80e6c889a1376ffa358f85efc1a59"
 )
 
 
@@ -58,15 +58,15 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
     tube_audit = conditional.validate_tube_domain()
     identities = conditional.exact_identities()
 
-    assert conditional.DELTA_EXACT == Fraction(9, 2000)
-    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(32, 125)
+    assert conditional.DELTA_EXACT == Fraction(1, 200)
+    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(27, 100)
     assert conditional.PROOF_PARAMETERS == conditional.ProofParameters(
-        delta=Fraction(9, 2000),
-        channel_radius=Fraction(32, 125),
+        delta=Fraction(1, 200),
+        channel_radius=Fraction(27, 100),
     )
     assert channel_audit["channel_reduced_interval"] == [
-        "-32/125",
-        "32/125",
+        "-27/100",
+        "27/100",
     ]
     assert channel_audit["channel_cover_method"] == (
         "exact monotone angular cost A(r^2)"
@@ -89,7 +89,7 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
 
 def test_exact_parameter_api_rejects_the_old_monotonic_substitution() -> None:
     assert conditional.require_exact_parameters(
-        Fraction(9, 2000), Fraction(32, 125)
+        Fraction(1, 200), Fraction(27, 100)
     ) == conditional.PROOF_PARAMETERS
     with pytest.raises(AssertionError, match="do not equal"):
         conditional.require_exact_parameters(Fraction(1, 200), Fraction(7, 20))
@@ -97,26 +97,26 @@ def test_exact_parameter_api_rejects_the_old_monotonic_substitution() -> None:
         conditional.require_exact_parameters(Fraction(1, 250), Fraction(241, 1000))
 
 
-def test_target_l2_tube_strictly_covers_the_d005_domain() -> None:
-    old_delta = conditional.tight_rational_interval(Fraction(1, 200))
-    old_w = conditional.U0 - conditional.T0 + old_delta
-    old_total = conditional.sqrt_interval(
-        conditional.TWO - conditional.square_interval(old_w)
+def test_target_l2_tube_chart_is_pinned_to_the_d005_domain() -> None:
+    target_delta = conditional.tight_rational_interval(Fraction(1, 200))
+    target_w = conditional.U0 - conditional.T0 + target_delta
+    target_total = conditional.sqrt_interval(
+        conditional.TWO - conditional.square_interval(target_w)
     )
-    old_u = (old_total + old_w) / conditional.TWO
-    old_t = (old_total - old_w) / conditional.TWO
-    old_defect_a = conditional.ONE - old_u
-    old_defect_length = conditional.sqrt_interval(
-        conditional.square_interval(old_defect_a)
-        + conditional.square_interval(old_t)
+    target_u = (target_total + target_w) / conditional.TWO
+    target_t = (target_total - target_w) / conditional.TWO
+    target_defect_a = conditional.ONE - target_u
+    target_defect_length = conditional.sqrt_interval(
+        conditional.square_interval(target_defect_a)
+        + conditional.square_interval(target_t)
     )
-    old_zmax = conditional.sqrt_interval(
-        conditional.square_interval(old_defect_length) - conditional.ONE
-    ) / old_defect_length
+    target_zmax = conditional.sqrt_interval(
+        conditional.square_interval(target_defect_length) - conditional.ONE
+    ) / target_defect_length
 
-    assert conditional.ZMAX.lo > old_zmax.hi
-    assert conditional.R_RANGE.lo <= -float(Fraction(32, 125))
-    assert conditional.R_RANGE.hi >= float(Fraction(32, 125))
+    assert conditional.ZMAX == target_zmax
+    assert conditional.R_RANGE.lo <= -float(Fraction(27, 100))
+    assert conditional.R_RANGE.hi >= float(Fraction(27, 100))
 
 
 def test_six_variable_centres_and_all_primary_sat_signs() -> None:
@@ -294,11 +294,11 @@ def test_certificate_records_only_the_hypotheses_used() -> None:
     recorded = json.loads(conditional.DEFAULT_CERTIFICATE.read_text())
 
     assert recorded["statement"] == conditional.expected_statement()
-    assert recorded["statement"]["container_increment"] == "9/2000"
-    assert recorded["statement"]["channel_radius"] == "32/125"
+    assert recorded["statement"]["container_increment"] == "1/200"
+    assert recorded["statement"]["channel_radius"] == "27/100"
     assert recorded["domain"]["proof_parameters"] == {
-        "channel_radius": "32/125",
-        "delta": "9/2000",
+        "channel_radius": "27/100",
+        "delta": "1/200",
         "reuse_policy": "exact equality required",
     }
     assert recorded["domain"]["primary_row_count"] == 27
@@ -321,12 +321,12 @@ def test_certificate_replays_and_regenerates_byte_for_byte() -> None:
     summary = conditional.replay_certificate(path)
 
     assert summary.branches == 512
-    assert summary.accepted_leaves == 46_936
-    assert summary.pruned_leaves == 1_224
-    assert summary.binary_splits == 47_648
-    assert summary.visited_nodes == 95_808
+    assert summary.accepted_leaves == 48_538
+    assert summary.pruned_leaves == 915
+    assert summary.binary_splits == 48_941
+    assert summary.visited_nodes == 98_394
     assert summary.maximum_depth == 24
-    assert summary.minimum_margin == float.fromhex("0x1.bf5e302225fffp-18")
+    assert summary.minimum_margin == float.fromhex("0x1.03bbf089e7fffp-17")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
@@ -374,7 +374,7 @@ def test_replay_rejects_a_tampered_weight(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     ("section", "field", "replacement", "message"),
     [
-        ("statement", "container_increment", "1/200", "statement mismatch"),
+        ("statement", "container_increment", "9/2000", "statement mismatch"),
         ("statement", "channel_radius", "7/20", "statement mismatch"),
         ("domain", "proof_parameters", {}, "domain mismatch"),
         ("domain_audit", "channel", {}, "domain audit mismatch"),
