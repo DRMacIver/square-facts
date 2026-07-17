@@ -9,36 +9,40 @@ Put
 \[
  L_0:=\frac{40\sqrt2+19}{17}=4.445208382054341\ldots,
  \qquad
- \delta:=\frac1{250}.
+ \delta:=\frac9{2000}.
 \]
 
 The promoted theorem is the explicit bound
 
 \[
  \boxed{s(17)>L_0+\delta
- =4.449208382054341291\ldots}.              \tag{1}
+ =4.449708382054341291\ldots}.              \tag{1}
 \]
 
 This is a genuinely numerical improvement, not merely the assertion that
 the published endpoint inequality is strict.  The geometry and finite ledger
-are evaluated at the chosen side \(L_0+1/250\); compact attainment is used
+are evaluated at the chosen side \(L_0+9/2000\); compact attainment is used
 only in the final step, to turn exclusion at that side into the strict sign
 in (1).
 
-**Theorem status.**  The full aggregate replay passes.  It pins thirteen
-certificate manifests to the exact target, checks 18 classification faces
-and 6 defects, 25 tube cases, 25 carrier types and 10,339 carrier sets, and 4
-top-channel cases.  Its 571,286 finite rows split as
-\(263{,}483+102{,}601+102{,}601+102{,}601\); there are zero failures and
-minimum reserve zero, and the minimum Farkas margin is
-\(1.91477472760\times10^{-10}\).  The ledger
+**Theorem status.**  The full aggregate replay passes and pins fourteen
+committed certificate manifests and the exact theorem wiring to this target.
+It checks 18 classification faces and 6 defects, 25 tube cases, 25 carrier
+types and 10,339 carrier sets, and 4 top-channel cases.  The 634,562 finite
+rows split as
+\(263{,}483+3\mathbin{\cdot}102{,}601+63{,}276\); there are zero failures and
+minimum reserve zero.  The weakest local Farkas margin is
+\(8.02325323150\times10^{-11}\).  The direct channel--tube overlap lower bound
+is \(0.0200011262672\), and the largest adjacent-tube axis gap is at most
+\(-0.0168837754206\).  The retained outer package has minimum uniform,
+\(L0\), and doubleton margins \(0.00162061468721\),
+\(0.000511761919002\), and \(0.00615833339217\), respectively.  The ledger
 forces \(U+R\ge E\), contradicting (3), and attainment makes the displayed
-bound strict.  Thus (1) is now a promoted repository theorem.  It supersedes
-the previous concrete bound
+bound strict.  Thus (1) is a promoted repository theorem.  It supersedes
 
 \[
- s(17)>L_0+\frac{19}{5000}
-      =4.449008382054341291\ldots .          \tag{2}
+ s(17)>L_0+\frac1{250}
+      =4.449208382054341291\ldots .          \tag{2}
 \]
 
 [Friedman's 2009 survey](https://doi.org/10.37236/28) records the published
@@ -102,7 +106,7 @@ acquires slack
  2\delta<\eta<4\delta.
 \]
 
-At \(\delta=1/250\), exact boundary analysis preserves
+At \(\delta=9/2000\), exact boundary analysis preserves
 
 - the eighteen-face triangulation;
 - all seventeen unit mesh edges;
@@ -112,10 +116,10 @@ At \(\delta=1/250\), exact boundary analysis preserves
 Every empty packed square is therefore an old defect tube, an old carrier,
 or one of the two closed top channels \(T12,T13\).  The exact monotone angular
 cost proves that every feasible channel has reduced-orientation radius less
-than the safe rational cutoff \(241/1000\); the global packages and endpoint
-residual certificate use this same shared radius.  The former cutoff
-\(6/25\) is genuinely too small at this target: the positive feasible tail
-reaches \(0.2404995920\ldots\).
+than the safe rational cutoff \(32/125\); the global packages and endpoint
+residual certificate use this same shared radius.  The exact feasible
+endpoint is \(0.255405912108680\ldots\), so the narrow positive tail below
+the rational cutoff must be retained rather than rounded away.
 
 The key replacement for the earlier coarse quadratic angle bound is exact.
 Writing \(x=r^2\), the channel's angular cost is
@@ -127,9 +131,9 @@ Writing \(x=r^2\), the channel's angular cost is
  \quad(0\le x<1).
 \]
 
-At the promoted endpoint,
-\(0.2404995920\ldots<241/1000\), and the outward-rounded audit gives
-\(\eta-A((241/1000)^2)<-3.40\times10^{-5}\).  Thus the radius cover is an
+At the target endpoint,
+\(0.255405912108680\ldots<32/125\), and exact evaluation gives
+\(A((32/125)^2)-\eta=4.26933244075\times10^{-5}\).  Thus the radius cover is an
 exact monotonicity argument rather than the orientation-free relaxation which
 failed numerically at this rung.
 
@@ -151,10 +155,10 @@ increment:
 
 These arguments are useful independent checks, but the deformed scaffold is
 what yields the much larger explicit increments (2) and now (1).  The still
-earlier promoted increment \(481/250000\) remains valid but is no longer the
-immediate predecessor.
+earlier increments \(19/5000\) and \(481/250000\) remain valid but are no
+longer the immediate predecessor.
 
-## Live certificate architecture at \(\delta=1/250\)
+## Live certificate architecture at \(\delta=9/2000\)
 
 The proof is orientation-sensitive throughout.  It does not pass through an
 orientation-free unavoidable-set relaxation.
@@ -177,17 +181,17 @@ The following parts have been extended or rechecked at the new target.
 | Conditional \(L1+T12\) co-hit exclusion | Delete the co-hit edge \((p_9,p_{13})\) when both \(L1\) and \(T12\) are selected. |
 
 The corrected v3 \(L2+T13\) certificate is pinned to the theorem target
-\(\delta=1/250\) and channel radius \(241/1000\).  It closes 512 SAT
-branches in 95,178 nodes: 46,930 accepted leaves, 915 pruned leaves, 47,333
-binary splits, and maximum depth 23.  Its minimum strict margin is
-\(4.21570549043\times10^{-6}\), and its file SHA-256 is
-`6229f921c783af7bcb8d36e443d57962ad31cd5f2428356445faa213b091ca74`.
+\(\delta=9/2000\) and channel radius \(32/125\).  It closes 512 SAT branches
+in 95,808 nodes: 46,936 accepted leaves, 1,224 pruned leaves, 47,648 binary
+splits, and maximum depth 24.  Its minimum strict margin is
+\(6.66630151804\times10^{-6}\), and its file SHA-256 is
+`a89f93e5d2520d0c3623050ae4f9a5ab7eff6376d7aa219267e504556a60570e`.
 
 ### The nested \(T12\) residual and its repairs
 
 The old unconditional implication \(T12\Rightarrow p_{13}\) lost is false at
 this scale.  More subtly, the \(\delta=19/5000\) implication that at least one
-of \(p_{12},p_{13}\) is lost no longer follows at \(\delta=1/250\).  The live
+of \(p_{12},p_{13}\) is lost no longer follows at \(\delta=9/2000\).  The live
 proof therefore exposes, rather than suppresses, the double-singleton
 residual.
 
@@ -196,7 +200,7 @@ residual.
    owners.  In the latter case
 
    \[
-   r\in[3/20,241/1000]
+   r\in[73/500,32/125]
    \]
 
    and the residual \(Q\)--owner separating axis is either
@@ -205,8 +209,8 @@ residual.
    canonical singleton \(p_{12}\)-owner survives in the smaller box
 
    \[
-   r\in[3/20,183/1000],\qquad
-   a_{12}\in[-19/100,-3/25],                 \tag{5}
+   r\in[73/500,39/200],\qquad
+   a_{12}\in[-39/200,-1/10],                 \tag{5}
    \]
 
    with \(p_8\) escaping through its \(f^-\) face and residual separating
@@ -215,42 +219,63 @@ residual.
    lost; or both canonical singleton owners survive.
 
    The certificate has 254 one-owner records and deliberately has no coupled
-   two-owner records.  It replays 189,011 accepted leaves, 399 prunes, 189,156
-   binary splits and 378,566 visited nodes, with maximum depth 34 and minimum
-   strict margin \(1.91477472760\times10^{-10}\).  Its file SHA-256 is
-   `8c853c5e7c321e8d40c3194f269e86c460bd9071e3d6b29ff4bdc16e653cdcd4`.
+   two-owner records.  It replays 164,306 accepted leaves, 403 prunes, 164,455
+   binary splits and 329,164 visited nodes, with maximum depth 30 and minimum
+   strict margin \(8.02325323150\times10^{-11}\).  Its file SHA-256 is
+   `2b7781a6380c4c38c54a2def6bb7478d850df30368ad3a8149cb61fa332b1384`.
 
-2. **Candidate B and its widened guard.**  Whenever the canonical
-   \(p_{13}\)-owner survives, B proves that \(p_{10}\) is lost.  It uses the
-   exclusions of \(p_5\) and \(p_9\), but not an \(L1\) square; its theorem
-   API also omits the \(p_6\) exclusion, wall constraints, \(Q\)--putative
-   \(p_{10}\)-owner separation, and every other point exclusion.  The full
-   handed-off orientation guard is now
+2. **Candidate B, split at radius \(1/5\).**  Whenever the canonical
+   \(p_{13}\)-owner survives, B confines its reduced orientation to
 
    \[
-   a_D\in[-241/1000,-17/100],                \tag{6}
+   a_D\in[-32/125,-17/100].                  \tag{6}
    \]
 
-   widened from the old lower endpoint \(-6/25\) to cover the new channel
-   tail.  Its canonical working window is
-   \([-241/1000,-867/5000]\); the remaining upper sliver is discharged by
-   the certificate's explicit refinement.  The production replay covers 111
-   roots in 54,437 nodes, with 27,242 accepted leaves, 32 prunes, 27,163
-   binary splits, maximum depth 26, and minimum strict margin
-   \(1.38848568199\times10^{-8}\).  Its file SHA-256 is
-   `aa83de9f69b98e67e52fc4c50064f48df5bc688100b3862155490369ccd11cf2`.
+   The canonical working window is \([-32/125,-867/5000]\); the remaining
+   upper sliver is discharged by an explicit refinement.  On the low-radius
+   slab \(r\in[73/500,1/5]\), B proves that \(p_{10}\) is lost.  On the
+   high-radius slab \(r\in[1/5,32/125]\), it instead hands off a canonical
+   singleton owner of \(p_{10}\).  The theorem uses the exclusions of
+   \(p_5,p_9,p_6\), but not an \(L1\) square; it omits wall constraints,
+   \(Q\)--putative-owner separation, and all other point exclusions.
 
-3. **Special midpoint/co-hit certificate.**  In the canonical
+   The production replay covers 114 roots in 862,150 nodes, with 431,120
+   accepted leaves, 12 prunes, 431,018 binary splits, maximum depth 26, and
+   minimum strict margin \(2.58350733418\times10^{-7}\).  Its file SHA-256 is
+   `8e23e180af619c122e9829cd1b9d55fe9a3067df370bdd505bdac500be38db05`.
+
+3. **High-radius \(L1\)-exclusion tail.**  Suppose the high-radius handoff
+   retains a singleton \(p_{10}\)-owner \(S\).  A separate exhaustive theorem
+   proves that no \(L1\)-threaded empty square can be interior-disjoint from
+   \(S\).  Its exact domain is
+
+   \[
+   r\in[1/5,32/125],\qquad
+   a_D\in[-32/125,-867/5000].
+   \]
+
+   The discrete cover begins with
+   \(2\times8\times4\times4\times8=2{,}048\) cells for the \(Q\)--\(D\),
+   \(D\)--\(S\), \(p_5\)-escape, \(p_9\)-escape, and \(L1\)--\(S\)
+   choices.  Twenty-one cells are refined by the four \(p_6\)-escape faces,
+   giving 2,027 generic and 84 refined roots, 2,111 in total.  Deterministic
+   replay visits 4,599,449 nodes: 2,300,780 leaves and 2,298,669 splits, with
+   no prunes, maximum depth 20, and minimum strict margin
+   \(1.18363591758\times10^{-8}\).  The deterministic-gzip certificate has
+   SHA-256
+   `7a8712faf0b522816ddcfa1589946a8ed79352ee1edcd98e15cafb3341c4909d`.
+
+4. **Special midpoint/co-hit certificate.**  In the canonical
    \(p_{13}\)-escape, the midpoint of \(p_{10},p_{14}\) lies strictly inside
    its owner \(D\).  Hence no unit square interior-disjoint from \(D\) can
    contain both points in its closed set, deleting the co-hit edge
    \((p_{10},p_{14})\).  The replay covers both residual branches, (6), and
-   \(r\in[3/20,241/1000]\).  Its eight roots replay in 848 nodes, with 420
-   accepted leaves, 8 prunes, 420 binary splits, maximum depth 17, and
-   minimum strict margin \(1.86884261447\times10^{-6}\).  Its file SHA-256 is
-   `febff32455de6e15e47d992d8ec94c84fe11fe355f0b20ad1bd96c242d9e261f`.
+   \(r\in[73/500,32/125]\).  Its eight roots replay in 1,374 nodes, with 685
+   accepted leaves, 6 prunes, 683 binary splits, maximum depth 18, and
+   minimum strict margin \(1.74270192308\times10^{-5}\).  Its file SHA-256 is
+   `e9fa6c35d2e04c4d6e21ebbc492620b5244baa0b993a5da2f7a1eec61ddef112`.
 
-4. **Conditional \(L1+p_8\)-loss lemma.**  This is the new geometric input
+5. **Conditional \(L1+p_8\)-loss lemma.**  This is the geometric input
    which makes the double-singleton branch usable.  In the box (5), suppose
    an \(L1=(p_5,p_9)\)-threaded square \(F\) is selected.  The certificate
    uses its local notation \(D\) for the canonical \(p_{12}\)-owner and
@@ -264,11 +289,11 @@ residual.
    Its 512 roots are the product of 2 residual \(Q\)--\(D\) choices, 8
    \(D\)--\(S\) choices, 8 \(F\)--\(S\) choices, and 4 escape faces for
    \(p_4\).  Exact support elimination handles the channel triangle and the
-   \(L1\) translation rectangle.  Replay gives 10,413 accepted leaves, no
-   prunes, 9,901 binary splits and 20,314 visited nodes, with maximum depth
-   12 and minimum strict margin \(8.93118764056\times10^{-7}\).  Its file
+   \(L1\) translation rectangle.  Replay gives 9,813 accepted leaves, no
+   prunes, 9,301 binary splits and 19,114 visited nodes, with maximum depth
+   12 and minimum strict margin \(4.97410287696\times10^{-6}\).  Its file
    SHA-256 is
-   `a83fc9b154ea28d1c9aa7f8c60d089837835614902028de4f55a7ffa2c4057d9`.
+   `df2fcd8dad23fafe51d2929b641c062b282f2863e263f8750b2e4d5c472ad6bd`.
 
 The \(p_8\)-loss lemma is conditional, not a global extra loss: the finite
 ledger consumes it only when both the double-singleton residual and \(L1\)
@@ -289,7 +314,7 @@ The target ledger is
 - 25 tube cases;
 - 10,339 carrier sets;
 - 4 top-channel cases; and
-- 571,286 compatible rows.
+- 634,562 compatible rows.
 
 The rows split as follows.
 
@@ -297,23 +322,27 @@ The rows split as follows.
 | --- | ---: |
 | No \(T12\) | 263,483 |
 | \(p_{13}\)-lost alternative | 102,601 |
-| Singleton \(p_{13}\), with \(p_{12}\) lost | 102,601 |
-| Double-singleton residual | 102,601 |
-| **Total** | **571,286** |
+| Low-radius singleton \(p_{13}\), with \(p_{12},p_{10}\) lost | 102,601 |
+| \(p_{12},p_{13}\) double-singleton residual | 102,601 |
+| High-radius \(p_{13},p_{10}\) singleton tail, with \(p_{12}\) lost and \(L1\) excluded | 63,276 |
+| **Total** | **634,562** |
 
 With all stated clauses installed, the ledger has zero failures and minimum
-reserve zero.  The three \(T12\) alternatives respectively contribute the
+reserve zero.  The four \(T12\) alternatives respectively contribute the
 following forced losses:
 
 - \(p_{13}\) in the first branch;
-- \(p_{12},p_{10}\) in the ordinary singleton escape; and
+- \(p_{12},p_{10}\) in the low-radius singleton escape;
 - \(p_{10}\) in the double-singleton escape, with the conditional extra loss
-  of \(p_8\) whenever \(L1\) is selected.
+  of \(p_8\) whenever \(L1\) is selected; and
+- \(p_{12}\) in the high-radius \(p_{13},p_{10}\) singleton tail, where the
+  tail theorem excludes \(L1\).
 
-In that last \(L1\) case the upper-middle disjunction makes the actual masks
+In the double-singleton \(L1\) case the upper-middle disjunction makes the
+actual masks
 either \(\{p_8,p_9,p_{10}\}\) or \(\{p_8,p_{10},p_{12}\}\).  The ledger also
-consumes the special \((p_{10},p_{14})\) co-hit deletion in both singleton
-escapes, the generic defect-midpoint deletions (essentially
+consumes the special \((p_{10},p_{14})\) co-hit deletion whenever the
+\(p_{13}\)-owner survives, the generic defect-midpoint deletions (essentially
 \(R1:(p_6,p_{10})\)), \(L2+T13\Rightarrow p_{13}\) unused, and the existing
 \(L1+T12\) deletion of \((p_9,p_{13})\).
 
@@ -335,6 +364,8 @@ The compact entry points for the active proof are these.
 | Endpoint residual certificate | `doc/certificates/s17-green-t12-endpoint-disjunction-correlated.cert.json` |
 | Escape certificate B | `scripts/s17_green_t12_p10_loss_correlated.py` |
 | B certificate | `doc/certificates/s17-green-t12-p10-loss-correlated.cert.json` |
+| High-radius \(L1\)-exclusion tail | `scripts/s17_green_t12_p10_l1_tail_correlated.py` |
+| Tail certificate | `doc/certificates/s17-green-t12-p10-l1-tail-correlated.cert.json.gz` |
 | Special midpoint/co-hit | `scripts/s17_green_t12_p13_midpoint_cohit_correlated.py` |
 | Special midpoint certificate | `doc/certificates/s17-green-t12-p13-midpoint-cohit-correlated.cert.json` |
 | Conditional \(L1+p_8\) loss | `scripts/s17_green_t12_l1_p8_loss_correlated.py` |
@@ -351,6 +382,7 @@ The intended focused replays are
 ~~~bash
 make verify-s17-green-t12-endpoint-disjunction
 make verify-s17-green-t12-p10-loss
+make verify-s17-green-t12-p10-l1-tail
 make verify-s17-green-t12-p13-midpoint-cohit
 make verify-s17-green-t12-l1-p8-loss
 make verify-s17-green-defect-midpoint-cohits
@@ -383,36 +415,107 @@ the \(s(17)\) argument.
    verified source update.  None of this computation belongs in routine
    atlas closure.
 
-### Beyond increment \(1/250\): working programme
+### Beyond increment \(9/2000\): working programme
 
-The boundary-classification geometry, considered alone, remains valid only
-up to increment
+The next clean rational targets are
 
 \[
- 0.00504806630295\ldots,
+ \delta=\frac1{200}=0.005,
+ \qquad
+ \delta=\frac{23}{4000}=0.00575.
 \]
 
-where the top chord ceases to dominate the next horizontal gap.  This is not
-the operative certificate ceiling, nor a promise that the local certificates
-reach it.
+The latter would give
 
-The promoted stack uses radius \(241/1000\), middle cut \(183/1000\), the
-candidate-B guard \([-241/1000,-17/100]\), and midpoint threshold \(37/100\).
-No larger increment has yet been certified.  The right next experiment is a
-parameter sweep of every target-specific package, including the new
-double-singleton and conditional \(p_8\) certificates, to locate the first
-*genuine* feasible countermodel rather than guessing which old package is the
-bottleneck.  Once a rational next target is chosen, every radius-dependent
-package and the full theorem assembler must be regenerated and replayed.
+\[
+ s(17)>L_0+\frac{23}{4000}
+       =4.450958382054341291\ldots .
+\]
 
-The important structural gain is that the former Endpoint-A ceiling near
-\(0.0038647\) is no longer an operative ceiling: the proof now hands its
-feasible double-singleton models to a separate geometric lemma.  A promising
-local extension should preserve that nested interface and ask what extra
-conditional loss is available in any newly exposed residual, instead of
-trying to force the old two-point disjunction back into existence.  This is a
-working strategy, not a claim that the present stack reaches the
-classification ceiling above.
+The old \(T13\Rightarrow p_{14}\) theorem already has a scratch certificate
+at \(23/4000\): 128 branches, 60,744 accepted leaves, 189 prunes, maximum
+depth 27, and minimum margin \(1.56915511845\times10^{-8}\).  It is not yet a
+promoted repository input.  The large \(T12\) Candidate-B tail must also be
+regenerated and replayed at each new target, so this local \(T13\) result is
+not by itself a bound.
+
+The old apparent boundary-classification ceiling
+\(0.00504806630295\ldots\) came from separating the top chord from the side
+wall.  Retaining their exact correlation removes that obstruction.  The
+classification has exact audits at increments \(.006,.008,.010\), and its
+present side-wall form survives until
+
+\[
+ \delta_{\rm wall}=0.04081553954145838\ldots .
+\]
+
+This is only classification evidence, not a theorem that the loss packages
+or finite bridge survive that far.  The first genuine failure found in the
+current local stack is instead
+
+\[
+ T13\Rightarrow p_{14}\text{ lost},
+ \qquad
+ \delta_{T13}=0.00587230493214\ldots .
+\]
+
+An explicit \(\delta=.006\) channel/owner configuration proves that this is
+real geometry rather than interval dependency.  The proposed replacement
+\(p_{15}\) lost is also false.  More extensive exact countermodels rule out
+using unconditional loss of \(p_{10}\) or \(p_{12}\), unconditional exclusion
+of \(R1\), or unconditional deletion of \((p_6,p_{11})\) in that surviving
+owner branch.
+
+#### Scratch \(T13\) replacement evidence at \(\delta=.006\)
+
+The following results are promising working evidence, not established inputs
+to the repository theorem.
+
+- An exact outward-Farkas projection of the surviving \(T13\) channel and
+  \(p_{14}\)-owner passes.  It visits 197,435 nodes, with 15,718 Farkas leaves,
+  81,928 channel prunes, 1,072 retained boxes, 98,717 splits, maximum depth
+  29, and minimum margin \(1.95595785124\times10^{-8}\).  Every retained box
+  lies in
+  \[
+   r\in[-0.2599731445,-0.1800292969],\qquad
+   \det(q_f,d_e)\in[-0.0019975026,0.0019999616].
+  \]
+- The reduced audit for the candidate \((p_{10},p_{11})\) co-hit deletion has
+  passed only 68 of its 96 exact branches: branches 0--11, 24--59, and 72--91.
+  Its least observed completed-branch margin is
+  \(8.25288125235\times10^{-8}\).  The remaining 28 branches are open.
+- The conditional \(R1\) deletion of \((p_6,p_{11})\) now has a complete
+  scratch proof with the corrected exhaustive cover: 12 roots, namely 3
+  correlated \(p_5\)-escape cases times 4 separating axes.  Replay visits
+  5,906 nodes, with 2,959 leaves and 2,947 splits, maximum depth 13, and
+  minimum margin \(5.17736796459\times10^{-6}\).  The checker SHA-256 is
+  `5a31e72162e60acd26575b73a32a58574843a376004f0ecd7d52fcda156ed9cf`.
+  The earlier eight-root count was incomplete and is discarded.
+- An exact finite ledger closes 603,518 rows, with zero failures and minimum
+  reserve zero, if supplied with the intrinsic \((p_{13},p_{14})\) deletion,
+  \(p_{11}\) lost, deletion of \((p_{10},p_{11})\), and the conditional
+  \(R1\) deletion just described.  The previously proposed deletion
+  \((p_{10},p_{15})\) is unnecessary.
+
+The decisive missing inputs are therefore a complete proof that \(p_{11}\)
+is lost in the projected surviving branch and completion of the 96-branch
+\((p_{10},p_{11})\) co-hit audit.  Only after those geometric statements are
+certified and wired to the 603,518-row ledger would it be meaningful to
+promote a target above the old \(T13\) ceiling.
+
+At the larger phase threshold
+
+\[
+ \delta_{\rm defect}
+ =\frac{47-12\sqrt2-17\sqrt3}{34}
+ =0.01719333890741016\ldots,
+\]
+
+the six old defect edges become unit and then short, so proper old-defect
+tubes disappear.  The interval from \(\delta_{\rm defect}\) to
+\(\delta_{\rm wall}\) should be treated as a separate no-tube phase, not as a
+smooth continuation of the present proof.  Its simpler ledger still needs a
+valid replacement for the same \(T13\) ownership branch.
 
 For a substantially larger improvement, particularly anything approaching
 side \(4.6\), the retained fallback is a global stressed-route/capacity
@@ -430,9 +533,11 @@ finite route-or-capacity target, and exact remaining gap are documented in
 ### Superseded quantitative rungs
 
 The immediately previous promoted endpoint of this deformation programme was
-(2), with increment \(19/5000=0.0038\).  Its Endpoint-A theorem forced one of
-\(p_{12},p_{13}\) to be lost and its three-way ledger had 468,685 rows.  The
-preceding rungs had increments \(7/2000=0.0035\) and
+(2), with increment \(1/250=0.004\).  Its nested \(T12\) handoff produced a
+571,286-row ledger with one no-\(T12\) branch and three \(T12\) alternatives.
+The preceding increment \(19/5000=0.0038\) still had an Endpoint-A theorem
+forcing one of \(p_{12},p_{13}\) to be lost and a 468,685-row ledger.  Earlier
+rungs had increments \(7/2000=0.0035\) and
 \(31/10000=0.0031\); the latter already used the ordinary singleton-escape
 repair.  An older promoted endpoint had increment
 \(481/250000=0.001924\).  Its final architecture used the
@@ -453,15 +558,15 @@ scalar ceiling
 \]
 
 so it cannot be rescued at \(3/1000\) by deeper subdivision.  The old
-post-outer and 468,685-row ledgers are superseded by the 571,286-row
-double-singleton ledger.
+post-outer, 468,685-row, and 571,286-row ledgers are superseded by the
+634,562-row four-alternative ledger.
 The unconditional extra \(T13\Rightarrow p_{13}\) loss is replaced by the
 stronger conditional statement \(L2+T13\Rightarrow p_{13}\) unused.
 
 An earlier staged next-rung ledger had 366,084 rows and treated the new top
 clauses only after the old post-outer split.  It was useful diagnostically,
-but the direct four-branch escape ledger is now the authoritative finite
-bridge (one no-\(T12\) branch and three \(T12\) alternatives).
+but the direct five-branch escape ledger is now the authoritative finite
+bridge (one no-\(T12\) branch and four \(T12\) alternatives).
 
 ### Certified dead end: the old four coupled Endpoint-A LPs
 
@@ -485,10 +590,10 @@ handoff plus the conditional \(L1+p_8\)-loss theorem.  The older
 
 | Retired idea | What replaces it |
 | --- | --- |
-| \(T12\Rightarrow p_{13}\) lost at all larger increments | The nested endpoint residual, candidate B, midpoint deletion, and conditional double-singleton \(p_8\) loss. |
-| \(L1\) is essential to make \(p_{10}\) lost in the escape | False.  B uses only the \(p_5,p_9\) exclusions.  \(L1+T12\) is still needed for the distinct \((p_9,p_{13})\) co-hit deletion. |
+| \(T12\Rightarrow p_{13}\) lost at all larger increments | The nested endpoint residual, low-radius Candidate B, high-radius \(L1\)-exclusion tail, midpoint deletion, and conditional double-singleton \(p_8\) loss. |
+| \(L1\) is essential to make \(p_{10}\) lost throughout the escape | False.  On the low-radius slab B uses the \(p_5,p_9,p_6\) exclusions and no \(L1\) square.  On the high-radius slab \(p_{10}\) need not be lost; the separate tail theorem instead excludes \(L1\). |
 | Unconditional \(T12\Rightarrow\neg(9,13)\) | False by an exact tangential counterexample.  Use the certified conditional \(L1+T12\) version. |
-| The old v2 \(L2+T13\) certificate is uniform through increment \(1/200\) | Not established.  Aggregate validation found an unjustified monotonic reuse of a target-specific parameter package; the original \(\delta=3/1000\) tube domain was not covered merely because the old parameter values were numerically larger.  The current v3 certificate and assembler pin exactly \(\delta=1/250\), radius \(241/1000\). |
+| The old v2 \(L2+T13\) certificate is uniform through increment \(1/200\) | Not established.  Aggregate validation found an unjustified monotonic reuse of a target-specific parameter package; the original \(\delta=3/1000\) tube domain was not covered merely because the old parameter values were numerically larger.  The current v3 certificate and assembler pin exactly \(\delta=9/2000\), radius \(32/125\). |
 | Old single-point \(R0\Rightarrow p_2\) and \(L2\Rightarrow p_{13}\) clauses | Their scalar changes sign near increment \(0.001425518882\).  Use disjunctive outer losses and two-tube repairs. |
 | Natural Green scaffold is an unavoidable set | It has six robust empty-square tubes.  Classify and charge the tubes instead of denying them. |
 | Fixed scaffold with five new top/right channels | Its corrected finite audit retains deficient rows; the deformed two-channel scaffold is cleaner. |
@@ -531,6 +636,6 @@ global stressed-route programme or another genuinely new scaffold.
   bound promotion belongs in an explicit source-update step.
 
 At the present stopping point the mathematical architecture for the explicit
-increment \(1/250\) is complete, the finite charge implication is exact,
-all thirteen certificate inputs are promoted, and the full aggregate theorem
-replay passes.  This establishes (1).
+increment \(9/2000\) is complete, the finite charge implication is exact, and
+all fourteen certificate inputs are committed and aligned.  The full
+aggregate theorem replay passes and establishes (1).

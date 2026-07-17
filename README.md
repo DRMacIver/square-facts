@@ -18,26 +18,25 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
   the concrete lower bound
   \[
-  s(17)>\frac{40\sqrt2+19}{17}+\frac{19}{5000}
-       =4.449008382054341\ldots.
+  s(17)>\frac{40\sqrt2+19}{17}+\frac9{2000}
+       =4.449708382054341\ldots.
   \]
   The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`.
   The independent semialgebraic extraction in
   `doc/s17_effective_lower_bound.tex` remains a useful exact fallback, but its
   explicit increment is astronomically smaller.
 - `doc/s17_perturbed_green_scaffold.tex` proves the displayed improvement by
-  deforming the
-  Green scaffold so that only two top-wall channels remain.  Outward-interval
-  certificates prove both channel losses and the corrected exact
-  \(L1+T12\) closed-co-hit exclusion; exact audits prove the endpoint co-hit,
-  channel--tube, correlated upper-middle, and augmented boundary-classification
-  packages.  Past the old outer scalar ceiling, the proof replaces the failed
-  single-point \(R0,L2\) losses by disjunctive losses and simultaneous-tube
-  unused-point repairs.  A repaired \(T12\) endpoint disjunction and singleton
-  escape split the resulting 468,685-row ledger into three exact branches;
-  all rows close.  The retained outer package proves only the valid \(L0,R2\)
-  losses and their two closed-doubleton exclusions.  Replay the complete
-  unconditional theorem with
+  deforming the Green scaffold so that only two top-wall channels remain.
+  The right channel forces its endpoint loss.  The left \(T12\) channel has a
+  nested singleton handoff: Candidate B loses \(p_{10}\) below radius \(1/5\),
+  while an exhaustive high-radius certificate permits a singleton
+  \(p_{10}\)-owner but excludes the \(L1\) tube.  Midpoint and conditional
+  \(p_8\)-loss certificates close the remaining residuals.  Exact audits also
+  prove the channel--tube, correlated upper-middle, outer-repair, and augmented
+  boundary-classification packages.  The resulting finite bridge checks
+  634,562 rows in one no-\(T12\) branch and four \(T12\) alternatives; all rows
+  close.  The authoritative replay of all fourteen certificate manifests
+  passes at the exact target.  Replay the complete unconditional theorem with
   `make verify-s17-green-deformed-bound`.
 - `doc/s17_4p6_stress_route.md` records the separate longer-range route to
   side \(4.6\): a rigorous nine-square local stress theorem, a global
