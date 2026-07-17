@@ -114,6 +114,8 @@ class DeformationSummary:
     cohit_nonedge_margin: Fraction
     squared_distance_perturbation_bound: sp.Rational
     direct_deformed_nonedge_count: int
+    direct_deformed_nonedge_minimum_margin: sp.Expr
+    direct_deformed_nonedge_minimum_pairs: tuple[tuple[int, int], ...]
     channel_r_bound: sp.Expr
     channel_angular_cost_reserve: sp.Expr
     channel_clearance_upper: sp.Expr
@@ -141,8 +143,108 @@ class SensitivityWitness:
     reserve_without_component: int
 
 
+@dataclass(frozen=True)
+class DeformedCohitNonedgeAudit:
+    """Exact old-nonedge audit at one specified deformation increment.
+
+    This is a pointwise certificate at ``delta``.  In particular, it does not
+    claim that the same inequalities hold throughout an interval of
+    increments; such a claim would require a separate monotonicity argument.
+    The ``coarse_*`` fields retain the historical ``24 delta`` comparison only
+    as a diagnostic.  The direct exact minimum is the proof input.
+    """
+
+    delta: sp.Rational
+    nonedge_count: int
+    minimum_margin: sp.Expr
+    minimum_pairs: tuple[tuple[int, int], ...]
+    coarse_perturbation_bound: sp.Expr
+    coarse_reserve: sp.Expr
+
+
 def _strictly_positive(expression: sp.Expr) -> bool:
     return sp.simplify(expression > 0) is sp.true
+
+
+def _deformed_scaffold_points(
+    increment: Fraction | sp.Rational,
+) -> tuple[tuple[sp.Expr, sp.Expr], ...]:
+    """Return the exact 16-point scaffold at one nonnegative increment."""
+
+    delta = sp.sympify(increment)
+    if delta.is_Rational is not True:
+        raise TypeError("the deformation increment must be exact and rational")
+    if delta < 0:
+        raise ValueError("the deformation increment must be nonnegative")
+
+    w = K0 + delta
+    p = sp.sqrt(2 - w**2)
+    u = (p + w) / 2
+    t = (p - w) / 2
+    mx = SQRT_TWO - t / 2
+    my = SQRT_TWO - sp.Rational(1, 2)
+    rows = ((0, u, u + 1, u + 2), (0, 1, 2, u + 2))
+    return tuple(
+        (mx + offset, my + row * t)
+        for row in range(4)
+        for offset in rows[row % 2]
+    )
+
+
+def audit_deformed_cohit_nonedges(
+    increment: Fraction | sp.Rational,
+) -> DeformedCohitNonedgeAudit:
+    """Audit all 81 old co-hit nonedges exactly at ``increment``.
+
+    The returned margin is ``min(d(p_i,p_j)^2 - 2)`` over the fixed
+    nonedges of the old co-hit graph.  Positivity is proved separately at the
+    requested exact target; no uniformity in the deformation parameter is
+    inferred from this calculation.
+    """
+
+    delta = sp.sympify(increment)
+    points = _deformed_scaffold_points(delta)
+    adjacency = tube.cohit_graph()
+    nonedge_count = 0
+    minimum_margin: sp.Expr | None = None
+    minimum_pairs: list[tuple[int, int]] = []
+
+    for left in range(16):
+        for right in range(left):
+            if adjacency[left] & (1 << right):
+                continue
+            dx = points[left][0] - points[right][0]
+            dy = points[left][1] - points[right][1]
+            margin = sp.simplify(dx**2 + dy**2 - 2)
+            assert _strictly_positive(margin)
+            nonedge_count += 1
+
+            pair = (right, left)
+            if minimum_margin is None:
+                minimum_margin = margin
+                minimum_pairs = [pair]
+                continue
+
+            difference = sp.simplify(margin - minimum_margin)
+            if difference == 0:
+                minimum_pairs.append(pair)
+            elif _strictly_positive(-difference):
+                minimum_margin = margin
+                minimum_pairs = [pair]
+            else:
+                assert _strictly_positive(difference)
+
+    assert nonedge_count == 81
+    assert minimum_margin is not None
+    coarse_perturbation_bound = 24 * delta
+    return DeformedCohitNonedgeAudit(
+        delta=delta,
+        nonedge_count=nonedge_count,
+        minimum_margin=minimum_margin,
+        minimum_pairs=tuple(minimum_pairs),
+        coarse_perturbation_bound=coarse_perturbation_bound,
+        coarse_reserve=sp.Rational(1, 5) - coarse_perturbation_bound,
+    )
 
 
 def run_deformation_audit() -> DeformationSummary:
@@ -236,8 +338,10 @@ def run_deformation_audit() -> DeformationSummary:
 
     # The old exact co-hit graph has every nonedge at squared distance >11/5.
     # Under the deformation, a pairwise x difference changes by <delta and a
-    # pairwise y difference by <3 delta, so its squared distance changes by
-    # <24 delta.  This is far below the retained 1/5 margin above 2.
+    # pairwise y difference by <3 delta, giving the historical coarse change
+    # bound 24 delta.  Retain that bound as a diagnostic, but do not use it as
+    # the theorem gate: it already fails before the exact nonedge geometry
+    # does.
     adjacency = tube.cohit_graph()
     points = tube.exact_green_points()
     eleven_fifths = (Fraction(11, 5), Fraction(0))
@@ -251,22 +355,25 @@ def run_deformation_audit() -> DeformationSummary:
             assert tube.q2_nonnegative(tube.q2_sub(distance_squared, eleven_fifths))
             assert distance_squared != eleven_fifths
     squared_distance_perturbation_bound = 24 * DELTA
-    assert squared_distance_perturbation_bound < sp.Rational(1, 5)
 
-    # Replay the actual target scaffold as well as the uniform perturbation
-    # estimate above.  This pins every old co-hit nonedge directly in the
-    # deformed geometry consumed by the current theorem.
-    deformed_points = deformed.scaffold_points()
-    direct_deformed_nonedge_count = 0
-    for left in range(16):
-        for right in range(left):
-            if adjacency[left] & (1 << right):
-                continue
-            dx = deformed_points[left][0] - deformed_points[right][0]
-            dy = deformed_points[left][1] - deformed_points[right][1]
-            assert _strictly_positive(sp.simplify(dx**2 + dy**2 - 2))
-            direct_deformed_nonedge_count += 1
-    assert direct_deformed_nonedge_count == 81
+    # The live proof is instead an exact, pointwise replay at the requested
+    # target.  This establishes no interval claim without an additional
+    # monotonicity proof.  Check that the parameterized construction is the
+    # same scaffold consumed by the current classification before importing
+    # its 81 direct inequalities.
+    target_points = _deformed_scaffold_points(DELTA)
+    classification_points = deformed.scaffold_points()
+    assert len(target_points) == len(classification_points) == 16
+    assert all(
+        sp.simplify(target_coordinate - classification_coordinate) == 0
+        for target_point, classification_point in zip(
+            target_points, classification_points, strict=True
+        )
+        for target_coordinate, classification_coordinate in zip(
+            target_point, classification_point, strict=True
+        )
+    )
+    direct_nonedge_audit = audit_deformed_cohit_nonedges(DELTA)
 
     return DeformationSummary(
         delta=DELTA,
@@ -278,7 +385,9 @@ def run_deformation_audit() -> DeformationSummary:
         top_slack=TOP_SLACK,
         cohit_nonedge_margin=Fraction(1, 5),
         squared_distance_perturbation_bound=squared_distance_perturbation_bound,
-        direct_deformed_nonedge_count=direct_deformed_nonedge_count,
+        direct_deformed_nonedge_count=direct_nonedge_audit.nonedge_count,
+        direct_deformed_nonedge_minimum_margin=direct_nonedge_audit.minimum_margin,
+        direct_deformed_nonedge_minimum_pairs=direct_nonedge_audit.minimum_pairs,
         channel_r_bound=sp.sqrt(channel_r_squared),
         channel_angular_cost_reserve=channel_angular_cost_reserve,
         channel_clearance_upper=channel_clearance_upper,

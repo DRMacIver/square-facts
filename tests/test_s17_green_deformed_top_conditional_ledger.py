@@ -27,6 +27,13 @@ def test_exact_deformation_audit() -> None:
     assert summary.cohit_nonedge_margin == Fraction(1, 5)
     assert summary.squared_distance_perturbation_bound == 24 * conditional.DELTA
     assert summary.direct_deformed_nonedge_count == 81
+    assert summary.direct_deformed_nonedge_minimum_pairs == (
+        (0, 2),
+        (5, 7),
+        (8, 10),
+        (13, 15),
+    )
+    assert 0.22582 < float(summary.direct_deformed_nonedge_minimum_margin) < 0.22584
     assert 0.25540 < float(summary.channel_r_bound) < 0.25541
     assert summary.channel_r_bound < conditional.CHANNEL_RADIUS
     assert summary.channel_angular_cost_reserve > 0
@@ -41,6 +48,29 @@ def test_exact_deformation_audit() -> None:
         summary.side_wall_reach_reserve
         - classification_summary.side_wall_reach_reserve
     ) == 0
+
+
+def test_direct_nonedge_audit_outlives_coarse_24_delta_bound() -> None:
+    audit = conditional.audit_deformed_cohit_nonedges(Fraction(1, 100))
+    expected_minimum_margin = (
+        -2
+        + (
+            600 * sp.sqrt(2)
+            + 1917
+            + sp.sqrt(5_780_000 - (1483 - 600 * sp.sqrt(2)) ** 2)
+        )
+        ** 2
+        / 11_560_000
+    )
+
+    assert audit.delta == sp.Rational(1, 100)
+    assert audit.nonedge_count == 81
+    assert audit.minimum_pairs == ((0, 2), (5, 7), (8, 10), (13, 15))
+    assert sp.simplify(audit.minimum_margin - expected_minimum_margin) == 0
+    assert 0.23630 < float(audit.minimum_margin) < 0.23632
+    assert audit.minimum_margin > 0
+    assert audit.coarse_perturbation_bound == sp.Rational(6, 25)
+    assert audit.coarse_reserve == -sp.Rational(1, 25)
 
 
 def test_conditional_top_channel_ledger() -> None:
