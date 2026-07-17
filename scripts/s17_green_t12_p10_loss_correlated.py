@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the conditional candidate-B p10 loss at ``delta=19/5000``.
+"""Certify the conditional candidate-B p10 loss at ``delta=1/250``.
 
 The endpoint disjunction leaves two canonical p13-owner branches on the
 right T12 slab: p10 leaves D through e-, p14 through e+, and Q--D separates
@@ -7,8 +7,10 @@ either on -f_D or on +q_e.  If p10 had a singleton owner S, S would exclude
 p5 and p9.
 
 Four D-only roots first confine the residual p13-owner orientation to
-[-6/25,-17/100], and one canonical-face root sharpens its working upper
-endpoint to -867/5000.  The first D--S stage then support-eliminates the
+[-241/1000,-17/100], and one canonical-face root sharpens its working upper
+endpoint to -867/5000.  The widened lower endpoint matches the negative of
+the shared channel-radius guard and avoids the genuine zero-margin tail at
+-6/25.  The first D--S stage then support-eliminates the
 entire S translation: five of eight SAT branches close for each Q--D choice.
 The three survivors are refined by the four p5 and four p9 faces together.
 There are 111 discrete roots.  Orientation-sensitive norm, endpoint, and
@@ -46,18 +48,18 @@ DEFAULT_CERTIFICATE = (
 DELTA_EXACT = endpoint.DELTA
 DELTA = DELTA_EXACT
 CUT = Fraction(3, 20)
-CHANNEL_RADIUS = Fraction(47, 200)
+CHANNEL_RADIUS = Fraction(241, 1000)
 # A short rational upper guard beyond the numerical channel endpoint.  The
 # interval check in validate_domain proves that the remaining channel height
 # is already comfortably negative there, so no feasible T12 channel is lost.
-R_UPPER = Fraction(47, 200)
+R_UPPER = Fraction(241, 1000)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
 FULL_A_RANGE = Interval(-1.0, 1.0)
-HANDOFF_A_EXACT = (Fraction(-6, 25), Fraction(-17, 100))
+HANDOFF_A_EXACT = (Fraction(-241, 1000), Fraction(-17, 100))
 # The upper endpoint -867/5000 strengthens the four-QD-guard handoff.  The
 # short intervening interval up to -17/100 is excluded by one separate,
 # one-dimensional canonical-face check.
-OWNER_A_EXACT = (Fraction(-6, 25), Fraction(-867, 5000))
+OWNER_A_EXACT = (Fraction(-241, 1000), Fraction(-867, 5000))
 A_RANGE = Interval(m.lower_float(OWNER_A_EXACT[0]),
                    m.upper_float(OWNER_A_EXACT[1]))
 B_RANGE = Interval(-1.0, 1.0)
@@ -1566,7 +1568,7 @@ def validate_identities() -> dict[str, Any]:
     )
     if endpoint.P13_RESIDUAL_BRANCHES != expected_residual:
         raise AssertionError(endpoint.P13_RESIDUAL_BRANCHES)
-    if (DELTA_EXACT != Fraction(19, 5000)
+    if (DELTA_EXACT != Fraction(1, 250)
             or m.DELTA_EXACT != DELTA_EXACT
             or m.CHANNEL_RADIUS_EXACT != CHANNEL_RADIUS):
         raise AssertionError("injected T12 geometry parameters changed")
