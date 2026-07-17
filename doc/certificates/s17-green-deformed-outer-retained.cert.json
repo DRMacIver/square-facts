@@ -16,7 +16,7 @@
       "s17_green_deformed_outer_packages.audit_scaffold_inversion"
     ]
   },
-  "evidence_transcript_sha256": "925ac00da1b3bd2d12d3db6066d612b7e172be6a6d24c511c4c85fe348e74f9c",
+  "evidence_transcript_sha256": "d92b0a45285c42cbefcfee5ed178cc40b092c0f978cbd4462dd683042e3315a0",
   "exact_scaffold_inversion": {
     "centre": "(L/2,my+3*t/2)",
     "mapped_top_row_wall_distance": "my+eta",
@@ -71,71 +71,71 @@
       "closed_doubleton": {
         "decimal": {
           "doubleton_angle_cap": "0.0219166471782634835",
-          "doubleton_angle_monotonicity": "0.357502095513585323",
+          "doubleton_angle_monotonicity": "0.357302095513585323",
           "doubleton_concavity": "0.903314632124247925",
-          "doubleton_defect_below_wall_slack": "0.0596875073780578269",
-          "doubleton_k_exceeds_wall_slack": "0.298453438371547226",
+          "doubleton_defect_below_wall_slack": "0.0588875073780578269",
+          "doubleton_k_exceeds_wall_slack": "0.297232265407635248",
           "doubleton_negative_m": "0.696207850937700400",
-          "doubleton_positive_m_ratio": "0.00727849013965543831"
+          "doubleton_positive_m_ratio": "0.00696215280969917181"
         },
         "exact": {
           "doubleton_angle_cap": "-sqrt(2)*(32/17 - 6*sqrt(2)/17)/2 + 1",
-          "doubleton_angle_monotonicity": "-40323/85000 + 10*sqrt(2)/17",
+          "doubleton_angle_monotonicity": "-2017/4250 + 10*sqrt(2)/17",
           "doubleton_concavity": "-sqrt(40/17 - 16*sqrt(2)/17) + 1/2 + sqrt(2)",
-          "doubleton_defect_below_wall_slack": "-sqrt(2) - sqrt(40/17 - 16*sqrt(2)/17) + 1553/625",
-          "doubleton_k_exceeds_wall_slack": "-928/625 + sqrt(1 - (-303/625 + sqrt(2))**2) + sqrt(2)",
+          "doubleton_defect_below_wall_slack": "-sqrt(2) - sqrt(40/17 - 16*sqrt(2)/17) + 621/250",
+          "doubleton_k_exceeds_wall_slack": "-371/250 + sqrt(1 - (-121/250 + sqrt(2))**2) + sqrt(2)",
           "doubleton_negative_m": "-sqrt(40/17 - 16*sqrt(2)/17) + sqrt(2)/2 + 1",
-          "doubleton_positive_m_ratio": "-sqrt(2)*(45323/85000 + 10*sqrt(2)/17)/2 - (-1 + sqrt(40/17 - 16*sqrt(2)/17))*(-303/625 + sqrt(2))/sqrt(1 - (-303/625 + sqrt(2))**2) + 1"
+          "doubleton_positive_m_ratio": "-sqrt(2)*(2267/4250 + 10*sqrt(2)/17)/2 - (-1 + sqrt(40/17 - 16*sqrt(2)/17))*(-121/250 + sqrt(2))/sqrt(1 - (-121/250 + sqrt(2))**2) + 1"
         }
       },
       "l0_loss": {
         "decimal": {
           "l0_angle_cap": "0.00730554905942116116",
-          "l0_angle_derivative": "0.562199939877588704",
-          "l0_bottom_support": "0.335585448335321839",
-          "l0_e_axis_overlap": "0.0126298822934545261",
+          "l0_angle_derivative": "0.561634254452639466",
+          "l0_bottom_support": "0.335385448335321839",
+          "l0_e_axis_overlap": "0.0123632156267878594",
           "l0_negative_m_overlap": "0.0462920281690895098",
-          "l0_positive_m_overlap": "0.000676753501278783725"
+          "l0_positive_m_overlap": "0.000629613049199680556"
         },
         "exact": {
           "l0_angle_cap": "-2*sqrt(2)*(2*sqrt(2)/17 + 12/17)/3 + 8*sqrt(2)/51 + 31/51",
-          "l0_angle_derivative": "-12/17 - 2*sqrt(2)/17 + 2*sqrt(2)*(99677/85000 - 8*sqrt(2)/17)",
-          "l0_bottom_support": "-8*sqrt(2)/17 + 14677/85000 + 2/(1 + sqrt(2))",
-          "l0_e_axis_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)/3 + 2803/1875",
+          "l0_angle_derivative": "-12/17 - 2*sqrt(2)/17 + 2*sqrt(2)*(4983/4250 - 8*sqrt(2)/17)",
+          "l0_bottom_support": "-8*sqrt(2)/17 + 733/4250 + 2/(1 + sqrt(2))",
+          "l0_e_axis_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)/3 + 1121/750",
           "l0_negative_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - 2*sqrt(2)/3 + 2",
-          "l0_positive_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)*(45323/85000 + 10*sqrt(2)/17)/6 + 4/3"
+          "l0_positive_m_overlap": "-sqrt(40/17 - 16*sqrt(2)/17) - sqrt(2)*(2267/4250 + 10*sqrt(2)/17)/6 + 4/3"
         }
       },
       "uniform_deformation": {
         "decimal": {
-          "deformation_eta_cap": "0.00729602173931353402",
-          "deformation_eta_positive": "0.00790397826068646598",
-          "deformation_t_floor": "0.00243200724643784467",
-          "deformation_u_cap": "0.00136799275356215533",
-          "deformed_defect_stays_long": "0.00713288456800152459",
-          "row_step_exceeds_shear": "0.375618742691848806",
-          "wall_distance_exceeds_shear": "0.421371885962226791",
-          "wall_distance_stays_below_one": "0.0705864376269049512"
+          "deformation_eta_cap": "0.00767954796359962832",
+          "deformation_eta_positive": "0.00832045203640037168",
+          "deformation_t_floor": "0.00255984932119987611",
+          "deformation_u_cap": "0.00144015067880012389",
+          "deformed_defect_stays_long": "0.00693428145945228985",
+          "row_step_exceeds_shear": "0.375218742691848806",
+          "wall_distance_exceeds_shear": "0.421171885962226791",
+          "wall_distance_stays_below_one": "0.0697864376269049512"
         },
         "exact": {
-          "deformation_eta_cap": "-15*sqrt(2)/17 - 134031/170000 + 3*sqrt(2 - (-74677/85000 + 6*sqrt(2)/17)**2)/2",
-          "deformation_eta_positive": "-3*sqrt(2 - (-74677/85000 + 6*sqrt(2)/17)**2)/2 + 27323/34000 + 15*sqrt(2)/17",
-          "deformation_t_floor": "-5*sqrt(2)/17 - 44677/170000 + sqrt(2 - (-74677/85000 + 6*sqrt(2)/17)**2)/2",
-          "deformation_u_cap": "-sqrt(2 - (-74677/85000 + 6*sqrt(2)/17)**2)/2 + 45323/170000 + 5*sqrt(2)/17",
-          "deformed_defect_stays_long": "-1 + sqrt(99677/42500 - 16*sqrt(2)/17)",
-          "row_step_exceeds_shear": "37177/42500 - 6*sqrt(2)/17",
-          "wall_distance_exceeds_shear": "-27823/85000 + 9*sqrt(2)/17",
-          "wall_distance_stays_below_one": "928/625 - sqrt(2)"
+          "deformation_eta_cap": "-15*sqrt(2)/17 - 6699/8500 + 3*sqrt(2 - (-3733/4250 + 6*sqrt(2)/17)**2)/2",
+          "deformation_eta_positive": "-3*sqrt(2 - (-3733/4250 + 6*sqrt(2)/17)**2)/2 + 1367/1700 + 15*sqrt(2)/17",
+          "deformation_t_floor": "-5*sqrt(2)/17 - 2233/8500 + sqrt(2 - (-3733/4250 + 6*sqrt(2)/17)**2)/2",
+          "deformation_u_cap": "-sqrt(2 - (-3733/4250 + 6*sqrt(2)/17)**2)/2 + 2267/8500 + 5*sqrt(2)/17",
+          "deformed_defect_stays_long": "-1 + sqrt(4983/2125 - 16*sqrt(2)/17)",
+          "row_step_exceeds_shear": "1858/2125 - 6*sqrt(2)/17",
+          "wall_distance_exceeds_shear": "-696/2125 + 9*sqrt(2)/17",
+          "wall_distance_stays_below_one": "371/250 - sqrt(2)"
         }
       }
     },
-    "range_installed_locally": "19/5000",
-    "row_step_floor": "2*sqrt(2)/17 + 59677/85000",
+    "range_installed_locally": "1/250",
+    "row_step_floor": "2*sqrt(2)/17 + 2983/4250",
     "serialized_margin_count": 21,
-    "shear_cap": "-14677/85000 + 8*sqrt(2)/17",
+    "shear_cap": "-733/4250 + 8*sqrt(2)/17",
     "source": "s17_green_deformed_outer_packages.audit_exact_transfer",
     "upstream_auxiliary_margins_serialized": false,
-    "wall_distance_cap": "-303/625 + sqrt(2)"
+    "wall_distance_cap": "-121/250 + sqrt(2)"
   },
   "kind": "s17_green_deformed_outer_retained_v1",
   "statement": {
@@ -147,7 +147,7 @@
     ],
     "deformation_interval": [
       "0",
-      "19/5000"
+      "1/250"
     ],
     "hypotheses": "F is a contained unit square, its interior avoids all 16 scaffold points, and F properly threads the named defect; every comparison square D is contained and interior-disjoint from F"
   },

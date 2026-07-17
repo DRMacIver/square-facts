@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify only the retained analytic deformed-Green outer packages.
 
-Uniformly for ``0 <= delta <= 19/5000``, this checker certifies exactly four
+Uniformly for ``0 <= delta <= 1/250``, this checker certifies exactly four
 geometric inputs:
 
 * an L0 hole loses p1;
@@ -47,7 +47,7 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-deformed-outer-retained.cert.json"
 )
-MAX_INCREMENT = Fraction(19, 5_000)
+MAX_INCREMENT = Fraction(1, 250)
 DELTA = sp.Rational(MAX_INCREMENT.numerator, MAX_INCREMENT.denominator)
 
 
@@ -323,7 +323,18 @@ def replay_certificate(path: Path = DEFAULT_CERTIFICATE) -> ReplaySummary:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--certificate", type=Path, default=DEFAULT_CERTIFICATE)
+    parser.add_argument(
+        "--write-certificate",
+        action="store_true",
+        help="regenerate and write --certificate instead of replaying it",
+    )
     args = parser.parse_args()
+    if args.write_certificate:
+        text = render_certificate(generate_certificate())
+        args.certificate.parent.mkdir(parents=True, exist_ok=True)
+        args.certificate.write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {args.certificate} sha256={certificate_sha256(text)}")
+        return
     summary = replay_certificate(args.certificate)
     print(
         "retained analytic deformed Green outer packages: PASS "
