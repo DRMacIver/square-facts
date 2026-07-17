@@ -18,8 +18,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_lower_bound_research_state.md` is the proof-facing entry point for
   the concrete lower bound
   \[
-  s(17)>\frac{40\sqrt2+19}{17}+\frac9{2000}
-       =4.449708382054341\ldots.
+  s(17)>\frac{40\sqrt2+19}{17}+\frac1{200}
+       =4.450208382054341\ldots.
   \]
   The geometric endpoint proof is `doc/s17_green_defect_endpoint.tex`.
   The independent semialgebraic extraction in
@@ -28,7 +28,8 @@ See `TODO.md` for current follow-up tasks and verification commands.
 - `doc/s17_perturbed_green_scaffold.tex` proves the displayed improvement by
   deforming the Green scaffold so that only two top-wall channels remain.
   The right channel forces its endpoint loss.  The left \(T12\) channel has a
-  nested singleton handoff: Candidate B loses \(p_{10}\) below radius \(1/5\),
+  nested singleton handoff: Candidate B loses \(p_{10}\) through radius
+  \(21/100\),
   while an exhaustive high-radius certificate permits a singleton
   \(p_{10}\)-owner but excludes the \(L1\) tube.  Midpoint and conditional
   \(p_8\)-loss certificates close the remaining residuals.  Exact audits also
