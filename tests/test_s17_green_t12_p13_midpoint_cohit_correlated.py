@@ -18,10 +18,10 @@ import s17_green_t12_p13_midpoint_cohit_correlated as cohit  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "e9fa6c35d2e04c4d6e21ebbc492620b5244baa0b993a5da2f7a1eec61ddef112"
+    "27ea36114914c582180383cfbd359a886f97c8814514964c76f763b51eb22bff"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "a7c9e0ac3fb0c07263545b94fbab14d8a1e6aacff90e69b88bb4d1567531aa4f"
+    "8b882f163e8f326ca83dced3750247522e6e034a7d9a36def9d9bdbb7107a5da"
 )
 
 
@@ -33,16 +33,16 @@ def test_guard_interface_domain_and_conclusion_are_pinned() -> None:
     statement = cohit.expected_statement()
     domain = cohit.validate_domain()
 
-    assert cohit.CUT == Fraction(73, 500)
-    assert cohit.R_UPPER == Fraction(32, 125)
+    assert cohit.CUT == Fraction(57, 400)
+    assert cohit.R_UPPER == Fraction(27, 100)
     assert cohit.OWNER_A_EXACT == (
-        Fraction(-32, 125), Fraction(-17, 100)
+        Fraction(-27, 100), Fraction(-17, 100)
     )
     assert cohit.QD_CHOICES == (("owner_f", -1), ("q_e", 1))
-    assert statement["delta"] == "9/2000"
-    assert statement["channel_reduced_interval"] == ["73/500", "32/125"]
+    assert statement["delta"] == "1/200"
+    assert statement["channel_reduced_interval"] == ["57/400", "27/100"]
     assert statement["owner_reduced_interval"] == [
-        "-32/125", "-17/100"
+        "-27/100", "-17/100"
     ]
     assert statement["residual_qd_branches"] == [
         ["e-", "e+", "owner_f", -1],
@@ -54,8 +54,8 @@ def test_guard_interface_domain_and_conclusion_are_pinned() -> None:
         "no unit square interior-disjoint from D can have both p10 and p14 "
         "in its closed set"
     )
-    assert domain["r_upper"] == "32/125"
-    assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.14
+    assert domain["r_upper"] == "27/100"
+    assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.139
     assert float.fromhex(domain["upper_remaining"][1]) < 0.0
 
 
@@ -142,12 +142,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
     summary = cohit.replay_certificate()
     assert summary == {
         "roots": 8,
-        "nodes": 1374,
-        "leaves": 685,
-        "prunes": 6,
-        "splits": 683,
-        "maximum_depth": 18,
-        "minimum_margin": float.fromhex("0x1.24607a482003fp-16"),
+        "nodes": 2474,
+        "leaves": 1231,
+        "prunes": 10,
+        "splits": 1233,
+        "maximum_depth": 22,
+        "minimum_margin": float.fromhex("0x1.2ea2257aad3ffp-20"),
         "sha256": EXPECTED_CERTIFICATE_SHA256,
     }
     certificate = json.loads(

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Certify the nested T12 endpoint handoff at increment ``1/250``.
+"""Certify the nested T12 endpoint handoff at increment ``1/200``.
 
 For a closed T12 channel, every possible singleton p13 owner is excluded
-except two canonical branches with ``r>=3/20``.  Conditional on that handoff,
+except two canonical branches with ``r>=57/400``.  Conditional on that handoff,
 every possible singleton p12 owner is excluded except two grouped branches
-on ``3/20<=r<=183/1000`` with its reduced orientation in the displayed
+on ``57/400<=r<=41/200`` with its reduced orientation in the displayed
 window.  Thus the theorem exposes three alternatives: p13 is lost; p13 has
 its canonical owner while p12 is lost; or both canonical singleton owners
 survive in one precisely bounded double-singleton residual branch.
@@ -39,14 +39,14 @@ DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates"
     / "s17-green-t12-endpoint-disjunction-correlated.cert.json"
 )
-KIND = "s17_green_t12_endpoint_residual_correlated_farkas_v2"
-DELTA = Fraction(9, 2000)
-RADIUS = Fraction(32, 125)
-CUT_LEFT = Fraction(73, 500)
-CUT_RIGHT = Fraction(39, 200)
+KIND = "s17_green_t12_endpoint_residual_correlated_farkas_v3"
+DELTA = Fraction(1, 200)
+RADIUS = Fraction(27, 100)
+CUT_LEFT = Fraction(57, 400)
+CUT_RIGHT = Fraction(41, 200)
 MAX_DEPTH_TWO = 56
 MAX_DEPTH_SIX = 42
-A12_WINDOW_EXACT = (Fraction(-39, 200), Fraction(-1, 10))
+A12_WINDOW_EXACT = (Fraction(-41, 200), Fraction(-17, 200))
 A13_WINDOW_EXACT = (Fraction(-41, 200), Fraction(-7, 40))
 
 

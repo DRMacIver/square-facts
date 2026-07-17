@@ -2,7 +2,7 @@
 """Certify the conditional ``T12 + L1 => p8 lost`` residual lemma.
 
 This is the four-variable certificate for the third Endpoint-A escape at
-``delta=9/2000``.  Let ``Q`` be a square in the closed T12 channel and let
+``delta=1/200``.  Let ``Q`` be a square in the closed T12 channel and let
 ``D`` be the canonical singleton owner of p12 in one of the two residual
 Q--D branches.  Thus p8 leaves ``D`` through ``f-`` and Q--D separates on
 either ``-e_D`` or ``-f_Q``.  Let ``F`` be an L1=(p5,p9)-threaded square.
@@ -42,7 +42,7 @@ import s17_green_t12_l1_cohit_correlated as core
 
 
 ROOT = Path(__file__).resolve().parents[1]
-KIND = "s17_green_t12_l1_p8_loss_correlated_farkas_v1"
+KIND = "s17_green_t12_l1_p8_loss_correlated_farkas_v2"
 DEFAULT_CERTIFICATE = (
     ROOT
     / "doc"
@@ -50,13 +50,13 @@ DEFAULT_CERTIFICATE = (
     / "s17-green-t12-l1-p8-loss-correlated.cert.json"
 )
 
-DELTA_EXACT = Fraction(9, 2000)
-# The full delta=.0045 T12 channel reaches 0.2554059121...; the shared
-# parent chart uses the safe rational cutoff 32/125.  This local lemma itself
-# only uses the bounded double-singleton handoff r<=39/200.
-CHANNEL_RADIUS_EXACT = Fraction(32, 125)
-R_WINDOW_EXACT = (Fraction(73, 500), Fraction(39, 200))
-A12_WINDOW_EXACT = (Fraction(-39, 200), Fraction(-1, 10))
+DELTA_EXACT = Fraction(1, 200)
+# The full delta=.005 T12 channel reaches 0.2695602432...; the shared
+# parent chart uses the safe rational cutoff 27/100.  This local lemma itself
+# only uses the bounded double-singleton handoff r<=41/200.
+CHANNEL_RADIUS_EXACT = Fraction(27, 100)
+R_WINDOW_EXACT = (Fraction(57, 400), Fraction(41, 200))
+A12_WINDOW_EXACT = (Fraction(-41, 200), Fraction(-17, 200))
 DEFAULT_MAX_DEPTH = 36
 
 PARAMETERS = core.ProofParameters(DELTA_EXACT, CHANNEL_RADIUS_EXACT)

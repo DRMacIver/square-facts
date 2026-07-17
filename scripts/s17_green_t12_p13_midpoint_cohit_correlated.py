@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Certify the conditional p10--p14 cohit deletion at ``delta=9/2000``.
+"""Certify the conditional p10--p14 cohit deletion at ``delta=1/200``.
 
 Candidate B first confines the p13-owner orientation to
-[-32/125,-17/100].
+[-27/100,-17/100].
 For either residual Q--D separating axis, this script proves that the
 midpoint of p10 and p14 has both D-local coordinates strictly between
 -37/100 and 37/100.  Its distance from every face of D is therefore strictly
@@ -40,15 +40,15 @@ import s17_green_t12_endpoint_disjunction_correlated as endpoint  # noqa: E402
 m = endpoint.m
 Interval = m.Interval
 ZERO, HALF, ONE, TWO = m.ZERO, m.HALF, m.ONE, m.TWO
-KIND = "s17_green_t12_p13_midpoint_cohit_correlated_farkas_v1"
+KIND = "s17_green_t12_p13_midpoint_cohit_correlated_farkas_v2"
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates"
     / "s17-green-t12-p13-midpoint-cohit-correlated.cert.json"
 )
-CUT = Fraction(73, 500)
-R_UPPER = Fraction(32, 125)
+CUT = Fraction(57, 400)
+R_UPPER = Fraction(27, 100)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
-OWNER_A_EXACT = (Fraction(-32, 125), Fraction(-17, 100))
+OWNER_A_EXACT = (Fraction(-27, 100), Fraction(-17, 100))
 A_RANGE = Interval(
     m.lower_float(OWNER_A_EXACT[0]), m.upper_float(OWNER_A_EXACT[1])
 )
@@ -275,7 +275,7 @@ def generate_tree(box, branch):
     if box.depth >= MAX_DEPTH:
         raise AssertionError(("maximum depth", branch, box))
     normalized_r = (box.r.hi - box.r.lo) / (R_RANGE.hi - R_RANGE.lo)
-    force_r = remaining.lo < 0.0 <= remaining.hi and normalized_r > 2**-14
+    force_r = remaining.lo < 0.0 <= remaining.hi and normalized_r > 2**-18
     coordinate, split, low, high = split_box(box, force_r)
     return ["split", coordinate, split.hex(),
             generate_tree(low, branch), generate_tree(high, branch)]
@@ -397,7 +397,7 @@ def expected_statement() -> dict[str, Any]:
             "singleton p13-owner D",
             "p10 leaves D through e- and p14 leaves D through e+",
             "one endpoint-certificate residual Q--D SAT branch",
-            "B guard confines the D orientation to [-32/125,-17/100]",
+            "B guard confines the D orientation to [-27/100,-17/100]",
         ],
         "point": "midpoint(p10,p14)",
         "strict_local_coordinate_absolute_upper": str(THRESHOLD),

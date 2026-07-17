@@ -18,10 +18,10 @@ import s17_green_t12_l1_p8_loss_correlated as conditional  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "df2fcd8dad23fafe51d2929b641c062b282f2863e263f8750b2e4d5c472ad6bd"
+    "5baa8feb7fdf389323a13dbda378c708b83581ab9cab81869ae8ab176532f03c"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "824cffc2d1a9e68594608bb0984fa74b479b52b8dfd91662ecea725d2de47436"
+    "3fb5d3470bbb9631023b841770c69ec3968519cb1a9f727f243c4dac74725834"
 )
 
 
@@ -70,14 +70,14 @@ def test_exact_target_domain_and_branch_cover_are_pinned() -> None:
     statement = conditional.expected_statement()
     manifest = conditional.branches()
 
-    assert conditional.DELTA_EXACT == Fraction(9, 2000)
-    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(32, 125)
+    assert conditional.DELTA_EXACT == Fraction(1, 200)
+    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(27, 100)
     assert conditional.R_WINDOW_EXACT == (
-        Fraction(73, 500), Fraction(39, 200)
+        Fraction(57, 400), Fraction(41, 200)
     )
     assert conditional.A12_WINDOW_EXACT == (
-        Fraction(-39, 200),
-        Fraction(-1, 10),
+        Fraction(-41, 200),
+        Fraction(-17, 200),
     )
     assert len(manifest) == len(set(manifest)) == 512
     assert set((branch[0], branch[1]) for branch in manifest) == set(
@@ -93,8 +93,8 @@ def test_exact_target_domain_and_branch_cover_are_pinned() -> None:
     assert float.fromhex(audit["channel_boundary_remaining"][1]) < 0.0
     assert float.fromhex(audit["channel_remaining_on_root"][0]) > 0.0
     assert float.fromhex(audit["channel_angular_cost_derivative"][0]) > 0.0
-    assert audit["channel_radius"] == "32/125"
-    assert audit["r_reduced_interval"] == ["73/500", "39/200"]
+    assert audit["channel_radius"] == "27/100"
+    assert audit["r_reduced_interval"] == ["57/400", "41/200"]
     assert statement["residual_qd_choices"] == [
         ["owner_e", -1],
         ["q_f", -1],
@@ -220,11 +220,11 @@ def test_certificate_records_only_the_hypotheses_used() -> None:
     recorded = json.loads(conditional.DEFAULT_CERTIFICATE.read_text())
 
     assert recorded["statement"] == conditional.expected_statement()
-    assert recorded["statement"]["container_increment"] == "9/2000"
-    assert recorded["statement"]["channel_radius"] == "32/125"
+    assert recorded["statement"]["container_increment"] == "1/200"
+    assert recorded["statement"]["channel_radius"] == "27/100"
     assert recorded["domain"]["proof_parameters"] == {
-        "channel_radius": "32/125",
-        "delta": "9/2000",
+        "channel_radius": "27/100",
+        "delta": "1/200",
         "reuse_policy": "exact target only",
     }
     assert recorded["domain"]["row_count"] == 21
@@ -243,12 +243,12 @@ def test_certificate_replays_with_pinned_summary_and_hashes() -> None:
     summary = conditional.replay_certificate(path)
 
     assert summary.branches == 512
-    assert summary.accepted_leaves == 9_813
+    assert summary.accepted_leaves == 10_893
     assert summary.pruned_leaves == 0
-    assert summary.binary_splits == 9_301
-    assert summary.visited_nodes == 19_114
+    assert summary.binary_splits == 10_381
+    assert summary.visited_nodes == 21_274
     assert summary.maximum_depth == 12
-    assert summary.minimum_margin == float.fromhex("0x1.4dce6fcdcbfffp-18")
+    assert summary.minimum_margin == float.fromhex("0x1.0f3421d3fffffp-22")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
