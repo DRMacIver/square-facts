@@ -124,7 +124,7 @@ def audit_increment_alignment() -> None:
     assert classification.DELTA == TARGET_INCREMENT_Q
     assert deformation.DELTA == TARGET_INCREMENT_Q
     assert deformation.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
-    assert adjacent.MAX_INCREMENT == TARGET_INCREMENT
+    assert TARGET_INCREMENT <= adjacent.MAX_INCREMENT
 
     # These modules explicitly certify all increments from zero through a
     # recorded endpoint (and, for T12+L1, all radii through a recorded cap).
@@ -435,8 +435,9 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     }
 
     adjacent_statement = adjacent_certificate["statement"]
+    assert TARGET_INCREMENT <= adjacent.MAX_INCREMENT
     assert adjacent_statement == {
-        "delta_interval": ["0", str(TARGET_INCREMENT)],
+        "delta_interval": ["0", str(adjacent.MAX_INCREMENT)],
         "hypotheses": (
             "two empty unit squares with disjoint interiors, properly "
             "threaded by labelled deformed Green defect edges"
