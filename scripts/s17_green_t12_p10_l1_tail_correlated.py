@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify that every high-r Candidate-B singleton handoff excludes L1.
 
-Above ``r=1/5``, Candidate B leaves open the possibility that p10 has a
+Above ``r=21/100``, Candidate B leaves open the possibility that p10 has a
 singleton owner ``S``.  If L1 is selected, its threaded empty square ``F``
 has the exact centre chart
 
@@ -44,12 +44,12 @@ m = candidate.m
 Interval = m.Interval
 ZERO, HALF, ONE, TWO = m.ZERO, m.HALF, m.ONE, m.TWO
 ROOT = Path(__file__).resolve().parents[1]
-KIND = "s17_green_t12_p10_l1_tail_correlated_farkas_v2"
+KIND = "s17_green_t12_p10_l1_tail_correlated_farkas_v3"
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates"
     / "s17-green-t12-p10-l1-tail-correlated.cert.json.gz"
 )
-DELTA = Fraction(9, 2000)
+DELTA = Fraction(1, 200)
 R_RANGE = candidate.TAIL_R_RANGE
 A_RANGE = candidate.A_RANGE
 B_RANGE = candidate.B_RANGE
@@ -791,9 +791,9 @@ def validate_domain() -> dict[str, Any]:
 
     if candidate.DELTA_EXACT != DELTA:
         raise AssertionError(candidate.DELTA_EXACT)
-    if candidate.TAIL_CUT != Fraction(1, 5):
+    if candidate.TAIL_CUT != Fraction(21, 100):
         raise AssertionError(candidate.TAIL_CUT)
-    if candidate.CHANNEL_RADIUS != Fraction(32, 125):
+    if candidate.CHANNEL_RADIUS != Fraction(27, 100):
         raise AssertionError(candidate.CHANNEL_RADIUS)
     if candidate.QD_CHOICES != (("owner_f", -1), ("q_e", 1)):
         raise AssertionError(candidate.QD_CHOICES)

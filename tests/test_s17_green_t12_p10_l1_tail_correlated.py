@@ -16,10 +16,10 @@ import s17_green_t12_p10_l1_tail_correlated as tail  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "7a8712faf0b522816ddcfa1589946a8ed79352ee1edcd98e15cafb3341c4909d"
+    "4a02034353d3a83408c65f97532b29cf35d2c4067f68f4b5f7fa2629f2c1c48f"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "c483495ed17f9dd52f15daa73592de92a50ee1cb8e85063a7f482a80303bd60b"
+    "d6d90c058690b1aaad44933c9c9b0ba46923d273a2e144949c0ac2101a9ab365"
 )
 
 
@@ -28,10 +28,10 @@ def test_domain_candidate_prefix_and_statement_are_pinned() -> None:
     identities = tail.validate_identities()
     statement = tail.expected_statement()
 
-    assert tail.DELTA == Fraction(9, 2000)
+    assert tail.DELTA == Fraction(1, 200)
     assert tail.R_RANGE == tail.candidate.TAIL_R_RANGE
-    assert tail.candidate.TAIL_CUT == Fraction(1, 5)
-    assert tail.candidate.R_UPPER == Fraction(32, 125)
+    assert tail.candidate.TAIL_CUT == Fraction(21, 100)
+    assert tail.candidate.R_UPPER == Fraction(27, 100)
     assert tail.candidate.QD_CHOICES == (("owner_f", -1), ("q_e", 1))
     assert len(tail.candidate.DS_CHOICES) == 8
     assert len(tail.FORCED_GRID_BRANCHES) == 266
@@ -46,9 +46,9 @@ def test_domain_candidate_prefix_and_statement_are_pinned() -> None:
     assert len(tail.FORCED_GRID_ISOLATED_SCHEDULES) == 64
     assert len(tail.FORCED_GRID_FALLBACK_BRANCHES) == 11
     assert len(tail.FORCED_GRID_Z_BRANCHES) == 1
-    assert domain["channel_reduced_interval"] == ["1/5", "32/125"]
+    assert domain["channel_reduced_interval"] == ["21/100", "27/100"]
     assert domain["owner_D_reduced_interval"] == [
-        "-32/125", "-867/5000"
+        "-27/100", "-867/5000"
     ]
     assert identities["candidate_prefix_row_counts"] == [14, 15]
     assert identities["candidate_base_branches"] == 283
@@ -244,12 +244,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
     summary = tail.replay_certificate()
     assert summary == {
         "roots": 2111,
-        "nodes": 4_599_449,
-        "leaves": 2_300_780,
+        "nodes": 4_519_791,
+        "leaves": 2_260_951,
         "prunes": 0,
-        "splits": 2_298_669,
-        "maximum_depth": 20,
-        "minimum_margin": 1.1836359175773635e-08,
+        "splits": 2_258_840,
+        "maximum_depth": 24,
+        "minimum_margin": 2.2610757134666756e-08,
         "sha256": EXPECTED_CERTIFICATE_SHA256,
     }
     data, compressed = tail.read_certificate(tail.DEFAULT_CERTIFICATE)
