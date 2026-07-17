@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
-"""Certify the conditional candidate-B p10 loss at ``delta=1/250``.
+"""Certify the conditional candidate-B alternative at ``delta=9/2000``.
 
 The endpoint disjunction leaves two canonical p13-owner branches on the
 right T12 slab: p10 leaves D through e-, p14 through e+, and Q--D separates
 either on -f_D or on +q_e.  If p10 had a singleton owner S, S would exclude
-p5 and p9.
+p5, p9, and p6.
 
 Four D-only roots first confine the residual p13-owner orientation to
-[-241/1000,-17/100], and one canonical-face root sharpens its working upper
+[-32/125,-17/100], and one canonical-face root sharpens its working upper
 endpoint to -867/5000.  The widened lower endpoint matches the negative of
 the shared channel-radius guard and avoids the genuine zero-margin tail at
 -6/25.  The first D--S stage then support-eliminates the
 entire S translation: five of eight SAT branches close for each Q--D choice.
 The three survivors are refined by the four p5 and four p9 faces together.
-There are 111 discrete roots.  Orientation-sensitive norm, endpoint, and
+One former p5+p9 leaf is refined by the four p6 faces.  Three close on the
+low channel interval directly, while the fourth uses the same exact low-r
+cutoff.  Every residual p10-loss root is certified through r=1/5; above that
+cutoff the full singleton-owner alternative is handed to the separate
+L1-exclusion theorem.  There are 114
+discrete roots.  Orientation-sensitive norm, endpoint, and
 monotonicity reductions remove the otherwise singular residual families;
 the remaining leaves use coordinate-eliminated dual support.  Generation
-uses SciPy only to propose weights.  Replay uses outward binary64 intervals,
-imports no optimizer, and deliberately uses no p6 exclusion.
+uses SciPy only to propose weights.  Replay uses outward binary64 intervals
+and imports no optimizer.
 """
 
 from __future__ import annotations
@@ -47,19 +52,22 @@ DEFAULT_CERTIFICATE = (
 )
 DELTA_EXACT = endpoint.DELTA
 DELTA = DELTA_EXACT
-CUT = Fraction(3, 20)
-CHANNEL_RADIUS = Fraction(241, 1000)
+CUT = Fraction(73, 500)
+CHANNEL_RADIUS = Fraction(32, 125)
 # A short rational upper guard beyond the numerical channel endpoint.  The
 # interval check in validate_domain proves that the remaining channel height
 # is already comfortably negative there, so no feasible T12 channel is lost.
-R_UPPER = Fraction(241, 1000)
+R_UPPER = Fraction(32, 125)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
+TAIL_CUT = Fraction(1, 5)
+LOW_R_RANGE = Interval(m.lower_float(CUT), m.upper_float(TAIL_CUT))
+TAIL_R_RANGE = Interval(m.lower_float(TAIL_CUT), m.upper_float(R_UPPER))
 FULL_A_RANGE = Interval(-1.0, 1.0)
-HANDOFF_A_EXACT = (Fraction(-241, 1000), Fraction(-17, 100))
+HANDOFF_A_EXACT = (Fraction(-32, 125), Fraction(-17, 100))
 # The upper endpoint -867/5000 strengthens the four-QD-guard handoff.  The
 # short intervening interval up to -17/100 is excluded by one separate,
 # one-dimensional canonical-face check.
-OWNER_A_EXACT = (Fraction(-241, 1000), Fraction(-867, 5000))
+OWNER_A_EXACT = (Fraction(-32, 125), Fraction(-867, 5000))
 A_RANGE = Interval(m.lower_float(OWNER_A_EXACT[0]),
                    m.upper_float(OWNER_A_EXACT[1]))
 B_RANGE = Interval(-1.0, 1.0)
@@ -81,6 +89,8 @@ P5_SURVIVORS = {
                   for ds_choice in DS_SURVIVORS for face in FACES)
     for choice in QD_CHOICES
 }
+P6_REFINEMENT_ROOT = ("owner_f", -1, "d_e", -1, "e-", "f+")
+P6_FMINUS_BRANCH = (*P6_REFINEMENT_ROOT, "f-")
 
 
 def branch_manifest():
@@ -101,15 +111,19 @@ def branch_manifest():
                     result.append((qd_axis, qd_sign, ds_axis, ds_sign, p5_face))
         for ds_axis, ds_sign, p5_face in survivors:
             for p9_face in FACES:
-                result.append((
+                branch = (
                     qd_axis, qd_sign, ds_axis, ds_sign, p5_face, p9_face
-                ))
+                )
+                if branch == P6_REFINEMENT_ROOT:
+                    result.extend((*branch, p6_face) for p6_face in FACES)
+                else:
+                    result.append(branch)
     return tuple(result)
 
 
 BRANCHES = branch_manifest()
-assert len(BRANCHES) == 111
-MAX_DEPTH = 44
+assert len(BRANCHES) == 114 and P6_FMINUS_BRANCH in BRANCHES
+MAX_DEPTH = 56
 DUAL_Y_BRANCH = ("owner_f", -1, "s_e", -1, "e-", "f+")
 BMINUS_BRANCH = ("owner_f", -1, "s_e", -1, "f+", "e+")
 FPLUS_FPLUS_BRANCH = ("owner_f", -1, "s_e", -1, "f+", "f+")
@@ -624,7 +638,10 @@ def build_rows(r, a, b, branch):
         return None, terms.remaining
     qd_axis_name, qd_sign, ds_axis_name, ds_sign, *faces = branch
     p5_face = faces[0] if faces else None
-    p9_face = faces[1] if len(faces) == 2 else None
+    p9_face = faces[1] if len(faces) >= 2 else None
+    p6_face = faces[2] if len(faces) >= 3 else None
+    if len(faces) > 3:
+        raise ValueError(branch)
     de, df = frame(a)
     se, sf = frame(b)
     rows = []
@@ -702,7 +719,16 @@ def build_rows(r, a, b, branch):
 
     if p9_face is not None:
         face_row(rows, (-ONE, ZERO), se, sf, p9_face, 2)
-    expected = 8 if p5_face is None else (14 if p9_face is not None else 13)
+    if p6_face is not None:
+        # A singleton p10-owner must also exclude p6, with
+        # p6-p10=(1-u,-t).
+        face_row(rows, (ONE - m.U, -m.T), se, sf, p6_face, 2)
+    expected = (
+        8 if p5_face is None else
+        13 if p9_face is None else
+        14 if p6_face is None else
+        15
+    )
     if len(rows) != expected:
         raise AssertionError((len(rows), expected))
     return rows, terms.remaining
@@ -1120,7 +1146,7 @@ def split_box(box, branch, force_r=False):
             else:
                 coordinates = empty_coordinates or ("a", "b")
         elif point_gap.lo > 0.0:
-            coordinates = ("a", "b")
+            coordinates = ("r", "a", "b")
         else:
             coordinates = ("r", "a", "b")
     coordinate = "r" if force_r else max(coordinates, key=widths.get)
@@ -1550,11 +1576,14 @@ def replay_tree(tree, box, branch, stats):
 def root_for_branch(branch):
     if branch[0] == "guard":
         a_range = GUARD_RANGES[branch[3]]
+        r_range = R_RANGE
     elif branch[0] == "canonical_guard":
         a_range = CANONICAL_GUARD_RANGE
+        r_range = R_RANGE
     else:
         a_range = A_RANGE
-    return Box(R_RANGE, a_range, B_RANGE)
+        r_range = LOW_R_RANGE
+    return Box(r_range, a_range, B_RANGE)
 
 
 def validate_identities() -> dict[str, Any]:
@@ -1568,7 +1597,7 @@ def validate_identities() -> dict[str, Any]:
     )
     if endpoint.P13_RESIDUAL_BRANCHES != expected_residual:
         raise AssertionError(endpoint.P13_RESIDUAL_BRANCHES)
-    if (DELTA_EXACT != Fraction(1, 250)
+    if (DELTA_EXACT != Fraction(9, 2000)
             or m.DELTA_EXACT != DELTA_EXACT
             or m.CHANNEL_RADIUS_EXACT != CHANNEL_RADIUS):
         raise AssertionError("injected T12 geometry parameters changed")
@@ -1652,12 +1681,19 @@ def expected_statement() -> dict[str, Any]:
             "p10 leaves D through e- and p14 leaves D through e+",
             "the Q--D separating SAT axis is one of residual_qd_choices",
         ],
-        "conclusion": "p10_lost",
-        "conclusion_meaning": "p10 has no singleton owner",
-        "singleton_exclusions_used": ["p5", "p9"],
+        "conclusion_cases": ["p10_lost", "high_r_singleton_handoff"],
+        "p10_lost_on_low_r_interval": [str(CUT), str(TAIL_CUT)],
+        "high_r_singleton_handoff": {
+            "channel_reduced_interval": [str(TAIL_CUT), str(R_UPPER)],
+            "owner_reduced_interval": [str(value) for value in OWNER_A_EXACT],
+            "meaning": (
+                "p10 may have a singleton owner; all D--S axes and p5/p9 "
+                "escape faces are handed to the L1-exclusion theorem"
+            ),
+        },
+        "singleton_exclusions_used": ["p5", "p9", "p6"],
         "deliberately_omitted": [
-            "p6 exclusion", "wall constraints", "Q--S separation",
-            "all other point exclusions",
+            "wall constraints", "Q--S separation", "all other point exclusions",
         ],
     }
 
@@ -1675,6 +1711,7 @@ def expected_stages() -> dict[str, int]:
         ),
         "p5 refinement roots": sum(len(branch) == 5 for branch in BRANCHES),
         "p9 refinement roots": sum(len(branch) == 6 for branch in BRANCHES),
+        "p6 refinement roots": sum(len(branch) == 7 for branch in BRANCHES),
     }
 
 
