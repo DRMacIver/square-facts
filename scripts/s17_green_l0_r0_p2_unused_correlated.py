@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify both outer two-tube exclusions at ``delta=1/250``.
+"""Certify both outer two-tube exclusions at ``delta=9/2000``.
 
 Let ``F_R`` be an empty unit square threaded by ``R0=(p2,p6)`` and
 ``F_L`` an empty unit square threaded by ``L0=(p1,p5)``.  This checker proves
@@ -71,7 +71,7 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-l0-r0-p2-unused-correlated.cert.json"
 )
-DELTA_EXACT = Fraction(1, 250)
+DELTA_EXACT = Fraction(9, 2000)
 DEFAULT_MAX_DEPTH = 24
 RIGHT_AXES = ("d_e", "d_f", "r_n", "r_s")
 LEFT_AXES = ("d_e", "d_f", "l_n", "l_s")
