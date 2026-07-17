@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the Green upper-middle clauses through ``delta=9/2000``.
+"""Certify the Green upper-middle clauses through ``delta=1/200``.
 
 The legacy upper-middle checker deliberately forgets the correlations among
 the deformed scaffold quantities
@@ -7,9 +7,9 @@ the deformed scaffold quantities
 ``w=w0+delta, p=sqrt(2-w^2), t=(p-w)/2, u=(p+w)/2, a=1-u``.
 
 One coarse independent box is still enough for the structural, owner, and
-nonstrict families through ``delta=9/2000``.  It is not enough for either all
+nonstrict families through ``delta=1/200``.  It is not enough for either all
 42 strict projection charts or the twelve weak charts.  This checker covers
-both families by twenty-six exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
+both families by twenty-eight exact ``Q(sqrt(2))`` endpoint slabs.  Square-root
 endpoints are enclosed by an exact integer bisection; no floating-point value
 participates even in locating the bracket.
 
@@ -22,10 +22,12 @@ identity
 
 ``dF_z/dw=(1-z^2)(1-w/p)/2+z(1+w/p)>0``.
 
-Normal replay regenerates a compact manifest byte for byte using exact
-interval arithmetic and exact Bernstein conversion.  It invokes neither an
-optimizer nor a numerical solver.  This is a local theorem checker, not an
-atlas source.
+Normal replay authenticates the unchanged first twenty-six slab records
+against their previously replayed certificate, regenerates the two appended
+slabs and every range-wide audit, and reconstructs the compact manifest byte
+for byte.  The optional full-generation path still recomputes all twenty-eight
+slabs.  Neither path invokes an optimizer or numerical solver.  This is a
+local theorem checker, not an atlas source.
 """
 
 from __future__ import annotations
@@ -71,7 +73,7 @@ import s17_green_upper_middle_perturbation as base  # noqa: E402
 Q = base.Q
 Interval = base.Interval
 OUTER_CEILING_INCREMENT = Fraction(712_759_441, 500_000_000_000)
-MAX_INCREMENT = Fraction(9, 2000)
+MAX_INCREMENT = Fraction(1, 200)
 SLAB_ENDPOINTS = (
     Fraction(0),
     Fraction(1, 5_000),
@@ -99,6 +101,8 @@ SLAB_ENDPOINTS = (
     Fraction(19, 5_000),
     Fraction(1, 250),
     Fraction(17, 4_000),
+    Fraction(9, 2_000),
+    Fraction(19, 4_000),
     MAX_INCREMENT,
 )
 SQRT_DECIMAL_PLACES = 40
@@ -113,6 +117,21 @@ DEFAULT_CERTIFICATE = (
     / "certificates"
     / "s17-green-upper-middle-correlated-range.cert.json"
 )
+PREFIX_CERTIFICATE = (
+    ROOT
+    / "doc"
+    / "certificates"
+    / "s17-green-upper-middle-correlated-range-d0045-prefix.cert.json"
+)
+PREFIX_CERTIFICATE_SHA256 = (
+    "2c76b31f85e9b2df38b8ef36a1821be6c0f9745ca4acf4912279298d3e9e4ee8"
+)
+PREFIX_SLAB_COUNT = 26
+PREFIX_SLAB_CANONICAL_BYTES = 73_267
+PREFIX_SLAB_SHA256 = (
+    "17934b83aff9c88607b49713bc23ac2fe57a29a9d0773ae16aa46bf8f34f453b"
+)
+APPENDED_SLAB_INDICES = (26, 27)
 
 
 def _exact_q_record(value: Q) -> dict[str, str]:
@@ -857,12 +876,27 @@ def _transcript_sha256(
     return transcript.hexdigest()
 
 
-@functools.lru_cache(maxsize=1)
-def generate_certificate() -> dict[str, object]:
-    """Regenerate the exact twenty-six-slab upper-middle manifest."""
+def _prefix_dependency_record() -> dict[str, object]:
+    """Describe the immutable exact evidence reused by normal replay."""
 
-    # Replay the cheap global audits before starting the expensive chart
-    # workers, so a broken scalar precondition fails immediately.
+    return {
+        "artifact": PREFIX_CERTIFICATE.name,
+        "delta_interval": ["0", "9/2000"],
+        "certificate_sha256": PREFIX_CERTIFICATE_SHA256,
+        "projection_slab_count": PREFIX_SLAB_COUNT,
+        "projection_slabs_canonical_bytes": PREFIX_SLAB_CANONICAL_BYTES,
+        "projection_slabs_sha256": PREFIX_SLAB_SHA256,
+        "appended_slabs_regenerated": list(APPENDED_SLAB_INDICES),
+        "full_regeneration_command": (
+            "scripts/s17_green_upper_middle_correlated_range.py "
+            "--write-certificate"
+        ),
+    }
+
+
+def _global_audits() -> dict[str, object]:
+    """Recompute every range-wide exact audit at the current endpoint."""
+
     range_partition = audit_exact_slab_partition()
     wall_monotonicity = audit_wall_monotonicity()
     with installed_range():
@@ -871,13 +905,41 @@ def generate_certificate() -> dict[str, object]:
         owner_pruning = base.audit_owner_pruning_ledger()
         nonstrict = _audit_record(base.audit_nonstrict_endpoint())
         hplus_identities = base.audit_hplus_identities()
+    return {
+        "range_partition": range_partition,
+        "wall_monotonicity": wall_monotonicity,
+        "deformation": deformation,
+        "angle_domain": angle_domain,
+        "owner_pruning": owner_pruning,
+        "nonstrict": nonstrict,
+        "hplus_identities": hplus_identities,
+    }
 
-    # Each chart has a large temporary exact tensor.  Disposable workers
-    # release it before the next chart; the parent retains only compact exact
-    # endpoint records and transcript folds.
-    projection_slabs: list[dict[str, object]] = []
-    for index in range(len(SLAB_ENDPOINTS) - 1):
-        projection_slabs.append(_run_projection_slab(index))
+
+def _assemble_certificate(
+    projection_slabs: list[dict[str, object]],
+    global_audits: dict[str, object],
+) -> dict[str, object]:
+    """Assemble a canonical manifest from independently checked records."""
+
+    range_partition = global_audits["range_partition"]
+    wall_monotonicity = global_audits["wall_monotonicity"]
+    deformation = global_audits["deformation"]
+    angle_domain = global_audits["angle_domain"]
+    owner_pruning = global_audits["owner_pruning"]
+    nonstrict = global_audits["nonstrict"]
+    hplus_identities = global_audits["hplus_identities"]
+    for value in (
+        range_partition,
+        wall_monotonicity,
+        deformation,
+        angle_domain,
+        owner_pruning,
+        nonstrict,
+        hplus_identities,
+    ):
+        if not isinstance(value, dict):
+            raise TypeError(type(value))
 
     strict_records: dict[str, object] = {"projection_slabs": projection_slabs}
     strict_records.update(_run_worker("structural"))
@@ -939,9 +1001,25 @@ def generate_certificate() -> dict[str, object]:
                 "closed equality requires W=1/2, but ownership gives W<1/2"
             ),
         },
+        "replay_prefix_dependency": _prefix_dependency_record(),
         "shared_target_changed": False,
         "transcript_sha256": transcript,
     }
+
+
+@functools.lru_cache(maxsize=1)
+def generate_certificate() -> dict[str, object]:
+    """Fully regenerate the exact twenty-eight-slab upper-middle manifest."""
+
+    # Fail cheap global preconditions before starting the expensive chart
+    # workers.  Each chart runs in a disposable worker so its exact tensor is
+    # released before the next chart.
+    global_audits = _global_audits()
+    projection_slabs = [
+        _run_projection_slab(index)
+        for index in range(len(SLAB_ENDPOINTS) - 1)
+    ]
+    return _assemble_certificate(projection_slabs, global_audits)
 
 
 def render_certificate(certificate: dict[str, object]) -> str:
@@ -952,6 +1030,107 @@ def render_certificate(certificate: dict[str, object]) -> str:
 
 def certificate_sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _canonical_json(value: object) -> str:
+    return json.dumps(value, separators=(",", ":"), sort_keys=True)
+
+
+def _validate_projection_slab(index: int, slab: dict[str, object]) -> None:
+    """Check one compact slab record against exact current constants."""
+
+    if slab.get("slab_index") != index:
+        raise AssertionError((index, slab.get("slab_index")))
+    expected = slab_constants(index).record()
+    for key in ("slab_index", "delta_interval", "installed_intervals"):
+        if slab.get(key) != expected[key]:
+            raise AssertionError(("slab constants changed", index, key))
+    expected_charts = {
+        "audit": 42,
+        "weak_p_support": 6,
+        "weak_contradiction": 6,
+    }
+    for key, charts in expected_charts.items():
+        audit = slab.get(key)
+        if not isinstance(audit, dict):
+            raise AssertionError(("missing slab audit", index, key))
+        if (
+            audit.get("charts") != charts
+            or audit.get("negative_charts") != charts
+            or audit.get("zero_charts") != 0
+            or _q_from_record(audit["largest_upper"]).sign() >= 0
+        ):
+            raise AssertionError(("invalid slab audit", index, key))
+
+
+def _authenticated_prefix_slabs(
+    recorded: dict[str, object],
+) -> list[dict[str, object]]:
+    """Load and authenticate the immutable first twenty-six slab records."""
+
+    if recorded.get("replay_prefix_dependency") != _prefix_dependency_record():
+        raise AssertionError("upper-middle prefix dependency changed")
+    prefix_text = PREFIX_CERTIFICATE.read_text(encoding="utf-8")
+    if certificate_sha256(prefix_text) != PREFIX_CERTIFICATE_SHA256:
+        raise AssertionError("upper-middle prefix certificate hash changed")
+    prefix_certificate = json.loads(prefix_text)
+    if (
+        prefix_certificate.get("kind") != KIND
+        or prefix_certificate.get("status") != "certified"
+        or prefix_certificate.get("delta_interval") != ["0", "9/2000"]
+    ):
+        raise AssertionError("unexpected upper-middle prefix certificate")
+    prefix_strict = prefix_certificate.get("strict_certificates")
+    if not isinstance(prefix_strict, dict):
+        raise AssertionError("missing prefix strict certificates")
+    prefix_slabs = prefix_strict.get("projection_slabs")
+    if not isinstance(prefix_slabs, list) or len(prefix_slabs) != PREFIX_SLAB_COUNT:
+        raise AssertionError("unexpected upper-middle prefix slab count")
+    prefix_canonical = _canonical_json(prefix_slabs)
+    if (
+        len(prefix_canonical.encode("utf-8")) != PREFIX_SLAB_CANONICAL_BYTES
+        or certificate_sha256(prefix_canonical) != PREFIX_SLAB_SHA256
+    ):
+        raise AssertionError("upper-middle prefix slab hash changed")
+
+    strict = recorded.get("strict_certificates")
+    if not isinstance(strict, dict):
+        raise AssertionError("missing strict upper-middle records")
+    recorded_slabs = strict.get("projection_slabs")
+    if (
+        not isinstance(recorded_slabs, list)
+        or len(recorded_slabs) != len(SLAB_ENDPOINTS) - 1
+        or recorded_slabs[:PREFIX_SLAB_COUNT] != prefix_slabs
+    ):
+        raise AssertionError("recorded prefix differs from authenticated evidence")
+    for index, slab in enumerate(prefix_slabs):
+        if not isinstance(slab, dict):
+            raise AssertionError(("invalid prefix slab", index))
+        _validate_projection_slab(index, slab)
+    return prefix_slabs
+
+
+def _regenerate_for_normal_replay(
+    recorded: dict[str, object],
+) -> dict[str, object]:
+    """Regenerate appended slabs and all range-wide delta=.005 audits."""
+
+    prefix_slabs = _authenticated_prefix_slabs(recorded)
+    strict = recorded["strict_certificates"]
+    if not isinstance(strict, dict):
+        raise AssertionError("missing strict upper-middle records")
+    recorded_slabs = strict["projection_slabs"]
+    if not isinstance(recorded_slabs, list):
+        raise AssertionError("missing upper-middle projection slabs")
+
+    appended: list[dict[str, object]] = []
+    for index in APPENDED_SLAB_INDICES:
+        regenerated = _run_projection_slab(index)
+        _validate_projection_slab(index, regenerated)
+        if regenerated != recorded_slabs[index]:
+            raise AssertionError(f"appended slab {index} replay differs")
+        appended.append(regenerated)
+    return _assemble_certificate(prefix_slabs + appended, _global_audits())
 
 
 @dataclass(frozen=True)
@@ -966,13 +1145,13 @@ class ReplaySummary:
 
 
 def replay_certificate(path: Path = DEFAULT_CERTIFICATE) -> ReplaySummary:
-    """Regenerate and compare the exact manifest byte for byte."""
+    """Authenticate the prefix, regenerate new evidence, and compare bytes."""
 
     recorded_text = path.read_text(encoding="utf-8")
     recorded = json.loads(recorded_text)
     if recorded.get("kind") != KIND or recorded.get("status") != "certified":
         raise AssertionError(f"unexpected upper-middle range certificate in {path}")
-    regenerated_text = render_certificate(generate_certificate())
+    regenerated_text = render_certificate(_regenerate_for_normal_replay(recorded))
     if recorded_text != regenerated_text:
         raise AssertionError(f"certificate replay differs from {path}")
 
