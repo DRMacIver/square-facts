@@ -18,10 +18,10 @@ import s17_green_l2_t13_p13_unused_correlated as conditional  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "6229f921c783af7bcb8d36e443d57962ad31cd5f2428356445faa213b091ca74"
+    "a89f93e5d2520d0c3623050ae4f9a5ab7eff6376d7aa219267e504556a60570e"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "32e65dab0bcc055e213f223a30568bd68645f155ded29bd9889db02b04da0853"
+    "0d5d49a0bac150d3628d4c6736a7f4ce1568addd1c91a0ecc87720318059507d"
 )
 
 
@@ -58,15 +58,15 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
     tube_audit = conditional.validate_tube_domain()
     identities = conditional.exact_identities()
 
-    assert conditional.DELTA_EXACT == Fraction(1, 250)
-    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(241, 1000)
+    assert conditional.DELTA_EXACT == Fraction(9, 2000)
+    assert conditional.CHANNEL_RADIUS_EXACT == Fraction(32, 125)
     assert conditional.PROOF_PARAMETERS == conditional.ProofParameters(
-        delta=Fraction(1, 250),
-        channel_radius=Fraction(241, 1000),
+        delta=Fraction(9, 2000),
+        channel_radius=Fraction(32, 125),
     )
     assert channel_audit["channel_reduced_interval"] == [
-        "-241/1000",
-        "241/1000",
+        "-32/125",
+        "32/125",
     ]
     assert channel_audit["channel_cover_method"] == (
         "exact monotone angular cost A(r^2)"
@@ -89,12 +89,12 @@ def test_target_domain_and_exact_identity_audits_are_pinned() -> None:
 
 def test_exact_parameter_api_rejects_the_old_monotonic_substitution() -> None:
     assert conditional.require_exact_parameters(
-        Fraction(1, 250), Fraction(241, 1000)
+        Fraction(9, 2000), Fraction(32, 125)
     ) == conditional.PROOF_PARAMETERS
     with pytest.raises(AssertionError, match="do not equal"):
         conditional.require_exact_parameters(Fraction(1, 200), Fraction(7, 20))
     with pytest.raises(AssertionError, match="do not equal"):
-        conditional.require_exact_parameters(Fraction(1, 250), Fraction(7, 20))
+        conditional.require_exact_parameters(Fraction(1, 250), Fraction(241, 1000))
 
 
 def test_target_l2_tube_strictly_covers_the_d005_domain() -> None:
@@ -115,8 +115,8 @@ def test_target_l2_tube_strictly_covers_the_d005_domain() -> None:
     ) / old_defect_length
 
     assert conditional.ZMAX.lo > old_zmax.hi
-    assert conditional.R_RANGE.lo <= -float(Fraction(241, 1000))
-    assert conditional.R_RANGE.hi >= float(Fraction(241, 1000))
+    assert conditional.R_RANGE.lo <= -float(Fraction(32, 125))
+    assert conditional.R_RANGE.hi >= float(Fraction(32, 125))
 
 
 def test_six_variable_centres_and_all_primary_sat_signs() -> None:
@@ -294,11 +294,11 @@ def test_certificate_records_only_the_hypotheses_used() -> None:
     recorded = json.loads(conditional.DEFAULT_CERTIFICATE.read_text())
 
     assert recorded["statement"] == conditional.expected_statement()
-    assert recorded["statement"]["container_increment"] == "1/250"
-    assert recorded["statement"]["channel_radius"] == "241/1000"
+    assert recorded["statement"]["container_increment"] == "9/2000"
+    assert recorded["statement"]["channel_radius"] == "32/125"
     assert recorded["domain"]["proof_parameters"] == {
-        "channel_radius": "241/1000",
-        "delta": "1/250",
+        "channel_radius": "32/125",
+        "delta": "9/2000",
         "reuse_policy": "exact equality required",
     }
     assert recorded["domain"]["primary_row_count"] == 27
@@ -321,12 +321,12 @@ def test_certificate_replays_and_regenerates_byte_for_byte() -> None:
     summary = conditional.replay_certificate(path)
 
     assert summary.branches == 512
-    assert summary.accepted_leaves == 46_930
-    assert summary.pruned_leaves == 915
-    assert summary.binary_splits == 47_333
-    assert summary.visited_nodes == 95_178
-    assert summary.maximum_depth == 23
-    assert summary.minimum_margin == float.fromhex("0x1.1ae944d2f3fffp-18")
+    assert summary.accepted_leaves == 46_936
+    assert summary.pruned_leaves == 1_224
+    assert summary.binary_splits == 47_648
+    assert summary.visited_nodes == 95_808
+    assert summary.maximum_depth == 24
+    assert summary.minimum_margin == float.fromhex("0x1.bf5e302225fffp-18")
     assert summary.transcript_sha256 == EXPECTED_TRANSCRIPT_SHA256
     assert summary.certificate_sha256 == EXPECTED_CERTIFICATE_SHA256
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (

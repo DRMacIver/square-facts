@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the conditional ``L2 + T13 => p13 unused`` lemma at ``delta=1/250``.
+"""Certify the conditional ``L2 + T13 => p13 unused`` lemma at ``delta=9/2000``.
 
 Let ``F`` be a contained unit square threaded by ``L2=(p9,p13)``, and let
 ``Q`` be a contained unit square in the closed ``T13=(p13,p14)`` channel.
@@ -72,8 +72,8 @@ class ProofParameters:
 
 
 PROOF_PARAMETERS = ProofParameters(
-    delta=Fraction(1, 250),
-    channel_radius=Fraction(241, 1000),
+    delta=Fraction(9, 2000),
+    channel_radius=Fraction(32, 125),
 )
 DELTA_EXACT = PROOF_PARAMETERS.delta
 CHANNEL_RADIUS_EXACT = PROOF_PARAMETERS.channel_radius
