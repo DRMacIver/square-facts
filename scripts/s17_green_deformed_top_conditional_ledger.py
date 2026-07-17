@@ -116,6 +116,8 @@ class DeformationSummary:
     direct_deformed_nonedge_count: int
     channel_r_bound: sp.Expr
     channel_angular_cost_reserve: sp.Expr
+    channel_clearance_upper: sp.Expr
+    channel_short_gap_reserve: sp.Expr
 
 
 @dataclass(frozen=True)
@@ -194,15 +196,29 @@ def run_deformation_audit() -> DeformationSummary:
     assert _strictly_positive(channel_r_squared)
     assert _strictly_positive(CHANNEL_RADIUS**2 - channel_r_squared)
     channel_kappa_lower = (1 - CHANNEL_RADIUS**2) / 2
-    # The older 19/40 floor was only a convenient decimal reserve.  The
-    # classification needs positive channel curvature and a positive chord
-    # advantage over the shorter top gaps; the following exact reserves keep
-    # both facts quantitative through the current deformation target.
+    # The older 19/40 floor was only a convenient decimal reserve.  Positive
+    # channel curvature follows from the first comparison below.  For the
+    # chord advantage, retain the correlation discarded by the tempting
+    # bound epsilon <= eta/kappa_min.  If x=r^2, then
+    #
+    #   A(r) = x (1/2 - 1/(sqrt(2) + sqrt(2-x)))
+    #        >= (3/2-sqrt(2)) x >= eta x.
+    #
+    # Hence the exact channel chart gives
+    #
+    #   epsilon = (eta-tau-A(r))/((1-x)/2) <= 2 eta.
+    #
+    # The numerator is largest at r=0 while kappa is smallest at the angular
+    # cutoff, so replacing both by independent extrema creates a false scalar
+    # ceiling.  The correlated bound is also the uniform top-chord estimate
+    # used by the deformed classification.
     assert _strictly_positive(channel_kappa_lower - sp.Rational(9, 20))
+    channel_cost_coefficient_lower = sp.Rational(3, 2) - SQRT_TWO
+    assert _strictly_positive(channel_cost_coefficient_lower - TOP_SLACK)
+    channel_clearance_upper = 2 * TOP_SLACK
     mx = SQRT_TWO - T_DELTA / 2
-    assert _strictly_positive(
-        1 - mx - TOP_SLACK / channel_kappa_lower
-    )
+    channel_short_gap_reserve = 1 - mx - channel_clearance_upper
+    assert _strictly_positive(channel_short_gap_reserve)
 
     # The old exact co-hit graph has every nonedge at squared distance >11/5.
     # Under the deformation, a pairwise x difference changes by <delta and a
@@ -251,6 +267,8 @@ def run_deformation_audit() -> DeformationSummary:
         direct_deformed_nonedge_count=direct_deformed_nonedge_count,
         channel_r_bound=sp.sqrt(channel_r_squared),
         channel_angular_cost_reserve=channel_angular_cost_reserve,
+        channel_clearance_upper=channel_clearance_upper,
+        channel_short_gap_reserve=channel_short_gap_reserve,
     )
 
 

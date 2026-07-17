@@ -4,10 +4,13 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+import sympy as sp
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "scripts"))
 
+import s17_green_deformed_classification as classification  # noqa: E402
 import s17_green_deformed_top_conditional_ledger as conditional  # noqa: E402
 
 
@@ -27,6 +30,13 @@ def test_exact_deformation_audit() -> None:
     assert 0.24049 < float(summary.channel_r_bound) < 0.24050
     assert summary.channel_r_bound < conditional.CHANNEL_RADIUS
     assert summary.channel_angular_cost_reserve > 0
+    assert summary.channel_clearance_upper == 2 * conditional.TOP_SLACK
+    assert summary.channel_short_gap_reserve > 0
+    classification_summary = classification.run_audit()
+    assert sp.simplify(
+        summary.channel_short_gap_reserve
+        - classification_summary.top_chord_wall_gap_reserve
+    ) == 0
 
 
 def test_conditional_top_channel_ledger() -> None:
