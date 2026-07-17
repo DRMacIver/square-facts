@@ -137,7 +137,7 @@ def validate_channel_domain() -> dict[str, Any]:
     """Prove that ``[-RADIUS,RADIUS]`` covers every feasible T12 angle.
 
     The production certificate's convenient quadratic estimate is too weak
-    at delta=19/5000.  Here we instead audit the exact angular cost
+    at the promoted target.  Here we instead audit the exact angular cost
 
         A(x) = x * (1/2 - 1/(sqrt(2) + sqrt(2-x))),  x=r^2.
 

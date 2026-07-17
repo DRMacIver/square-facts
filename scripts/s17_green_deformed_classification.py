@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the augmented boundary classification for the deformed Green set.
 
-At ``delta=19/5000``, the endpoint boundary/fence proof remains valid after
+At ``delta=1/250``, the endpoint boundary/fence proof remains valid after
 one asymmetric change: the actual top-row ordinate replaces the reflected
 top fence, and the resulting top cap contains the two channel families T12
 and T13.  The proof applies to an *empty* square, so scaffold points may lie
