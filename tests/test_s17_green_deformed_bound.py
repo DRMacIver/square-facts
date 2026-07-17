@@ -19,17 +19,17 @@ def test_all_packages_are_aligned_to_the_exact_target() -> None:
     bound.audit_increment_alignment()
     certificates = bound.audit_certificate_manifest_alignment()
 
-    assert len(certificates) == 12
+    assert len(certificates) == 13
     assert all(certificate["status"] == "certified" for certificate in certificates)
-    assert bound.TARGET_INCREMENT == Fraction(19, 5000)
-    assert bound.CHANNEL_RADIUS == Fraction(47, 200)
-    assert bound.t12_endpoint.RADIUS == Fraction(47, 200)
+    assert bound.TARGET_INCREMENT == Fraction(1, 250)
+    assert bound.CHANNEL_RADIUS == Fraction(241, 1000)
+    assert bound.t12_endpoint.RADIUS == Fraction(241, 1000)
     assert bound.l2_t13.DELTA_EXACT == bound.TARGET_INCREMENT
     assert bound.l2_t13.CHANNEL_RADIUS_EXACT == bound.CHANNEL_RADIUS
     assert (
         sp.simplify(
             bound.TARGET_SIDE
-            - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(19, 5000))
+            - ((40 * sp.sqrt(2) + 19) / 17 + sp.Rational(1, 250))
         )
         == 0
     )
@@ -41,15 +41,15 @@ def test_l2_t13_certificate_is_pinned_to_the_exact_theorem_target() -> None:
 
     assert bound.l2_t13.KIND == "s17_green_l2_t13_p13_unused_full_farkas_v3"
     assert certificate["kind"] == bound.l2_t13.KIND
-    assert certificate["statement"]["container_increment"] == "19/5000"
-    assert certificate["statement"]["channel_radius"] == "47/200"
-    assert certificate["domain_audit"]["channel"]["delta"] == "19/5000"
+    assert certificate["statement"]["container_increment"] == "1/250"
+    assert certificate["statement"]["channel_radius"] == "241/1000"
+    assert certificate["domain_audit"]["channel"]["delta"] == "1/250"
     assert certificate["domain_audit"]["channel"][
         "channel_reduced_interval"
-    ] == ["-47/200", "47/200"]
+    ] == ["-241/1000", "241/1000"]
     assert certificate["domain"]["proof_parameters"] == {
-        "channel_radius": "47/200",
-        "delta": "19/5000",
+        "channel_radius": "241/1000",
+        "delta": "1/250",
         "reuse_policy": "exact equality required",
     }
     assert bound.l2_t13.require_exact_parameters(
@@ -63,23 +63,31 @@ def test_escape_handoffs_match_the_exact_finite_manifest() -> None:
     bound.audit_certificate_manifest_alignment()
 
     assert bound.t12_p10.HANDOFF_A_EXACT == (
-        Fraction(-6, 25),
+        Fraction(-241, 1000),
         Fraction(-17, 100),
     )
     assert bound.t12_p10.OWNER_A_EXACT == (
-        Fraction(-6, 25),
+        Fraction(-241, 1000),
         Fraction(-867, 5000),
     )
-    assert bound.t12_p10.R_UPPER == Fraction(47, 200)
+    assert bound.t12_p10.R_UPPER == Fraction(241, 1000)
     assert bound.escape_ledger.FINITE_INPUT_MANIFEST[
         "t12_endpoint_disjunction"
     ] == {
         "p13_lost": ((13,),),
         "p13_singleton_escape": ((12,), (10,)),
+        "p12_p13_double_singleton_escape": ((10,),),
     }
     assert bound.escape_ledger.FINITE_INPUT_MANIFEST[
         "t12_escape_closed_cohit_edge"
     ] == (10, 14)
+    assert bound.escape_ledger.FINITE_INPUT_MANIFEST[
+        "conditional_l1_t12_double_lost_point"
+    ] == 8
+    assert bound.t12_l1_p8.R_WINDOW_EXACT == (
+        Fraction(3, 20),
+        Fraction(183, 1000),
+    )
     assert bound.defect_midpoint.TUBE_ENDPOINTS == {
         "L0": (1, 5),
         "L1": (5, 9),
@@ -97,22 +105,23 @@ def test_incidence_identity_is_the_exact_final_contradiction() -> None:
 def test_unconditional_assembly_closes_every_escape_ledger_row() -> None:
     summary = bound.run_audit(replay_certificates=False)
 
-    assert summary.increment == Fraction(19, 5000)
+    assert summary.increment == Fraction(1, 250)
     assert summary.classification_face_count == 18
     assert summary.classification_defect_count == 6
     assert summary.tube_case_count == 25
     assert summary.carrier_type_count == 25
     assert summary.carrier_set_count == 10_339
     assert summary.top_channel_case_count == 4
-    assert summary.ledger_row_count == 468_685
+    assert summary.ledger_row_count == 571_286
     assert summary.ledger_branch_rows == (
         ("none", 263_483),
+        ("p12_p13_double_singleton_escape", 102_601),
         ("p13_lost", 102_601),
         ("p13_singleton_escape", 102_601),
     )
     assert summary.final_failure_count == 0
     assert summary.final_minimum_reserve == 0
-    assert summary.certificate_count == 12
+    assert summary.certificate_count == 13
     assert summary.carrier_minimum_endpoint_surplus == 1
     assert summary.top_channel_midpoint_reserve > 0.0
     assert summary.defect_midpoint_reserve_lower == sp.Rational(49, 100)
@@ -122,4 +131,4 @@ def test_unconditional_assembly_closes_every_escape_ledger_row() -> None:
     assert math.isnan(summary.retained_outer_minimum_uniform_margin)
     assert math.isnan(summary.retained_outer_minimum_l0_margin)
     assert math.isnan(summary.retained_outer_minimum_doubleton_margin)
-    assert float(sp.N(summary.target_side, 18)) > 4.44900838
+    assert float(sp.N(summary.target_side, 18)) > 4.44920838

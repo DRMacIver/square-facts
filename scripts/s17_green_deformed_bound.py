@@ -2,11 +2,13 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit pins those statements to the exact target ``delta=19/5000`` and to the
+audit pins those statements to the exact target ``delta=1/250`` and to the
 finite escape ledger.  In the exceptional T12 branch it retains the endpoint
 certificate's canonical singleton p13-owner, uses candidate B to lose p10 and
 confine the owner's orientation, and then deletes the p10--p14 closed co-hit
-edge by the midpoint certificate.
+edge by the midpoint certificate.  If p12 also retains its canonical owner,
+the residual endpoint certificate and the L1 interaction additionally lose
+p8, which closes the third finite branch.
 
 For a hypothetical packing of seventeen squares, let ``E`` be the number
 whose interiors avoid the sixteen scaffold points, ``U`` the number of unused
@@ -41,6 +43,7 @@ import s17_green_r0_disjunctive_loss_correlated as disjunctive
 import s17_green_t12_endpoint_disjunction_correlated as t12_endpoint
 import s17_green_t12_escape_conditional_ledger as escape_ledger
 import s17_green_t12_l1_cohit_correlated_range as t12_l1
+import s17_green_t12_l1_p8_loss_correlated as t12_l1_p8
 import s17_green_t12_p10_loss_correlated as t12_p10
 import s17_green_t12_p13_midpoint_cohit_correlated as escape_midpoint
 import s17_green_t13_loss as t13_box
@@ -61,6 +64,7 @@ LAMBDA = (40 * SQRT2 + 19) / 17
 TARGET_SIDE = LAMBDA + TARGET_INCREMENT_Q
 EXPECTED_LEDGER_BRANCH_ROWS = (
     ("none", 263_483),
+    (escape_ledger.T12_DOUBLE, 102_601),
     (escape_ledger.T12_STANDARD, 102_601),
     (escape_ledger.T12_ESCAPE, 102_601),
 )
@@ -112,8 +116,8 @@ def _minimum_margin(summary: Any) -> float:
 def audit_increment_alignment() -> None:
     """Check that every exact and interval package covers the target."""
 
-    assert TARGET_INCREMENT == Fraction(19, 5000)
-    assert CHANNEL_RADIUS == Fraction(47, 200)
+    assert TARGET_INCREMENT == Fraction(1, 250)
+    assert CHANNEL_RADIUS == Fraction(241, 1000)
     assert classification.DELTA == TARGET_INCREMENT_Q
     assert deformation.DELTA == TARGET_INCREMENT_Q
     assert deformation.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
@@ -156,22 +160,35 @@ def audit_increment_alignment() -> None:
     # The endpoint proof independently proves that every feasible T12 angle
     # lies strictly inside the shared exact channel radius.
     assert t12_endpoint.DELTA == TARGET_INCREMENT
-    assert t12_endpoint.RADIUS == Fraction(47, 200)
+    assert t12_endpoint.RADIUS == Fraction(241, 1000)
     assert t12_endpoint.RADIUS == CHANNEL_RADIUS
-    assert t12_endpoint.validate_channel_domain()["radius"] == "47/200"
+    assert t12_endpoint.validate_channel_domain()["radius"] == "241/1000"
     assert t12_p10.DELTA_EXACT == TARGET_INCREMENT
     assert t12_p10.CHANNEL_RADIUS == t12_endpoint.RADIUS
     assert t12_p10.CUT == t12_endpoint.CUT_LEFT
     assert escape_midpoint.CUT == t12_endpoint.CUT_LEFT == Fraction(3, 20)
     assert t12_p10.R_UPPER == escape_midpoint.R_UPPER
-    assert escape_midpoint.R_UPPER == Fraction(47, 200)
+    assert escape_midpoint.R_UPPER == Fraction(241, 1000)
     assert escape_midpoint.R_UPPER == t12_endpoint.RADIUS
     assert t12_p10.HANDOFF_A_EXACT == escape_midpoint.OWNER_A_EXACT
     assert t12_p10.QD_CHOICES == tuple(
         (branch[2], branch[3])
         for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
     )
-    assert escape_midpoint.validate_domain()["r_upper"] == "47/200"
+    assert escape_midpoint.validate_domain()["r_upper"] == "241/1000"
+
+    # The third endpoint alternative is tied to the exact middle residual box
+    # and to the conditional L1+p8-loss theorem that closes it in the ledger.
+    assert t12_l1_p8.DELTA_EXACT == TARGET_INCREMENT
+    assert t12_l1_p8.CHANNEL_RADIUS_EXACT == CHANNEL_RADIUS
+    assert t12_l1_p8.R_WINDOW_EXACT == (
+        t12_endpoint.CUT_LEFT,
+        t12_endpoint.CUT_RIGHT,
+    )
+    assert t12_l1_p8.A12_WINDOW_EXACT == t12_endpoint.A12_WINDOW_EXACT
+    assert t12_l1_p8.QD_CHOICES == tuple(
+        (branch[2], branch[3]) for branch in t12_endpoint.P12_GROUPED
+    )
 
     assert sp.simplify(classification.L - TARGET_SIDE) == 0
     assert sp.simplify(deformation.L0 - LAMBDA) == 0
@@ -192,6 +209,9 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         escape_midpoint.DEFAULT_CERTIFICATE, escape_midpoint.KIND
     )
     t12_l1_certificate = _load_certificate(t12_l1.DEFAULT_CERTIFICATE, t12_l1.KIND)
+    t12_l1_p8_certificate = _load_certificate(
+        t12_l1_p8.DEFAULT_CERTIFICATE, t12_l1_p8.KIND
+    )
     adjacent_certificate = _load_certificate(
         adjacent.DEFAULT_CERTIFICATE, adjacent.KIND
     )
@@ -219,12 +239,28 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     assert endpoint_statement == t12_endpoint.expected_statement()
     assert endpoint_statement["delta"] == str(TARGET_INCREMENT)
     assert endpoint_statement["trigger"] == "T12"
-    assert endpoint_statement["conclusion_any"] == ["p12_lost", "p13_lost"]
+    assert endpoint_statement["conclusion_cases"] == [
+        "p13_lost",
+        "p13_singleton_handoff",
+    ]
     handoff = endpoint_statement["p13_singleton_handoff"]
-    assert handoff["channel_reduced_interval"] == ["3/20", "47/200"]
-    assert handoff["residual_qd_branches"] == [
+    assert handoff["channel_reduced_interval"] == ["3/20", "241/1000"]
+    assert handoff["residual_owner_branches"] == [
         list(branch) for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
     ]
+    assert handoff["conditional_p12_cases"] == [
+        "p12_lost",
+        "p12_singleton_handoff",
+    ]
+    p12_handoff = endpoint_statement["p12_singleton_handoff"]
+    assert p12_handoff == {
+        "channel_reduced_interval": ["3/20", "183/1000"],
+        "owner_reduced_interval": ["-19/100", "-3/25"],
+        "p8_escape_face": "f-",
+        "residual_qd_choices": [
+            [branch[2], branch[3]] for branch in t12_endpoint.P12_GROUPED
+        ],
+    }
 
     p10_statement = p10_certificate["statement"]
     p10_guard_statement = p10_certificate["orientation_guard_statement"]
@@ -235,23 +271,26 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         t12_p10.expected_canonical_refinement_statement()
     )
     assert p10_statement["delta"] == str(TARGET_INCREMENT)
-    assert p10_statement["channel_reduced_interval"] == ["3/20", "47/200"]
-    assert p10_statement["inherited_channel_radius"] == "47/200"
+    assert p10_statement["channel_reduced_interval"] == [
+        "3/20",
+        "241/1000",
+    ]
+    assert p10_statement["inherited_channel_radius"] == "241/1000"
     assert p10_statement["endpoint_residual_branches"] == handoff[
-        "residual_qd_branches"
+        "residual_owner_branches"
     ]
     assert p10_statement["guard_owner_reduced_interval"] == (
         p10_guard_statement["orientation_window"]
     )
     assert p10_guard_statement["orientation_window"] == [
-        "-6/25",
+        "-241/1000",
         "-17/100",
     ]
     assert p10_statement["working_owner_reduced_interval"] == (
         p10_refinement_statement["working_orientation_window"]
     )
     assert p10_refinement_statement["working_orientation_window"] == [
-        "-6/25",
+        "-241/1000",
         "-867/5000",
     ]
     residual_qd_choices = [
@@ -288,10 +327,10 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     assert midpoint_statement == escape_midpoint.expected_statement()
     assert midpoint_statement["delta"] == str(TARGET_INCREMENT)
     assert midpoint_statement["residual_qd_branches"] == handoff[
-        "residual_qd_branches"
+        "residual_owner_branches"
     ]
     assert midpoint_statement["owner_reduced_interval"] == [
-        "-6/25",
+        "-241/1000",
         "-17/100",
     ]
     assert midpoint_statement["owner_reduced_interval"] == p10_guard_statement[
@@ -314,6 +353,29 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     conditional_parameters = t12_l1_certificate["proof_parameters"]
     assert Fraction(conditional_parameters["maximum_increment"]) >= TARGET_INCREMENT
     assert Fraction(conditional_parameters["channel_radius"]) >= CHANNEL_RADIUS
+
+    p8_statement = t12_l1_p8_certificate["statement"]
+    assert p8_statement == t12_l1_p8.expected_statement()
+    assert Fraction(p8_statement["container_increment"]) == TARGET_INCREMENT
+    assert Fraction(p8_statement["channel_radius"]) == CHANNEL_RADIUS
+    assert p8_statement["channel"] == "closed T12=(p12,p13) channel"
+    assert p8_statement["conclusion"] == "p8 has no singleton owner S"
+    assert p8_statement["residual_qd_choices"] == p12_handoff[
+        "residual_qd_choices"
+    ]
+    assert p8_statement["hypotheses"][3] == "F is an L1=(p5,p9)-threaded square"
+    p8_audit = t12_l1_p8_certificate["domain_audit"]
+    assert p8_audit["r_reduced_interval"] == p12_handoff[
+        "channel_reduced_interval"
+    ]
+    assert p8_audit["a12_reduced_interval"] == p12_handoff[
+        "owner_reduced_interval"
+    ]
+    assert t12_l1_p8_certificate["domain"]["proof_parameters"] == {
+        "channel_radius": str(CHANNEL_RADIUS),
+        "delta": str(TARGET_INCREMENT),
+        "reuse_policy": "exact target only",
+    }
 
     adjacent_statement = adjacent_certificate["statement"]
     assert adjacent_statement == {
@@ -450,8 +512,10 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         "t12_endpoint_disjunction": {
             escape_ledger.T12_STANDARD: ((13,),),
             escape_ledger.T12_ESCAPE: ((12,), (10,)),
+            escape_ledger.T12_DOUBLE: ((10,),),
         },
         "t12_escape_closed_cohit_edge": (10, 14),
+        "conditional_l1_t12_double_lost_point": 8,
     }
     assert defect_midpoint.TUBE_ENDPOINTS == escape_ledger.TUBE_ENDPOINT_EDGES
     assert top_midpoint.CHANNEL_ENDPOINTS == {
@@ -471,6 +535,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         p10_certificate,
         escape_midpoint_certificate,
         t12_l1_certificate,
+        t12_l1_p8_certificate,
         adjacent_certificate,
         outer_certificate,
         channel_tube_certificate,
@@ -496,7 +561,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     certificates = audit_certificate_manifest_alignment()
     certificate_count = len(certificates)
     # The large tree payloads are loaded again one at a time by their replay
-    # checkers; do not retain all twelve decoded manifests during that pass.
+    # checkers; do not retain all thirteen decoded manifests during that pass.
     del certificates
     audit_incidence_identity()
 
@@ -528,7 +593,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     assert ledger.tube_case_count == 25
     assert ledger.carrier_set_count == 10_339
     assert ledger.top_channel_case_count == 4
-    assert ledger.checked_row_count == 468_685
+    assert ledger.checked_row_count == 571_286
     assert ledger.branch_row_counts == EXPECTED_LEDGER_BRANCH_ROWS
     assert ledger.failure_count == 0
     assert ledger.minimum_reserve == 0
@@ -546,6 +611,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
         p10_summary = t12_p10.replay_certificate()
         escape_midpoint_summary = escape_midpoint.replay_certificate()
         t12_l1_summary = t12_l1.replay_certificate()
+        t12_l1_p8_summary = t12_l1_p8.replay_certificate()
         adjacent_summary = adjacent.replay_certificate()
         outer_summary = outer.replay_certificate()
         channel_tube_summary = channel_tube.replay_certificate()
@@ -561,6 +627,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
                 p10_summary,
                 escape_midpoint_summary,
                 t12_l1_summary,
+                t12_l1_p8_summary,
                 disjunctive_summary,
                 two_tube_summary,
                 l2_t13_summary,
@@ -620,7 +687,7 @@ def main() -> None:
     parser.add_argument(
         "--assembly-only",
         action="store_true",
-        help="check theorem wiring without replaying the twelve certificates",
+        help="check theorem wiring without replaying the thirteen certificates",
     )
     args = parser.parse_args()
     summary = run_audit(replay_certificates=not args.assembly_only)
