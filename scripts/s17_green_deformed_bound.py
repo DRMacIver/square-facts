@@ -2,13 +2,14 @@
 """Assemble the unconditional deformed-Green lower bound for ``s(17)``.
 
 The local checkers prove geometric statements.  This theorem-level wiring
-audit pins those statements to the exact target ``delta=1/250`` and to the
+audit pins those statements to the exact target ``delta=9/2000`` and to the
 finite escape ledger.  In the exceptional T12 branch it retains the endpoint
-certificate's canonical singleton p13-owner, uses candidate B to lose p10 and
-confine the owner's orientation, and then deletes the p10--p14 closed co-hit
-edge by the midpoint certificate.  If p12 also retains its canonical owner,
-the residual endpoint certificate and the L1 interaction additionally lose
-p8, which closes the third finite branch.
+certificate's canonical singleton p13-owner, uses candidate B to lose p10
+through the low-radius slab, and confines the owner's orientation.  In the
+high-radius singleton tail, a separate exhaustive theorem excludes L1.  The
+midpoint certificate deletes the p10--p14 closed co-hit edge throughout.  If
+p12 also retains its canonical owner, its residual endpoint slab lies wholly
+below the tail cutoff and the L1 interaction additionally loses p8.
 
 For a hypothetical packing of seventeen squares, let ``E`` be the number
 whose interiors avoid the sixteen scaffold points, ``U`` the number of unused
@@ -45,6 +46,7 @@ import s17_green_t12_escape_conditional_ledger as escape_ledger
 import s17_green_t12_l1_cohit_correlated_range as t12_l1
 import s17_green_t12_l1_p8_loss_correlated as t12_l1_p8
 import s17_green_t12_p10_loss_correlated as t12_p10
+import s17_green_t12_p10_l1_tail_correlated as t12_tail
 import s17_green_t12_p13_midpoint_cohit_correlated as escape_midpoint
 import s17_green_t13_loss as t13_box
 import s17_green_t13_loss_correlated as t13
@@ -66,6 +68,7 @@ EXPECTED_LEDGER_BRANCH_ROWS = (
     ("none", 263_483),
     (escape_ledger.T12_DOUBLE, 102_601),
     (escape_ledger.T12_STANDARD, 102_601),
+    (escape_ledger.T12_L1_EXCLUDED_TAIL, 63_276),
     (escape_ledger.T12_ESCAPE, 102_601),
 )
 
@@ -116,8 +119,8 @@ def _minimum_margin(summary: Any) -> float:
 def audit_increment_alignment() -> None:
     """Check that every exact and interval package covers the target."""
 
-    assert TARGET_INCREMENT == Fraction(1, 250)
-    assert CHANNEL_RADIUS == Fraction(241, 1000)
+    assert TARGET_INCREMENT == Fraction(9, 2000)
+    assert CHANNEL_RADIUS == Fraction(32, 125)
     assert classification.DELTA == TARGET_INCREMENT_Q
     assert deformation.DELTA == TARGET_INCREMENT_Q
     assert deformation.CHANNEL_RADIUS == CHANNEL_RADIUS_Q
@@ -160,22 +163,34 @@ def audit_increment_alignment() -> None:
     # The endpoint proof independently proves that every feasible T12 angle
     # lies strictly inside the shared exact channel radius.
     assert t12_endpoint.DELTA == TARGET_INCREMENT
-    assert t12_endpoint.RADIUS == Fraction(241, 1000)
+    assert t12_endpoint.RADIUS == Fraction(32, 125)
     assert t12_endpoint.RADIUS == CHANNEL_RADIUS
-    assert t12_endpoint.validate_channel_domain()["radius"] == "241/1000"
+    assert t12_endpoint.validate_channel_domain()["radius"] == "32/125"
     assert t12_p10.DELTA_EXACT == TARGET_INCREMENT
     assert t12_p10.CHANNEL_RADIUS == t12_endpoint.RADIUS
     assert t12_p10.CUT == t12_endpoint.CUT_LEFT
-    assert escape_midpoint.CUT == t12_endpoint.CUT_LEFT == Fraction(3, 20)
+    assert escape_midpoint.CUT == t12_endpoint.CUT_LEFT == Fraction(73, 500)
     assert t12_p10.R_UPPER == escape_midpoint.R_UPPER
-    assert escape_midpoint.R_UPPER == Fraction(241, 1000)
+    assert escape_midpoint.R_UPPER == Fraction(32, 125)
     assert escape_midpoint.R_UPPER == t12_endpoint.RADIUS
     assert t12_p10.HANDOFF_A_EXACT == escape_midpoint.OWNER_A_EXACT
     assert t12_p10.QD_CHOICES == tuple(
         (branch[2], branch[3])
         for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
     )
-    assert escape_midpoint.validate_domain()["r_upper"] == "241/1000"
+    assert escape_midpoint.validate_domain()["r_upper"] == "32/125"
+
+    # The endpoint p12-singleton slab ends before Candidate B's high-radius
+    # cutoff.  Hence only the p12-lost alternative enters the L1-excluded
+    # singleton tail, with exactly Candidate B's surviving owner domain.
+    assert t12_endpoint.CUT_RIGHT == Fraction(39, 200)
+    assert t12_endpoint.CUT_RIGHT < t12_p10.TAIL_CUT == Fraction(1, 5)
+    assert t12_tail.DELTA == TARGET_INCREMENT
+    assert t12_tail.R_RANGE == t12_p10.TAIL_R_RANGE
+    assert t12_tail.A_RANGE == t12_p10.A_RANGE
+    assert t12_tail.B_RANGE == t12_p10.B_RANGE
+    assert t12_tail.GEOMETRY.parameters.increment == TARGET_INCREMENT
+    assert t12_tail.GEOMETRY.parameters.channel_radius == CHANNEL_RADIUS
 
     # The third endpoint alternative is tied to the exact middle residual box
     # and to the conditional L1+p8-loss theorem that closes it in the ledger.
@@ -205,6 +220,9 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     p10_certificate = _load_certificate(
         t12_p10.DEFAULT_CERTIFICATE, t12_p10.KIND
     )
+    tail_certificate, _ = t12_tail.read_certificate(t12_tail.DEFAULT_CERTIFICATE)
+    assert tail_certificate.get("kind") == t12_tail.KIND
+    assert tail_certificate.get("status") == "certified"
     escape_midpoint_certificate = _load_certificate(
         escape_midpoint.DEFAULT_CERTIFICATE, escape_midpoint.KIND
     )
@@ -244,7 +262,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         "p13_singleton_handoff",
     ]
     handoff = endpoint_statement["p13_singleton_handoff"]
-    assert handoff["channel_reduced_interval"] == ["3/20", "241/1000"]
+    assert handoff["channel_reduced_interval"] == ["73/500", "32/125"]
     assert handoff["residual_owner_branches"] == [
         list(branch) for branch in t12_endpoint.P13_RESIDUAL_BRANCHES
     ]
@@ -254,8 +272,8 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     ]
     p12_handoff = endpoint_statement["p12_singleton_handoff"]
     assert p12_handoff == {
-        "channel_reduced_interval": ["3/20", "183/1000"],
-        "owner_reduced_interval": ["-19/100", "-3/25"],
+        "channel_reduced_interval": ["73/500", "39/200"],
+        "owner_reduced_interval": ["-39/200", "-1/10"],
         "p8_escape_face": "f-",
         "residual_qd_choices": [
             [branch[2], branch[3]] for branch in t12_endpoint.P12_GROUPED
@@ -272,10 +290,10 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
     )
     assert p10_statement["delta"] == str(TARGET_INCREMENT)
     assert p10_statement["channel_reduced_interval"] == [
-        "3/20",
-        "241/1000",
+        "73/500",
+        "32/125",
     ]
-    assert p10_statement["inherited_channel_radius"] == "241/1000"
+    assert p10_statement["inherited_channel_radius"] == "32/125"
     assert p10_statement["endpoint_residual_branches"] == handoff[
         "residual_owner_branches"
     ]
@@ -283,14 +301,14 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         p10_guard_statement["orientation_window"]
     )
     assert p10_guard_statement["orientation_window"] == [
-        "-241/1000",
+        "-32/125",
         "-17/100",
     ]
     assert p10_statement["working_owner_reduced_interval"] == (
         p10_refinement_statement["working_orientation_window"]
     )
     assert p10_refinement_statement["working_orientation_window"] == [
-        "-241/1000",
+        "-32/125",
         "-867/5000",
     ]
     residual_qd_choices = [
@@ -304,11 +322,22 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         "p10 leaves D through e- and p14 leaves D through e+",
         "the Q--D separating SAT axis is one of residual_qd_choices",
     ]
-    assert p10_statement["conclusion"] == "p10_lost"
-    assert p10_statement["conclusion_meaning"] == "p10 has no singleton owner"
-    assert p10_statement["singleton_exclusions_used"] == ["p5", "p9"]
+    assert p10_statement["conclusion_cases"] == [
+        "p10_lost",
+        "high_r_singleton_handoff",
+    ]
+    assert p10_statement["p10_lost_on_low_r_interval"] == [
+        "73/500",
+        "1/5",
+    ]
+    high_r_handoff = p10_statement["high_r_singleton_handoff"]
+    assert high_r_handoff["channel_reduced_interval"] == ["1/5", "32/125"]
+    assert high_r_handoff["owner_reduced_interval"] == [
+        "-32/125",
+        "-867/5000",
+    ]
+    assert p10_statement["singleton_exclusions_used"] == ["p5", "p9", "p6"]
     assert p10_statement["deliberately_omitted"] == [
-        "p6 exclusion",
         "wall constraints",
         "Q--S separation",
         "all other point exclusions",
@@ -323,6 +352,34 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         "the reduced orientation of D lies in the closed window"
     )
 
+    tail_statement = tail_certificate["statement"]
+    assert tail_statement == t12_tail.expected_statement()
+    assert tail_statement["delta"] == str(TARGET_INCREMENT)
+    assert tail_statement["channel_reduced_interval"] == high_r_handoff[
+        "channel_reduced_interval"
+    ]
+    assert tail_statement["conditional_on"][0] == (
+        "the Candidate-B high-r singleton handoff"
+    )
+    assert tail_statement["conclusion"] == "L1_excluded"
+    assert tail_certificate["domain_audit"]["owner_D_reduced_interval"] == (
+        high_r_handoff["owner_reduced_interval"]
+    )
+    assert tail_certificate["identity_audit"]["candidate_kind"] == t12_p10.KIND
+    exhaustive_cover = tail_statement["exhaustive_cover"]
+    assert exhaustive_cover == {
+        "Q--D_choices": 2,
+        "D--S_choices": 8,
+        "p5_escape_faces": 4,
+        "p9_escape_faces": 4,
+        "F--S_choices": 8,
+        "original_cells": 2_048,
+        "generic_roots": len(t12_tail.GENERIC_BRANCHES),
+        "p6_refined_cells": 21,
+        "p6_refined_roots": len(t12_tail.REFINED_BRANCHES),
+        "total_roots": len(t12_tail.BRANCHES),
+    }
+
     midpoint_statement = escape_midpoint_certificate["statement"]
     assert midpoint_statement == escape_midpoint.expected_statement()
     assert midpoint_statement["delta"] == str(TARGET_INCREMENT)
@@ -330,7 +387,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         "residual_owner_branches"
     ]
     assert midpoint_statement["owner_reduced_interval"] == [
-        "-241/1000",
+        "-32/125",
         "-17/100",
     ]
     assert midpoint_statement["owner_reduced_interval"] == p10_guard_statement[
@@ -513,9 +570,11 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
             escape_ledger.T12_STANDARD: ((13,),),
             escape_ledger.T12_ESCAPE: ((12,), (10,)),
             escape_ledger.T12_DOUBLE: ((10,),),
+            escape_ledger.T12_L1_EXCLUDED_TAIL: ((12,),),
         },
         "t12_escape_closed_cohit_edge": (10, 14),
         "conditional_l1_t12_double_lost_point": 8,
+        "t12_tail_excluded_tube": "L1",
     }
     assert defect_midpoint.TUBE_ENDPOINTS == escape_ledger.TUBE_ENDPOINT_EDGES
     assert top_midpoint.CHANNEL_ENDPOINTS == {
@@ -533,6 +592,7 @@ def audit_certificate_manifest_alignment() -> tuple[dict[str, Any], ...]:
         t13_certificate,
         endpoint_certificate,
         p10_certificate,
+        tail_certificate,
         escape_midpoint_certificate,
         t12_l1_certificate,
         t12_l1_p8_certificate,
@@ -561,7 +621,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     certificates = audit_certificate_manifest_alignment()
     certificate_count = len(certificates)
     # The large tree payloads are loaded again one at a time by their replay
-    # checkers; do not retain all thirteen decoded manifests during that pass.
+    # checkers; do not retain all fourteen decoded manifests during that pass.
     del certificates
     audit_incidence_identity()
 
@@ -576,6 +636,13 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
 
     assert deformation_summary.delta == TARGET_INCREMENT_Q
     assert deformation_summary.direct_deformed_nonedge_count == 81
+    assert deformation_summary.direct_deformed_nonedge_minimum_pairs == (
+        (0, 2),
+        (5, 7),
+        (8, 10),
+        (13, 15),
+    )
+    assert deformation_summary.direct_deformed_nonedge_minimum_margin > 0
     assert classification_summary.face_count == 18
     assert classification_summary.defect_edge_count == 6
     assert classification_summary.unit_edge_count == 17
@@ -593,7 +660,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
     assert ledger.tube_case_count == 25
     assert ledger.carrier_set_count == 10_339
     assert ledger.top_channel_case_count == 4
-    assert ledger.checked_row_count == 571_286
+    assert ledger.checked_row_count == 634_562
     assert ledger.branch_row_counts == EXPECTED_LEDGER_BRANCH_ROWS
     assert ledger.failure_count == 0
     assert ledger.minimum_reserve == 0
@@ -609,6 +676,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
         t13_summary = t13.replay_certificate()
         endpoint_summary = t12_endpoint.replay_certificate()
         p10_summary = t12_p10.replay_certificate()
+        tail_summary = t12_tail.replay_certificate()
         escape_midpoint_summary = escape_midpoint.replay_certificate()
         t12_l1_summary = t12_l1.replay_certificate()
         t12_l1_p8_summary = t12_l1_p8.replay_certificate()
@@ -625,6 +693,7 @@ def run_audit(*, replay_certificates: bool = True) -> BoundSummary:
                 t13_summary,
                 endpoint_summary,
                 p10_summary,
+                tail_summary,
                 escape_midpoint_summary,
                 t12_l1_summary,
                 t12_l1_p8_summary,
@@ -687,7 +756,7 @@ def main() -> None:
     parser.add_argument(
         "--assembly-only",
         action="store_true",
-        help="check theorem wiring without replaying the thirteen certificates",
+        help="check theorem wiring without replaying the fourteen certificates",
     )
     args = parser.parse_args()
     summary = run_audit(replay_certificates=not args.assembly_only)
