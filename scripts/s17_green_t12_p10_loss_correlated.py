@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the conditional candidate-B alternative at ``delta=9/2000``.
+"""Certify the conditional candidate-B alternative at ``delta=1/200``.
 
 The endpoint disjunction leaves two canonical p13-owner branches on the
 right T12 slab: p10 leaves D through e-, p14 through e+, and Q--D separates
@@ -7,7 +7,7 @@ either on -f_D or on +q_e.  If p10 had a singleton owner S, S would exclude
 p5, p9, and p6.
 
 Four D-only roots first confine the residual p13-owner orientation to
-[-32/125,-17/100], and one canonical-face root sharpens its working upper
+[-27/100,-17/100], and one canonical-face root sharpens its working upper
 endpoint to -867/5000.  The widened lower endpoint matches the negative of
 the shared channel-radius guard and avoids the genuine zero-margin tail at
 -6/25.  The first D--S stage then support-eliminates the
@@ -15,8 +15,8 @@ entire S translation: five of eight SAT branches close for each Q--D choice.
 The three survivors are refined by the four p5 and four p9 faces together.
 One former p5+p9 leaf is refined by the four p6 faces.  Three close on the
 low channel interval directly, while the fourth uses the same exact low-r
-cutoff.  Every residual p10-loss root is certified through r=1/5; above that
-cutoff the full singleton-owner alternative is handed to the separate
+cutoff.  Every residual p10-loss root is certified through r=21/100; above
+that cutoff the full singleton-owner alternative is handed to the separate
 L1-exclusion theorem.  There are 114
 discrete roots.  Orientation-sensitive norm, endpoint, and
 monotonicity reductions remove the otherwise singular residual families;
@@ -45,29 +45,29 @@ m = endpoint.m
 Interval = m.Interval
 ZERO, HALF, ONE, TWO = m.ZERO, m.HALF, m.ONE, m.TWO
 ROOT = Path(__file__).resolve().parents[1]
-KIND = "s17_green_t12_p10_loss_correlated_farkas_v1"
+KIND = "s17_green_t12_p10_loss_correlated_farkas_v2"
 DEFAULT_CERTIFICATE = (
     ROOT / "doc" / "certificates"
     / "s17-green-t12-p10-loss-correlated.cert.json"
 )
 DELTA_EXACT = endpoint.DELTA
 DELTA = DELTA_EXACT
-CUT = Fraction(73, 500)
-CHANNEL_RADIUS = Fraction(32, 125)
+CUT = Fraction(57, 400)
+CHANNEL_RADIUS = Fraction(27, 100)
 # A short rational upper guard beyond the numerical channel endpoint.  The
 # interval check in validate_domain proves that the remaining channel height
 # is already comfortably negative there, so no feasible T12 channel is lost.
-R_UPPER = Fraction(32, 125)
+R_UPPER = Fraction(27, 100)
 R_RANGE = Interval(m.lower_float(CUT), m.upper_float(R_UPPER))
-TAIL_CUT = Fraction(1, 5)
+TAIL_CUT = Fraction(21, 100)
 LOW_R_RANGE = Interval(m.lower_float(CUT), m.upper_float(TAIL_CUT))
 TAIL_R_RANGE = Interval(m.lower_float(TAIL_CUT), m.upper_float(R_UPPER))
 FULL_A_RANGE = Interval(-1.0, 1.0)
-HANDOFF_A_EXACT = (Fraction(-32, 125), Fraction(-17, 100))
+HANDOFF_A_EXACT = (Fraction(-27, 100), Fraction(-17, 100))
 # The upper endpoint -867/5000 strengthens the four-QD-guard handoff.  The
 # short intervening interval up to -17/100 is excluded by one separate,
 # one-dimensional canonical-face check.
-OWNER_A_EXACT = (Fraction(-32, 125), Fraction(-867, 5000))
+OWNER_A_EXACT = (Fraction(-27, 100), Fraction(-867, 5000))
 A_RANGE = Interval(m.lower_float(OWNER_A_EXACT[0]),
                    m.upper_float(OWNER_A_EXACT[1]))
 B_RANGE = Interval(-1.0, 1.0)
@@ -187,6 +187,30 @@ def frame(reduced):
     return (c, s), (-s, c)
 
 
+def relative_frame(first_reduced, second_reduced):
+    """Return exact cross-frame cosine/sine enclosures.
+
+    Expanding global coordinates and then dotting loses the pointwise
+    orthonormal-frame identities.  In reduced coordinates x=c-s and
+    p=c+s=sqrt(2-x^2), the relative frame is determined directly by
+
+        C=(p1*p2+x1*x2)/2,
+        S=(x1*p2-p1*x2)/2.
+
+    Thus de.se=C, df.se=S, de.sf=-S, and df.sf=C.
+    """
+
+    first_total = m.sqrt_interval(TWO - m.square_interval(first_reduced))
+    second_total = m.sqrt_interval(TWO - m.square_interval(second_reduced))
+    cosine = (
+        first_total * second_total + first_reduced * second_reduced
+    ) / TWO
+    sine = (
+        first_reduced * second_total - first_total * second_reduced
+    ) / TWO
+    return cosine, sine
+
+
 def face_row(rows, displacement, e, f, face, owner_offset):
     de, df = m.dot(displacement, e), m.dot(displacement, f)
     coefficients = [ZERO, ZERO, ZERO, ZERO]
@@ -260,6 +284,7 @@ def residual_components(a, b, branch):
         a, b, p5_face, p9_face, p6_face
     )
     p10 = (m.U, -m.T)
+    relative_cosine, relative_sine = relative_frame(a, b)
 
     # If one coordinate interval is uniformly empty, the whole parameter box
     # is already certified.  Otherwise retain its outward endpoint enclosure;
@@ -270,16 +295,16 @@ def residual_components(a, b, branch):
 
     if ds_axis_name == "d_e":
         axis = de
-        projections = (ONE, ZERO, m.dot(se, axis), m.dot(sf, axis))
+        projections = (ONE, ZERO, relative_cosine, -relative_sine)
     elif ds_axis_name == "d_f":
         axis = df
-        projections = (ZERO, ONE, m.dot(se, axis), m.dot(sf, axis))
+        projections = (ZERO, ONE, relative_sine, relative_cosine)
     elif ds_axis_name == "s_e":
         axis = se
-        projections = (m.dot(de, axis), m.dot(df, axis), ONE, ZERO)
+        projections = (relative_cosine, relative_sine, ONE, ZERO)
     elif ds_axis_name == "s_f":
         axis = sf
-        projections = (m.dot(de, axis), m.dot(df, axis), ZERO, ONE)
+        projections = (-relative_sine, relative_cosine, ZERO, ONE)
     else:
         raise ValueError(ds_axis_name)
     d_e_projection, d_f_projection, s_e_projection, s_f_projection = projections
@@ -951,6 +976,10 @@ def discover_multiplier(box, branch):
 def certify_dual(box, branch):
     qd_choice = branch[:2]
     residual_branch = local_residual_branch(branch)
+    if tuple(branch) == P6_FMINUS_BRANCH:
+        empty_gap, _ = qd_beta_empty_gap(box.r, box.a)
+        if empty_gap is not None and empty_gap.lo > 0.0:
+            return ["p6_qd_empty", empty_gap.lo.hex()]
     if tuple(branch) == DUAL_Y_BRANCH:
         bounds, _ = hard_branch_global_bounds(box.r, box.a)
         if bounds is None:
@@ -1089,6 +1118,13 @@ def active_coordinates(branch):
         return ("r", "a")
     if branch[0] == "canonical_guard":
         return ("a",)
+    if tuple(branch) == P6_FMINUS_BRANCH:
+        # Q--D is the owner_f row (beta only), while the d_e D--S row has
+        # identically zero beta coefficient.  Once the independent Q--D
+        # coordinate interval is known nonempty, the residual contradiction
+        # depends only on the two owner orientations.  Splitting r here merely
+        # duplicates the same exact proof tree.
+        return ("a", "b")
     if (tuple(branch) in (DUAL_Y_BRANCH, BMINUS_BRANCH,
                           FPLUS_FPLUS_BRANCH, Q_E_HARD_BRANCH,
                           Q_E_FPLUS_BRANCH)
@@ -1118,14 +1154,31 @@ def split_box(box, branch, force_r=False):
                     or is_owner_f_s_f_minus(branch)
                     or is_q_e_s_f_minus(branch)
                     or endpoint_owner_orientation(branch) is not None)
-    a_scale = A_RANGE.hi - A_RANGE.lo if eliminates_b else 2.0
+    a_scale = (
+        A_RANGE.hi - A_RANGE.lo
+        if eliminates_b or tuple(branch) == P6_FMINUS_BRANCH else 2.0
+    )
     widths = {
         "r": (box.r.hi - box.r.lo) / (R_RANGE.hi - R_RANGE.lo),
         "a": (box.a.hi - box.a.lo) / a_scale,
         "b": (box.b.hi - box.b.lo) / 2.0,
     }
     coordinates = active_coordinates(branch)
-    if (is_residual_branch(branch) and not eliminates_b):
+    if tuple(branch) == P6_FMINUS_BRANCH:
+        residual_branch = local_residual_branch(branch)
+        point_gap = residual_gap(
+            m.exact(midpoint(box.a)), m.exact(midpoint(box.b)),
+            residual_branch,
+        )
+        # Most of this root closes without Q--D and is genuinely independent
+        # of r.  Retain r only beside the narrow direct-feasibility locus,
+        # where the orthogonal Q--D beta interval supplies the contradiction.
+        coordinates = (
+            ("r", "a", "b")
+            if point_gap is not None and point_gap.lo <= 1.0e-4
+            else ("a", "b")
+        )
+    elif is_residual_branch(branch) and not eliminates_b:
         residual_branch = local_residual_branch(branch)
         point_gap = residual_gap(
             m.exact(midpoint(box.a)), m.exact(midpoint(box.b)),
@@ -1253,6 +1306,15 @@ def replay_tree(tree, box, branch, stats):
         gap = residual_gap(box.a, box.b, residual_branch)
         if gap is None or gap.lo <= 0.0 or gap.lo.hex() != tree[1]:
             raise AssertionError(("bad direct leaf", branch, box, gap))
+        stats["leaves"] += 1
+        stats["minimum_margin"] = min(stats["minimum_margin"], gap.lo)
+        return
+    if tag == "p6_qd_empty":
+        if len(tree) != 2 or tuple(branch) != P6_FMINUS_BRANCH:
+            raise AssertionError(tree)
+        gap, _ = qd_beta_empty_gap(box.r, box.a)
+        if gap is None or gap.lo <= 0.0 or gap.lo.hex() != tree[1]:
+            raise AssertionError(("bad p6 QD leaf", box, gap))
         stats["leaves"] += 1
         stats["minimum_margin"] = min(stats["minimum_margin"], gap.lo)
         return
@@ -1597,7 +1659,7 @@ def validate_identities() -> dict[str, Any]:
     )
     if endpoint.P13_RESIDUAL_BRANCHES != expected_residual:
         raise AssertionError(endpoint.P13_RESIDUAL_BRANCHES)
-    if (DELTA_EXACT != Fraction(9, 2000)
+    if (DELTA_EXACT != Fraction(1, 200)
             or m.DELTA_EXACT != DELTA_EXACT
             or m.CHANNEL_RADIUS_EXACT != CHANNEL_RADIUS):
         raise AssertionError("injected T12 geometry parameters changed")

@@ -20,10 +20,10 @@ import s17_green_t12_p10_loss_correlated as loss  # noqa: E402
 
 
 EXPECTED_CERTIFICATE_SHA256 = (
-    "8e23e180af619c122e9829cd1b9d55fe9a3067df370bdd505bdac500be38db05"
+    "ad72af169d817de2ae34a45b0da457ad80074172b9a3d75f5a6a9f27db2cf0d5"
 )
 EXPECTED_TRANSCRIPT_SHA256 = (
-    "ae58f3fe459dfed585b9265b1161a9b49081001e5537fa5c1e7cc1e5ba351556"
+    "a633b17adcabea6087395b4d4c252d05c8c0fd9a079bea31251e5eb14487a617"
 )
 
 
@@ -56,23 +56,23 @@ def test_handoff_windows_domain_and_conclusion_are_pinned() -> None:
     statement = loss.expected_statement()
     domain = loss.validate_domain()
 
-    assert loss.DELTA_EXACT == Fraction(9, 2000)
-    assert loss.CUT == Fraction(73, 500)
-    assert loss.TAIL_CUT == Fraction(1, 5)
-    assert loss.R_UPPER == Fraction(32, 125)
-    assert loss.CHANNEL_RADIUS == Fraction(32, 125)
+    assert loss.DELTA_EXACT == Fraction(1, 200)
+    assert loss.CUT == Fraction(57, 400)
+    assert loss.TAIL_CUT == Fraction(21, 100)
+    assert loss.R_UPPER == Fraction(27, 100)
+    assert loss.CHANNEL_RADIUS == Fraction(27, 100)
     assert loss.HANDOFF_A_EXACT == (
-        Fraction(-32, 125), Fraction(-17, 100)
+        Fraction(-27, 100), Fraction(-17, 100)
     )
     assert loss.OWNER_A_EXACT == (
-        Fraction(-32, 125), Fraction(-867, 5000)
+        Fraction(-27, 100), Fraction(-867, 5000)
     )
     assert loss.QD_CHOICES == (("owner_f", -1), ("q_e", 1))
-    assert guard["orientation_window"] == ["-32/125", "-17/100"]
+    assert guard["orientation_window"] == ["-27/100", "-17/100"]
     assert guard["residual_qd_choices"] == [["owner_f", -1], ["q_e", 1]]
     assert refinement["excluded_interval"] == ["-867/5000", "-17/100"]
     assert refinement["working_orientation_window"] == [
-        "-32/125", "-867/5000"
+        "-27/100", "-867/5000"
     ]
     assert statement["endpoint_residual_branches"] == [
         ["e-", "e+", "owner_f", -1],
@@ -81,10 +81,10 @@ def test_handoff_windows_domain_and_conclusion_are_pinned() -> None:
     assert statement["conclusion_cases"] == [
         "p10_lost", "high_r_singleton_handoff"
     ]
-    assert statement["p10_lost_on_low_r_interval"] == ["73/500", "1/5"]
+    assert statement["p10_lost_on_low_r_interval"] == ["57/400", "21/100"]
     assert statement["high_r_singleton_handoff"] == {
-        "channel_reduced_interval": ["1/5", "32/125"],
-        "owner_reduced_interval": ["-32/125", "-867/5000"],
+        "channel_reduced_interval": ["21/100", "27/100"],
+        "owner_reduced_interval": ["-27/100", "-867/5000"],
         "meaning": (
             "p10 may have a singleton owner; all D--S axes and p5/p9 "
             "escape faces are handed to the L1-exclusion theorem"
@@ -92,7 +92,7 @@ def test_handoff_windows_domain_and_conclusion_are_pinned() -> None:
     }
     assert statement["singleton_exclusions_used"] == ["p5", "p9", "p6"]
     assert "p6 exclusion" not in statement["deliberately_omitted"]
-    assert domain["derivative_radius"] == "32/125"
+    assert domain["derivative_radius"] == "27/100"
     assert float.fromhex(domain["angular_cost_derivative"][0]) > 0.13
     assert float.fromhex(domain["upper_remaining"][1]) < 0.0
 
@@ -100,9 +100,9 @@ def test_handoff_windows_domain_and_conclusion_are_pinned() -> None:
 def test_full_endpoint_residual_handoff_matches_source_rows() -> None:
     audit = loss.validate_identities()
     assert audit["endpoint_kind"] == loss.endpoint.KIND
-    assert audit["endpoint_delta"] == "9/2000"
-    assert audit["source_delta"] == "9/2000"
-    assert audit["source_channel_radius"] == "32/125"
+    assert audit["endpoint_delta"] == "1/200"
+    assert audit["source_delta"] == "1/200"
+    assert audit["source_channel_radius"] == "27/100"
     assert audit["endpoint_residual_branches"] == [
         ["e-", "e+", "owner_f", -1],
         ["e-", "e+", "q_e", 1],
@@ -121,8 +121,8 @@ def test_source_parameter_injection_is_isolated(monkeypatch) -> None:
     for target_name in target_names:
         monkeypatch.delitem(sys.modules, target_name, raising=False)
     geometry = loss.endpoint.load_module()
-    assert geometry.DELTA_EXACT == Fraction(9, 2000)
-    assert geometry.CHANNEL_RADIUS_EXACT == Fraction(32, 125)
+    assert geometry.DELTA_EXACT == Fraction(1, 200)
+    assert geometry.CHANNEL_RADIUS_EXACT == Fraction(27, 100)
     assert all(target_name not in sys.modules for target_name in target_names)
     assert tuple(sys.path) == path_before
 
@@ -284,6 +284,7 @@ def test_replay_rejects_theorem_metadata_tampering(
         "qefplus_global",
         "qesf_global",
         "endpoint_dual",
+        "p6_qd_empty",
     ],
 )
 def test_replay_rejects_analytic_and_endpoint_leaf_tampering(tag: str) -> None:
@@ -318,12 +319,12 @@ def test_complete_certificate_replays_without_an_optimizer(monkeypatch) -> None:
     summary = loss.replay_certificate()
     assert summary == {
         "roots": 114,
-        "nodes": 862_150,
-        "leaves": 431_120,
-        "prunes": 12,
-        "splits": 431_018,
-        "maximum_depth": 26,
-        "minimum_margin": float.fromhex("0x1.1566e8aaffffep-22"),
+        "nodes": 854_336,
+        "leaves": 230_605,
+        "prunes": 196_620,
+        "splits": 427_111,
+        "maximum_depth": 32,
+        "minimum_margin": float.fromhex("0x1.2932587ffffffp-27"),
         "sha256": EXPECTED_CERTIFICATE_SHA256,
     }
     data = _certificate()
