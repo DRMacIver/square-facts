@@ -53,6 +53,7 @@ DISPLAY_COLUMNS = (
     "orientation_cell_status",
     "orientation_cell_nodes",
     "orientation_cell_seconds",
+    "orientation_cell_minimize_mode",
     "orientation_cell_minimization_checks",
     "orientation_cell_minimization_seconds",
     "orientation_cell_expansion_checks",

@@ -2636,6 +2636,19 @@ grid as the first concrete target.
       square search remains near the corner-centre boundary
       (`max_overlap ~= 9.9e-4`).  This is a useful inner-loop improvement, not
       yet an atlas proof for `1.37 x 1.46`.
+      Batch minimization is useful only with a very short speculative timeout:
+      `--orientation-cell-minimize-mode batch` with the old `2.5s` subset
+      timeout spends about `70s` checking hard three-square subsets, but with a
+      `0.05s` timeout the same 120-iteration replay takes about `11.3s`, adds
+      eight minimized orientation no-goods from four primary orientation
+      checks, and spends only about `1.8s` in subset checks.  A 500-iteration
+      run with `10s` primary orientation checks still terminates SAT after 160
+      iterations, with square search overlap about `1.06e-3`; one additional
+      overlap-balanced refinement pass adds five vertical and five horizontal
+      lines but again stops on a terminal orientation timeout with essentially
+      the same overlap.  This points at needing either a sharper terminal
+      orientation proof family or a line-refinement rule targeted specifically
+      at these corner-centre survivors.
 16. Park unavoidable-set search for now, but keep the workflow available for
     later proof mining.  Current state:
 

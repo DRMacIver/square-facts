@@ -218,7 +218,8 @@ class OrientationExpansionResult:
 
 @dataclass(frozen=True)
 class OrientationMinimizationResult:
-    boxes: tuple[CenterBox, ...]
+    primary: tuple[CenterBox, ...]
+    certified: tuple[tuple[CenterBox, ...], ...]
     checks: int
     elapsed: float
 
@@ -3127,7 +3128,8 @@ def minimize_orientation_cell_cut_boxes(
 ) -> OrientationMinimizationResult:
     if not args.orientation_cell_minimize:
         return OrientationMinimizationResult(
-            boxes=tuple(boxes),
+            primary=tuple(boxes),
+            certified=(),
             checks=0,
             elapsed=0.0,
         )
@@ -3143,16 +3145,19 @@ def minimize_orientation_cell_cut_boxes(
     )
     if min_size > max_size:
         return OrientationMinimizationResult(
-            boxes=tuple(boxes),
+            primary=tuple(boxes),
+            certified=(),
             checks=0,
             elapsed=0.0,
         )
 
     for size in range(min_size, max_size + 1):
+        certified_at_size: list[tuple[CenterBox, ...]] = []
         for indices in itertools.combinations(range(len(boxes)), size):
             if checks >= args.orientation_cell_max_minimization_checks:
                 return OrientationMinimizationResult(
-                    boxes=tuple(boxes),
+                    primary=certified_at_size[0] if certified_at_size else tuple(boxes),
+                    certified=tuple(certified_at_size),
                     checks=checks,
                     elapsed=elapsed,
                 )
@@ -3169,14 +3174,26 @@ def minimize_orientation_cell_cut_boxes(
             elapsed += time.monotonic() - started
             checks += 1
             if check.status == "infeasible":
-                return OrientationMinimizationResult(
-                    boxes=tuple(candidate),
-                    checks=checks,
-                    elapsed=elapsed,
-                )
+                certified = tuple(candidate)
+                if args.orientation_cell_minimize_mode == "first":
+                    return OrientationMinimizationResult(
+                        primary=certified,
+                        certified=(certified,),
+                        checks=checks,
+                        elapsed=elapsed,
+                    )
+                certified_at_size.append(certified)
+        if certified_at_size:
+            return OrientationMinimizationResult(
+                primary=certified_at_size[0],
+                certified=tuple(certified_at_size),
+                checks=checks,
+                elapsed=elapsed,
+            )
 
     return OrientationMinimizationResult(
-        boxes=tuple(boxes),
+        primary=tuple(boxes),
+        certified=(),
         checks=checks,
         elapsed=elapsed,
     )
@@ -5122,6 +5139,11 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
         raise SystemExit("--orientation-cell-period must be nonnegative")
     if args.orientation_cell_minimize and not args.orientation_cell_cuts:
         raise SystemExit("--orientation-cell-minimize requires --orientation-cell-cuts")
+    if args.orientation_cell_minimize_mode != "first" and not args.orientation_cell_minimize:
+        raise SystemExit(
+            "--orientation-cell-minimize-mode other than first requires "
+            "--orientation-cell-minimize"
+        )
     if args.orientation_cell_minimize_min_size <= 0:
         raise SystemExit("--orientation-cell-minimize-min-size must be positive")
     if args.orientation_cell_minimize_max_size < 0:
@@ -5256,6 +5278,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
     last_orientation_cell_check: OrientationCellCheck | None = None
     last_orientation_cell_base_boxes: list[CenterBox] = []
     last_orientation_cell_cut_boxes: list[CenterBox] = []
+    last_orientation_cell_minimized_boxes: list[list[CenterBox]] = []
     last_orientation_cell_certified_boxes: list[list[CenterBox]] = []
     last_orientation_cell_cut_count = 0
     last_orientation_cell_minimization_checks = 0
@@ -6185,16 +6208,29 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                     orientation_cell_minimization_seconds += minimization.elapsed
                     last_orientation_cell_minimization_checks = minimization.checks
                     last_orientation_cell_minimization_seconds = minimization.elapsed
-                    orientation_boxes = list(minimization.boxes)
+                    orientation_boxes = list(minimization.primary)
+                    last_orientation_cell_minimized_boxes = [
+                        list(boxes) for boxes in minimization.certified
+                    ]
                     if args.verbose and minimization.checks:
                         print(
                             "orientation minimization: "
                             f"checks={minimization.checks}, "
-                            f"squares={len(last_boxes)}->{len(orientation_boxes)}"
+                            f"squares={len(last_boxes)}->{len(orientation_boxes)}, "
+                            f"certified={len(last_orientation_cell_minimized_boxes)}"
                         )
-                    orientation_cut_candidates: list[list[CenterBox]] = [
-                        orientation_boxes
-                    ]
+                    if (
+                        args.orientation_cell_minimize_mode == "batch"
+                        and last_orientation_cell_minimized_boxes
+                    ):
+                        orientation_cut_candidates = [
+                            list(boxes)
+                            for boxes in last_orientation_cell_minimized_boxes
+                        ]
+                    else:
+                        orientation_cut_candidates: list[list[CenterBox]] = [
+                            orientation_boxes
+                        ]
                     certified_orientation_boxes: list[list[CenterBox]] = []
                     expansion_checks = 0
                     expansion_seconds = 0.0
@@ -6462,6 +6498,7 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
             ),
             "orientation_cell_period": args.orientation_cell_period,
             "orientation_cell_minimize": args.orientation_cell_minimize,
+            "orientation_cell_minimize_mode": args.orientation_cell_minimize_mode,
             "orientation_cell_minimize_min_size": (
                 args.orientation_cell_minimize_min_size
             ),
@@ -6627,6 +6664,16 @@ def solve(args: argparse.Namespace) -> dict[str, object]:
                 "expansion_checks": last_orientation_cell_expansion_checks,
                 "expansion_seconds": last_orientation_cell_expansion_seconds,
             }
+            if last_orientation_cell_minimized_boxes:
+                result["last_orientation_cell_cut"]["minimized_cut_boxes"] = [
+                    box_payload(
+                        boxes,
+                        x_lines=x_lines,
+                        y_lines=y_lines,
+                        denominator=denominator,
+                    )
+                    for boxes in last_orientation_cell_minimized_boxes
+                ]
             if last_orientation_cell_certified_boxes:
                 result["last_orientation_cell_cut"]["certified_cut_boxes"] = [
                     box_payload(
@@ -7186,6 +7233,15 @@ def build_parser() -> argparse.ArgumentParser:
             "after an exact orientation-cell infeasibility, try to certify a "
             "smaller subset of the same localized boxes and learn that broader "
             "sound no-good"
+        ),
+    )
+    parser.add_argument(
+        "--orientation-cell-minimize-mode",
+        choices=["first", "batch"],
+        default="first",
+        help=(
+            "first learns the first certified smaller subset; batch learns all "
+            "certified subsets at the first subset size where any are found"
         ),
     )
     parser.add_argument(
